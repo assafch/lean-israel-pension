@@ -335,6 +335,26 @@
       "titleEn": "Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1 alone",
       "descHe": "בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית.",
       "descEn": "Kernel-checked exact single-year advantage W * (rExempt - rTaxable) before multi-year compounding."
+    },
+    {
+      "name": "companyPensionBeatsDividend",
+      "file": "IlPension/OwnerOpt.lean",
+      "method": "omega",
+      "category": "owner",
+      "titleHe": "בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%",
+      "titleEn": "Controlling shareholder: deductible company pension strictly beats dividend whenever post-retirement tax < 46.1%",
+      "descHe": "מוכיח כי מס חברות 23% + דיבידנד 30% משאירים 53.9% נטו בלבד (46.1% מס אפקטיבי), ולכן הפקדה מוכרת עדיפה מתמטית.",
+      "descEn": "Proves 23% corporate + 30% dividend tax leaves only 53.9% net (46.1% effective tax), so deductible company pension strictly wins."
+    },
+    {
+      "name": "ownerPensionVsDividendExample",
+      "file": "IlPension/OwnerOpt.lean",
+      "method": "decide +kernel",
+      "category": "owner",
+      "titleHe": "דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד (חיסכון 13,050 ₪)",
+      "titleEn": "Controlling shareholder example: NIS 50k company profit yields NIS 40k via pension vs NIS 26,950 via dividend",
+      "descHe": "אימות קרנל מדויק לפער הנטו בין משיכת דיבידנד להפקדה פנסיונית מוכרת מהחברה.",
+      "descEn": "Kernel-checked exact net comparison between dividend extraction and deductible company pension contribution."
     }
   ]
 }

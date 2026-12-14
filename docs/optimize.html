@@ -78,18 +78,26 @@
   </div>
 </section>
 
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
-  <strong style="font-size:0.9rem;color:var(--muted)" data-he="מצב חישוב:" data-en="Mode:">מצב חישוב:</strong>
-  <button type="button" class="tab-btn active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
-  <button type="button" class="tab-btn" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי (פיצול מקלטי מס)" data-en="Married Couple (Tax-Shelter Split)">זוג נשוי (פיצול מקלטי מס)</button>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <strong style="font-size:0.9rem;color:var(--muted)" data-he="מצב משפחתי:" data-en="Household:">מצב משפחתי:</strong>
+    <button type="button" class="tab-btn active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
+    <button type="button" class="tab-btn" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי (פיצול מקלטי מס)" data-en="Married Couple">זוג נשוי (פיצול מקלטי מס)</button>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+    <strong style="font-size:0.9rem;color:var(--muted)" data-he="מעמד:" data-en="Status:">מעמד:</strong>
+    <button type="button" class="tab-btn active" id="status-employee" onclick="setWorkStatus('employee')" data-he="שכיר" data-en="Employee">שכיר</button>
+    <button type="button" class="tab-btn" id="status-self" onclick="setWorkStatus('self')" data-he="עצמאי" data-en="Self-Employed">עצמאי</button>
+    <button type="button" class="tab-btn" id="status-owner" onclick="setWorkStatus('owner')" data-he="בעל שליטה (חברה בע״מ)" data-en="Controlling Shareholder (Ltd)">בעל שליטה (חברה בע״מ)</button>
+  </div>
 </div>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
   <strong style="font-size:0.9rem;color:var(--muted)" data-he="פרופילים לדוגמה:" data-en="Quick presets:">פרופילים לדוגמה:</strong>
   <button type="button" class="btn secondary" onclick="applyPreset('salaried62')" data-he="שכיר בן 62 עם פיצויים גבוהים" data-en="Salaried 62 (high severance)">שכיר בן 62 עם פיצויים גבוהים</button>
   <button type="button" class="btn secondary" onclick="applyPreset('exec58')" data-he="מנהל בן 58 עם הון פנוי" data-en="Executive 58 (liquid savings)">מנהל בן 58 עם הון פנוי</button>
-  <button type="button" class="btn secondary" onclick="applyPreset('retire66')" data-he="פורש בן 66 לקראת 161ד" data-en="Retiree 66 (Form 161d)">פורש בן 66 לקראת 161ד</button>
   <button type="button" class="btn secondary" onclick="applyPreset('couple62')" data-he="זוג בני 62 ו-60 (הון פנוי 800K ₪)" data-en="Couple 62 & 60 (NIS 800K liquid)">זוג בני 62 ו-60 (הון פנוי 800K ₪)</button>
+  <button type="button" class="btn secondary" onclick="applyPreset('owner60')" data-he="בעל שליטה בחברה בע״מ בן 60" data-en="Controlling Shareholder 60 (Ltd)">בעל שליטה בחברה בע״מ בן 60</button>
 </div>
 
 <section class="card" style="margin-bottom:22px">
@@ -174,6 +182,40 @@
   </div>
 </section>
 
+<section class="card" id="owner-self-card" style="display:none;margin-bottom:22px;border-inline-start:4px solid #7c3aed">
+  <h2 style="margin-top:0;font-size:1.12rem" data-he="אופטימיזציית עצמאי — 16.5% פנסיה (§45א/§47) + קרן השתלמות (§17(5א))" data-en="Self-Employed Optimization — 16.5% Pension + Keren Hishtalmut">
+    אופטימיזציית עצמאי — 16.5% פנסיה (§45א/§47) + קרן השתלמות (§17(5א))
+  </h2>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="רווח שנתי חייב במס של העצמאי (₪)" data-en="Annual taxable self-employed profit (NIS)">רווח שנתי חייב במס של העצמאי (₪)</span>
+      <input id="s-profit" type="number" min="0" step="10000" value="280000">
+    </label>
+  </div>
+  <div id="self-summary" style="margin-top:12px;font-size:0.94rem"></div>
+</section>
+
+<section class="card" id="owner-ltd-card" style="display:none;margin-bottom:22px;border-inline-start:4px solid #b45309">
+  <h2 style="margin-top:0;font-size:1.12rem" data-he="אופטימיזציית בעל שליטה (חברה בע״מ) — פנסיה מוכרת מול דיבידנד ותקרת §32(9)" data-en="Controlling Shareholder (Ltd) — Company Pension vs Dividend & §32(9) Cap">
+    אופטימיזציית בעל שליטה (חברה בע״מ) — פנסיה מוכרת מול דיבידנד ותקרת §32(9)
+  </h2>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="רווח חברה לפני מס לניתוב שנתי לפנסיה/דיבידנד (₪)" data-en="Annual pre-tax company profit to route (NIS)">רווח חברה לפני מס לניתוב שנתי לפנסיה/דיבידנד (₪)</span>
+      <input id="w-profit" type="number" min="0" step="10000" value="50000">
+    </label>
+    <label class="field">
+      <span data-he="הפקדת פיצויים שנתית מהחברה לבעל השליטה (תקרה 13,750 ₪)" data-en="Annual company severance for owner (cap NIS 13,750)">הפקדת פיצויים שנתית מהחברה לבעל השליטה (תקרה 13,750 ₪)</span>
+      <input id="w-sev" type="number" min="0" step="1000" value="18000">
+    </label>
+    <label class="check" style="align-self:end;padding-bottom:8px">
+      <input id="w-surtax" type="checkbox">
+      <span data-he="חל מס יסף הוני (+5% מעל ~721K ₪ → 49.95% מס דיבידנד)" data-en="Capital surtax applies (+5% → 49.95% dividend tax)">חל מס יסף הוני (+5% מעל ~721K ₪ → 49.95% מס דיבידנד)</span>
+    </label>
+  </div>
+  <div id="owner-summary" style="margin-top:12px;font-size:0.94rem"></div>
+</section>
+
 <section class="card" style="margin-bottom:22px;border-inline-start:4px solid var(--ok)">
   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
     <h2 style="margin:0;font-size:1.12rem" data-he="קרן השתלמות וסדר משיכת נכסים בפרישה (Drawdown Order — §9(16א))" data-en="Keren Hishtalmut & Retirement Drawdown Order (§9(16a))">
@@ -244,12 +286,23 @@
 <script>
 let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
 let COUPLE_MODE = false;
+let WORK_STATUS = 'employee';
 
 function setCoupleMode(enabled) {
   COUPLE_MODE = !!enabled;
   document.getElementById('mode-single').classList.toggle('active', !COUPLE_MODE);
   document.getElementById('mode-couple').classList.toggle('active', COUPLE_MODE);
   document.getElementById('spouse-b-card').style.display = COUPLE_MODE ? 'block' : 'none';
+  runOptimizer();
+}
+
+function setWorkStatus(st) {
+  WORK_STATUS = st;
+  ['employee', 'self', 'owner'].forEach(k => {
+    document.getElementById('status-' + k).classList.toggle('active', k === st);
+  });
+  document.getElementById('owner-self-card').style.display = st === 'self' ? 'block' : 'none';
+  document.getElementById('owner-ltd-card').style.display = st === 'owner' ? 'block' : 'none';
   runOptimizer();
 }
 
@@ -275,6 +328,7 @@ function applyPreset(key) {
     exec58:     { age: 58, retire: 67, salary: 36000, uninsured: 6000, curtax: 47, posttax: 20, pension: 2300000, sevEx: 250000, sevTax: 300000, liquid: 850000, ret: 6.0, infl: 2.5 },
     retire66:   { age: 66, retire: 67, salary: 18000, uninsured: 1500, curtax: 31, posttax: 14, pension: 1250000, sevEx: 180000, sevTax: 90000,  liquid: 250000, ret: 5.0, infl: 2.5 },
     couple62:   { age: 62, retire: 67, salary: 28000, uninsured: 4000, curtax: 35, posttax: 20, pension: 1700000, sevEx: 200000, sevTax: 160000, liquid: 800000, ret: 5.5, infl: 2.5, couple: true, bAge: 60, bRetire: 65, bPension: 1150000, bPostTax: 10, bSevEx: 120000 },
+    owner60:    { age: 60, retire: 67, salary: 32000, uninsured: 0, curtax: 47, posttax: 20, pension: 2100000, sevEx: 150000, sevTax: 120000, liquid: 700000, ret: 5.5, infl: 2.5, status: 'owner', wProfit: 60000, wSev: 20000 },
   };
   const p = presets[key];
   if (!p) return;
@@ -287,6 +341,13 @@ function applyPreset(key) {
     setCoupleMode(true);
   } else {
     setCoupleMode(false);
+  }
+  if (p.status === 'owner') {
+    document.getElementById('w-profit').value = p.wProfit;
+    document.getElementById('w-sev').value = p.wSev;
+    setWorkStatus('owner');
+  } else {
+    setWorkStatus('employee');
   }
   document.getElementById('o-age').value = p.age;
   document.getElementById('o-retire').value = p.retire;
@@ -585,6 +646,77 @@ function runOptimizer() {
     });
   }
 
+  // 6c. Self-Employed & Controlling Shareholder (OwnerOpt.lean)
+  if (WORK_STATUS === 'self') {
+    const sProfit = Math.max(0, +document.getElementById('s-profit').value || 0);
+    const halfAvg = 165228 / 2;
+    const mandatory = Math.min(sProfit, halfAvg) * 0.0445 + Math.max(0, Math.min(sProfit, 165228) - halfAvg) * 0.1255;
+    const eligPen = Math.min(sProfit, 232800);
+    const optDeposit = eligPen * 0.165;
+    const annualPenTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    const hishDeduct = Math.min(sProfit, 293397) * 0.045;
+    const annualHishTaxSave = hishDeduct * curTax;
+    const totalSelfTaxSave = (annualPenTaxSave + annualHishTaxSave) * yearsToRetire;
+
+    document.getElementById('self-summary').innerHTML = `
+      <p style="margin:0 0 6px"><strong>חובת הפקדה שנתית לעצמאי (4.45% / 12.55%):</strong> <span class="num">${fmt(mandatory)}</span> · <strong>הפקדה ממוטבת 16.5%:</strong> <span class="num">${fmt(optDeposit)}/שנה</span></p>
+      <p style="margin:0"><strong>קרן השתלמות לעצמאי (§17(5א)):</strong> הוצאה מוכרת 4.5% = <span class="num">${fmt(hishDeduct)}</span> (תקרה פטורה מלאה: <span class="num">20,566 ₪/שנה</span>) · <strong>חיסכון מס שנתי כולל:</strong> <span class="num delta-pos">${fmt(annualPenTaxSave + annualHishTaxSave)}/שנה</span></p>
+    `;
+    actions.push({
+      id: 'self-opt',
+      law: 'עצמאי — סעיפים 45א, 47 ו-17(5א) (16.5% פנסיה + 4.5% השתלמות)',
+      leanProof: 'IlPension.OwnerOpt.selfEmployedTaxBenefitPositive',
+      title: `נצל את מלוא תקרות העצמאי (${fmt(optDeposit)} לפנסיה + 20,566 ₪ להשתלמות בשנה)`,
+      impactNis: totalSelfTaxSave,
+      monthlyBoost: (optDeposit * yearsToRetire) / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `ניצול 5.5% זיכוי + 11% ניכוי בפנסיה + 4.5% הוצאה מוכרת בקרן השתלמות חוסך ${fmt(annualPenTaxSave + annualHishTaxSave)} במס בכל שנה (${fmt(totalSelfTaxSave)} עד הפרישה).`,
+    });
+  }
+
+  if (WORK_STATUS === 'owner') {
+    const wProfit = Math.max(0, +document.getElementById('w-profit').value || 0);
+    const wSev = Math.max(0, +document.getElementById('w-sev').value || 0);
+    const surtax = document.getElementById('w-surtax').checked;
+    const divNetRate = surtax ? 0.5005 : 0.5390; // 77% * 65% or 77% * 70%
+    const divEffTax = Math.round((1 - divNetRate) * 10000) / 100;
+    const netDiv = wProfit * divNetRate;
+    const netPen = wProfit * (1 - postTax);
+    const annualAdv = Math.max(0, netPen - netDiv);
+    const totalAdv = annualAdv * yearsToRetire;
+    const excessSev = Math.max(0, wSev - 13750);
+    const excessSevPenalty = excessSev * 0.23;
+
+    document.getElementById('owner-summary').innerHTML = `
+      <p style="margin:0 0 6px"><strong>השוואת נטו על ${fmt(wProfit)} רווח חברה:</strong> בדיבידנד (${divEffTax}% מס אפקטיבי) = <span class="num">${fmt(netDiv)}</span> · בהפקדה מוכרת לפנסיה (${Math.round(postTax*100)}% מס פרישה) = <span class="num delta-pos">${fmt(netPen)}</span> (<strong>יתרון ${fmt(annualAdv)}/שנה</strong>)</p>
+      <p style="margin:0"><strong>תקרת פיצויים מוכרת לבעל שליטה (§32(9) — 13,750 ₪/שנה):</strong> ${excessSev > 0 ? `<span class="badge warn">חריגה של ${fmt(excessSev)} → הוצאה עודפת (מס חברות ${fmt(excessSevPenalty)}/שנה)</span>` : '<span class="badge">✓ בתוך התקרה המוכרת (אפס הוצאה עודפת)</span>'}</p>
+    `;
+    if (annualAdv > 0) {
+      actions.push({
+        id: 'owner-pension-vs-div',
+        law: 'בעל שליטה (חברה בע״מ) — פנסיה מוכרת מול דיבידנד (23%+30%)',
+        leanProof: 'IlPension.OwnerOpt.companyPensionBeatsDividend',
+        title: `נתב ${fmt(wProfit)}/שנה מהחברה לפנסיה/תגמולים מוכרים במקום למשוך כדיבידנד`,
+        impactNis: totalAdv,
+        monthlyBoost: (wProfit * yearsToRetire) / PARAMS_2026.conversionFactor,
+        severity: 'high',
+        detail: `משיכת דיבידנד עולה ${divEffTax}% מס אפקטיבי (מס חברות 23% + דיבידנד ${surtax ? '35% כולל יסף' : '30%'}). הפקדה מוכרת מהחברה חוסכת ${fmt(annualAdv)} נטו בכל שנה (${fmt(totalAdv)} עד הפרישה).`,
+      });
+    }
+    if (excessSev > 0) {
+      actions.push({
+        id: 'owner-sev-cap',
+        law: 'סעיף 32(9) לפקודת מס הכנסה — תקרת פיצויים לבעל שליטה (13,750 ₪/שנה)',
+        leanProof: 'IlPension.OwnerOpt.ownerSeveranceWithinCapZeroExcess',
+        title: `הגבל את הפקדת הפיצויים מהחברה ל-13,750 ₪/שנה (מניעת הוצאה עודפת של ${fmt(excessSev)})`,
+        impactNis: excessSevPenalty * yearsToRetire,
+        monthlyBoost: 0,
+        severity: 'warn',
+        detail: `הפקדת פיצויים של ${fmt(wSev)}/שנה חורגת ב-${fmt(excessSev)} מתקרת סעיף 32(9) ומייצרת מס חברות מיותר של ${fmt(excessSevPenalty)} בכל שנה (${fmt(excessSevPenalty * yearsToRetire)} עד הפרישה). העבר את העודף לתגמולי מעסיק/קרן השתלמות מוכרת.`,
+      });
+    }
+  }
+
   // 7. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
   const deferNiMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05;
   const deferPensionMonthly = baseMonthlyPension * 0.03;
@@ -701,7 +833,10 @@ function applyMislakaResult(res) {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('input').forEach(el => {
-    if (el.id !== 'mislaka-file') el.addEventListener('input', runOptimizer);
+    if (el.id !== 'mislaka-file') {
+      el.addEventListener('input', runOptimizer);
+      el.addEventListener('change', runOptimizer);
+    }
   });
   document.getElementById('mislaka-file').addEventListener('change', async (e) => {
     if (!e.target.files || e.target.files.length === 0) return;
