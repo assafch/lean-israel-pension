@@ -285,6 +285,36 @@
       "titleEn": "Verified excess fee check (0.50% vs 0.22% benchmark on NIS 1M = NIS 2,800/yr)",
       "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
       "descEn": "Kernel-checked exact calculation of annual excess management fee above default-fund benchmark."
+    },
+    {
+      "name": "coupleDoubles161dBasket",
+      "file": "IlPension/CouplesOpt.lean",
+      "method": "omega",
+      "category": "couples",
+      "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2026 — לכל בן זוג בנפרד)",
+      "titleEn": "Married couples have double the §9a Form 161d exemption basket (NIS 1,935,036 in 2026)",
+      "descHe": "מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.",
+      "descEn": "Proves that the §9a exemption basket applies individually to each spouse, doubling household exemption capacity."
+    },
+    {
+      "name": "coupleDoublesGmlCap",
+      "file": "IlPension/CouplesOpt.lean",
+      "method": "omega",
+      "category": "couples",
+      "titleHe": "פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪",
+      "titleEn": "Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422",
+      "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את סכום המקלט הפטור ממס.",
+      "descEn": "Proves that for any positive horizon, using both spouses' annual caps strictly increases tax-free shelter capacity."
+    },
+    {
+      "name": "splittingToLowerTaxSpouseSaves",
+      "file": "IlPension/CouplesOpt.lean",
+      "method": "omega",
+      "category": "couples",
+      "titleHe": "ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח",
+      "titleEn": "Routing taxable income to the lower-bracket spouse guarantees positive tax savings",
+      "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.",
+      "descEn": "Proves strictly positive household tax savings whenever post-retirement marginal brackets differ."
     }
   ]
 }

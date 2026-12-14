@@ -44,6 +44,16 @@
       "leanFile": "IlPension/RetirementOpt.lean",
       "docFile": "blocks/retirement-optimization.md",
       "status": "verified-by-lean-pending-legal-review"
+    },
+    {
+      "id": "couples-optimization",
+      "titleHe": "אופטימיזציה לזוגות נשואים — פיצול מקלטי מס",
+      "titleEn": "Married Couples Tax-Shelter Splitting",
+      "instrumentIds": ["income-tax-pension", "provident-funds-2005"],
+      "sections": ["§9א", "§125ג(ג)", "תיקון 21"],
+      "leanFile": "IlPension/CouplesOpt.lean",
+      "docFile": "blocks/retirement-optimization.md",
+      "status": "verified-by-lean-pending-legal-review"
     }
   ]
 }

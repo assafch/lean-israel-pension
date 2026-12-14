@@ -263,6 +263,36 @@ THEOREMS = [
         "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
         "descEn": "Kernel-checked exact calculation of annual excess management fee above default-fund benchmark.",
     },
+    {
+        "name": "coupleDoubles161dBasket",
+        "file": "IlPension/CouplesOpt.lean",
+        "method": "omega",
+        "category": "couples",
+        "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2026 — לכל בן זוג בנפרד)",
+        "titleEn": "Married couples have double the §9a Form 161d exemption basket (NIS 1,935,036 in 2026)",
+        "descHe": "מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.",
+        "descEn": "Proves that the §9a exemption basket applies individually to each spouse, doubling household exemption capacity.",
+    },
+    {
+        "name": "coupleDoublesGmlCap",
+        "file": "IlPension/CouplesOpt.lean",
+        "method": "omega",
+        "category": "couples",
+        "titleHe": "פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪",
+        "titleEn": "Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422",
+        "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את סכום המקלט הפטור ממס.",
+        "descEn": "Proves that for any positive horizon, using both spouses' annual caps strictly increases tax-free shelter capacity.",
+    },
+    {
+        "name": "splittingToLowerTaxSpouseSaves",
+        "file": "IlPension/CouplesOpt.lean",
+        "method": "omega",
+        "category": "couples",
+        "titleHe": "ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח",
+        "titleEn": "Routing taxable income to the lower-bracket spouse guarantees positive tax savings",
+        "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.",
+        "descEn": "Proves strictly positive household tax savings whenever post-retirement marginal brackets differ.",
+    },
 ]
 
 STYLE_CSS = """\
@@ -950,11 +980,18 @@ def build_optimize() -> str:
   </div>
 </section>
 
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+  <strong style="font-size:0.9rem;color:var(--muted)" data-he="מצב חישוב:" data-en="Mode:">מצב חישוב:</strong>
+  <button type="button" class="tab-btn active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
+  <button type="button" class="tab-btn" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי (פיצול מקלטי מס)" data-en="Married Couple (Tax-Shelter Split)">זוג נשוי (פיצול מקלטי מס)</button>
+</div>
+
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
   <strong style="font-size:0.9rem;color:var(--muted)" data-he="פרופילים לדוגמה:" data-en="Quick presets:">פרופילים לדוגמה:</strong>
   <button type="button" class="btn secondary" onclick="applyPreset('salaried62')" data-he="שכיר בן 62 עם פיצויים גבוהים" data-en="Salaried 62 (high severance)">שכיר בן 62 עם פיצויים גבוהים</button>
   <button type="button" class="btn secondary" onclick="applyPreset('exec58')" data-he="מנהל בן 58 עם הון פנוי" data-en="Executive 58 (liquid savings)">מנהל בן 58 עם הון פנוי</button>
   <button type="button" class="btn secondary" onclick="applyPreset('retire66')" data-he="פורש בן 66 לקראת 161ד" data-en="Retiree 66 (Form 161d)">פורש בן 66 לקראת 161ד</button>
+  <button type="button" class="btn secondary" onclick="applyPreset('couple62')" data-he="זוג בני 62 ו-60 (הון פנוי 800K ₪)" data-en="Couple 62 & 60 (NIS 800K liquid)">זוג בני 62 ו-60 (הון פנוי 800K ₪)</button>
 </div>
 
 <section class="card" style="margin-bottom:22px">
@@ -1011,6 +1048,34 @@ def build_optimize() -> str:
   </div>
 </section>
 
+<section class="card" id="spouse-b-card" style="display:none;margin-bottom:22px;border-inline-start:4px solid var(--accent)">
+  <h2 style="margin-top:0;font-size:1.12rem" data-he="נתוני בן/בת הזוג (בן זוג ב׳) — פיצול מקלטי מס" data-en="Spouse B Profile — Tax-Shelter Splitting">
+    נתוני בן/בת הזוג (בן זוג ב׳) — פיצול מקלטי מס
+  </h2>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="גיל בן/בת הזוג" data-en="Spouse B age">גיל בן/בת הזוג</span>
+      <input id="b-age" type="number" min="40" max="75" value="60">
+    </label>
+    <label class="field">
+      <span data-he="גיל פרישה של בן/בת הזוג" data-en="Spouse B retirement age">גיל פרישה של בן/בת הזוג</span>
+      <input id="b-retire" type="number" min="60" max="75" value="65">
+    </label>
+    <label class="field">
+      <span data-he="צבירה פנסיונית של בן/בת הזוג (₪)" data-en="Spouse B pension balance (NIS)">צבירה פנסיונית של בן/בת הזוג (₪)</span>
+      <input id="b-pension" type="number" min="0" step="50000" value="1100000">
+    </label>
+    <label class="field">
+      <span data-he="מס שולי צפוי בפרישה — בן זוג ב׳ (%)" data-en="Spouse B post-retirement tax (%)">מס שולי צפוי בפרישה — בן זוג ב׳ (%)</span>
+      <input id="b-posttax" type="number" min="0" max="50" step="1" value="10">
+    </label>
+    <label class="field">
+      <span data-he="פיצויים פטורים למשיכה — בן זוג ב׳ (₪)" data-en="Spouse B exempt severance (NIS)">פיצויים פטורים למשיכה — בן זוג ב׳ (₪)</span>
+      <input id="b-sev-exempt" type="number" min="0" step="10000" value="120000">
+    </label>
+  </div>
+</section>
+
 <section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
 
 <h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
@@ -1037,6 +1102,15 @@ def build_optimize() -> str:
 <script src="mislaka.js"></script>
 <script>
 let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+let COUPLE_MODE = false;
+
+function setCoupleMode(enabled) {
+  COUPLE_MODE = !!enabled;
+  document.getElementById('mode-single').classList.toggle('active', !COUPLE_MODE);
+  document.getElementById('mode-couple').classList.toggle('active', COUPLE_MODE);
+  document.getElementById('spouse-b-card').style.display = COUPLE_MODE ? 'block' : 'none';
+  runOptimizer();
+}
 
 const PARAMS_2026 = {
   qualifyingPensionCap: 9430,
@@ -1059,9 +1133,20 @@ function applyPreset(key) {
     salaried62: { age: 62, retire: 67, salary: 24000, uninsured: 3000, curtax: 35, posttax: 20, pension: 1600000, sevEx: 200000, sevTax: 150000, liquid: 400000, ret: 5.5, infl: 2.5 },
     exec58:     { age: 58, retire: 67, salary: 36000, uninsured: 6000, curtax: 47, posttax: 20, pension: 2300000, sevEx: 250000, sevTax: 300000, liquid: 850000, ret: 6.0, infl: 2.5 },
     retire66:   { age: 66, retire: 67, salary: 18000, uninsured: 1500, curtax: 31, posttax: 14, pension: 1250000, sevEx: 180000, sevTax: 90000,  liquid: 250000, ret: 5.0, infl: 2.5 },
+    couple62:   { age: 62, retire: 67, salary: 28000, uninsured: 4000, curtax: 35, posttax: 20, pension: 1700000, sevEx: 200000, sevTax: 160000, liquid: 800000, ret: 5.5, infl: 2.5, couple: true, bAge: 60, bRetire: 65, bPension: 1150000, bPostTax: 10, bSevEx: 120000 },
   };
   const p = presets[key];
   if (!p) return;
+  if (p.couple) {
+    document.getElementById('b-age').value = p.bAge;
+    document.getElementById('b-retire').value = p.bRetire;
+    document.getElementById('b-pension').value = p.bPension;
+    document.getElementById('b-posttax').value = p.bPostTax;
+    document.getElementById('b-sev-exempt').value = p.bSevEx;
+    setCoupleMode(true);
+  } else {
+    setCoupleMode(false);
+  }
   document.getElementById('o-age').value = p.age;
   document.getElementById('o-retire').value = p.retire;
   document.getElementById('o-salary').value = p.salary;
@@ -1136,8 +1221,11 @@ function runOptimizer() {
     });
   }
 
-  // 3. Investment Provident Fund (קופת גמל להשקעה — §21)
-  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * yearsToRetire);
+  // 3. Investment Provident Fund (קופת גמל להשקעה — §21), single or doubled for married couples
+  const gmlMultiplier = COUPLE_MODE ? 2 : 1;
+  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * gmlMultiplier * yearsToRetire);
+  const gmlCapSingle = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * yearsToRetire);
+  const gmlExtraFromCouple = Math.max(0, gmlCapTotal - gmlCapSingle);
   const horizon = Math.max(yearsToRetire, 5);
   const gmlFinal = gmlCapTotal * Math.pow(1 + nomRet, horizon);
   const gmlNomGain = Math.max(0, gmlFinal - gmlCapTotal);
@@ -1148,14 +1236,69 @@ function runOptimizer() {
   if (gmlCapTotal > 0) {
     actions.push({
       id: 'gml21',
-      law: 'תיקון 21 — קופת גמל להשקעה (תקרה שנתית 81,711 ₪)',
-      leanProof: 'IlPension.RetirementOpt.recognizedAnnuityZeroTax',
-      title: `נצל קופת גמל להשקעה (${fmt(gmlCapTotal)} על פני ${yearsToRetire} שנים) והמר לקצבה פטורה`,
+      law: COUPLE_MODE
+        ? 'תיקון 21 — קופת גמל להשקעה לזוג (תקרה כפולה 163,422 ₪/שנה)'
+        : 'תיקון 21 — קופת גמל להשקעה (תקרה שנתית 81,711 ₪)',
+      leanProof: COUPLE_MODE ? 'IlPension.CouplesOpt.coupleDoublesGmlCap' : 'IlPension.RetirementOpt.recognizedAnnuityZeroTax',
+      title: COUPLE_MODE
+        ? `פצל קופת גמל להשקעה בין שני בני הזוג (${fmt(gmlCapTotal)} על פני ${yearsToRetire} שנים)`
+        : `נצל קופת גמל להשקעה (${fmt(gmlCapTotal)} על פני ${yearsToRetire} שנים) והמר לקצבה פטורה`,
       impactNis: gmlTaxSaved,
       monthlyBoost: gmlMonthlyAnnuity,
       severity: 'medium',
-      detail: `הפקדה הדרגתית של ${fmt(gmlCapTotal)} ומשיכה כקצבה מגיל 60 מעניקה פטור מלא ממס רווחי הון (חיסכון משוער של ${fmt(gmlTaxSaved)}) וקצבה חודשית פטורה ממס של כ-${fmt(gmlMonthlyAnnuity)}.`,
+      detail: `הפקדה הדרגתית של ${fmt(gmlCapTotal)}${COUPLE_MODE && gmlExtraFromCouple > 0 ? ' (מתוכם ' + fmt(gmlExtraFromCouple) + ' בזכות התקרה הכפולה של בן/בת הזוג!)' : ''} ומשיכה כקצבה מגיל 60 מעניקה פטור מלא ממס רווחי הון (חיסכון משוער של ${fmt(gmlTaxSaved)}) וקצבה חודשית פטורה ממס של כ-${fmt(gmlMonthlyAnnuity)}.`,
     });
+  }
+
+  // 3b. Couple-specific levers: Double 161d basket + Spouse B clawback + Marginal-rate arbitrage
+  let coupleBasketExtra = 0;
+  let spouseBClawbackBurn = 0;
+  if (COUPLE_MODE) {
+    const bAge = Math.max(40, +document.getElementById('b-age').value || 60);
+    const bRetire = Math.max(bAge, +document.getElementById('b-retire').value || 65);
+    const bYears = Math.max(1, bRetire - bAge);
+    const bPensionBal = Math.max(0, +document.getElementById('b-pension').value || 0);
+    const bPostTax = Math.min(50, Math.max(0, +document.getElementById('b-posttax').value || 10)) / 100;
+    const bSevEx = Math.max(0, +document.getElementById('b-sev-exempt').value || 0);
+    const bProjPension = bPensionBal * Math.pow(1 + nomRet, bYears);
+    const bMonthlyPension = bProjPension / PARAMS_2026.conversionFactor;
+
+    coupleBasketExtra = fullBasket;
+    spouseBClawbackBurn = Math.min(fullBasket, 1.35 * bSevEx);
+    const bBasketTaxSaved = spouseBClawbackBurn * bPostTax;
+
+    if (bSevEx > 0) {
+      actions.push({
+        id: 'couple-161d',
+        law: 'סעיף 9א לזוג — סל פטור כפול (1,935,036 ₪) + שמירת סל בן זוג ב׳',
+        leanProof: 'IlPension.CouplesOpt.coupleDoubles161dBasket',
+        title: `שמור גם את סל הפטור של בן/בת הזוג (סל משפחתי מלא: ${fmt(2 * fullBasket)})`,
+        impactNis: bBasketTaxSaved,
+        monthlyBoost: (spouseBClawbackBurn / 180) * bPostTax + (bSevEx / PARAMS_2026.conversionFactor),
+        severity: 'high',
+        detail: `לזוג נשוי יש שני סלי פטור נפרדים של ${fmt(fullBasket)} (סה"כ ${fmt(2 * fullBasket)}). הימנעות ממשיכת ${fmt(bSevEx)} פיצויים פטורים אצל בן/בת הזוג מונעת שריפת ${fmt(spouseBClawbackBurn)} מהסל השני וחוסכת ${fmt(bBasketTaxSaved)} במס.`,
+      });
+    }
+
+    const rateDiff = Math.abs(postTax - bPostTax);
+    if (rateDiff > 0.01) {
+      const lowerName = bPostTax < postTax ? 'בן/בת הזוג (ב׳)' : 'בן הזוג הראשי (א׳)';
+      const lowRate = Math.min(postTax, bPostTax);
+      const highRate = Math.max(postTax, bPostTax);
+      const routableAnnual = Math.max(24000, Math.min(liquid, 300000) * nomRet);
+      const arbSavings15y = routableAnnual * rateDiff * 15;
+      const bEligible190 = bRetire >= 60 && bMonthlyPension >= PARAMS_2026.minimalPensionThreshold;
+      actions.push({
+        id: 'couple-arbitrage',
+        law: 'פיצול הכנסות פנסיוניות ומקלטי מס בין בני זוג',
+        leanProof: 'IlPension.CouplesOpt.splittingToLowerTaxSpouseSaves',
+        title: `נתב הפקדות חדשות והכנסות חייבות ל${lowerName} (מדרגת ${Math.round(lowRate*100)}% במקום ${Math.round(highRate*100)}%)`,
+        impactNis: arbSavings15y,
+        monthlyBoost: arbSavings15y / 180,
+        severity: 'high',
+        detail: `פער של ${Math.round(rateDiff*100)}% במדרגת המס בפרישה בין בני הזוג. ניתוב הפקדות והכנסות שוטפות ל${lowerName} חוסך כ-${fmt(arbSavings15y)} על פני 15 שנות פרישה (~${fmt(arbSavings15y/180)}/חודש נטו).${bEligible190 ? ' בנוסף, בן/בת הזוג עומד/ת בתנאי תיקון 190 (' + fmt(bMonthlyPension) + '/חודש ≥ ' + fmt(PARAMS_2026.minimalPensionThreshold) + ').' : ''}`,
+      });
+    }
   }
 
   // 4. Amendment 190 (§9a + §125c(c)) on remaining liquid savings
@@ -1259,10 +1402,13 @@ function runOptimizer() {
   const totalMonthlyBoost = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.monthlyBoost, 0);
   const actionableCount = actions.filter(a => a.impactNis > 0).length;
 
+  const displayedBasket = COUPLE_MODE ? 2 * fullBasket : fullBasket;
+  const displayedNaiveBasket = COUPLE_MODE ? (remainingNaive + Math.max(0, fullBasket - spouseBClawbackBurn)) : remainingNaive;
+
   document.getElementById('opt-kpis').innerHTML = `
     <div class="card"><div class="stat-num" style="color:var(--ok)">${fmt(totalTaxSaved)}</div><div class="stat-label">חיסכון מס כולל מוערך (ללא דחיית פרישה)</div></div>
     <div class="card"><div class="stat-num">+${fmt(totalMonthlyBoost)}</div><div class="stat-label">תוספת משוערת לקצבה החודשית נטו</div></div>
-    <div class="card"><div class="stat-num">${fmt(fullBasket)}</div><div class="stat-label">סל הפטור המלא השמור ב-161ד (§9א)</div></div>
+    <div class="card"><div class="stat-num">${fmt(displayedBasket)}</div><div class="stat-label">${COUPLE_MODE ? 'סל הפטור הזוגי השמור ב-161ד (2× §9א)' : 'סל הפטור המלא השמור ב-161ד (§9א)'}</div></div>
     <div class="card"><div class="stat-num">${actionableCount}</div><div class="stat-label">מהלכים חוקיים כדאיים שזוהו</div></div>
   `;
 
@@ -1290,10 +1436,10 @@ function runOptimizer() {
 
   document.getElementById('opt-compare').innerHTML = `
     <tr>
-      <td><strong>סל פטור שמור בטופס 161ד (§9א)</strong></td>
-      <td class="num">${fmt(remainingNaive)}</td>
-      <td class="num">${fmt(fullBasket)}</td>
-      <td class="num delta-pos">+${fmt(fullBasket - remainingNaive)}</td>
+      <td><strong>${COUPLE_MODE ? 'סל פטור זוגי שמור בטופס 161ד (2× §9א)' : 'סל פטור שמור בטופס 161ד (§9א)'}</strong></td>
+      <td class="num">${fmt(displayedNaiveBasket)}</td>
+      <td class="num">${fmt(displayedBasket)}</td>
+      <td class="num delta-pos">+${fmt(displayedBasket - displayedNaiveBasket)}</td>
     </tr>
     <tr>
       <td><strong>מס על פיצויים חייבים (§8(ג))</strong></td>
