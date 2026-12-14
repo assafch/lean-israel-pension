@@ -365,6 +365,22 @@ function fmt(n) {
   return Math.round(n).toLocaleString('he-IL') + ' ₪';
 }
 
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function numVal(id, fallback) {
+  const el = document.getElementById(id);
+  if (!el || el.value === '' || el.value === null) return fallback;
+  const n = Number(el.value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 function applyPreset(key) {
   const presets = {
     salaried62: { age: 62, retire: 67, salary: 24000, uninsured: 3000, curtax: 35, posttax: 20, pension: 1600000, sevEx: 200000, sevTax: 150000, liquid: 400000, ret: 5.5, infl: 2.5 },
@@ -375,6 +391,10 @@ function applyPreset(key) {
   };
   const p = presets[key];
   if (!p) return;
+  // Clear any previously imported Mislaka state so stale fees never leak into presets
+  MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+  document.getElementById('mislaka-status').innerHTML = '';
+  document.getElementById('mislaka-holdings-wrap').style.display = 'none';
   if (p.couple) {
     document.getElementById('b-age').value = p.bAge;
     document.getElementById('b-retire').value = p.bRetire;
@@ -408,19 +428,20 @@ function applyPreset(key) {
 }
 
 function runOptimizer() {
-  const age = Math.max(40, +document.getElementById('o-age').value || 62);
-  const retireAge = Math.max(age, +document.getElementById('o-retire').value || 67);
-  const yearsToRetire = Math.max(1, retireAge - age);
-  const salary = Math.max(0, +document.getElementById('o-salary').value || 0);
-  const uninsured = Math.max(0, +document.getElementById('o-uninsured').value || 0);
-  const curTax = Math.min(50, Math.max(0, +document.getElementById('o-curtax').value || 0)) / 100;
-  const postTax = Math.min(50, Math.max(0, +document.getElementById('o-posttax').value || 0)) / 100;
-  const pensionBal = Math.max(0, +document.getElementById('o-pension').value || 0);
-  const sevExempt = Math.max(0, +document.getElementById('o-sev-exempt').value || 0);
-  const sevTaxable = Math.max(0, +document.getElementById('o-sev-taxable').value || 0);
-  const liquid = Math.max(0, +document.getElementById('o-liquid').value || 0);
-  const nomRet = Math.max(0.01, (+document.getElementById('o-return').value || 5.5) / 100);
-  const infl = Math.max(0, (+document.getElementById('o-infl').value || 2.5) / 100);
+  const age = Math.max(40, numVal('o-age', 62));
+  const retireAge = Math.max(age, numVal('o-retire', 67));
+  const yearsToRetire = Math.max(0, retireAge - age);
+  const depositYears = Math.max(1, yearsToRetire);
+  const salary = Math.max(0, numVal('o-salary', 0));
+  const uninsured = Math.max(0, numVal('o-uninsured', 0));
+  const curTax = Math.min(50, Math.max(0, numVal('o-curtax', 0))) / 100;
+  const postTax = Math.min(50, Math.max(0, numVal('o-posttax', 0))) / 100;
+  const pensionBal = Math.max(0, numVal('o-pension', 0));
+  const sevExempt = Math.max(0, numVal('o-sev-exempt', 0));
+  const sevTaxable = Math.max(0, numVal('o-sev-taxable', 0));
+  const liquid = Math.max(0, numVal('o-liquid', 0));
+  const nomRet = Math.max(0, numVal('o-return', 5.5)) / 100;
+  const infl = Math.max(0, numVal('o-infl', 2.5)) / 100;
 
   // Projected pension at retirement (compound + ongoing mandatory deposits)
   const annualMandatory = Math.min(salary, PARAMS_2026.avgWage) * 0.185 * 12;
@@ -432,8 +453,16 @@ function runOptimizer() {
 
   const actions = [];
 
-  // 1. Form 161d (§9a) 1.35x Severance Clawback Trap
-  const fullBasket = (180 * PARAMS_2026.exemptionPct * PARAMS_2026.qualifyingPensionCap) / 100; // 967,518 NIS
+  // 1. Form 161d (§9a) 1.35x Severance Clawback Trap — synced with selected s161Year schedule
+  const s161Year = numVal('s161-year', 2026);
+  const schedule = [
+    { y: 2025, pct: 57.0 },
+    { y: 2026, pct: 57.5 },
+    { y: 2027, pct: 62.5 },
+    { y: 2028, pct: 67.0 },
+  ];
+  const curRow = schedule.find(r => r.y === s161Year) || schedule[1];
+  const fullBasket = (180 * curRow.pct * PARAMS_2026.qualifyingPensionCap) / 100;
   const clawbackBurn = Math.min(fullBasket, 1.35 * sevExempt);
   const remainingNaive = Math.max(0, fullBasket - clawbackBurn);
   const basketTaxValue = clawbackBurn * postTax; // Tax saved over 180 months by NOT burning the basket
@@ -468,10 +497,10 @@ function runOptimizer() {
 
   // 3. Investment Provident Fund (קופת גמל להשקעה — §21), single or doubled for married couples
   const gmlMultiplier = COUPLE_MODE ? 2 : 1;
-  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * gmlMultiplier * yearsToRetire);
-  const gmlCapSingle = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * yearsToRetire);
+  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * gmlMultiplier * depositYears);
+  const gmlCapSingle = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * depositYears);
   const gmlExtraFromCouple = Math.max(0, gmlCapTotal - gmlCapSingle);
-  const horizon = Math.max(yearsToRetire, 5);
+  const horizon = Math.max(depositYears, 5);
   const gmlFinal = gmlCapTotal * Math.pow(1 + nomRet, horizon);
   const gmlNomGain = Math.max(0, gmlFinal - gmlCapTotal);
   const gmlInflPart = gmlCapTotal * (Math.pow(1 + infl, horizon) - 1);
@@ -499,12 +528,12 @@ function runOptimizer() {
   let coupleBasketExtra = 0;
   let spouseBClawbackBurn = 0;
   if (COUPLE_MODE) {
-    const bAge = Math.max(40, +document.getElementById('b-age').value || 60);
-    const bRetire = Math.max(bAge, +document.getElementById('b-retire').value || 65);
-    const bYears = Math.max(1, bRetire - bAge);
-    const bPensionBal = Math.max(0, +document.getElementById('b-pension').value || 0);
-    const bPostTax = Math.min(50, Math.max(0, +document.getElementById('b-posttax').value || 10)) / 100;
-    const bSevEx = Math.max(0, +document.getElementById('b-sev-exempt').value || 0);
+    const bAge = Math.max(40, numVal('b-age', 60));
+    const bRetire = Math.max(bAge, numVal('b-retire', 65));
+    const bYears = Math.max(0, bRetire - bAge);
+    const bPensionBal = Math.max(0, numVal('b-pension', 0));
+    const bPostTax = Math.min(50, Math.max(0, numVal('b-posttax', 10))) / 100;
+    const bSevEx = Math.max(0, numVal('b-sev-exempt', 0));
     const bProjPension = bPensionBal * Math.pow(1 + nomRet, bYears);
     const bMonthlyPension = bProjPension / PARAMS_2026.conversionFactor;
 
@@ -580,7 +609,7 @@ function runOptimizer() {
   const annualUninsured = Math.min(uninsured, PARAMS_2026.taxCap47) * 12;
   const maxSelfDeposit = annualUninsured * 0.16; // up to 5% credit + 11% deduction
   const annualTaxSave47 = (annualUninsured * 0.05 * 0.35) + (annualUninsured * 0.11 * curTax);
-  const totalTaxSave47 = annualTaxSave47 * yearsToRetire;
+  const totalTaxSave47 = annualTaxSave47 * depositYears;
   if (uninsured > 0 && curTax > 0) {
     actions.push({
       id: 'sec47',
@@ -588,7 +617,7 @@ function runOptimizer() {
       leanProof: 'IlPension.TaxBenefits.section45aCreditUpperBound',
       title: `הפקדה עצמאית שנתית של ${fmt(maxSelfDeposit)} על שכר לא מבוטח לפני סוף שנה`,
       impactNis: totalTaxSave47,
-      monthlyBoost: (maxSelfDeposit * yearsToRetire) / PARAMS_2026.conversionFactor,
+      monthlyBoost: (maxSelfDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'medium',
       detail: `ניצול זיכוי 35% + ניכוי במס השולי (${Math.round(curTax*100)}%) על רכיבי השכר הלא מבוטחים חוסך כ-${fmt(annualTaxSave47)} בשנה (${fmt(totalTaxSave47)} עד הפרישה).`,
     });
@@ -656,11 +685,11 @@ function runOptimizer() {
     return { endingWealth: cash + taxBal + hish, totalTaxPaid, monthsFunded, endingHish: hish };
   }
 
-  const dHish = Math.max(0, +document.getElementById('d-hishtalmut').value || 0);
-  const dTaxable = Math.max(0, +document.getElementById('d-taxable').value || 0);
-  const dCash = Math.max(0, +document.getElementById('d-cash').value || 0);
-  const dAnnualNeed = Math.max(0, (+document.getElementById('d-monthly').value || 0) * 12);
-  const dYears = Math.max(1, +document.getElementById('d-years').value || 15);
+  const dHish = Math.max(0, numVal('d-hishtalmut', 0));
+  const dTaxable = Math.max(0, numVal('d-taxable', 0));
+  const dCash = Math.max(0, numVal('d-cash', 0));
+  const dAnnualNeed = Math.max(0, numVal('d-monthly', 0) * 12);
+  const dYears = Math.max(1, numVal('d-years', 15));
 
   const simOpt = simulateDrawdown(['cash', 'taxable', 'hishtalmut'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
   const simNaive = simulateDrawdown(['hishtalmut', 'cash', 'taxable'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
@@ -691,7 +720,7 @@ function runOptimizer() {
 
   // 6c. Self-Employed & Controlling Shareholder (OwnerOpt.lean)
   if (WORK_STATUS === 'self') {
-    const sProfit = Math.max(0, +document.getElementById('s-profit').value || 0);
+    const sProfit = Math.max(0, numVal('s-profit', 0));
     const halfAvg = 165228 / 2;
     const mandatory = Math.min(sProfit, halfAvg) * 0.0445 + Math.max(0, Math.min(sProfit, 165228) - halfAvg) * 0.1255;
     const eligPen = Math.min(sProfit, 232800);
@@ -718,8 +747,8 @@ function runOptimizer() {
   }
 
   if (WORK_STATUS === 'owner') {
-    const wProfit = Math.max(0, +document.getElementById('w-profit').value || 0);
-    const wSev = Math.max(0, +document.getElementById('w-sev').value || 0);
+    const wProfit = Math.max(0, numVal('w-profit', 0));
+    const wSev = Math.max(0, numVal('w-sev', 0));
     const surtax = document.getElementById('w-surtax').checked;
     const divNetRate = surtax ? 0.5005 : 0.5390; // 77% * 65% or 77% * 70%
     const divEffTax = Math.round((1 - divNetRate) * 10000) / 100;
@@ -761,19 +790,11 @@ function runOptimizer() {
   }
 
   // 6d. Form 161d (§9a) 2025-2028 Ramp-Up & Future-Tranche Reservation (Form161dSchedule.lean)
-  const s161Year = +document.getElementById('s161-year').value || 2026;
   const s161AllocPref = document.getElementById('s161-alloc').value || 'auto';
-  const schedule = [
-    { y: 2025, pct: 57.0 },
-    { y: 2026, pct: 57.5 },
-    { y: 2027, pct: 62.5 },
-    { y: 2028, pct: 67.0 },
-  ];
   const cap9a = PARAMS_2026.qualifyingPensionCap; // 9,430 NIS
   const basket2028 = 180 * 0.67 * cap9a; // 1,137,258 NIS
-  const curRow = schedule.find(r => r.y === s161Year) || schedule[1];
   const curMonthlyExemptCap = (curRow.pct / 100) * cap9a;
-  const curBasketSingle = 180 * curMonthlyExemptCap;
+  const curBasketSingle = fullBasket;
   const futureTrancheSingle = Math.max(0, basket2028 - curBasketSingle);
   const futureTrancheTotal = futureTrancheSingle * (COUPLE_MODE ? 2 : 1);
   const futureMonthlyBoost = futureTrancheSingle / 180;
@@ -864,9 +885,13 @@ function runOptimizer() {
     </article>
   `).join('');
 
-  // Comparison table
+  // Comparison table — cleanly separate pension monthly boost without double-counting
   const naiveNetPension = baseMonthlyPension * (1 - postTax) + (remainingNaive / 180) * postTax;
-  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax + totalMonthlyBoost - monthly161dBoost;
+  const extraMonthlyExcluding161d = actions
+    .filter(a => a.id !== 'defer' && a.id !== '161d' && a.id !== 'drawdown-order')
+    .reduce((s, a) => s + a.monthlyBoost, 0);
+  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax +
+    (sevExempt > 0 ? sevExempt / PARAMS_2026.conversionFactor : 0) + extraMonthlyExcluding161d;
   const naiveSevTax = sevTaxable * curTax;
   const optSevTax = sevTaxable * Math.min(curTax, postTax);
 
@@ -918,8 +943,8 @@ function applyMislakaResult(res) {
 
   document.getElementById('mislaka-rows').innerHTML = res.holdings.map(h => `
     <tr>
-      <td><strong>${h.provider}</strong></td>
-      <td>${h.kindLabelHe} — ${h.planName} <span class="code">${h.policyId}</span></td>
+      <td><strong>${escapeHtml(h.provider)}</strong></td>
+      <td>${escapeHtml(h.kindLabelHe)} — ${escapeHtml(h.planName)} <span class="code">${escapeHtml(h.policyId)}</span></td>
       <td class="num">${fmt(h.savingsBalance)}</td>
       <td class="num">${fmt(h.severanceBalance)}</td>
       <td class="num">${h.accumFeePct.toFixed(2)}% ${h.accumFeePct > h.benchmarkFeePct ? '<span class="badge warn">גבוה</span>' : '<span class="badge">תקין</span>'}</td>
@@ -943,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = await window.MislakaParser.parseMislakaFiles(e.target.files);
       applyMislakaResult(res);
     } catch (err) {
-      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה: ${err.message}</span>`;
+      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה: ${escapeHtml(err.message)}</span>`;
     }
   });
   document.getElementById('mislaka-sample-btn').addEventListener('click', async () => {
@@ -953,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = window.MislakaParser.parseMislakaXmls([{ name: 'mislaka-sample.xml', text }]);
       applyMislakaResult(res);
     } catch (err) {
-      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה בטעינת הדוגמה: ${err.message}</span>`;
+      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה בטעינת הדוגמה: ${escapeHtml(err.message)}</span>`;
     }
   });
   runOptimizer();

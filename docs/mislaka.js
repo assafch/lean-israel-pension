@@ -202,7 +202,7 @@
           ]);
 
           const totalBal = tagmulim + pitzuim;
-          if (totalBal <= 0 && !planName) continue;
+          if (totalBal <= 0) continue;
 
           const bench = BENCHMARK_FEE_PCT[kind] ?? 0.60;
           const excessAnnualFee = accumFeePct > bench ? totalBal * ((accumFeePct - bench) / 100) : 0;
