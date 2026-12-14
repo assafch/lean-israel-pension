@@ -235,6 +235,36 @@
       "titleEn": "Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension",
       "descHe": "העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.",
       "descEn": "Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850."
+    },
+    {
+      "name": "severanceClawbackExceedsNominal",
+      "file": "IlPension/RetirementOpt.lean",
+      "method": "omega",
+      "category": "retirement",
+      "titleHe": "מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים",
+      "titleEn": "Form 161d (§9a) 1.35x clawback trap: exempt severance burns more basket than its nominal value",
+      "descHe": "מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.",
+      "descEn": "Proves that for any positive exempt severance withdrawal, the 1.35x basket reduction strictly exceeds the amount withdrawn."
+    },
+    {
+      "name": "spreadingSavesWhenPostRateLower",
+      "file": "IlPension/RetirementOpt.lean",
+      "method": "omega",
+      "category": "retirement",
+      "titleHe": "פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה",
+      "titleEn": "§8(c) severance tax spreading strictly saves tax whenever post-retirement rate is lower",
+      "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה.",
+      "descEn": "Proves strictly positive tax savings whenever post-retirement marginal tax rate is below the pre-retirement rate."
+    },
+    {
+      "name": "amendment190BeatsRealTaxWhenLowInflation",
+      "file": "IlPension/RetirementOpt.lean",
+      "method": "omega",
+      "category": "retirement",
+      "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה",
+      "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain",
+      "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.",
+      "descEn": "Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax."
     }
   ]
 }

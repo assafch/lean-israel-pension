@@ -34,6 +34,16 @@
       "claimsFile": "IlPension/PensionClaims.lean",
       "docFile": "blocks/mandatory-pension.md",
       "status": "verified-by-lean-pending-legal-review"
+    },
+    {
+      "id": "retirement-optimization",
+      "titleHe": "אופטימיזציה לפני פרישה ומקלטי מס (161ד, תיקון 190, סעיף 8(ג))",
+      "titleEn": "Pre-Retirement Tax Optimization (Form 161d, Amendment 190, §8(c))",
+      "instrumentIds": ["income-tax-pension", "provident-funds-2005", "severance-pay-1963"],
+      "sections": ["§8(ג)", "§9(7א)", "§9א", "§45א", "§47", "§125ג(ג)"],
+      "leanFile": "IlPension/RetirementOpt.lean",
+      "docFile": "blocks/retirement-optimization.md",
+      "status": "verified-by-lean-pending-legal-review"
     }
   ]
 }

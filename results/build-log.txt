@@ -1,9 +1,1 @@
-✔ [2/10] Built IlPension.Index (197ms)
-✔ [3/10] Built IlPension.Basic (345ms)
-✔ [4/10] Built IlPension.MandatoryPension (340ms)
-✔ [5/10] Built IlPension.TaxBenefits (319ms)
-✔ [6/10] Built IlPension.PolicyImpact (275ms)
-✔ [7/10] Built Gen.Instruments (187ms)
-✔ [8/10] Built IlPension.PensionClaims (129ms)
-✔ [9/10] Built IlPension (111ms)
-Build completed successfully (10 jobs).
+Build completed successfully (11 jobs).

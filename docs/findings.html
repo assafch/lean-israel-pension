@@ -16,6 +16,7 @@
     </a>
     <nav>
       <a href="index.html" data-he="סקירה" data-en="Overview">סקירה</a>
+      <a href="optimize.html" data-he="אופטימיזציית פרישה" data-en="Retirement Optimizer">אופטימיזציית פרישה</a>
       <a href="laws.html" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
       <a href="rules.html" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
       <a href="findings.html" aria-current="page" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
@@ -120,6 +121,33 @@
           </div>
           <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני" data-en="Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension">דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני</h2>
           <p style="margin:0;color:var(--muted)" data-he="העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪." data-en="Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850.">העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/RetirementOpt.lean :: severanceClawbackExceedsNominal</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים" data-en="Form 161d (§9a) 1.35x clawback trap: exempt severance burns more basket than its nominal value">מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך." data-en="Proves that for any positive exempt severance withdrawal, the 1.35x basket reduction strictly exceeds the amount withdrawn.">מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/RetirementOpt.lean :: spreadingSavesWhenPostRateLower</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה" data-en="§8(c) severance tax spreading strictly saves tax whenever post-retirement rate is lower">פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה." data-en="Proves strictly positive tax savings whenever post-retirement marginal tax rate is below the pre-retirement rate.">מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/RetirementOpt.lean :: amendment190BeatsRealTaxWhenLowInflation</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה" data-en="Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain">נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל." data-en="Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax.">מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.</p>
         </article>
         
 </div>

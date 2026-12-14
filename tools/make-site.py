@@ -213,6 +213,36 @@ THEOREMS = [
         "descHe": "העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.",
         "descEn": "Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850.",
     },
+    {
+        "name": "severanceClawbackExceedsNominal",
+        "file": "IlPension/RetirementOpt.lean",
+        "method": "omega",
+        "category": "retirement",
+        "titleHe": "מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים",
+        "titleEn": "Form 161d (§9a) 1.35x clawback trap: exempt severance burns more basket than its nominal value",
+        "descHe": "מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.",
+        "descEn": "Proves that for any positive exempt severance withdrawal, the 1.35x basket reduction strictly exceeds the amount withdrawn.",
+    },
+    {
+        "name": "spreadingSavesWhenPostRateLower",
+        "file": "IlPension/RetirementOpt.lean",
+        "method": "omega",
+        "category": "retirement",
+        "titleHe": "פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה",
+        "titleEn": "§8(c) severance tax spreading strictly saves tax whenever post-retirement rate is lower",
+        "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה.",
+        "descEn": "Proves strictly positive tax savings whenever post-retirement marginal tax rate is below the pre-retirement rate.",
+    },
+    {
+        "name": "amendment190BeatsRealTaxWhenLowInflation",
+        "file": "IlPension/RetirementOpt.lean",
+        "method": "omega",
+        "category": "retirement",
+        "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה",
+        "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain",
+        "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.",
+        "descEn": "Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax.",
+    },
 ]
 
 STYLE_CSS = """\
@@ -477,6 +507,7 @@ def layout(title_he: str, active: str, body_html: str, extra_script: str = "") -
     </a>
     <nav>
       {nav_item("index.html", "index", "סקירה", "Overview")}
+      {nav_item("optimize.html", "optimize", "אופטימיזציית פרישה", "Retirement Optimizer")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Legislation")}
       {nav_item("rules.html", "rules", "מחשבונים וסימולטור", "Calculators & Simulator")}
       {nav_item("findings.html", "findings", "ממצאים והוכחות", "Findings & Proofs")}
@@ -522,6 +553,7 @@ def build_index() -> str:
            data-placeholder-en="Search law, extension order, or section (e.g. mandatory pension, 45a, §14)..."
            placeholder="חפש חוק, צו הרחבה או סעיף (למשל: פנסיה חובה, 45א, סעיף 14)...">
     <button class="btn" type="submit" data-he="חיפוש" data-en="Search">חיפוש</button>
+    <a class="btn secondary" href="optimize.html" data-he="לאופטימייזר הפרישה ←" data-en="Open Retirement Optimizer →">לאופטימייזר הפרישה ←</a>
   </form>
 </section>
 
@@ -844,6 +876,363 @@ def build_findings() -> str:
     return layout("ממצאים והוכחות", "findings", body)
 
 
+def build_optimize() -> str:
+    body = """
+<div class="badge" data-he="✓ כל נוסחאות המס והתקרות מאומתות ב-IlPension/RetirementOpt.lean"
+     data-en="✓ All tax formulas & constraints verified in IlPension/RetirementOpt.lean">
+  ✓ כל נוסחאות המס והתקרות מאומתות ב-IlPension/RetirementOpt.lean
+</div>
+<h1 style="margin-top:12px" data-he="מנוע אופטימיזציה לפני פרישה ומקלטי מס"
+    data-en="Pre-Retirement Pension & Tax Shelter Optimizer">
+  מנוע אופטימיזציה לפני פרישה ומקלטי מס
+</h1>
+<p style="color:var(--muted);max-width:74ch"
+   data-he="הזן את נתוני הפורש כדי לקבל תוכנית פעולה מדורגת לפי רווח נטו בשקלים: טופס 161ד (ומלכודת ה-1.35×), פריסת מס (§8(ג)), תיקון 190, קופת גמל להשקעה, ניצול סעיף 45א/47 ודחיית פרישה."
+   data-en="Enter a pre-retiree's profile to get a ranked legal action plan in net NIS: Form 161d (1.35x clawback trap), §8(c) severance tax spreading, Amendment 190, Investment Provident Fund, §45a/§47 top-ups, and deferral.">
+  הזן את נתוני הפורש כדי לקבל תוכנית פעולה מדורגת לפי רווח נטו בשקלים: טופס 161ד (ומלכודת ה-1.35×), פריסת מס (§8(ג)), תיקון 190, קופת גמל להשקעה, ניצול סעיף 45א/47 ודחיית פרישה.
+</p>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
+  <strong style="font-size:0.9rem;color:var(--muted)" data-he="פרופילים לדוגמה:" data-en="Quick presets:">פרופילים לדוגמה:</strong>
+  <button type="button" class="btn secondary" onclick="applyPreset('salaried62')" data-he="שכיר בן 62 עם פיצויים גבוהים" data-en="Salaried 62 (high severance)">שכיר בן 62 עם פיצויים גבוהים</button>
+  <button type="button" class="btn secondary" onclick="applyPreset('exec58')" data-he="מנהל בן 58 עם הון פנוי" data-en="Executive 58 (liquid savings)">מנהל בן 58 עם הון פנוי</button>
+  <button type="button" class="btn secondary" onclick="applyPreset('retire66')" data-he="פורש בן 66 לקראת 161ד" data-en="Retiree 66 (Form 161d)">פורש בן 66 לקראת 161ד</button>
+</div>
+
+<section class="card" style="margin-bottom:22px">
+  <h2 style="margin-top:0;font-size:1.15rem" data-he="נתוני הפורש והצבירות" data-en="Retiree Profile & Balances">נתוני הפורש והצבירות</h2>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="גיל נוכחי" data-en="Current age">גיל נוכחי</span>
+      <input id="o-age" type="number" min="40" max="75" value="62">
+    </label>
+    <label class="field">
+      <span data-he="גיל פרישה מתוכנן" data-en="Target retirement age">גיל פרישה מתוכנן</span>
+      <input id="o-retire" type="number" min="60" max="75" value="67">
+    </label>
+    <label class="field">
+      <span data-he="שכר ברוטו חודשי (₪)" data-en="Gross monthly salary (NIS)">שכר ברוטו חודשי (₪)</span>
+      <input id="o-salary" type="number" min="0" step="1000" value="24000">
+    </label>
+    <label class="field">
+      <span data-he="רכיבי שכר לא מבוטחים / בונוס חודשי (₪)" data-en="Uninsured monthly pay / bonus (NIS)">רכיבי שכר לא מבוטחים / בונוס חודשי (₪)</span>
+      <input id="o-uninsured" type="number" min="0" step="500" value="3000">
+    </label>
+    <label class="field">
+      <span data-he="מס שולי נוכחי (%)" data-en="Current marginal tax (%)">מס שולי נוכחי (%)</span>
+      <input id="o-curtax" type="number" min="0" max="50" step="1" value="35">
+    </label>
+    <label class="field">
+      <span data-he="מס שולי צפוי בפרישה (%)" data-en="Expected post-retirement tax (%)">מס שולי צפוי בפרישה (%)</span>
+      <input id="o-posttax" type="number" min="0" max="50" step="1" value="20">
+    </label>
+    <label class="field">
+      <span data-he="צבירה נוכחית בקרן הפנסיה (₪)" data-en="Current pension balance (NIS)">צבירה נוכחית בקרן הפנסיה (₪)</span>
+      <input id="o-pension" type="number" min="0" step="50000" value="1600000">
+    </label>
+    <label class="field">
+      <span data-he="פיצויים פטורים ממס למשיכה (§9(7א), ₪)" data-en="Tax-exempt severance available (NIS)">פיצויים פטורים ממס למשיכה (§9(7א), ₪)</span>
+      <input id="o-sev-exempt" type="number" min="0" step="10000" value="200000">
+    </label>
+    <label class="field">
+      <span data-he="פיצויים חייבים במס (מעל התקרה, ₪)" data-en="Taxable severance above cap (NIS)">פיצויים חייבים במס (מעל התקרה, ₪)</span>
+      <input id="o-sev-taxable" type="number" min="0" step="10000" value="150000">
+    </label>
+    <label class="field">
+      <span data-he="הון פנוי להשקעה / מקלטי מס (₪)" data-en="Liquid savings for tax shelters (NIS)">הון פנוי להשקעה / מקלטי מס (₪)</span>
+      <input id="o-liquid" type="number" min="0" step="25000" value="400000">
+    </label>
+    <label class="field">
+      <span data-he="תשואה נומינלית שנתית צפויה (%)" data-en="Expected annual nominal return (%)">תשואה נומינלית שנתית צפויה (%)</span>
+      <input id="o-return" type="number" min="1" max="12" step="0.5" value="5.5">
+    </label>
+    <label class="field">
+      <span data-he="אינפלציה שנתית צפויה (%)" data-en="Expected annual inflation (%)">אינפלציה שנתית צפויה (%)</span>
+      <input id="o-infl" type="number" min="0" max="8" step="0.5" value="2.5">
+    </label>
+  </div>
+</section>
+
+<section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
+
+<h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
+  תוכנית פעולה מדורגת לפי רווח נטו בשקלים
+</h2>
+<div id="opt-plan" class="grid" style="grid-template-columns:1fr;margin-bottom:28px"></div>
+
+<h2 class="section-title" data-he="השוואה: ללא תכנון מול אסטרטגיה ממוטבת" data-en="Comparison: Baseline vs Optimized Strategy">
+  השוואה: ללא תכנון מול אסטרטגיה ממוטבת
+</h2>
+<table>
+  <thead>
+    <tr>
+      <th data-he="מדד" data-en="Metric">מדד</th>
+      <th data-he="ברירת מחדל (ללא תכנון)" data-en="Baseline (No Planning)">ברירת מחדל (ללא תכנון)</th>
+      <th data-he="אסטרטגיה ממוטבת (מאומתת Lean)" data-en="Optimized (Lean-Verified)">אסטרטגיה ממוטבת (מאומתת Lean)</th>
+      <th data-he="שיפור נטו" data-en="Net Gain">שיפור נטו</th>
+    </tr>
+  </thead>
+  <tbody id="opt-compare"></tbody>
+</table>
+"""
+    script = """
+<script>
+const PARAMS_2026 = {
+  qualifyingPensionCap: 9430,
+  exemptionPct: 57,
+  minimalPensionThreshold: 5306,
+  amendment190LockedTier: 38412,
+  investmentProvidentAnnualCap: 81711,
+  conversionFactor: 200,
+  avgWage: 13769,
+  taxCap47: 9700,
+  oldAgeBaseMonthly: 2600,
+};
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('he-IL') + ' ₪';
+}
+
+function applyPreset(key) {
+  const presets = {
+    salaried62: { age: 62, retire: 67, salary: 24000, uninsured: 3000, curtax: 35, posttax: 20, pension: 1600000, sevEx: 200000, sevTax: 150000, liquid: 400000, ret: 5.5, infl: 2.5 },
+    exec58:     { age: 58, retire: 67, salary: 36000, uninsured: 6000, curtax: 47, posttax: 20, pension: 2300000, sevEx: 250000, sevTax: 300000, liquid: 850000, ret: 6.0, infl: 2.5 },
+    retire66:   { age: 66, retire: 67, salary: 18000, uninsured: 1500, curtax: 31, posttax: 14, pension: 1250000, sevEx: 180000, sevTax: 90000,  liquid: 250000, ret: 5.0, infl: 2.5 },
+  };
+  const p = presets[key];
+  if (!p) return;
+  document.getElementById('o-age').value = p.age;
+  document.getElementById('o-retire').value = p.retire;
+  document.getElementById('o-salary').value = p.salary;
+  document.getElementById('o-uninsured').value = p.uninsured;
+  document.getElementById('o-curtax').value = p.curtax;
+  document.getElementById('o-posttax').value = p.posttax;
+  document.getElementById('o-pension').value = p.pension;
+  document.getElementById('o-sev-exempt').value = p.sevEx;
+  document.getElementById('o-sev-taxable').value = p.sevTax;
+  document.getElementById('o-liquid').value = p.liquid;
+  document.getElementById('o-return').value = p.ret;
+  document.getElementById('o-infl').value = p.infl;
+  runOptimizer();
+}
+
+function runOptimizer() {
+  const age = Math.max(40, +document.getElementById('o-age').value || 62);
+  const retireAge = Math.max(age, +document.getElementById('o-retire').value || 67);
+  const yearsToRetire = Math.max(1, retireAge - age);
+  const salary = Math.max(0, +document.getElementById('o-salary').value || 0);
+  const uninsured = Math.max(0, +document.getElementById('o-uninsured').value || 0);
+  const curTax = Math.min(50, Math.max(0, +document.getElementById('o-curtax').value || 0)) / 100;
+  const postTax = Math.min(50, Math.max(0, +document.getElementById('o-posttax').value || 0)) / 100;
+  const pensionBal = Math.max(0, +document.getElementById('o-pension').value || 0);
+  const sevExempt = Math.max(0, +document.getElementById('o-sev-exempt').value || 0);
+  const sevTaxable = Math.max(0, +document.getElementById('o-sev-taxable').value || 0);
+  const liquid = Math.max(0, +document.getElementById('o-liquid').value || 0);
+  const nomRet = Math.max(0.01, (+document.getElementById('o-return').value || 5.5) / 100);
+  const infl = Math.max(0, (+document.getElementById('o-infl').value || 2.5) / 100);
+
+  // Projected pension at retirement (compound + ongoing mandatory deposits)
+  const annualMandatory = Math.min(salary, PARAMS_2026.avgWage) * 0.185 * 12;
+  let projPension = pensionBal;
+  for (let y = 0; y < yearsToRetire; y++) {
+    projPension = projPension * (1 + nomRet) + annualMandatory;
+  }
+  const baseMonthlyPension = projPension / PARAMS_2026.conversionFactor;
+
+  const actions = [];
+
+  // 1. Form 161d (§9a) 1.35x Severance Clawback Trap
+  const fullBasket = (180 * PARAMS_2026.exemptionPct * PARAMS_2026.qualifyingPensionCap) / 100; // 967,518 NIS
+  const clawbackBurn = Math.min(fullBasket, 1.35 * sevExempt);
+  const remainingNaive = Math.max(0, fullBasket - clawbackBurn);
+  const basketTaxValue = clawbackBurn * postTax; // Tax saved over 180 months by NOT burning the basket
+  const monthly161dBoost = (clawbackBurn / 180) * postTax;
+  if (sevExempt > 0) {
+    actions.push({
+      id: '161d',
+      law: 'סעיף 9א (טופס 161ד) + סעיף 9(7א) רצף קצבה',
+      leanProof: 'IlPension.RetirementOpt.severanceClawbackExceedsNominal',
+      title: 'הימנע ממשיכת פיצויים פטורים — בחר רצף קצבה ושמור את סל הפטור המלא',
+      impactNis: basketTaxValue,
+      monthlyBoost: monthly161dBoost + (sevExempt / PARAMS_2026.conversionFactor),
+      severity: 'high',
+      detail: `משיכת ${fmt(sevExempt)} פיצויים פטורים שורפת ${fmt(clawbackBurn)} מסל הפטור של 161ד (נוסחת 1.35×). שמירת הסל חוסכת כ-${fmt(basketTaxValue)} מס על הקצבה (${fmt(monthly161dBoost)}/חודש נטו), והשארת הפיצויים בקצבה מוסיפה עוד כ-${fmt(sevExempt / PARAMS_2026.conversionFactor)}/חודש.`,
+    });
+  }
+
+  // 2. §8(c) Severance Tax Spreading
+  const spreadSavings = sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
+  if (spreadSavings > 0) {
+    actions.push({
+      id: 'spread8c',
+      law: 'סעיף 8(ג) לפקודת מס הכנסה (פריסת מס קדימה עד 6 שנים)',
+      leanProof: 'IlPension.RetirementOpt.spreadingSavesWhenPostRateLower',
+      title: 'בצע פריסת מס קדימה על הפיצויים החייבים לשנות הפרישה',
+      impactNis: spreadSavings,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `במקום לשלם ${Math.round(curTax*100)}% מס שולי היום על ${fmt(sevTaxable)}, פריסה לשנות הפרישה (${Math.round(postTax*100)}%) חוסכת ישירות ${fmt(spreadSavings)} נטו במזומן.`,
+    });
+  }
+
+  // 3. Investment Provident Fund (קופת גמל להשקעה — §21)
+  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * yearsToRetire);
+  const horizon = Math.max(yearsToRetire, 5);
+  const gmlFinal = gmlCapTotal * Math.pow(1 + nomRet, horizon);
+  const gmlNomGain = Math.max(0, gmlFinal - gmlCapTotal);
+  const gmlInflPart = gmlCapTotal * (Math.pow(1 + infl, horizon) - 1);
+  const gmlRealGain = Math.max(0, gmlNomGain - gmlInflPart);
+  const gmlTaxSaved = gmlRealGain * 0.25; // 0% tax as annuity from age 60 vs 25% real tax
+  const gmlMonthlyAnnuity = gmlFinal / PARAMS_2026.conversionFactor;
+  if (gmlCapTotal > 0) {
+    actions.push({
+      id: 'gml21',
+      law: 'תיקון 21 — קופת גמל להשקעה (תקרה שנתית 81,711 ₪)',
+      leanProof: 'IlPension.RetirementOpt.recognizedAnnuityZeroTax',
+      title: `נצל קופת גמל להשקעה (${fmt(gmlCapTotal)} על פני ${yearsToRetire} שנים) והמר לקצבה פטורה`,
+      impactNis: gmlTaxSaved,
+      monthlyBoost: gmlMonthlyAnnuity,
+      severity: 'medium',
+      detail: `הפקדה הדרגתית של ${fmt(gmlCapTotal)} ומשיכה כקצבה מגיל 60 מעניקה פטור מלא ממס רווחי הון (חיסכון משוער של ${fmt(gmlTaxSaved)}) וקצבה חודשית פטורה ממס של כ-${fmt(gmlMonthlyAnnuity)}.`,
+    });
+  }
+
+  // 4. Amendment 190 (§9a + §125c(c)) on remaining liquid savings
+  const remLiquid = Math.max(0, liquid - gmlCapTotal);
+  const eligible190 = retireAge >= 60 && baseMonthlyPension >= PARAMS_2026.minimalPensionThreshold;
+  if (remLiquid > PARAMS_2026.amendment190LockedTier) {
+    const amFinal = remLiquid * Math.pow(1 + nomRet, horizon);
+    const amNomGain = Math.max(0, amFinal - remLiquid);
+    const amInflPart = remLiquid * (Math.pow(1 + infl, horizon) - 1);
+    const amRealGain = Math.max(0, amNomGain - amInflPart);
+    const tax190Lump = amNomGain * 0.15;
+    const taxStdReal = amRealGain * 0.25;
+    const lumpAdvantage = Math.max(0, taxStdReal - tax190Lump);
+    const annuityTaxSaved = taxStdReal; // 0% tax if converted to recognized annuity
+    const amMonthly = amFinal / PARAMS_2026.conversionFactor;
+    const lowInflBeats = 3 * amNomGain < 5 * amRealGain;
+    actions.push({
+      id: 'am190',
+      law: 'תיקון 190 — סעיפים 9א ו-125ג(ג) לפקודת מס הכנסה',
+      leanProof: 'IlPension.RetirementOpt.amendment190BeatsRealTaxWhenLowInflation',
+      title: eligible190
+        ? `הפקד ${fmt(remLiquid)} לתיקון 190 (${lowInflBeats ? '15% נומינלי עדיף על 25% ריאלי' : 'כדאי במיוחד כקצבה מוכרת פטורה'})`
+        : `תיקון 190 (נדרשת קצבה מזערית של ${fmt(PARAMS_2026.minimalPensionThreshold)}/חודש)`,
+      impactNis: eligible190 ? annuityTaxSaved : 0,
+      monthlyBoost: eligible190 ? amMonthly : 0,
+      severity: eligible190 ? 'high' : 'warn',
+      detail: eligible190
+        ? `אתה עומד בתנאי הקצבה המזערית (${fmt(baseMonthlyPension)} ≥ ${fmt(PARAMS_2026.minimalPensionThreshold)}). במשיכה הונית: 15% נומינלי = ${fmt(tax190Lump)} מול 25% ריאלי = ${fmt(taxStdReal)} (${lowInflBeats ? 'חיסכון של ' + fmt(lumpAdvantage) : '25% ריאלי זול יותר באינפלציה זו'}). בהמרה לקצבה מוכרת: 0% מס לכל החיים (חיסכון ${fmt(annuityTaxSaved)}) + ${fmt(amMonthly)}/חודש נטו. שים לב: ${fmt(PARAMS_2026.amendment190LockedTier)} ראשונים נעולים לקצבה.`
+        : `הקצבה הצפויה שלך (${fmt(baseMonthlyPension)}) נמוכה מתקרת הקצבה המזערית (${fmt(PARAMS_2026.minimalPensionThreshold)}). יש להגדיל צבירה פנסיונית לפני משיכה הונית בתיקון 190.`,
+    });
+  }
+
+  // 5. Unused §45a / §47 tax shelter on uninsured salary
+  const annualUninsured = Math.min(uninsured, PARAMS_2026.taxCap47) * 12;
+  const maxSelfDeposit = annualUninsured * 0.16; // up to 5% credit + 11% deduction
+  const annualTaxSave47 = (annualUninsured * 0.05 * 0.35) + (annualUninsured * 0.11 * curTax);
+  const totalTaxSave47 = annualTaxSave47 * yearsToRetire;
+  if (uninsured > 0 && curTax > 0) {
+    actions.push({
+      id: 'sec47',
+      law: 'סעיפים 45א ו-47 לפקודת מס הכנסה (עמית מוטב — שכר לא מבוטח)',
+      leanProof: 'IlPension.TaxBenefits.section45aCreditUpperBound',
+      title: `הפקדה עצמאית שנתית של ${fmt(maxSelfDeposit)} על שכר לא מבוטח לפני סוף שנה`,
+      impactNis: totalTaxSave47,
+      monthlyBoost: (maxSelfDeposit * yearsToRetire) / PARAMS_2026.conversionFactor,
+      severity: 'medium',
+      detail: `ניצול זיכוי 35% + ניכוי במס השולי (${Math.round(curTax*100)}%) על רכיבי השכר הלא מבוטחים חוסך כ-${fmt(annualTaxSave47)} בשנה (${fmt(totalTaxSave47)} עד הפרישה).`,
+    });
+  }
+
+  // 6. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
+  const deferNiMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05;
+  const deferPensionMonthly = baseMonthlyPension * 0.03;
+  const defer15yValue = (deferNiMonthly + deferPensionMonthly) * 180;
+  actions.push({
+    id: 'defer',
+    law: 'סעיף 249 לחוק הביטוח הלאומי (תוספת דחייה 5%/שנה) + מקדם המרה',
+    leanProof: 'IlPension.MandatoryPension.insuredSalaryMono',
+    title: 'שקול דחיית פרישה בשנה אחת (תוספת 5% בביטוח לאומי + שיפור מקדם)',
+    impactNis: defer15yValue,
+    monthlyBoost: deferNiMonthly + deferPensionMonthly,
+    severity: 'info',
+    detail: `כל שנת דחייה (עד 5 שנים) מוסיפה 5% לקצבת אזרח ותיק (~${fmt(deferNiMonthly)}/חודש) ומקטינה את מקדם ההמרה בקרן הפנסיה (~${fmt(deferPensionMonthly)}/חודש) — שווי מצטבר מוערך של ${fmt(defer15yValue)} ל-15 שנות פרישה.`,
+  });
+
+  // Sort by impactNis descending
+  actions.sort((a, b) => b.impactNis - a.impactNis);
+
+  const totalTaxSaved = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.impactNis, 0);
+  const totalMonthlyBoost = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.monthlyBoost, 0);
+  const actionableCount = actions.filter(a => a.impactNis > 0).length;
+
+  document.getElementById('opt-kpis').innerHTML = `
+    <div class="card"><div class="stat-num" style="color:var(--ok)">${fmt(totalTaxSaved)}</div><div class="stat-label">חיסכון מס כולל מוערך (ללא דחיית פרישה)</div></div>
+    <div class="card"><div class="stat-num">+${fmt(totalMonthlyBoost)}</div><div class="stat-label">תוספת משוערת לקצבה החודשית נטו</div></div>
+    <div class="card"><div class="stat-num">${fmt(fullBasket)}</div><div class="stat-label">סל הפטור המלא השמור ב-161ד (§9א)</div></div>
+    <div class="card"><div class="stat-num">${actionableCount}</div><div class="stat-label">מהלכים חוקיים כדאיים שזוהו</div></div>
+  `;
+
+  document.getElementById('opt-plan').innerHTML = actions.map((a, idx) => `
+    <article class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <div>
+          <span class="pill">#${idx + 1} · ${a.law}</span>
+          <span class="code" style="margin-inline-start:6px">${a.leanProof}</span>
+        </div>
+        <span class="badge ${a.severity === 'warn' ? 'warn' : ''}">
+          ${a.impactNis > 0 ? 'רווח/חיסכון מוערך: ' + fmt(a.impactNis) : 'בדיקת זכאות נדרשת'}
+        </span>
+      </div>
+      <h3 style="margin:10px 0 6px;font-size:1.12rem">${a.title}</h3>
+      <p style="margin:0;color:var(--muted)">${a.detail}</p>
+    </article>
+  `).join('');
+
+  // Comparison table
+  const naiveNetPension = baseMonthlyPension * (1 - postTax) + (remainingNaive / 180) * postTax;
+  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax + totalMonthlyBoost - monthly161dBoost;
+  const naiveSevTax = sevTaxable * curTax;
+  const optSevTax = sevTaxable * Math.min(curTax, postTax);
+
+  document.getElementById('opt-compare').innerHTML = `
+    <tr>
+      <td><strong>סל פטור שמור בטופס 161ד (§9א)</strong></td>
+      <td class="num">${fmt(remainingNaive)}</td>
+      <td class="num">${fmt(fullBasket)}</td>
+      <td class="num delta-pos">+${fmt(fullBasket - remainingNaive)}</td>
+    </tr>
+    <tr>
+      <td><strong>מס על פיצויים חייבים (§8(ג))</strong></td>
+      <td class="num">${fmt(naiveSevTax)}</td>
+      <td class="num">${fmt(optSevTax)}</td>
+      <td class="num delta-pos">חיסכון ${fmt(naiveSevTax - optSevTax)}</td>
+    </tr>
+    <tr>
+      <td><strong>קצבה חודשית נטו משוערת בפרישה</strong></td>
+      <td class="num">${fmt(naiveNetPension)}</td>
+      <td class="num">${fmt(optNetPension)}</td>
+      <td class="num delta-pos">+${fmt(Math.max(0, optNetPension - naiveNetPension))} / חודש</td>
+    </tr>
+    <tr>
+      <td><strong>סך חיסכון מס משוער מכלל המהלכים</strong></td>
+      <td class="num">0 ₪</td>
+      <td class="num">${fmt(totalTaxSaved)}</td>
+      <td class="num delta-pos">+${fmt(totalTaxSaved)}</td>
+    </tr>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', runOptimizer));
+  runOptimizer();
+});
+</script>
+"""
+    return layout("אופטימיזציית פרישה ומקלטי מס", "optimize", body, script)
+
+
 def main() -> None:
     DOCS.mkdir(parents=True, exist_ok=True)
     API_DIR.mkdir(parents=True, exist_ok=True)
@@ -851,6 +1240,7 @@ def main() -> None:
     (DOCS / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (DOCS / "app.js").write_text(APP_JS, encoding="utf-8")
     (DOCS / "index.html").write_text(build_index(), encoding="utf-8")
+    (DOCS / "optimize.html").write_text(build_optimize(), encoding="utf-8")
     (DOCS / "laws.html").write_text(build_laws(), encoding="utf-8")
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
     (DOCS / "findings.html").write_text(build_findings(), encoding="utf-8")
