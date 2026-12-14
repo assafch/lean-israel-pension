@@ -164,9 +164,10 @@ STYLE_CSS = """\
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg);
   color: var(--ink);
@@ -452,13 +453,16 @@ p { margin: 0 0 14px; max-width: 65ch; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 100%;
 }
+.action-check-wrap > div { min-width: 0; flex: 1; }
 .action-check-wrap input[type="checkbox"] {
   width: 19px;
   height: 19px;
   margin-top: 3px;
+  flex-shrink: 0;
   accent-color: var(--ok);
   cursor: pointer;
 }
@@ -467,12 +471,15 @@ p { margin: 0 0 14px; max-width: 65ch; }
   color: var(--ok);
   font-size: 1.1rem;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .action-impact.warn { color: var(--warn); }
 .action-meta {
   font-size: var(--text-sm);
   color: var(--muted);
   margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .exec-box {
   margin-top: 14px;
@@ -500,6 +507,7 @@ p { margin: 0 0 14px; max-width: 65ch; }
   padding: 12px 14px;
   font-size: var(--text-sm);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 10px 0;
   color: var(--ink);
 }
@@ -580,12 +588,19 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .wrap { padding: 0 16px; }
+  .wrap { padding: 0 14px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
   .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
-  main { padding-top: 28px; }
+  main { padding-top: 24px; }
   .surface { padding: 16px; }
   .landing-hero { padding: 36px 0 32px; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell { padding: 14px; }
+  .kpi-num { font-size: 1.35rem; }
+  .action-item { padding: 16px; }
+  .action-head { flex-direction: column; align-items: stretch; gap: 8px; }
+  .action-impact { padding-inline-start: 31px; }
+  th, td { padding: 8px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -1050,7 +1065,8 @@ def build_optimize() -> str:
 <div id="opt-plan" style="margin-bottom:32px"></div>
 
 <h2 class="section-title" data-he="השוואה: ללא תכנון מול אסטרטגיה ממוטבת" data-en="Baseline vs. Optimized Strategy">השוואה: ללא תכנון מול אסטרטגיה ממוטבת</h2>
-<table style="margin-bottom:32px">
+<div style="overflow-x:auto;margin-bottom:32px">
+<table>
   <thead>
     <tr>
       <th data-he="מדד" data-en="Metric">מדד</th>
@@ -1061,6 +1077,7 @@ def build_optimize() -> str:
   </thead>
   <tbody id="opt-compare"></tbody>
 </table>
+</div>
 
 <details class="drawer" id="mislaka-drawer">
   <summary>
