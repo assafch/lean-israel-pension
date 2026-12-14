@@ -293,6 +293,26 @@ THEOREMS = [
         "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.",
         "descEn": "Proves strictly positive household tax savings whenever post-retirement marginal brackets differ.",
     },
+    {
+        "name": "drawTaxableBeforeHishtalmutDominates",
+        "file": "IlPension/DrawdownOrder.lean",
+        "method": "omega",
+        "category": "drawdown",
+        "titleHe": "סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה מתמטית",
+        "titleEn": "Drawdown order: withdrawing taxable assets before Keren Hishtalmut (§9(16a)) strictly dominates",
+        "descHe": "מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה בוודאות את ההון הנותר.",
+        "descEn": "Proves universally that keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth.",
+    },
+    {
+        "name": "hishtalmutDrawdownExample",
+        "file": "IlPension/DrawdownOrder.lean",
+        "method": "decide +kernel",
+        "category": "drawdown",
+        "titleHe": "דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מקרן השתלמות חוסכת 4,500 ₪ בשנה הראשונה בלבד",
+        "titleEn": "Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1 alone",
+        "descHe": "בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית.",
+        "descEn": "Kernel-checked exact single-year advantage W * (rExempt - rTaxable) before multi-year compounding.",
+    },
 ]
 
 STYLE_CSS = """\
@@ -1076,6 +1096,40 @@ def build_optimize() -> str:
   </div>
 </section>
 
+<section class="card" style="margin-bottom:22px;border-inline-start:4px solid var(--ok)">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+    <h2 style="margin:0;font-size:1.12rem" data-he="קרן השתלמות וסדר משיכת נכסים בפרישה (Drawdown Order — §9(16א))" data-en="Keren Hishtalmut & Retirement Drawdown Order (§9(16a))">
+      קרן השתלמות וסדר משיכת נכסים בפרישה (Drawdown Order — §9(16א))
+    </h2>
+    <span class="badge" data-he="סדר ממוטב: 1. פיקדונות → 2. תיק חייב במס → 3. קרן השתלמות (0% מס)" data-en="Optimal: 1. Deposits → 2. Taxable → 3. Hishtalmut (0% tax)">
+      סדר ממוטב: 1. פיקדונות → 2. תיק חייב במס → 3. קרן השתלמות (0% מס)
+    </span>
+  </div>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="יתרת קרן השתלמות פטורה (0% מס, ₪)" data-en="Tax-exempt Keren Hishtalmut (0% tax, NIS)">יתרת קרן השתלמות פטורה (0% מס, ₪)</span>
+      <input id="d-hishtalmut" type="number" min="0" step="10000" value="310000">
+    </label>
+    <label class="field">
+      <span data-he="תיק השקעות חייב במס (25% ריאלי, ₪)" data-en="Taxable brokerage (25% real tax, NIS)">תיק השקעות חייב במס (25% ריאלי, ₪)</span>
+      <input id="d-taxable" type="number" min="0" step="10000" value="350000">
+    </label>
+    <label class="field">
+      <span data-he="פיקדונות / מזומן (15% נומינלי, ₪)" data-en="Deposits / cash (15% nominal tax, NIS)">פיקדונות / מזומן (15% נומינלי, ₪)</span>
+      <input id="d-cash" type="number" min="0" step="10000" value="150000">
+    </label>
+    <label class="field">
+      <span data-he="משיכה חודשית מההון בפרישה (₪)" data-en="Monthly retirement drawdown (NIS)">משיכה חודשית מההון בפרישה (₪)</span>
+      <input id="d-monthly" type="number" min="0" step="500" value="4500">
+    </label>
+    <label class="field">
+      <span data-he="אופק משיכה בפרישה (שנים)" data-en="Drawdown horizon (years)">אופק משיכה בפרישה (שנים)</span>
+      <input id="d-years" type="number" min="1" max="30" step="1" value="15">
+    </label>
+  </div>
+  <div id="drawdown-summary" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:0.94rem"></div>
+</section>
+
 <section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
 
 <h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
@@ -1364,19 +1418,83 @@ function runOptimizer() {
     });
   }
 
-  if (MISLAKA_STATE.hishtalmutBalance > 0) {
-    const hFinal = MISLAKA_STATE.hishtalmutBalance * Math.pow(1 + nomRet, horizon);
-    const hRealGain = Math.max(0, (hFinal - MISLAKA_STATE.hishtalmutBalance) - MISLAKA_STATE.hishtalmutBalance * (Math.pow(1 + infl, horizon) - 1));
-    const hTaxShield = hRealGain * 0.25;
+  // 6b. Year-by-year Drawdown Order Simulator (§9(16a) Keren Hishtalmut drawn last vs first)
+  function simulateDrawdown(order, initCash, initTaxable, initHish, annualNeed, years, rNom, rInfl) {
+    let cash = initCash, taxBal = initTaxable, taxBasis = initTaxable, hish = initHish;
+    const cashRate = Math.max(0.015, rInfl + 0.005); // deposits ~ inflation + 0.5%
+    let totalTaxPaid = 0;
+    let monthsFunded = 0;
+    for (let y = 0; y < years; y++) {
+      // Annual growth before withdrawal
+      const cashGain = cash * cashRate;
+      const cashTax = cashGain * 0.15;
+      cash += cashGain - cashTax;
+      totalTaxPaid += cashTax;
+
+      taxBal = taxBal * (1 + rNom);
+      taxBasis = taxBasis * (1 + rInfl); // CPI-indexed cost basis for 25% real tax
+      hish = hish * (1 + rNom); // 0% tax compounding!
+
+      let need = annualNeed;
+      for (const b of order) {
+        if (need <= 0) break;
+        if (b === 'cash' && cash > 0) {
+          const take = Math.min(cash, need);
+          cash -= take;
+          need -= take;
+        } else if (b === 'taxable' && taxBal > 0) {
+          const realGainRatio = Math.max(0, (taxBal - taxBasis) / taxBal);
+          const effTaxRate = 0.25 * realGainRatio;
+          const grossNeeded = need / Math.max(0.5, 1 - effTaxRate);
+          const grossTake = Math.min(taxBal, grossNeeded);
+          const taxHere = grossTake * effTaxRate;
+          const netReceived = grossTake - taxHere;
+          taxBasis = taxBasis * ((taxBal - grossTake) / taxBal);
+          taxBal -= grossTake;
+          totalTaxPaid += taxHere;
+          need -= netReceived;
+        } else if (b === 'hishtalmut' && hish > 0) {
+          const take = Math.min(hish, need);
+          hish -= take;
+          need -= take;
+        }
+      }
+      if (need <= 1) monthsFunded += 12;
+      else if (annualNeed > 0) monthsFunded += Math.round(12 * ((annualNeed - need) / annualNeed));
+    }
+    return { endingWealth: cash + taxBal + hish, totalTaxPaid, monthsFunded, endingHish: hish };
+  }
+
+  const dHish = Math.max(0, +document.getElementById('d-hishtalmut').value || 0);
+  const dTaxable = Math.max(0, +document.getElementById('d-taxable').value || 0);
+  const dCash = Math.max(0, +document.getElementById('d-cash').value || 0);
+  const dAnnualNeed = Math.max(0, (+document.getElementById('d-monthly').value || 0) * 12);
+  const dYears = Math.max(1, +document.getElementById('d-years').value || 15);
+
+  const simOpt = simulateDrawdown(['cash', 'taxable', 'hishtalmut'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
+  const simNaive = simulateDrawdown(['hishtalmut', 'cash', 'taxable'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
+  const drawdownNetGain = Math.max(0, simOpt.endingWealth - simNaive.endingWealth);
+  const drawdownTaxSaved = Math.max(0, simNaive.totalTaxPaid - simOpt.totalTaxPaid);
+
+  document.getElementById('drawdown-summary').innerHTML = `
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+      <div><strong>הון נותר (סדר ממוטב):</strong><div class="num" style="font-size:1.2rem;color:var(--ok)">${fmt(simOpt.endingWealth)}</div></div>
+      <div><strong>הון נותר (משיכת השתלמות קודם):</strong><div class="num" style="font-size:1.2rem;color:var(--muted)">${fmt(simNaive.endingWealth)}</div></div>
+      <div><strong>רווח נטו מסדר המשיכה הנכון:</strong><div class="num delta-pos" style="font-size:1.2rem">+${fmt(drawdownNetGain)}</div></div>
+      <div><strong>מס שנחסך לאורך ${dYears} שנים:</strong><div class="num delta-pos" style="font-size:1.2rem">${fmt(drawdownTaxSaved)}</div></div>
+    </div>
+  `;
+
+  if (dHish > 0 && drawdownNetGain > 0) {
     actions.push({
-      id: 'hishtalmut-keep',
-      law: 'סעיף 9(16א) לפקודת מס הכנסה — קרן השתלמות פטורה ממס רווחי הון',
-      leanProof: 'IlPension.Mislaka.totalHishtalmut',
-      title: `שמור את קרן ההשתלמות (${fmt(MISLAKA_STATE.hishtalmutBalance)}) כמקלט מס אחרון למשיכה`,
-      impactNis: hTaxShield,
-      monthlyBoost: 0,
-      severity: 'medium',
-      detail: `זוהתה קרן השתלמות בסך ${fmt(MISLAKA_STATE.hishtalmutBalance)} מהמסלקה. אל תמשוך אותה לפני כספים חייבים במס — המשך צבירה פטורה ממס רווחי הון חוסך כ-${fmt(hTaxShield)} מס רווחי הון על פני ${horizon} שנים.`,
+      id: 'drawdown-order',
+      law: 'סעיף 9(16א) — סדר משיכת נכסים בפרישה (Drawdown Order)',
+      leanProof: 'IlPension.DrawdownOrder.drawTaxableBeforeHishtalmutDominates',
+      title: `משוך קודם פיקדונות ותיק חייב במס, ושמור את קרן ההשתלמות (${fmt(dHish)}) אחרונה`,
+      impactNis: drawdownNetGain,
+      monthlyBoost: drawdownNetGain / (dYears * 12),
+      severity: 'high',
+      detail: `לאורך ${dYears} שנות משיכה של ${fmt(dAnnualNeed / 12)}/חודש, שמירת קרן ההשתלמות הפטורה ממס (0%) לצבירה אחרונה מוסיפה ${fmt(drawdownNetGain)} להון הנותר וחוסכת ${fmt(drawdownTaxSaved)} במס רווחי הון לעומת משיכת קרן ההשתלמות ראשונה.`,
     });
   }
 
@@ -1473,6 +1591,7 @@ function applyMislakaResult(res) {
   if (res.totals.pensionSavings > 0) document.getElementById('o-pension').value = res.totals.pensionSavings;
   document.getElementById('o-sev-exempt').value = res.totals.exemptSeverance;
   document.getElementById('o-sev-taxable').value = res.totals.taxableSeverance;
+  if (res.totals.hishtalmut > 0) document.getElementById('d-hishtalmut').value = res.totals.hishtalmut;
 
   document.getElementById('mislaka-status').innerHTML =
     `<span class="badge">✓ נטענו ${res.holdings.length} קופות מ-${res.filesParsed} קובץ/קבצי XML</span>` +

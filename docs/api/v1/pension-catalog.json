@@ -315,6 +315,26 @@
       "titleEn": "Routing taxable income to the lower-bracket spouse guarantees positive tax savings",
       "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.",
       "descEn": "Proves strictly positive household tax savings whenever post-retirement marginal brackets differ."
+    },
+    {
+      "name": "drawTaxableBeforeHishtalmutDominates",
+      "file": "IlPension/DrawdownOrder.lean",
+      "method": "omega",
+      "category": "drawdown",
+      "titleHe": "סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה מתמטית",
+      "titleEn": "Drawdown order: withdrawing taxable assets before Keren Hishtalmut (§9(16a)) strictly dominates",
+      "descHe": "מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה בוודאות את ההון הנותר.",
+      "descEn": "Proves universally that keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth."
+    },
+    {
+      "name": "hishtalmutDrawdownExample",
+      "file": "IlPension/DrawdownOrder.lean",
+      "method": "decide +kernel",
+      "category": "drawdown",
+      "titleHe": "דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מקרן השתלמות חוסכת 4,500 ₪ בשנה הראשונה בלבד",
+      "titleEn": "Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1 alone",
+      "descHe": "בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית.",
+      "descEn": "Kernel-checked exact single-year advantage W * (rExempt - rTaxable) before multi-year compounding."
     }
   ]
 }
