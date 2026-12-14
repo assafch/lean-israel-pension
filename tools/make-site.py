@@ -243,6 +243,26 @@ THEOREMS = [
         "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.",
         "descEn": "Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax.",
     },
+    {
+        "name": "lowerFeeReducesDrag",
+        "file": "IlPension/Mislaka.lean",
+        "method": "Nat.mul_le_mul_left",
+        "category": "mislaka",
+        "titleHe": "הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית",
+        "titleEn": "Lowering accumulation fee on any Mislaka holding reduces annual fee drag",
+        "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה או משמרת את עלות דמי הניהול השנתית.",
+        "descEn": "Proves for every parsed Mislaka holding that reducing accumulation fee never increases annual fee cost.",
+    },
+    {
+        "name": "sampleExcessFeeCheck",
+        "file": "IlPension/Mislaka.lean",
+        "method": "decide +kernel",
+        "category": "mislaka",
+        "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול בנצ׳מרק 0.22% על מיליון ₪ = 2,800 ₪/שנה)",
+        "titleEn": "Verified excess fee check (0.50% vs 0.22% benchmark on NIS 1M = NIS 2,800/yr)",
+        "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
+        "descEn": "Kernel-checked exact calculation of annual excess management fee above default-fund benchmark.",
+    },
 ]
 
 STYLE_CSS = """\
@@ -892,6 +912,44 @@ def build_optimize() -> str:
   הזן את נתוני הפורש כדי לקבל תוכנית פעולה מדורגת לפי רווח נטו בשקלים: טופס 161ד (ומלכודת ה-1.35×), פריסת מס (§8(ג)), תיקון 190, קופת גמל להשקעה, ניצול סעיף 45א/47 ודחיית פרישה.
 </p>
 
+<section class="card" style="margin-bottom:22px;border:2px dashed var(--accent);background:#f4f8fc">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+    <div>
+      <h2 style="margin:0 0 4px;font-size:1.12rem" data-he="ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)" data-en="Auto-Import from Israeli Pension Clearinghouse (ZIP / XML)">
+        ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)
+      </h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem"
+         data-he="העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת."
+         data-en="Upload a ZIP or XML file from the Pension Clearinghouse. Parsed 100% locally in your browser — zero data leaves your device.">
+        העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת.
+      </p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <label class="btn" style="cursor:pointer">
+        <span data-he="בחר קובץ ZIP / XML" data-en="Choose ZIP / XML">בחר קובץ ZIP / XML</span>
+        <input id="mislaka-file" type="file" accept=".zip,.xml" multiple style="display:none">
+      </label>
+      <button type="button" class="btn secondary" id="mislaka-sample-btn" data-he="טען קובץ מסלקה לדוגמה" data-en="Load sample Mislaka XML">טען קובץ מסלקה לדוגמה</button>
+    </div>
+  </div>
+  <div id="mislaka-status" style="margin-top:10px;font-size:0.9rem"></div>
+  <div id="mislaka-holdings-wrap" style="display:none;margin-top:14px;overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th data-he="יצרן" data-en="Provider">יצרן</th>
+          <th data-he="מוצר / תכנית" data-en="Product / Plan">מוצר / תכנית</th>
+          <th data-he="תגמולים" data-en="Savings">תגמולים</th>
+          <th data-he="פיצויים" data-en="Severance">פיצויים</th>
+          <th data-he="דמי ניהול מצבירה" data-en="Accum. Fee">דמי ניהול מצבירה</th>
+          <th data-he="עודף דמי ניהול/שנה" data-en="Excess Fee/yr">עודף דמי ניהול/שנה</th>
+        </tr>
+      </thead>
+      <tbody id="mislaka-rows"></tbody>
+    </table>
+  </div>
+</section>
+
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
   <strong style="font-size:0.9rem;color:var(--muted)" data-he="פרופילים לדוגמה:" data-en="Quick presets:">פרופילים לדוגמה:</strong>
   <button type="button" class="btn secondary" onclick="applyPreset('salaried62')" data-he="שכיר בן 62 עם פיצויים גבוהים" data-en="Salaried 62 (high severance)">שכיר בן 62 עם פיצויים גבוהים</button>
@@ -976,7 +1034,10 @@ def build_optimize() -> str:
 </table>
 """
     script = """
+<script src="mislaka.js"></script>
 <script>
+let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+
 const PARAMS_2026 = {
   qualifyingPensionCap: 9430,
   exemptionPct: 57,
@@ -1145,7 +1206,38 @@ function runOptimizer() {
     });
   }
 
-  // 6. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
+  // 6. Mislaka-derived levers: Management Fee Optimization & Keren Hishtalmut Drawdown
+  if (MISLAKA_STATE.excessAnnualFee > 0) {
+    const feeSavingsToRetire = MISLAKA_STATE.excessAnnualFee * yearsToRetire;
+    actions.push({
+      id: 'mislaka-fees',
+      law: 'דמי ניהול מהמסלקה הפנסיונית (בנצ׳מרק קרן ברירת מחדל)',
+      leanProof: 'IlPension.Mislaka.lowerFeeReducesDrag',
+      title: `הוזל דמי ניהול בקופות היקרות — חיסכון של ${fmt(MISLAKA_STATE.excessAnnualFee)} בשנה`,
+      impactNis: feeSavingsToRetire,
+      monthlyBoost: feeSavingsToRetire / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `בקבצי המסלקה זוהו קופות עם דמי ניהול מצבירה גבוהים מהבנצ׳מרק (0.22% בפנסיה, 0.50% בביטוח מנהלים, 0.60% בהשתלמות). הוזלה/ניוד חוסכים כ-${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה (${fmt(feeSavingsToRetire)} עד הפרישה לפני ריבית דריבית).`,
+    });
+  }
+
+  if (MISLAKA_STATE.hishtalmutBalance > 0) {
+    const hFinal = MISLAKA_STATE.hishtalmutBalance * Math.pow(1 + nomRet, horizon);
+    const hRealGain = Math.max(0, (hFinal - MISLAKA_STATE.hishtalmutBalance) - MISLAKA_STATE.hishtalmutBalance * (Math.pow(1 + infl, horizon) - 1));
+    const hTaxShield = hRealGain * 0.25;
+    actions.push({
+      id: 'hishtalmut-keep',
+      law: 'סעיף 9(16א) לפקודת מס הכנסה — קרן השתלמות פטורה ממס רווחי הון',
+      leanProof: 'IlPension.Mislaka.totalHishtalmut',
+      title: `שמור את קרן ההשתלמות (${fmt(MISLAKA_STATE.hishtalmutBalance)}) כמקלט מס אחרון למשיכה`,
+      impactNis: hTaxShield,
+      monthlyBoost: 0,
+      severity: 'medium',
+      detail: `זוהתה קרן השתלמות בסך ${fmt(MISLAKA_STATE.hishtalmutBalance)} מהמסלקה. אל תמשוך אותה לפני כספים חייבים במס — המשך צבירה פטורה ממס רווחי הון חוסך כ-${fmt(hTaxShield)} מס רווחי הון על פני ${horizon} שנים.`,
+    });
+  }
+
+  // 7. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
   const deferNiMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05;
   const deferPensionMonthly = baseMonthlyPension * 0.03;
   const defer15yValue = (deferNiMonthly + deferPensionMonthly) * 180;
@@ -1224,8 +1316,60 @@ function runOptimizer() {
   `;
 }
 
+function applyMislakaResult(res) {
+  MISLAKA_STATE = {
+    excessAnnualFee: res.totals.excessAnnualFee,
+    hishtalmutBalance: res.totals.hishtalmut,
+    holdingsCount: res.holdings.length,
+  };
+  if (res.detectedAge) document.getElementById('o-age').value = res.detectedAge;
+  if (res.detectedSalary > 0) document.getElementById('o-salary').value = res.detectedSalary;
+  if (res.totals.pensionSavings > 0) document.getElementById('o-pension').value = res.totals.pensionSavings;
+  document.getElementById('o-sev-exempt').value = res.totals.exemptSeverance;
+  document.getElementById('o-sev-taxable').value = res.totals.taxableSeverance;
+
+  document.getElementById('mislaka-status').innerHTML =
+    `<span class="badge">✓ נטענו ${res.holdings.length} קופות מ-${res.filesParsed} קובץ/קבצי XML</span>` +
+    (res.totals.hishtalmut > 0 ? ` · <strong>קרן השתלמות שזוהתה:</strong> ${fmt(res.totals.hishtalmut)}` : '') +
+    (res.totals.excessAnnualFee > 0 ? ` · <span style="color:var(--warn)"><strong>עודף דמי ניהול:</strong> ${fmt(res.totals.excessAnnualFee)}/שנה</span>` : '');
+
+  document.getElementById('mislaka-rows').innerHTML = res.holdings.map(h => `
+    <tr>
+      <td><strong>${h.provider}</strong></td>
+      <td>${h.kindLabelHe} — ${h.planName} <span class="code">${h.policyId}</span></td>
+      <td class="num">${fmt(h.savingsBalance)}</td>
+      <td class="num">${fmt(h.severanceBalance)}</td>
+      <td class="num">${h.accumFeePct.toFixed(2)}% ${h.accumFeePct > h.benchmarkFeePct ? '<span class="badge warn">גבוה</span>' : '<span class="badge">תקין</span>'}</td>
+      <td class="num" style="color:${h.excessAnnualFee > 0 ? 'var(--warn)' : 'var(--ok)'}">${h.excessAnnualFee > 0 ? fmt(h.excessAnnualFee) : '0 ₪'}</td>
+    </tr>
+  `).join('');
+  document.getElementById('mislaka-holdings-wrap').style.display = res.holdings.length > 0 ? 'block' : 'none';
+  runOptimizer();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('input').forEach(el => el.addEventListener('input', runOptimizer));
+  document.querySelectorAll('input').forEach(el => {
+    if (el.id !== 'mislaka-file') el.addEventListener('input', runOptimizer);
+  });
+  document.getElementById('mislaka-file').addEventListener('change', async (e) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    try {
+      const res = await window.MislakaParser.parseMislakaFiles(e.target.files);
+      applyMislakaResult(res);
+    } catch (err) {
+      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה: ${err.message}</span>`;
+    }
+  });
+  document.getElementById('mislaka-sample-btn').addEventListener('click', async () => {
+    try {
+      const resp = await fetch('mislaka-sample.xml');
+      const text = await resp.text();
+      const res = window.MislakaParser.parseMislakaXmls([{ name: 'mislaka-sample.xml', text }]);
+      applyMislakaResult(res);
+    } catch (err) {
+      document.getElementById('mislaka-status').innerHTML = `<span class="badge warn">שגיאה בטעינת הדוגמה: ${err.message}</span>`;
+    }
+  });
   runOptimizer();
 });
 </script>
@@ -1244,6 +1388,10 @@ def main() -> None:
     (DOCS / "laws.html").write_text(build_laws(), encoding="utf-8")
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
     (DOCS / "findings.html").write_text(build_findings(), encoding="utf-8")
+
+    sample_src = ROOT / "samples" / "mislaka-sample.xml"
+    if sample_src.exists():
+        (DOCS / "mislaka-sample.xml").write_text(sample_src.read_text(encoding="utf-8"), encoding="utf-8")
 
     catalog = {
         "schemaVersion": "1.0",

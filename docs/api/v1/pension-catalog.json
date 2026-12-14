@@ -265,6 +265,26 @@
       "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain",
       "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.",
       "descEn": "Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax."
+    },
+    {
+      "name": "lowerFeeReducesDrag",
+      "file": "IlPension/Mislaka.lean",
+      "method": "Nat.mul_le_mul_left",
+      "category": "mislaka",
+      "titleHe": "הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית",
+      "titleEn": "Lowering accumulation fee on any Mislaka holding reduces annual fee drag",
+      "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה או משמרת את עלות דמי הניהול השנתית.",
+      "descEn": "Proves for every parsed Mislaka holding that reducing accumulation fee never increases annual fee cost."
+    },
+    {
+      "name": "sampleExcessFeeCheck",
+      "file": "IlPension/Mislaka.lean",
+      "method": "decide +kernel",
+      "category": "mislaka",
+      "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול בנצ׳מרק 0.22% על מיליון ₪ = 2,800 ₪/שנה)",
+      "titleEn": "Verified excess fee check (0.50% vs 0.22% benchmark on NIS 1M = NIS 2,800/yr)",
+      "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
+      "descEn": "Kernel-checked exact calculation of annual excess management fee above default-fund benchmark."
     }
   ]
 }

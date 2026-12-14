@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- דוגמה בפורמט אחיד של המסלקה הפנסיונית (רשות שוק ההון - ממשק אחזקות) -->
+<Mimshak>
+  <KoteretKovetz>
+    <TAARICH-NECHONUT>20261201</TAARICH-NECHONUT>
+  </KoteretKovetz>
+  <YeshutLakoach>
+    <SHEM-PRATI>ישראל</SHEM-PRATI>
+    <SHEM-MISHPACHA>ישראלי</SHEM-MISHPACHA>
+    <TAARICH-LEIDA>19640515</TAARICH-LEIDA>
+  </YeshutLakoach>
+  <YeshutYatzran>
+    <SHEM-YATZRAN>מנורה מבטחים פנסיה וגמל</SHEM-YATZRAN>
+    <Mutzarim>
+      <Mutzar>
+        <SUG-MUTZAR>1</SUG-MUTZAR>
+        <SHEM-TOCHNIT>מבטחים החדשה — קרן פנסיה מקיפה</SHEM-TOCHNIT>
+        <MISPAR-POLISA-O-HESHBON>10482910</MISPAR-POLISA-O-HESHBON>
+        <SACHAR-KOVEA>24000</SACHAR-KOVEA>
+        <PerutYitrot>
+          <YITRAT-KASPEY-TAGMULIM>1180000</YITRAT-KASPEY-TAGMULIM>
+          <YITRAT-PITZUIM>260000</YITRAT-PITZUIM>
+          <SCHUM-PITZUIM-PTURIM>190000</SCHUM-PITZUIM-PTURIM>
+          <SCHUM-PITZUIM-CHAYAVIM>70000</SCHUM-PITZUIM-CHAYAVIM>
+        </PerutYitrot>
+        <PerutMivneDmeiNihul>
+          <SHIUR-DMEI-NIHUL-TZVIRA>0.42</SHIUR-DMEI-NIHUL-TZVIRA>
+          <SHIUR-DMEI-NIHUL-HAFKADA>2.00</SHIUR-DMEI-NIHUL-HAFKADA>
+        </PerutMivneDmeiNihul>
+      </Mutzar>
+    </Mutzarim>
+  </YeshutYatzran>
+  <YeshutYatzran>
+    <SHEM-YATZRAN>הראל ביטוח ופיננסים</SHEM-YATZRAN>
+    <Mutzarim>
+      <Mutzar>
+        <SUG-MUTZAR>2</SUG-MUTZAR>
+        <SHEM-TOCHNIT>מגוון ביטוח מנהלים (ותיק)</SHEM-TOCHNIT>
+        <MISPAR-POLISA-O-HESHBON>77219044</MISPAR-POLISA-O-HESHBON>
+        <PerutYitrot>
+          <YITRAT-KASPEY-TAGMULIM>420000</YITRAT-KASPEY-TAGMULIM>
+          <YITRAT-PITZUIM>90000</YITRAT-PITZUIM>
+          <SCHUM-PITZUIM-PTURIM>20000</SCHUM-PITZUIM-PTURIM>
+          <SCHUM-PITZUIM-CHAYAVIM>70000</SCHUM-PITZUIM-CHAYAVIM>
+        </PerutYitrot>
+        <PerutMivneDmeiNihul>
+          <SHIUR-DMEI-NIHUL-TZVIRA>1.05</SHIUR-DMEI-NIHUL-TZVIRA>
+          <SHIUR-DMEI-NIHUL-HAFKADA>3.00</SHIUR-DMEI-NIHUL-HAFKADA>
+        </PerutMivneDmeiNihul>
+      </Mutzar>
+    </Mutzarim>
+  </YeshutYatzran>
+  <YeshutYatzran>
+    <SHEM-YATZRAN>אלטשולר שחם גמל ופנסיה</SHEM-YATZRAN>
+    <Mutzarim>
+      <Mutzar>
+        <SUG-MUTZAR>4</SUG-MUTZAR>
+        <SHEM-TOCHNIT>קרן השתלמות כללי (נזילה)</SHEM-TOCHNIT>
+        <MISPAR-POLISA-O-HESHBON>55019283</MISPAR-POLISA-O-HESHBON>
+        <PerutYitrot>
+          <YITRAT-KASPEY-TAGMULIM>310000</YITRAT-KASPEY-TAGMULIM>
+          <YITRAT-PITZUIM>0</YITRAT-PITZUIM>
+        </PerutYitrot>
+        <PerutMivneDmeiNihul>
+          <SHIUR-DMEI-NIHUL-TZVIRA>0.80</SHIUR-DMEI-NIHUL-TZVIRA>
+          <SHIUR-DMEI-NIHUL-HAFKADA>0.00</SHIUR-DMEI-NIHUL-HAFKADA>
+        </PerutMivneDmeiNihul>
+      </Mutzar>
+    </Mutzarim>
+  </YeshutYatzran>
+</Mimshak>
