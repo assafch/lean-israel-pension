@@ -11,6 +11,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 API_DIR = DOCS / "api" / "v1"
+BASE_URL = "https://assafch.github.io/lean-israel-pension"
+
+FAVICON_SVG = """\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0f1c2e"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Heebo, sans-serif" font-weight="800" font-size="38">פ</text>
+</svg>
+"""
 
 INSTRUMENTS = [
     {
@@ -642,18 +650,51 @@ APP_JS = """\
 """
 
 
-def layout(title_he: str, active: str, body_html: str, extra_script: str = "") -> str:
+def layout(
+    title_he: str,
+    active: str,
+    body_html: str,
+    extra_script: str = "",
+    *,
+    seo_title: str = "",
+    description: str = "",
+    canonical_path: str = "",
+    json_ld: dict | list | None = None,
+) -> str:
     def nav_item(href: str, key: str, he: str, en: str) -> str:
         cur = ' aria-current="page"' if active == key else ""
         return f'<a href="{href}"{cur} data-he="{he}" data-en="{en}">{he}</a>'
+
+    full_title = seo_title or f"{title_he} | פנסיה פתוחה"
+    meta_desc = description or "כלי קוד פתוח וחינמי לתכנון פרישה, קיבוע זכויות (טופס 161ד), תיקון 190, פריסת מס וייבוא מקומי מהמסלקה הפנסיונית בישראל."
+    canonical = f"{BASE_URL}/{canonical_path}" if canonical_path else f"{BASE_URL}/"
+    ld_tag = ""
+    if json_ld is not None:
+        ld_json = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
+        ld_tag = f'  <script type="application/ld+json">{ld_json}</script>\n'
 
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title_he} | פנסיה פתוחה</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>{full_title}</title>
+  <meta name="description" content="{meta_desc}">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="פנסיה פתוחה">
+  <meta property="og:title" content="{full_title}">
+  <meta property="og:description" content="{meta_desc}">
+  <meta property="og:url" content="{canonical}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{full_title}">
+  <meta name="twitter:description" content="{meta_desc}">
+{ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -751,7 +792,35 @@ def build_index() -> str:
   </div>
 </section>
 """
-    return layout("דף הבית", "index", body)
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "פנסיה פתוחה",
+            "alternateName": "Lean Israel Pension",
+            "url": f"{BASE_URL}/",
+            "inLanguage": ["he", "en"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "פנסיה פתוחה: אופטימייזר פרישה ומקלטי מס בישראל",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
+            "url": f"{BASE_URL}/optimize.html",
+        },
+    ]
+    return layout(
+        "דף הבית",
+        "index",
+        body,
+        seo_title="פנסיה פתוחה | אופטימיזציית פרישה, טופס 161ד ומקלטי מס בישראל (קוד פתוח)",
+        description="כלי קוד פתוח וחינמי לשיפור הפנסיה לפני פרישה בישראל: טופס 161ד, תיקון 190, פריסת מס, קופת גמל להשקעה, ייבוא מסלקה פנסיונית ו-28 הוכחות Lean 4.",
+        canonical_path="",
+        json_ld=ld,
+    )
 
 
 def build_laws() -> str:
@@ -809,7 +878,24 @@ document.addEventListener('DOMContentLoaded', () => {{
 }});
 </script>
 """
-    return layout("מאגר החקיקה", "laws", body, script)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "מאגר החקיקה הפנסיונית", "item": f"{BASE_URL}/laws.html"},
+        ],
+    }
+    return layout(
+        "מאגר החקיקה",
+        "laws",
+        body,
+        script,
+        seo_title="מאגר חוקי ביטוח פנסיוני בישראל: קופות גמל, צו הרחבה ופקודת מס הכנסה | פנסיה פתוחה",
+        description="חיפוש בחקיקה הפנסיונית בישראל: חוק הפיקוח על קופות גמל, צווי ההרחבה לפנסיה חובה, פקודת מס הכנסה, סעיף 14 ותקנות קופות הגמל עם אימות הפניות ב-Lean 4.",
+        canonical_path="laws.html",
+        json_ld=ld,
+    )
 
 
 def build_rules() -> str:
@@ -985,7 +1071,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 """
-    return layout("מחשבון הפקדה ומס", "rules", body, script)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "מחשבון פנסיה חובה ומס", "item": f"{BASE_URL}/rules.html"},
+        ],
+    }
+    return layout(
+        "מחשבון הפקדה ומס",
+        "rules",
+        body,
+        script,
+        seo_title="מחשבון פנסיה חובה 2026, זיכוי מס סעיף 45א וזקיפת שווי 3(ה3) | פנסיה פתוחה",
+        description="מחשבון מדויק להפרשות פנסיה חובה (6%, 6.5%, 6% או 8.33% סעיף 14), תקרת השכר הממוצע, זיכוי מס 35% לפי סעיף 45א, זקיפת הכנסה 3(ה3) והשוואת רפורמות.",
+        canonical_path="rules.html",
+        json_ld=ld,
+    )
 
 
 def build_optimize() -> str:
@@ -2188,7 +2291,65 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 """
-    return layout("אופטימייזר פרישה", "optimize", body, script)
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "אופטימייזר פרישה ומקלטי מס בישראל",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "url": f"{BASE_URL}/optimize.html",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "מהי מלכודת ה-1.35 בטופס 161ד (קיבוע זכויות)?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "כל שקל של פיצויים פטורים ממס שנמשך ב-32 השנים שלפני הפרישה מקטין את סל הפטור על הקצבה (סעיף 9א) ב-1.35 שקל. בחירה ברצף קצבה משמרת את מלוא סל הפטור.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "איך מפיקים קובץ ZIP מהמסלקה הפנסיונית?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "נכנסים לאתר swiftness.co.il, מזדהים עם תעודת זהות וכרטיס אשראי (כ-14 שקל), מזמינים בקשת מידע מלאה ומורידים את קובץ ה-ZIP לאחר קבלת הודעה. האופטימייזר מפענח את הקובץ מקומית בדפדפן.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "מתי תיקון 190 עדיף על מס רווחי הון רגיל?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "במשיכה הונית בגיל 60 ומעלה (עם קצבה מזערית), 15% מס נומינלי בתיקון 190 עדיף על 25% מס ריאלי כאשר האינפלציה קטנה מ-40% מהתשואה הנומינלית. בהמרה לקצבה מוכרת המס הוא 0%.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": "מהו מתווה העלאת הפטור בסעיף 9א עד 2028?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בסעיף 5 של טופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור.",
+                    },
+                },
+            ],
+        },
+    ]
+    return layout(
+        "אופטימייזר פרישה",
+        "optimize",
+        body,
+        script,
+        seo_title="אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה",
+        description="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.",
+        canonical_path="optimize.html",
+        json_ld=ld,
+    )
 
 
 def build_findings() -> str:
@@ -2211,7 +2372,23 @@ def build_findings() -> str:
   {''.join(rows)}
 </div>
 """
-    return layout("הוכחות Lean 4", "findings", body)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "הוכחות Lean 4", "item": f"{BASE_URL}/findings.html"},
+        ],
+    }
+    return layout(
+        "הוכחות Lean 4",
+        "findings",
+        body,
+        seo_title="הוכחות Lean 4 לחוקי פנסיה ומיסוי פרישה בישראל | פנסיה פתוחה",
+        description="28 משפטים פורמליים המאומתים בקרנל של Lean 4 על חוקי הביטוח הפנסיוני, טופס 161ד, תיקון 190, סדר משיכת נכסים ומיסוי בעלי שליטה בישראל.",
+        canonical_path="findings.html",
+        json_ld=ld,
+    )
 
 
 def main() -> None:
@@ -2220,11 +2397,32 @@ def main() -> None:
 
     (DOCS / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (DOCS / "app.js").write_text(APP_JS, encoding="utf-8")
+    (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     (DOCS / "index.html").write_text(build_index(), encoding="utf-8")
     (DOCS / "optimize.html").write_text(build_optimize(), encoding="utf-8")
     (DOCS / "laws.html").write_text(build_laws(), encoding="utf-8")
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
     (DOCS / "findings.html").write_text(build_findings(), encoding="utf-8")
+
+    (DOCS / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    pages = [
+        ("", "1.0", "weekly"),
+        ("optimize.html", "1.0", "weekly"),
+        ("rules.html", "0.8", "monthly"),
+        ("laws.html", "0.8", "monthly"),
+        ("findings.html", "0.7", "monthly"),
+    ]
+    urls_xml = "\n".join(
+        f"  <url>\n    <loc>{BASE_URL}/{p}</loc>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+        for p, prio, freq in pages
+    )
+    (DOCS / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls_xml}\n</urlset>\n',
+        encoding="utf-8",
+    )
 
     sample_src = ROOT / "samples" / "mislaka-sample.xml"
     if sample_src.exists():

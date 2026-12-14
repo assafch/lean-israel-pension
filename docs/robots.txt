@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://assafch.github.io/lean-israel-pension/sitemap.xml
