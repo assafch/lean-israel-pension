@@ -192,11 +192,11 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-/* Header: compact single-line civic masthead */
+/* Header: unified deep-marine civic fintech masthead */
 header.top {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(7, 19, 36, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -212,43 +212,43 @@ header.top {
   font-weight: 800;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   white-space: nowrap;
 }
-.brand:hover { text-decoration: none; }
+.brand:hover { text-decoration: none; color: #ffffff; }
 .brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #10b981;
+  color: #052016;
   display: inline-grid;
   place-items: center;
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 1rem;
 }
 nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
 nav a {
   padding: 6px 12px;
   border-radius: 7px;
-  color: var(--muted);
+  color: #cbd5e1;
   font-weight: 500;
   font-size: var(--text-sm);
   white-space: nowrap;
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 nav a[aria-current="page"], nav a:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
   text-decoration: none;
 }
 .lang-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
   padding: 6px 12px;
   border-radius: 7px;
   cursor: pointer;
@@ -258,7 +258,30 @@ nav a[aria-current="page"], nav a:hover {
   white-space: nowrap;
   transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
 }
-.lang-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.lang-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: #34d399; }
+
+/* Inner page dark-navy header band (matches index hero) */
+.page-hero {
+  background: linear-gradient(155deg, #071324 0%, #0d2b45 65%, #0b4f6c 100%);
+  color: #ffffff;
+  margin: -40px calc(50% - 50vw) 36px;
+  padding: 40px 24px 44px;
+}
+.page-hero-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.page-hero h1 {
+  color: #ffffff;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  margin: 0 0 12px;
+}
+.page-hero p {
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 66ch;
+}
+.page-hero a { color: #34d399; }
 
 /* Main typography */
 main { padding: 40px 0 72px; }
@@ -451,8 +474,9 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .surface {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 12px;
   padding: 24px;
+  box-shadow: 0 4px 18px rgba(7, 19, 36, 0.04);
 }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .split-3 { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -749,19 +773,29 @@ details.drawer[open] > summary {
 .cluster-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
 
 footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 0;
-  color: var(--muted);
+  background: #071324;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 36px 0;
+  color: #94a3b8;
   font-size: var(--text-sm);
 }
+footer a { color: #34d399; }
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 14px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
-  .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
+  .bar nav { order: 3; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
   .surface { padding: 16px; }
-  .hero-band { margin: -24px calc(50% - 50vw) 36px; padding: 36px 16px 40px; }
+  .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 30px 16px 34px; }
   .teaser-box { padding: 16px; }
   .teaser-grid { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -889,11 +923,18 @@ def layout(
 {body_html}
 </main>
 <footer>
-  <div class="wrap">
-    <span data-he="כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי."
-          data-en="Free open-source Israeli retirement tax planning tool. All calculations run locally in your browser and are verified in Lean 4. Not personal financial or tax advice.">
-      כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי.
+  <div class="wrap footer-row">
+    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי."
+          data-en="Open Pension IL · Free & open-source · 100% local in your browser · Verified in Lean 4. Not personal financial advice.">
+      פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי.
     </span>
+    <div class="footer-links">
+      <a href="{asset_prefix}optimize.html">אופטימייזר</a>
+      <a href="{asset_prefix}blog.html">בלוג</a>
+      <a href="{asset_prefix}feed.xml">RSS</a>
+      <a href="{asset_prefix}llms.txt">llms.txt</a>
+      <a href="https://github.com/assafch/lean-israel-pension" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </footer>
 {extra_script}
@@ -1034,11 +1075,15 @@ document.addEventListener('DOMContentLoaded', () => {
 def build_laws() -> str:
     data_json = json.dumps(INSTRUMENTS, ensure_ascii=False)
     body = """
-<h1 data-he="מאגר החקיקה הפנסיונית" data-en="Pension Legislation Catalog">מאגר החקיקה הפנסיונית</h1>
-<p class="muted" data-he="כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean."
-   data-en="All 29 internal and external citations across statutes, regulations, and extension orders are verified in Gen/Instruments.lean.">
-  כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean.
-</p>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="מאגר החקיקה הפנסיונית" data-en="Pension Legislation Catalog">מאגר החקיקה הפנסיונית</h1>
+    <p data-he="כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean."
+       data-en="All 29 internal and external citations across statutes, regulations, and extension orders are verified in Gen/Instruments.lean.">
+      כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean.
+    </p>
+  </div>
+</section>
 <div class="search-box">
   <input id="law-q" type="search"
          data-placeholder-he="סינון לפי שם חוק, סעיף או מילת מפתח..."
@@ -1108,11 +1153,15 @@ document.addEventListener('DOMContentLoaded', () => {{
 
 def build_rules() -> str:
     body = """
-<h1 data-he="מחשבון פנסיה חובה, מס וסימולטור רפורמות" data-en="Mandatory Pension, Tax & Reform Simulator">מחשבון פנסיה חובה, מס וסימולטור רפורמות</h1>
-<p class="muted" data-he="משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean."
-   data-en="Mirrors exact integer arithmetic from MandatoryPension.lean, TaxBenefits.lean, and PolicyImpact.lean.">
-  משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean.
-</p>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="מחשבון פנסיה חובה, מס וסימולטור רפורמות" data-en="Mandatory Pension, Tax & Reform Simulator">מחשבון פנסיה חובה, מס וסימולטור רפורמות</h1>
+    <p data-he="משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean."
+       data-en="Mirrors exact integer arithmetic from MandatoryPension.lean, TaxBenefits.lean, and PolicyImpact.lean.">
+      משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean.
+    </p>
+  </div>
+</section>
 
 <div class="seg-group" style="margin-bottom:20px">
   <button class="seg-btn active" data-tab="calc" data-he="מחשבון הפקדה ומס (2026)" data-en="Contribution & Tax (2026)">מחשבון הפקדה ומס (2026)</button>
@@ -1301,11 +1350,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 def build_optimize() -> str:
     body = """
-<h1 data-he="אופטימייזר פרישה ומקלטי מס" data-en="Retirement Tax & Pension Optimizer">אופטימייזר פרישה ומקלטי מס</h1>
-<p class="muted" data-he="ענה על 5 שאלות כלליות (אפס פרטים מזהים, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים להעתקה."
-   data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
-  ענה על 5 שאלות כלליות (אפס פרטים מזהים, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים להעתקה.
-</p>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="כמה מס מיותר אפשר לחסוך לפני הפרישה?" data-en="How Much Retirement Tax Can You Legally Save?">כמה מס מיותר אפשר לחסוך לפני הפרישה?</h1>
+    <p data-he="ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים."
+       data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
+      ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
+    </p>
+  </div>
+</section>
 
 <section class="surface" id="quick-wizard" style="margin-bottom:28px">
   <div class="wiz-row">
@@ -2574,11 +2627,15 @@ def build_findings() -> str:
         </article>
         """)
     body = f"""
-<h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
-<p class="muted" data-he="כל {len(THEOREMS)} המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-   data-en="All {len(THEOREMS)} theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
-  כל {len(THEOREMS)} המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
-</p>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
+    <p data-he="כל {len(THEOREMS)} המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+       data-en="All {len(THEOREMS)} theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+      כל {len(THEOREMS)} המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
+    </p>
+  </div>
+</section>
 <div class="surface divider-list">
   {''.join(rows)}
 </div>

@@ -211,15 +211,19 @@ def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
         for f in page["faq"]
     )
     body = f"""
-<h1>{html.escape(page['h1'])}</h1>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1>{html.escape(page['h1'])}</h1>
+    <p>{html.escape(page['description'])}</p>
+    <div style="margin-top:20px">
+      <a class="btn btn-emerald" href="optimize.html">{html.escape(page['cta_text'])}</a>
+    </div>
+  </div>
+</section>
 <section class="tldr-box">
   <h2 style="margin-bottom:8px">תשובה קצרה (מעודכן 2026)</h2>
   <p style="margin:0">{html.escape(page['tldr'])}</p>
 </section>
-
-<div style="margin:24px 0 32px">
-  <a class="btn" href="optimize.html">{html.escape(page['cta_text'])}</a>
-</div>
 
 <h2>תרשים זרימה ליישום בפועל</h2>
 {render_flowchart_html(page['flowchart'])}
@@ -296,9 +300,13 @@ def build_blog_index(posts: list[dict], layout_fn, base_url: str) -> str:
         </article>
         """)
     body = f"""
-<h1 data-he="בלוג ומדריכי פרישה (מתעדכן מדי יום)" data-en="Daily Retirement & Pension Tax Blog">בלוג ומדריכי פרישה (מתעדכן מדי יום)</h1>
-<p class="muted">מדריכים מעשיים עם תרשימי זרימה ונתוני 2026 מאומתים ב-Lean 4. ניתן להירשם גם דרך <a href="feed.xml">עדכון RSS</a>.</p>
-<div class="blog-grid" style="margin-top:24px">{"".join(cards)}</div>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="מדריכי פרישה ומקלטי מס (מתעדכן מדי יום)" data-en="Daily Retirement & Pension Tax Guides">מדריכי פרישה ומקלטי מס (מתעדכן מדי יום)</h1>
+    <p>מדריכים חדים ומעשיים עם תרשימי זרימה ונתוני 2026 מאומתים ב-Lean 4. ניתן להירשם גם דרך <a href="feed.xml">עדכון RSS</a>.</p>
+  </div>
+</section>
+<div class="blog-grid">{"".join(cards)}</div>
 {render_cluster_links("")}
 """
     ld = {
@@ -331,8 +339,13 @@ def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
         for f in post.get("faq", [])
     )
     body = f"""
-<p class="small"><a href="../blog.html">← חזרה לכל המדריכים</a> · {html.escape(post['date'])}</p>
-<h1>{html.escape(post['title'])}</h1>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p style="margin-bottom:10px;font-size:var(--text-sm)"><a href="../blog.html">← חזרה לכל המדריכים</a> · {html.escape(post['date'])}</p>
+    <h1>{html.escape(post['title'])}</h1>
+    <p>{html.escape(post['description'])}</p>
+  </div>
+</section>
 <img class="article-hero" src="../{html.escape(post['image'])}" alt="{html.escape(post.get('imageAlt', post['title']))}" width="1024" height="576">
 
 <section class="tldr-box">
