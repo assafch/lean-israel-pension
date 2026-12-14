@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0",
+  "project": "lean-israel-pension",
+  "toolchain": "leanprover/lean4:v4.23.0",
+  "instruments": [
+    {
+      "id": "provident-funds-2005",
+      "titleHe": "חוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס\"ה-2005",
+      "titleEn": "Control of Financial Services (Provident Funds) Law, 5765-2005",
+      "layer": "statute",
+      "layerHe": "חוק / פקודה",
+      "layerEn": "Statute",
+      "sourceUrl": "https://he.wikisource.org/wiki/חוק_הפיקוח_על_שירותים_פיננסיים_(קופות_גמל)",
+      "sections": [
+        "1",
+        "13",
+        "20",
+        "21",
+        "23",
+        "26"
+      ],
+      "internalRefs": 4,
+      "externalRefs": 3,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.providentFundsLaw",
+      "summaryHe": "מסגרת הפיקוח, בחירת קופה (סעיף 20), ניוד כספים וכללי משיכה (סעיף 23).",
+      "summaryEn": "Supervision framework, employee fund choice (§20), portability, and withdrawal rules (§23)."
+    },
+    {
+      "id": "mandatory-pension-2008",
+      "titleHe": "צו הרחבה לביטוח פנסיוני מקיף במשק, התשס\"ח-2008",
+      "titleEn": "Extension Order for Comprehensive Pension Insurance, 5768-2008",
+      "layer": "extensionOrder",
+      "layerHe": "צו הרחבה",
+      "layerEn": "Extension Order",
+      "sourceUrl": "https://www.nevo.co.il/law_html/law01/999_912.htm",
+      "sections": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "7",
+        "9"
+      ],
+      "internalRefs": 4,
+      "externalRefs": 2,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.mandatoryPensionOrder2008",
+      "summaryHe": "חובת ביטוח פנסיוני לכל שכיר, גיל זכאות (21/20), תקרת השכר הממוצע ותקופות המתנה (3/6 חודשים).",
+      "summaryEn": "Universal mandatory pension, qualifying age (21/20), average-wage cap, and waiting periods (3/6 months)."
+    },
+    {
+      "id": "mandatory-pension-2016",
+      "titleHe": "צו הרחבה בדבר הגדלת ההפרשות לביטוח פנסיוני במשק, התשע\"ו-2016",
+      "titleEn": "Extension Order Increasing Mandatory Pension Contributions, 5776-2016",
+      "layer": "extensionOrder",
+      "layerHe": "צו הרחבה",
+      "layerEn": "Extension Order",
+      "sourceUrl": "https://www.gov.il/he/pages/pension-extension-order-2016",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "internalRefs": 2,
+      "externalRefs": 2,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.mandatoryPensionOrder2016",
+      "summaryHe": "העלאת שיעורי ההפקדה המינימליים ל-6% עובד, 6.5% תגמולי מעסיק ו-6% פיצויים (סה\"כ 18.5%).",
+      "summaryEn": "Raises minimum rates to 6% employee, 6.5% employer savings, and 6% severance (18.5% total)."
+    },
+    {
+      "id": "income-tax-pension",
+      "titleHe": "פקודת מס הכנסה [נוסח חדש] — סעיפי פנסיה וגמל",
+      "titleEn": "Income Tax Ordinance [New Version] — Pension Provisions",
+      "layer": "statute",
+      "layerHe": "חוק / פקודה",
+      "layerEn": "Statute",
+      "sourceUrl": "https://he.wikisource.org/wiki/פקודת_מס_הכנסה",
+      "sections": [
+        "3(ה3)",
+        "9א",
+        "45א",
+        "47",
+        "125ג"
+      ],
+      "internalRefs": 3,
+      "externalRefs": 2,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.incomeTaxOrdinancePension",
+      "summaryHe": "זיכוי מס 35% (§45א), ניכוי (§47), זקיפת הכנסה מעל תקרת הפקדת מעסיק (§3(ה3)) ופטור קצבה (§9א).",
+      "summaryEn": "35% tax credit (§45a), deduction (§47), employer deposit imputed income (§3(h3)), and pension exemption (§9a)."
+    },
+    {
+      "id": "severance-pay-1963",
+      "titleHe": "חוק פיצויי פיטורים, התשכ\"ג-1963",
+      "titleEn": "Severance Pay Law, 5723-1963",
+      "layer": "statute",
+      "layerHe": "חוק / פקודה",
+      "layerEn": "Statute",
+      "sourceUrl": "https://he.wikisource.org/wiki/חוק_פיצויי_פיטורים",
+      "sections": [
+        "1",
+        "12",
+        "14",
+        "26"
+      ],
+      "internalRefs": 2,
+      "externalRefs": 1,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.severancePayLaw",
+      "summaryHe": "הסדר סעיף 14 (הפקדה חודשית של 8.33% במקום השלמת פיצויים) והגנת כספי פיצויים (§26).",
+      "summaryEn": "Section 14 arrangement (8.33% monthly deposit in lieu of severance) and fund protection (§26)."
+    },
+    {
+      "id": "provident-regulations-1964",
+      "titleHe": "תקנות מס הכנסה (כללים לאישור וניהול קופות גמל), התשכ\"ד-1964",
+      "titleEn": "Income Tax Regulations (Approval & Management of Provident Funds), 5724-1964",
+      "layer": "regulation",
+      "layerHe": "תקנות",
+      "layerEn": "Regulations",
+      "sourceUrl": "https://he.wikisource.org/wiki/תקנות_מס_הכנסה_(כללים_לאישור_וניהול_קופות_גמל)",
+      "sections": [
+        "1",
+        "19",
+        "34",
+        "38"
+      ],
+      "internalRefs": 2,
+      "externalRefs": 2,
+      "faults": 0,
+      "leanModule": "Gen.Instruments.providentFundRegulations",
+      "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19) וכללי משיכה מוקדמת (תקנות 34, 38).",
+      "summaryEn": "Provident fund administration, deposit deadlines (Reg. 19), and early withdrawal rules (Regs. 34, 38)."
+    }
+  ],
+  "theorems": [
+    {
+      "name": "allInternalRefsValid",
+      "file": "Gen/Instruments.lean",
+      "method": "decide +kernel",
+      "category": "citations",
+      "titleHe": "כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות",
+      "titleEn": "All internal section references across all 6 instruments resolve cleanly",
+      "descHe": "הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.",
+      "descEn": "Lean 4 kernel verifies all 17 internal references point to an existing section in the same context."
+    },
+    {
+      "name": "allExternalRefsValid",
+      "file": "Gen/Instruments.lean",
+      "method": "decide +kernel",
+      "category": "citations",
+      "titleHe": "כל ההפניות החיצוניות בין חוקים וצווים תקינות",
+      "titleEn": "All external cross-references between laws and orders resolve against the index",
+      "descHe": "אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.",
+      "descEn": "Verifies all 12 cross-instrument references against the canonical title index."
+    },
+    {
+      "name": "insuredSalaryBoundedByCap",
+      "file": "IlPension/MandatoryPension.lean",
+      "method": "omega",
+      "category": "mandatory",
+      "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק",
+      "titleEn": "Insured salary under the statutory floor never exceeds the average wage",
+      "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.",
+      "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary at averageWage."
+    },
+    {
+      "name": "fullSection14DominatesFloor",
+      "file": "IlPension/MandatoryPension.lean",
+      "method": "omega",
+      "category": "mandatory",
+      "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד",
+      "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor for every worker",
+      "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.",
+      "descEn": "Universal proof across all wages, tenures, and ages that total monthly deposit never decreases under 8.33%."
+    },
+    {
+      "name": "existingPensionAdvantage",
+      "file": "IlPension/MandatoryPension.lean",
+      "method": "decide +kernel",
+      "category": "mandatory",
+      "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית",
+      "titleEn": "Workers with an existing pension get a strictly shorter waiting period and retroactive coverage",
+      "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו)).",
+      "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive (§6(e)–(f))."
+    },
+    {
+      "name": "section45aCreditUpperBound",
+      "file": "IlPension/TaxBenefits.lean",
+      "method": "omega",
+      "category": "tax",
+      "titleHe": "חסם עליון מתמטי לזיכוי מס לפי סעיף 45א",
+      "titleEn": "Strict upper bound on §45a monthly pension tax credit",
+      "descHe": "זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה).",
+      "descEn": "Monthly tax credit never exceeds 35% × 7% of the qualifying income cap (2.45% of cap)."
+    },
+    {
+      "name": "zeroImputedSavingsWithinCap",
+      "file": "IlPension/TaxBenefits.lean",
+      "method": "omega",
+      "category": "tax",
+      "titleHe": "אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע",
+      "titleEn": "Zero §3(h3) imputed income when employer savings stay within 7.5% × 2.5× average wage",
+      "descHe": "מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית.",
+      "descEn": "Proves any employer savings deposit at or below the statutory ceiling incurs zero imputed income."
+    },
+    {
+      "name": "allReformsNoLoss",
+      "file": "IlPension/PensionClaims.lean",
+      "method": "noLoss + decide",
+      "category": "policy",
+      "titleHe": "אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד",
+      "titleEn": "None of the three pension reform proposals reduces any worker's monthly deposit",
+      "descHe": "מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss.",
+      "descEn": "Proved universally for all possible workers via the general Covers → noLoss theorem."
+    },
+    {
+      "name": "capAndSec14Incomparable",
+      "file": "IlPension/PensionClaims.lean",
+      "method": "decide +kernel",
+      "category": "policy",
+      "titleHe": "דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות",
+      "titleEn": "Counterexample: raising the wage cap and mandating 8.33% severance are incomparable",
+      "descHe": "לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר.",
+      "descEn": "For NIS 22,000 earners, raising the cap pays more; for NIS 10,000 earners, 8.33% severance pays more."
+    },
+    {
+      "name": "dayOneHelpsNewHire",
+      "file": "IlPension/PensionClaims.lean",
+      "method": "decide +kernel",
+      "category": "policy",
+      "titleHe": "דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני",
+      "titleEn": "Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension",
+      "descHe": "העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.",
+      "descEn": "Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850."
+    }
+  ]
+}

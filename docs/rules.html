@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מחשבונים וסימולטור — Lean Israel Pension</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">⊢</span>
+      <span>Lean Israel Pension</span>
+    </a>
+    <nav>
+      <a href="index.html" data-he="סקירה" data-en="Overview">סקירה</a>
+      <a href="laws.html" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
+      <a href="rules.html" aria-current="page" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
+      <a href="findings.html" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap">
+
+<h1 data-he="מחשבוני פנסיה חובה, מס וסימולטור רפורמות" data-en="Mandatory Pension, Tax & Reform Simulator">מחשבוני פנסיה חובה, מס וסימולטור רפורמות</h1>
+<p style="color:var(--muted)" data-he="החישובים משכפלים במדויק את הנוסחאות השלמות ב-IlPension/MandatoryPension.lean, IlPension/TaxBenefits.lean ו-IlPension/PolicyImpact.lean."
+   data-en="Calculations mirror the exact integer arithmetic in IlPension/MandatoryPension.lean, IlPension/TaxBenefits.lean, and IlPension/PolicyImpact.lean.">
+  החישובים משכפלים במדויק את הנוסחאות השלמות ב-IlPension/MandatoryPension.lean, IlPension/TaxBenefits.lean ו-IlPension/PolicyImpact.lean.
+</p>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="calc" data-he="מחשבון הפקדה + מס (2026)" data-en="Contribution & Tax Calculator (2026)">מחשבון הפקדה + מס (2026)</button>
+  <button class="tab-btn" data-tab="impact" data-he="סימולטור השוואת רפורמות" data-en="Reform Impact Simulator">סימולטור השוואת רפורמות</button>
+</div>
+
+<section class="card" style="margin-bottom:20px">
+  <h2 style="margin-top:0;font-size:1.15rem" data-he="נתוני העובד והשכר" data-en="Employee & Salary Facts">נתוני העובד והשכר</h2>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="שכר ברוטו קובע (₪ / חודש)" data-en="Pensionable gross salary (NIS / month)">שכר ברוטו קובע (₪ / חודש)</span>
+      <input id="f-salary" type="number" min="0" step="500" value="15000">
+    </label>
+    <label class="field">
+      <span data-he="ותק אצל המעסיק (חודשים)" data-en="Tenure at employer (months)">ותק אצל המעסיק (חודשים)</span>
+      <input id="f-months" type="number" min="0" step="1" value="12">
+    </label>
+    <label class="field">
+      <span data-he="גיל העובד" data-en="Employee age">גיל העובד</span>
+      <input id="f-age" type="number" min="16" max="80" step="1" value="32">
+    </label>
+    <label class="field">
+      <span data-he="מין (לגיל זכאות §4: 21/20)" data-en="Gender (qualifying age §4: 21/20)">מין (לגיל זכאות §4: 21/20)</span>
+      <select id="f-male">
+        <option value="true" data-he="גבר (מגיל 21)" data-en="Male (age 21+)">גבר (מגיל 21)</option>
+        <option value="false" data-he="אישה (מגיל 20)" data-en="Female (age 20+)">אישה (מגיל 20)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span data-he="השכר הממוצע במשק (פרמטר 2026)" data-en="Average wage in economy (2026 param)">השכר הממוצע במשק (פרמטר 2026)</span>
+      <input id="p-avgwage" type="number" min="1000" step="100" value="13769">
+    </label>
+    <label class="field">
+      <span data-he="תקרת הכנסה מזכה §47 (חודשי)" data-en="§47 qualifying income cap (monthly)">תקרת הכנסה מזכה §47 (חודשי)</span>
+      <input id="p-taxcap" type="number" min="1000" step="100" value="9700">
+    </label>
+  </div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:16px">
+    <label class="check"><input id="f-existing" type="checkbox" checked> <span data-he="יש פנסיה פעילה קיימת (§6(ה): 3 חודשים רטרואקטיבית)" data-en="Has existing active pension (§6(e): 3 mo retroactive)">יש פנסיה פעילה קיימת (§6(ה): 3 חודשים רטרואקטיבית)</span></label>
+    <label class="check"><input id="r-cap" type="checkbox" checked> <span data-he="מתג Reading: החל תקרת שכר ממוצע (§6(ג))" data-en="Reading switch: apply average-wage cap (§6(c))">מתג Reading: החל תקרת שכר ממוצע (§6(ג))</span></label>
+    <label class="check"><input id="r-sec14" type="checkbox"> <span data-he="מתג Reading: פיצויים מלאים 8.33% (סעיף 14)" data-en="Reading switch: full 8.33% §14 severance">מתג Reading: פיצויים מלאים 8.33% (סעיף 14)</span></label>
+  </div>
+</section>
+
+<div id="pane-calc">
+  <div class="grid" id="calc-cards" style="margin-bottom:18px"></div>
+  <div id="calc-notes" class="card"></div>
+</div>
+
+<div id="pane-impact" style="display:none">
+  <table>
+    <thead>
+      <tr>
+        <th data-he="מדיניות / רפורמה" data-en="Policy / Reform">מדיניות / רפורמה</th>
+        <th data-he="זכאות" data-en="Eligible">זכאות</th>
+        <th data-he="שכר מבוטח" data-en="Insured Salary">שכר מבוטח</th>
+        <th data-he="הפקדה חודשית כוללת" data-en="Total Monthly">הפקדה חודשית כוללת</th>
+        <th data-he="פער מול החוק הקיים" data-en="Delta vs Baseline">פער מול החוק הקיים</th>
+      </tr>
+    </thead>
+    <tbody id="impact-rows"></tbody>
+  </table>
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span data-he="פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי."
+          data-en="Formal verification research project in Lean 4 for Israeli pension legislation. Not legal, pension, or tax advice.">
+      פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי.
+    </span>
+  </div>
+</footer>
+
+<script>
+function fmtNis(val10k) {
+  return (val10k / 10000).toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₪';
+}
+function computeAll() {
+  const gross = Math.max(0, Math.floor(+document.getElementById('f-salary').value || 0));
+  const months = Math.max(0, Math.floor(+document.getElementById('f-months').value || 0));
+  const age = Math.max(0, Math.floor(+document.getElementById('f-age').value || 0));
+  const isMale = document.getElementById('f-male').value === 'true';
+  const hasExisting = document.getElementById('f-existing').checked;
+  const applyCap = document.getElementById('r-cap').checked;
+  const fullSec14 = document.getElementById('r-sec14').checked;
+  const avgWage = Math.max(1, Math.floor(+document.getElementById('p-avgwage').value || 13769));
+  const taxCap = Math.max(1, Math.floor(+document.getElementById('p-taxcap').value || 9700));
+  const sevCap = 43800;
+
+  const minAge = isMale ? 21 : 20;
+  const wait = hasExisting ? 3 : 6;
+  const eligible = age >= minAge && months >= wait;
+  const insured = applyCap ? Math.min(gross, avgWage) : gross;
+  const empBp = 600, erSavBp = 650, erSevBp = fullSec14 ? 833 : 600;
+
+  const empMonthly = eligible ? insured * empBp : 0;
+  const erSavMonthly = eligible ? insured * erSavBp : 0;
+  const erSevMonthly = eligible ? insured * erSevBp : 0;
+  const totalMonthly = empMonthly + erSavMonthly + erSevMonthly;
+
+  // Tax (§45a and §3(h3)) matching IlPension/TaxBenefits.lean
+  const empWhole = Math.floor(empMonthly / 10000);
+  const erSavWhole = Math.floor(erSavMonthly / 10000);
+  const erSevWhole = Math.floor(erSevMonthly / 10000);
+  const maxCreditCents = 7 * Math.min(gross, taxCap);
+  const credit45a = 35 * Math.min(100 * empWhole, maxCreditCents);
+  const imputedSav = Math.max(0, 10000 * erSavWhole - 1875 * avgWage);
+  const imputedSev = Math.max(0, 10000 * erSevWhole - 833 * sevCap);
+  const totalImputed = imputedSav + imputedSev;
+
+  document.getElementById('calc-cards').innerHTML = `
+    <div class="card"><div class="stat-num">${fmtNis(totalMonthly)}</div><div class="stat-label">סה"כ הפקדה חודשית (${(empBp+erSavBp+erSevBp)/100}%)</div></div>
+    <div class="card"><div class="stat-num">${fmtNis(empMonthly)}</div><div class="stat-label">חלק העובד (6.00%)</div></div>
+    <div class="card"><div class="stat-num">${fmtNis(erSavMonthly + erSevMonthly)}</div><div class="stat-label">חלק המעסיק (6.50% + ${erSevBp/100}%)</div></div>
+    <div class="card"><div class="stat-num">${fmtNis(credit45a)}</div><div class="stat-label">זיכוי מס חודשי (§45א — 35%)</div></div>
+  `;
+
+  document.getElementById('calc-notes').innerHTML = `
+    <p style="margin:0 0 8px"><strong>סטטוס זכאות (§4, §6(ה)–(ו)):</strong>
+      ${eligible
+        ? `<span class="badge">✓ זכאי להפקדה</span> (תקופת המתנה: ${wait} חודשים${hasExisting ? ', רטרואקטיבית מיום 1' : ', ללא רטרואקטיביות'})`
+        : `<span class="badge warn">טרם זכאי</span> (נדרש גיל ${minAge}+ וותק של ${wait} חודשים לפחות)`}
+    </p>
+    <p style="margin:0 0 8px"><strong>שכר מבוטח בפועל:</strong> <span class="num">${insured.toLocaleString('he-IL')} ₪</span> ${applyCap && gross > avgWage ? '(חסום בתקרת השכר הממוצע במשק לפי §6(ג))' : ''}</p>
+    <p style="margin:0"><strong>זקיפת הכנסה חייבת במס (§3(ה3)):</strong> <span class="num">${fmtNis(totalImputed)}</span>
+      ${totalImputed === 0 ? ' — אפס זקיפה (בתוך תקרת 2.5× השכר הממוצע ותקרת הפיצויים).' : ' — חורג מתקרת הפטור החודשית.'}
+    </p>
+  `;
+
+  // Policy Impact table matching IlPension/PolicyImpact.lean
+  const policies = [
+    { name: 'החוק הקיים (רצפת 2026)', cap: avgWage, emp: 600, sav: 650, sev: 600, wE: 3, wN: 6 },
+    { name: 'הצעה א׳: העלאת תקרת השכר ל-1.5×', cap: Math.round(avgWage * 1.5), emp: 600, sav: 650, sev: 600, wE: 3, wN: 6 },
+    { name: 'הצעה ב׳: פיצויים חובה 8.33% (§14)', cap: avgWage, emp: 600, sav: 650, sev: 833, wE: 3, wN: 6 },
+    { name: 'הצעה ג׳: ביטול תקופת ההמתנה (יום 1)', cap: avgWage, emp: 600, sav: 650, sev: 600, wE: 0, wN: 0 },
+    { name: 'רפורמה משולבת (א׳ + ב׳ + ג׳)', cap: Math.round(avgWage * 1.5), emp: 600, sav: 650, sev: 833, wE: 0, wN: 0 },
+  ];
+  function evalPol(pol) {
+    const w = hasExisting ? pol.wE : pol.wN;
+    const el = age >= minAge && months >= w;
+    const ins = Math.min(gross, pol.cap);
+    const tot = el ? ins * (pol.emp + pol.sav + pol.sev) : 0;
+    return { el, ins, tot };
+  }
+  const baseRes = evalPol(policies[0]);
+  document.getElementById('impact-rows').innerHTML = policies.map((pol, idx) => {
+    const r = evalPol(pol);
+    const delta = r.tot - baseRes.tot;
+    return `<tr>
+      <td><strong>${pol.name}</strong></td>
+      <td>${r.el ? '✓ כן' : '✗ לא'}</td>
+      <td class="num">${r.ins.toLocaleString('he-IL')} ₪</td>
+      <td class="num">${fmtNis(r.tot)}</td>
+      <td class="num ${delta > 0 ? 'delta-pos' : ''}">${idx === 0 ? '—' : (delta > 0 ? '+' : '') + fmtNis(delta)}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.getElementById('pane-calc').style.display = tab === 'calc' ? 'block' : 'none';
+      document.getElementById('pane-impact').style.display = tab === 'impact' ? 'block' : 'none';
+    });
+  });
+  document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', computeAll));
+  document.querySelectorAll('input, select').forEach(el => el.addEventListener('change', computeAll));
+  computeAll();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+name = "lean-israel-pension"
+version = "0.1.0"
+defaultTargets = ["IlPension"]
+
+[[lean_lib]]
+name = "IlPension"
+
+[[lean_lib]]
+name = "Gen"

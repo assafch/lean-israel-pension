@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ממצאים והוכחות — Lean Israel Pension</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">⊢</span>
+      <span>Lean Israel Pension</span>
+    </a>
+    <nav>
+      <a href="index.html" data-he="סקירה" data-en="Overview">סקירה</a>
+      <a href="laws.html" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
+      <a href="rules.html" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
+      <a href="findings.html" aria-current="page" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap">
+
+<h1 data-he="ממצאים והוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Findings & Theorems">ממצאים והוכחות מאומתות ב-Lean 4</h1>
+<p style="color:var(--muted)" data-he="כל הטענות שלהלן נבדקו ואומתו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+   data-en="Every theorem below is verified by the Lean 4 kernel via lake build with zero external dependencies.">
+  כל הטענות שלהלן נבדקו ואומתו בקרנל של Lean 4 באמצעות <span class="code">lake build</span> ללא ספריות חיצוניות.
+</p>
+<div class="grid" style="grid-template-columns:1fr">
+  
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">Gen/Instruments.lean :: allInternalRefsValid</span>
+            <span class="badge">✓ decide +kernel</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות" data-en="All internal section references across all 6 instruments resolve cleanly">כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות</h2>
+          <p style="margin:0;color:var(--muted)" data-he="הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר." data-en="Lean 4 kernel verifies all 17 internal references point to an existing section in the same context.">הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">Gen/Instruments.lean :: allExternalRefsValid</span>
+            <span class="badge">✓ decide +kernel</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כל ההפניות החיצוניות בין חוקים וצווים תקינות" data-en="All external cross-references between laws and orders resolve against the index">כל ההפניות החיצוניות בין חוקים וצווים תקינות</h2>
+          <p style="margin:0;color:var(--muted)" data-he="אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים." data-en="Verifies all 12 cross-instrument references against the canonical title index.">אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/MandatoryPension.lean :: insuredSalaryBoundedByCap</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק" data-en="Insured salary under the statutory floor never exceeds the average wage">השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק</h2>
+          <p style="margin:0;color:var(--muted)" data-he="לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה." data-en="For every gross salary and average wage parameter, §6(c) caps insured salary at averageWage.">לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/MandatoryPension.lean :: fullSection14DominatesFloor</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד" data-en="Full §14 severance (8.33%) weakly dominates the 6% statutory floor for every worker">הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד</h2>
+          <p style="margin:0;color:var(--muted)" data-he="הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%." data-en="Universal proof across all wages, tenures, and ages that total monthly deposit never decreases under 8.33%.">הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/MandatoryPension.lean :: existingPensionAdvantage</span>
+            <span class="badge">✓ decide +kernel</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית" data-en="Workers with an existing pension get a strictly shorter waiting period and retroactive coverage">עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית</h2>
+          <p style="margin:0;color:var(--muted)" data-he="3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו))." data-en="3 months retroactive from day 1 vs. 6 months non-retroactive (§6(e)–(f)).">3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו)).</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/TaxBenefits.lean :: section45aCreditUpperBound</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="חסם עליון מתמטי לזיכוי מס לפי סעיף 45א" data-en="Strict upper bound on §45a monthly pension tax credit">חסם עליון מתמטי לזיכוי מס לפי סעיף 45א</h2>
+          <p style="margin:0;color:var(--muted)" data-he="זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה)." data-en="Monthly tax credit never exceeds 35% × 7% of the qualifying income cap (2.45% of cap).">זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה).</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/TaxBenefits.lean :: zeroImputedSavingsWithinCap</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע" data-en="Zero §3(h3) imputed income when employer savings stay within 7.5% × 2.5× average wage">אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית." data-en="Proves any employer savings deposit at or below the statutory ceiling incurs zero imputed income.">מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/PensionClaims.lean :: allReformsNoLoss</span>
+            <span class="badge">✓ noLoss + decide</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד" data-en="None of the three pension reform proposals reduces any worker's monthly deposit">אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss." data-en="Proved universally for all possible workers via the general Covers → noLoss theorem.">מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/PensionClaims.lean :: capAndSec14Incomparable</span>
+            <span class="badge">✓ decide +kernel</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות" data-en="Counterexample: raising the wage cap and mandating 8.33% severance are incomparable">דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות</h2>
+          <p style="margin:0;color:var(--muted)" data-he="לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר." data-en="For NIS 22,000 earners, raising the cap pays more; for NIS 10,000 earners, 8.33% severance pays more.">לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/PensionClaims.lean :: dayOneHelpsNewHire</span>
+            <span class="badge">✓ decide +kernel</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני" data-en="Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension">דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני</h2>
+          <p style="margin:0;color:var(--muted)" data-he="העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪." data-en="Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850.">העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.</p>
+        </article>
+        
+</div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span data-he="פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי."
+          data-en="Formal verification research project in Lean 4 for Israeli pension legislation. Not legal, pension, or tax advice.">
+      פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי.
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

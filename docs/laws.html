@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>מאגר החקיקה — Lean Israel Pension</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">⊢</span>
+      <span>Lean Israel Pension</span>
+    </a>
+    <nav>
+      <a href="index.html" data-he="סקירה" data-en="Overview">סקירה</a>
+      <a href="laws.html" aria-current="page" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
+      <a href="rules.html" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
+      <a href="findings.html" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap">
+
+<h1 data-he="מאגר החקיקה הפנסיונית ואימות הפניות" data-en="Pension Legislation & Citation Explorer">מאגר החקיקה הפנסיונית ואימות הפניות</h1>
+<p style="color:var(--muted)" data-he="חפשו לפי שם חוק, סעיף או שכבת רגולציה. כל ההפניות אומתו ב-Gen/Instruments.lean."
+   data-en="Search by law title, section number, or regulatory layer. All references are kernel-checked in Gen/Instruments.lean.">
+  חפשו לפי שם חוק, סעיף או שכבת רגולציה. כל ההפניות אומתו ב-Gen/Instruments.lean.
+</p>
+<div class="search-box">
+  <input id="law-q" type="search"
+         data-placeholder-he="סינון לפי כותרת, סעיף או מילת מפתח..."
+         data-placeholder-en="Filter by title, section, or keyword..."
+         placeholder="סינון לפי כותרת, סעיף או מילת מפתח...">
+  <select id="layer-filter" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface)">
+    <option value="all" data-he="כל השכבות" data-en="All layers">כל השכבות</option>
+    <option value="statute" data-he="חוק / פקודה" data-en="Statute">חוק / פקודה</option>
+    <option value="extensionOrder" data-he="צו הרחבה" data-en="Extension Order">צו הרחבה</option>
+    <option value="regulation" data-he="תקנות" data-en="Regulations">תקנות</option>
+  </select>
+</div>
+<div id="law-list" class="grid" style="grid-template-columns:1fr"></div>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span data-he="פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי."
+          data-en="Formal verification research project in Lean 4 for Israeli pension legislation. Not legal, pension, or tax advice.">
+      פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי.
+    </span>
+  </div>
+</footer>
+
+<script>
+const INSTRUMENTS = [{"id": "provident-funds-2005", "titleHe": "חוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס\"ה-2005", "titleEn": "Control of Financial Services (Provident Funds) Law, 5765-2005", "layer": "statute", "layerHe": "חוק / פקודה", "layerEn": "Statute", "sourceUrl": "https://he.wikisource.org/wiki/חוק_הפיקוח_על_שירותים_פיננסיים_(קופות_גמל)", "sections": ["1", "13", "20", "21", "23", "26"], "internalRefs": 4, "externalRefs": 3, "faults": 0, "leanModule": "Gen.Instruments.providentFundsLaw", "summaryHe": "מסגרת הפיקוח, בחירת קופה (סעיף 20), ניוד כספים וכללי משיכה (סעיף 23).", "summaryEn": "Supervision framework, employee fund choice (§20), portability, and withdrawal rules (§23)."}, {"id": "mandatory-pension-2008", "titleHe": "צו הרחבה לביטוח פנסיוני מקיף במשק, התשס\"ח-2008", "titleEn": "Extension Order for Comprehensive Pension Insurance, 5768-2008", "layer": "extensionOrder", "layerHe": "צו הרחבה", "layerEn": "Extension Order", "sourceUrl": "https://www.nevo.co.il/law_html/law01/999_912.htm", "sections": ["1", "3", "4", "6", "7", "9"], "internalRefs": 4, "externalRefs": 2, "faults": 0, "leanModule": "Gen.Instruments.mandatoryPensionOrder2008", "summaryHe": "חובת ביטוח פנסיוני לכל שכיר, גיל זכאות (21/20), תקרת השכר הממוצע ותקופות המתנה (3/6 חודשים).", "summaryEn": "Universal mandatory pension, qualifying age (21/20), average-wage cap, and waiting periods (3/6 months)."}, {"id": "mandatory-pension-2016", "titleHe": "צו הרחבה בדבר הגדלת ההפרשות לביטוח פנסיוני במשק, התשע\"ו-2016", "titleEn": "Extension Order Increasing Mandatory Pension Contributions, 5776-2016", "layer": "extensionOrder", "layerHe": "צו הרחבה", "layerEn": "Extension Order", "sourceUrl": "https://www.gov.il/he/pages/pension-extension-order-2016", "sections": ["1", "2", "3", "4"], "internalRefs": 2, "externalRefs": 2, "faults": 0, "leanModule": "Gen.Instruments.mandatoryPensionOrder2016", "summaryHe": "העלאת שיעורי ההפקדה המינימליים ל-6% עובד, 6.5% תגמולי מעסיק ו-6% פיצויים (סה\"כ 18.5%).", "summaryEn": "Raises minimum rates to 6% employee, 6.5% employer savings, and 6% severance (18.5% total)."}, {"id": "income-tax-pension", "titleHe": "פקודת מס הכנסה [נוסח חדש] — סעיפי פנסיה וגמל", "titleEn": "Income Tax Ordinance [New Version] — Pension Provisions", "layer": "statute", "layerHe": "חוק / פקודה", "layerEn": "Statute", "sourceUrl": "https://he.wikisource.org/wiki/פקודת_מס_הכנסה", "sections": ["3(ה3)", "9א", "45א", "47", "125ג"], "internalRefs": 3, "externalRefs": 2, "faults": 0, "leanModule": "Gen.Instruments.incomeTaxOrdinancePension", "summaryHe": "זיכוי מס 35% (§45א), ניכוי (§47), זקיפת הכנסה מעל תקרת הפקדת מעסיק (§3(ה3)) ופטור קצבה (§9א).", "summaryEn": "35% tax credit (§45a), deduction (§47), employer deposit imputed income (§3(h3)), and pension exemption (§9a)."}, {"id": "severance-pay-1963", "titleHe": "חוק פיצויי פיטורים, התשכ\"ג-1963", "titleEn": "Severance Pay Law, 5723-1963", "layer": "statute", "layerHe": "חוק / פקודה", "layerEn": "Statute", "sourceUrl": "https://he.wikisource.org/wiki/חוק_פיצויי_פיטורים", "sections": ["1", "12", "14", "26"], "internalRefs": 2, "externalRefs": 1, "faults": 0, "leanModule": "Gen.Instruments.severancePayLaw", "summaryHe": "הסדר סעיף 14 (הפקדה חודשית של 8.33% במקום השלמת פיצויים) והגנת כספי פיצויים (§26).", "summaryEn": "Section 14 arrangement (8.33% monthly deposit in lieu of severance) and fund protection (§26)."}, {"id": "provident-regulations-1964", "titleHe": "תקנות מס הכנסה (כללים לאישור וניהול קופות גמל), התשכ\"ד-1964", "titleEn": "Income Tax Regulations (Approval & Management of Provident Funds), 5724-1964", "layer": "regulation", "layerHe": "תקנות", "layerEn": "Regulations", "sourceUrl": "https://he.wikisource.org/wiki/תקנות_מס_הכנסה_(כללים_לאישור_וניהול_קופות_גמל)", "sections": ["1", "19", "34", "38"], "internalRefs": 2, "externalRefs": 2, "faults": 0, "leanModule": "Gen.Instruments.providentFundRegulations", "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19) וכללי משיכה מוקדמת (תקנות 34, 38).", "summaryEn": "Provident fund administration, deposit deadlines (Reg. 19), and early withdrawal rules (Regs. 34, 38)."}];
+function renderLaws() {
+  const q = (document.getElementById('law-q').value || '').trim().toLowerCase();
+  const layer = document.getElementById('layer-filter').value;
+  const lang = document.documentElement.lang || 'he';
+  const filtered = INSTRUMENTS.filter(i => {
+    if (layer !== 'all' && i.layer !== layer) return false;
+    if (!q) return true;
+    const hay = [i.titleHe, i.titleEn, i.summaryHe, i.summaryEn, i.sections.join(' '), i.id].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  const container = document.getElementById('law-list');
+  container.innerHTML = filtered.map(i => `
+    <article class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <span class="pill">${lang === 'he' ? i.layerHe : i.layerEn}</span>
+        <span class="badge">✓ ${i.internalRefs} פנימיות · ${i.externalRefs} חיצוניות · 0 שגיאות</span>
+      </div>
+      <h2 style="margin:10px 0 6px;font-size:1.2rem">
+        <a href="${i.sourceUrl}" target="_blank" rel="noopener">${lang === 'he' ? i.titleHe : i.titleEn}</a>
+      </h2>
+      <p style="margin:0 0 10px;color:var(--muted)">${lang === 'he' ? i.summaryHe : i.summaryEn}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:0.88rem">
+        <strong>סעיפים ממודלים:</strong>
+        ${i.sections.map(s => `<span class="code">§${s}</span>`).join(' ')}
+        <span class="code">${i.leanModule}</span>
+      </div>
+    </article>
+  `).join('') || '<p>לא נמצאו תוצאות.</p>';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) document.getElementById('law-q').value = params.get('q');
+  document.getElementById('law-q').addEventListener('input', renderLaws);
+  document.getElementById('layer-filter').addEventListener('change', renderLaws);
+  document.getElementById('lang-toggle')?.addEventListener('click', () => setTimeout(renderLaws, 0));
+  renderLaws();
+});
+</script>
+
+</body>
+</html>
