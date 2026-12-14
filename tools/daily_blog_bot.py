@@ -80,8 +80,8 @@ def http_json(url: str, payload: dict, headers: dict | None = None, timeout: int
 
 def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
     prompt = f"""
-כתוב מאמר SEO/GEO מקצועי, ברור, מדויק ותמציתי בעברית (בסגנון ענייני ללא מילות באזז של AI וללא קווים מפרידים ארוכים —) על הנושא:
-כותרת: {topic['title']}
+כתוב מאמר SEO/GEO חד, מסקרן ובעל CTR גבוה בעברית (כאב + מספר מדויק + סקרנות, בלי שקרים, בלי מילות באזז של AI וללא קווים מפרידים ארוכים) על הנושא:
+נושא בסיס: {topic['title']}
 מילת מפתח יעד: {topic['keyword']}
 משפט Lean 4 רלוונטי: {topic['leanTheorem']}
 
@@ -90,6 +90,7 @@ def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
 
 החזר JSON תקין בלבד (ללא markdown fences) עם המפתחות הבאים:
 {{
+  "title": "כותרת High-CTR מסקרנת עם מספר מדויק בעברית (עד 72 תווים)",
   "description": "תיאור מטא בעברית עד 155 תווים",
   "tldr": "תשובה ישירה ב-2 עד 3 משפטים עם מספרים מדויקים ל-Featured Snippet ולמנועי AI",
   "flowchart": [
@@ -213,7 +214,7 @@ def main() -> None:
     post_data = {
         "slug": slug,
         "date": today,
-        "title": topic["title"],
+        "title": body.get("title") or topic["title"],
         "description": body["description"],
         "image": img_rel,
         "imageAlt": f"איור למדריך: {topic['title']}",

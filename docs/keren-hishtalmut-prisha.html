@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה</title>
+  <title>למה למשוך קרן השתלמות בתחילת הפרישה עולה עשרות אלפי שקלים | פנסיה פתוחה</title>
   <meta name="description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b4f6c">
@@ -14,15 +14,15 @@
   <meta property="og:locale" content="he_IL">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="פנסיה פתוחה">
-  <meta property="og:title" content="קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה">
+  <meta property="og:title" content="למה למשוך קרן השתלמות בתחילת הפרישה עולה עשרות אלפי שקלים | פנסיה פתוחה">
   <meta property="og:description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
   <meta property="og:url" content="https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html">
   <meta property="og:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה">
+  <meta name="twitter:title" content="למה למשוך קרן השתלמות בתחילת הפרישה עולה עשרות אלפי שקלים | פנסיה פתוחה">
   <meta name="twitter:description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
   <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"פנסיה פתוחה","item":"https://assafch.github.io/lean-israel-pension/"},{"@type":"ListItem","position":2,"name":"קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)","item":"https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם קרן השתלמות נספרת בסל הפטור של טופס 161ד?","acceptedAnswer":{"@type":"Answer","text":"לא. קרן השתלמות היא מוצר הוני פטור ממס רווחי הון (§9(16א)) ואינה פוגעת בסל 161ד."}},{"@type":"Question","name":"כמה כסף שווה סדר המשיכה הנכון?","acceptedAnswer":{"@type":"Answer","text":"לדוגמה, על 300,000 ₪ במשיכה ראשונה במקום מתיק חייב, הפער מגיע לעשרות אלפי שקלים תוך 15 שנה."}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"פנסיה פתוחה","item":"https://assafch.github.io/lean-israel-pension/"},{"@type":"ListItem","position":2,"name":"הטעות הכי נפוצה בפרישה: למה למשוך קרן השתלמות ראשון עולה עשרות אלפי שקלים","item":"https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם קרן השתלמות נספרת בסל הפטור של טופס 161ד?","acceptedAnswer":{"@type":"Answer","text":"לא. קרן השתלמות היא מוצר הוני פטור ממס רווחי הון (§9(16א)) ואינה פוגעת בסל 161ד."}},{"@type":"Question","name":"כמה כסף שווה סדר המשיכה הנכון?","acceptedAnswer":{"@type":"Answer","text":"לדוגמה, על 300,000 ₪ במשיכה ראשונה במקום מתיק חייב, הפער מגיע לעשרות אלפי שקלים תוך 15 שנה."}}]}]</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
 </header>
 <main class="wrap">
 
-<h1>קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)</h1>
+<h1>הטעות הכי נפוצה בפרישה: למה למשוך קרן השתלמות ראשון עולה עשרות אלפי שקלים</h1>
 <section class="tldr-box">
   <h2 style="margin-bottom:8px">תשובה קצרה (מעודכן 2026)</h2>
   <p style="margin:0">קרן השתלמות (§9(16א)) היא מקלט המס היחיד בישראל עם 0% מס רווחי הון ללא הגבלת גיל. הוכחנו ב-Lean 4 שמשיכת כספים חייבים במס לפני קרן ההשתלמות מגדילה בוודאות את ההון הנותר בעשרות אלפי שקלים לאורך הפרישה.</p>
@@ -61,32 +61,28 @@
 <h2>תרשים זרימה ליישום בפועל</h2>
 <div class="flowchart" role="list">
         <div class="flow-step">
-          <div class="flow-num">שלב 1</div>
+          <div class="flow-num">1</div>
           <h3>מיפוי 3 דליי הנכסים</h3>
           <p class="small" style="margin:0">מפרידים בין פיקדונות (15% נומינלי), תיק חייב (25% ריאלי) והשתלמות (0%).</p>
         </div>
-        <div class="flow-arrow" aria-hidden="true">←</div>
         
         <div class="flow-step">
-          <div class="flow-num">שלב 2</div>
+          <div class="flow-num">2</div>
           <h3>משיכה ראשונה מפיקדונות ומזומן</h3>
           <p class="small" style="margin:0">מממנים את הפער החודשי מעבר לקצבה קודם כל מהכסף בעל התשואה הנמוכה.</p>
         </div>
-        <div class="flow-arrow" aria-hidden="true">←</div>
         
         <div class="flow-step">
-          <div class="flow-num">שלב 3</div>
+          <div class="flow-num">3</div>
           <h3>משיכה שנייה מתיק חייב במס</h3>
           <p class="small" style="margin:0">מממשים בהדרגה את התיק החייב ב-25% מס ריאלי.</p>
         </div>
-        <div class="flow-arrow" aria-hidden="true">←</div>
         
         <div class="flow-step">
-          <div class="flow-num">שלב 4</div>
+          <div class="flow-num">4</div>
           <h3>שמירת קרן ההשתלמות אחרונה</h3>
           <p class="small" style="margin:0">נותנים לקרן ההשתלמות לצבור ריבית דריבית ב-0% מס לאורך כל שנות הפרישה.</p>
         </div>
-        
         </div>
 
 <section class="surface" style="margin-top:28px">
@@ -98,14 +94,14 @@
 
     <div class="share-bar no-print">
       <span class="small">שתף מדריך זה (בלי שום נתון אישי):</span>
-      <a class="btn secondary sm" href="https://wa.me/?text=קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order) — https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
-      <a class="btn secondary sm" href="https://t.me/share/url?url=https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html&text=קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)" target="_blank" rel="noopener">שתף בטלגרם</a>
+      <a class="btn secondary sm" href="https://wa.me/?text=הטעות הכי נפוצה בפרישה: למה למשוך קרן השתלמות ראשון עולה עשרות אלפי שקלים — https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+      <a class="btn secondary sm" href="https://t.me/share/url?url=https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html&text=הטעות הכי נפוצה בפרישה: למה למשוך קרן השתלמות ראשון עולה עשרות אלפי שקלים" target="_blank" rel="noopener">שתף בטלגרם</a>
     </div>
     
 
     <section class="surface" style="margin-top:32px">
       <h2>מדריכים ומחשבונים נוספים באתר</h2>
-      <div class="cluster-links"><a href="161d.html">מחשבון טופס 161ד (קיבוע זכויות 2026) ומלכודת ה-1.35×</a><a href="tikun-190.html">מחשבון תיקון 190 ב-2026</a><a href="prisa-pitzuim.html">מחשבון פריסת מס על פיצויים (סעיף 8(ג) וטופס 116ג)</a><a href="mislaka.html">פענוח קובץ ZIP ו-XML מהמסלקה הפנסיונית (100% מקומי ובחינם)</a><a href="baal-shlita.html">פנסיה לבעל שליטה בחברה בע״מ</a><a href="bituach-menahalim-mekadem.html">ביטוח מנהלים עם מקדם מובטח</a><a href="pensia-le-zugot.html">תכנון פרישה לזוגות נשואים</a></div>
+      <div class="cluster-links"><a href="161d.html">אל תחתום על טופס 161 לפני שתראה את מלכודת ה-1.35× (עולה עד 80,000 ₪)</a><a href="tikun-190.html">תיקון 190</a><a href="prisa-pitzuim.html">משלם 35% מס על פיצויים? כך פריסת מס (§8(ג)) מחזירה עשרות אלפי שקלים</a><a href="mislaka.html">14 ₪ שיכולים לחסוך לך 40,000 ₪ בפנסיה</a><a href="baal-shlita.html">מושך דיבידנד ב-46% מס? כך בעלי חברות מוציאים כסף מהחברה כמעט בלי מס</a><a href="bituach-menahalim-mekadem.html">יש לך ביטוח מנהלים מלפני 2013? עצור לפני ניוד — אתה עלול לזרוק 1,450 ₪ בחודש</a><a href="pensia-le-zugot.html">נשואים? כך מכפילים את הפטור בפרישה ל-1.95 מיליון ₪ (וחוסכים מס בכל שנה)</a></div>
     </section>
     
 

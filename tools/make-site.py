@@ -289,23 +289,84 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .small { font-size: var(--text-sm); color: var(--muted); }
 .section-title { margin: 40px 0 16px; }
 
-/* Landing Hero: monumental centered open-source civic composition */
-.landing-hero {
+/* Landing Hero: bold full-bleed dark-navy fintech stage */
+.hero-band {
+  background: linear-gradient(155deg, #071324 0%, #0d2b45 58%, #0b4f6c 100%);
+  color: #ffffff;
+  margin: -40px calc(50% - 50vw) 48px;
+  padding: 56px 24px 60px;
+}
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
   text-align: center;
-  padding: 56px 0 48px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 44px;
 }
-.landing-hero h1 {
-  max-width: 18ch;
-  margin: 0 auto 18px;
-  font-size: clamp(2.4rem, 5.4vw, 4rem);
+.hero-band h1 {
+  color: #ffffff;
+  max-width: 20ch;
+  margin: 0 auto 16px;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.12;
 }
-.landing-hero p {
+.hero-band .hero-sub {
+  color: #cbd5e1;
+  max-width: 54ch;
+  margin: 0 auto 30px;
+  font-size: 1.08rem;
+}
+.teaser-box {
+  max-width: 680px;
   margin: 0 auto 28px;
-  color: var(--muted);
-  max-width: 52ch;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 22px 24px;
+  text-align: start;
 }
+.teaser-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.teaser-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #34d399;
+  white-space: nowrap;
+}
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.teaser-stat {
+  background: rgba(7, 19, 36, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 14px;
+}
+.teaser-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.teaser-num.amber { color: #fbbf24; }
+.teaser-num.emerald { color: #34d399; }
+.teaser-lbl { font-size: var(--text-sm); color: #cbd5e1; margin-top: 4px; }
+.btn.btn-emerald {
+  background: #10b981;
+  border-color: #10b981;
+  color: #052016;
+  font-weight: 800;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+}
+.btn.btn-emerald:hover { background: #34d399; border-color: #34d399; color: #052016; }
 
 /* Buttons */
 .btn {
@@ -602,25 +663,38 @@ details.drawer[open] > summary {
 }
 .flowchart {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
   align-items: stretch;
-  margin: 16px 0;
+  margin: 18px 0;
+  position: relative;
 }
 .flow-step {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 16px;
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: 0 2px 8px rgba(15, 28, 46, 0.04);
+  position: relative;
 }
 .flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
   font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 6px;
+  font-weight: 800;
+  margin-bottom: 10px;
 }
 .flow-arrow { display: none; }
+@media (max-width: 780px) {
+  .flowchart { grid-template-columns: 1fr; }
+}
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -687,7 +761,9 @@ footer {
   .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
   .surface { padding: 16px; }
-  .landing-hero { padding: 36px 0 32px; }
+  .hero-band { margin: -24px calc(50% - 50vw) 36px; padding: 36px 16px 40px; }
+  .teaser-box { padding: 16px; }
+  .teaser-grid { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi-cell { padding: 14px; }
   .kpi-num { font-size: 1.35rem; }
@@ -826,64 +902,102 @@ def layout(
 """
 
 
-def build_index() -> str:
+def build_index(posts: list[dict]) -> str:
     n_instr = len(INSTRUMENTS)
     n_refs = sum(i["internalRefs"] + i["externalRefs"] for i in INSTRUMENTS)
     n_theorems = len(THEOREMS)
+    featured_cards = []
+    for post in posts[:3]:
+        featured_cards.append(f"""
+        <article class="blog-card">
+          <a href="blog/{post['slug']}.html" class="blog-thumb-link">
+            <img src="{post['image']}" alt="{post.get('imageAlt', post['title'])}" loading="lazy" width="640" height="360">
+          </a>
+          <div class="blog-card-body">
+            <h3 style="margin:0 0 8px"><a href="blog/{post['slug']}.html">{post['title']}</a></h3>
+            <p class="small" style="margin:0 0 10px">{post['description']}</p>
+            <a href="blog/{post['slug']}.html" style="font-weight:700;font-size:var(--text-sm)">קרא את המדריך ←</a>
+          </div>
+        </article>
+        """)
     body = f"""
-<section class="landing-hero">
-  <h1 data-he="שחרר יותר כסף מהפנסיה שלך, לפי החוק."
-      data-en="Keep more of your Israeli pension, by the book.">
-    שחרר יותר כסף מהפנסיה שלך, לפי החוק.
-  </h1>
-  <p data-he="כלי קוד פתוח וחינמי לחלוטין. 5 שאלות בלי פרטים מזהים, ותוכנית פעולה מעשית עם טפסים ונוסחים מוכנים לשליחה."
-     data-en="Free, open-source, and 100% local. Five anonymous questions give you a ranked action plan with exact Israeli tax forms and ready-to-send letters.">
-    כלי קוד פתוח וחינמי לחלוטין. 5 שאלות בלי פרטים מזהים, ותוכנית פעולה מעשית עם טפסים ונוסחים מוכנים לשליחה.
-  </p>
-  <a class="btn" href="optimize.html" data-he="התחל בדיקה ב-45 שניות" data-en="Start 45-second check">התחל בדיקה ב-45 שניות</a>
+<section class="hero-band">
+  <div class="hero-inner">
+    <h1 data-he="הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה."
+        data-en="The 100,000 NIS mistake most Israelis make right before retirement.">
+      הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה.
+    </h1>
+    <p class="hero-sub" data-he="בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה."
+       data-en="Check in 45 seconds, free and completely anonymous, how much unnecessary retirement tax you can legally avoid.">
+      בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה.
+    </p>
+    <div class="teaser-box">
+      <div class="teaser-head">
+        <span>הזז לפי סכום הפיצויים או מענק הפרישה הצפוי שלך:</span>
+        <span class="teaser-val" id="hero-sev-val">220,000 ₪</span>
+      </div>
+      <input id="hero-sev" type="range" min="50000" max="500000" step="10000" value="220000" aria-label="סכום פיצויים" style="width:100%;accent-color:#10b981">
+      <div class="teaser-grid">
+        <div class="teaser-stat">
+          <div class="teaser-num amber" id="hero-burn">297,000 ₪</div>
+          <div class="teaser-lbl">סל פטור שיישרף במשיכה לא נכונה (1.35×)</div>
+        </div>
+        <div class="teaser-stat">
+          <div class="teaser-num emerald" id="hero-save">+59,400 ₪</div>
+          <div class="teaser-lbl">מס מיותר שאפשר לחסוך בחירה נכונה ב-161ד</div>
+        </div>
+      </div>
+    </div>
+    <a class="btn btn-emerald" href="optimize.html" data-he="בדוק את כל 14 מנופי החיסכון שלך (45 שניות)" data-en="Run full 45-second check">בדוק את כל 14 מנופי החיסכון שלך (45 שניות)</a>
+  </div>
 </section>
 
-<section class="split-3" style="margin-bottom:48px">
+<h2 style="margin-bottom:18px" data-he="המדריכים הכי חשובים לפני פרישה" data-en="Top Pre-Retirement Guides">המדריכים הכי חשובים לפני פרישה</h2>
+<section class="blog-grid" style="margin-bottom:44px">
+  {''.join(featured_cards)}
+</section>
+
+<section class="split-3" style="margin-bottom:44px">
   <div>
     <h2 data-he="אפס פרטים מזהים" data-en="Zero personal data">אפס פרטים מזהים</h2>
-    <p class="muted" data-he="לא מבקשים שם, טלפון, מייל או תעודת זהות. גם אם תעלה קובץ מהמסלקה הפנסיונית, הפענוח רץ על המחשב שלך בלבד."
-       data-en="No name, phone, email, or ID number. Even if you load a Mislaka ZIP file, everything parses locally on your device.">
-      לא מבקשים שם, טלפון, מייל או תעודת זהות. גם אם תעלה קובץ מהמסלקה הפנסיונית, הפענוח רץ על המחשב שלך בלבד.
+    <p class="muted" data-he="בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך. גם קובץ ה-ZIP מהמסלקה מפוענח 100% על המחשב שלך."
+       data-en="No name, phone, or sales calls. Even your Mislaka ZIP parses 100% locally in your browser.">
+      בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך. גם קובץ ה-ZIP מהמסלקה מפוענח 100% על המחשב שלך.
     </p>
   </div>
   <div>
-    <h2 data-he="נוסחאות מאומתות ב-Lean 4" data-en="Verified in Lean 4">נוסחאות מאומתות ב-Lean 4</h2>
-    <p class="muted" data-he="כל {n_theorems} כללי המס, התקרות והפניות ב-{n_instr} חוקים וצווים ({n_refs} הפניות) נבדקים מתמטית בקוד פתוח כדי למנוע טעויות חישוב."
-       data-en="All {n_theorems} tax rules and {n_refs} citations across {n_instr} Israeli statutes and orders are mathematically verified in open-source Lean 4.">
-      כל {n_theorems} כללי המס, התקרות והפניות ב-{n_instr} חוקים וצווים ({n_refs} הפניות) נבדקים מתמטית בקוד פתוח כדי למנוע טעויות חישוב.
+    <h2 data-he="מאומת מתמטית ב-Lean 4" data-en="Verified in Lean 4">מאומת מתמטית ב-Lean 4</h2>
+    <p class="muted" data-he="{n_theorems} הוכחות מתמטיות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מבטיחות שהחישובים תואמים לסעיפי החוק."
+       data-en="{n_theorems} formal Lean 4 proofs and {n_refs} citations across {n_instr} Israeli statutes verify every rule.">
+      {n_theorems} הוכחות מתמטיות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מבטיחות שהחישובים תואמים לסעיפי החוק.
     </p>
   </div>
   <div>
-    <h2 data-he="פעולות ברורות לביצוע" data-en="Concrete next steps">פעולות ברורות לביצוע</h2>
-    <p class="muted" data-he="לכל המלצה מצורף הטופס המדויק (161ד, 116ג, תשלומים פטורים), למי פונים, ונוסח מייל מוכן להעתקה ולהדפסה."
-       data-en="Every recommendation includes the exact form (161d, 116g, exempt payments), who to contact, and a copy-pasteable letter.">
-      לכל המלצה מצורף הטופס המדויק (161ד, 116ג, תשלומים פטורים), למי פונים, ונוסח מייל מוכן להעתקה ולהדפסה.
+    <h2 data-he="טפסים ונוסחים מוכנים לשליחה" data-en="Ready-to-send forms & letters">טפסים ונוסחים מוכנים לשליחה</h2>
+    <p class="muted" data-he="לא רק תיאוריה: מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה."
+       data-en="Get exact form numbers (161d, 116g) and personalized letters ready to copy and send.">
+      לא רק תיאוריה: מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה.
     </p>
   </div>
 </section>
-
-<section class="surface">
-  <h2 data-he="מה הכלי בודק עבורך" data-en="What the tool checks">מה הכלי בודק עבורך</h2>
-  <div class="divider-list">
-    <div>
-      <h3>טופס 161ד, מלכודת ה-1.35× ומתווה 2025–2028</h3>
-      <p class="muted" style="margin:0">מחשב מתי משיכת פיצויים פטורים שורפת יותר פטור משוויים, ואיך לשריין את פעימות העלאת הפטור עד 67%.</p>
-    </div>
-    <div>
-      <h3>מקלטי מס, זוגות, עצמאים ובעלי שליטה</h3>
-      <p class="muted" style="margin:0">תיקון 190, קופת גמל להשקעה, פיצול תקרות כפולות לזוג, פנסיה מול דיבידנד לבעל שליטה, וסדר משיכת נכסים סביב קרן השתלמות.</p>
-    </div>
-    <div>
-      <h3>10 תקנות קצה ומוצרים מיוחדים</h3>
-      <p class="muted" style="margin:0">כספים לפני 2008, קצבה מוכרת, נקודת איזון למקדם מובטח בביטוח מנהלים, קרן ותיקה, תקנות 34 ו-38א, פטור נכות §9(5) וביטוח לאומי.</p>
-    </div>
-  </div>
-</section>
+"""
+    hero_script = """
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sl = document.getElementById('hero-sev');
+  if (!sl) return;
+  const upd = () => {
+    const v = Number(sl.value || 220000);
+    const burn = Math.min(976005, Math.round(v * 1.35));
+    const save = Math.round(burn * 0.20);
+    document.getElementById('hero-sev-val').textContent = v.toLocaleString('he-IL') + ' ₪';
+    document.getElementById('hero-burn').textContent = burn.toLocaleString('he-IL') + ' ₪';
+    document.getElementById('hero-save').textContent = '+' + save.toLocaleString('he-IL') + ' ₪';
+  };
+  sl.addEventListener('input', upd);
+  upd();
+});
+</script>
 """
     ld = [
         {
@@ -909,8 +1023,9 @@ def build_index() -> str:
         "דף הבית",
         "index",
         body,
-        seo_title="פנסיה פתוחה | אופטימיזציית פרישה, טופס 161ד ומקלטי מס בישראל (קוד פתוח)",
-        description="כלי קוד פתוח וחינמי לשיפור הפנסיה לפני פרישה בישראל: טופס 161ד, תיקון 190, פריסת מס, קופת גמל להשקעה, ייבוא מסלקה פנסיונית ו-28 הוכחות Lean 4.",
+        hero_script,
+        seo_title="הטעות של 100,000 ₪ לפני פרישה | מחשבון 161ד, תיקון 190 ומסלקה (חינם) | פנסיה פתוחה",
+        description="בדוק ב-45 שניות (בחינם וללא פרטים מזהים) כמה מס מיותר אתה עומד לשלם בפרישה: טופס 161ד ומלכודת 1.35×, תיקון 190, פריסת פיצויים ופענוח מסלקה מקומי.",
         canonical_path="",
         json_ld=ld,
     )
@@ -2494,7 +2609,8 @@ def main() -> None:
     (DOCS / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (DOCS / "app.js").write_text(APP_JS, encoding="utf-8")
     (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
-    (DOCS / "index.html").write_text(build_index(), encoding="utf-8")
+    posts = seo_pages.load_posts(ROOT / "content" / "posts")
+    (DOCS / "index.html").write_text(build_index(posts), encoding="utf-8")
     (DOCS / "optimize.html").write_text(build_optimize(), encoding="utf-8")
     (DOCS / "laws.html").write_text(build_laws(), encoding="utf-8")
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
@@ -2507,7 +2623,6 @@ def main() -> None:
         )
 
     # Build Blog Hub & Individual Illustrated Articles
-    posts = seo_pages.load_posts(ROOT / "content" / "posts")
     blog_dir = DOCS / "blog"
     blog_dir.mkdir(parents=True, exist_ok=True)
     (DOCS / "blog.html").write_text(
