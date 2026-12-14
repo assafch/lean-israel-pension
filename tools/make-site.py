@@ -333,6 +333,26 @@ THEOREMS = [
         "descHe": "אימות קרנל מדויק לפער הנטו בין משיכת דיבידנד להפקדה פנסיונית מוכרת מהחברה.",
         "descEn": "Kernel-checked exact net comparison between dividend extraction and deductible company pension contribution.",
     },
+    {
+        "name": "scheduleMonotone2025to2028",
+        "file": "IlPension/Form161dSchedule.lean",
+        "method": "decide +kernel",
+        "category": "form161d",
+        "titleHe": "מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)",
+        "titleEn": "§9a statutory exemption rises strictly each year: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)",
+        "descHe": "מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028.",
+        "descEn": "Verifies the strict year-by-year statutory ramp-up of the §9a qualified pension exemption through 2028.",
+    },
+    {
+        "name": "futureTrancheFrom2026Exact",
+        "file": "IlPension/Form161dSchedule.lean",
+        "method": "decide +kernel",
+        "category": "form161d",
+        "titleHe": "שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: +161,253 ₪ לאדם (322,506 ₪ לזוג)",
+        "titleEn": "Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person (NIS 322,506 per couple)",
+        "descHe": "אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.",
+        "descEn": "Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%).",
+    },
 ]
 
 STYLE_CSS = """\
@@ -1192,6 +1212,49 @@ def build_optimize() -> str:
   <div id="drawdown-summary" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:0.94rem"></div>
 </section>
 
+<section class="card" style="margin-bottom:22px;border-inline-start:4px solid #0f766e">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+    <h2 style="margin:0;font-size:1.12rem" data-he="מתווה העלאת הפטור ב-161ד (57% → 62.5% → 67%) ושריון פעימות עתידיות" data-en="Form 161d §9a Ramp-Up (57% → 62.5% → 67%) & Future-Tranche Reservation">
+      מתווה העלאת הפטור ב-161ד (57% → 62.5% → 67%) ושריון פעימות עתידיות
+    </h2>
+    <span class="code">IlPension.Form161dSchedule</span>
+  </div>
+  <div class="form-grid" style="margin-bottom:14px">
+    <label class="field">
+      <span data-he="שנת הגשת טופס 161ד (קיבוע זכויות)" data-en="Form 161d filing year">שנת הגשת טופס 161ד (קיבוע זכויות)</span>
+      <select id="s161-year">
+        <option value="2025">2025 (57.0%)</option>
+        <option value="2026" selected>2026 (57.5%)</option>
+        <option value="2027">2027 (62.5%)</option>
+        <option value="2028">2028+ (67.0%)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span data-he="ייעוד הפעימות העתידיות (סעיף 5 בטופס 161ד)" data-en="Future tranche reservation choice">ייעוד הפעימות העתידיות (סעיף 5 בטופס 161ד)</span>
+      <select id="s161-alloc">
+        <option value="auto" data-he="אוטומטי (לפי גובה הקצבה שלך)" data-en="Auto (recommended for your pension)">אוטומטי (לפי גובה הקצבה שלך)</option>
+        <option value="pension" data-he="שריון להגדלת הקצבה החודשית הפטורה" data-en="Reserve for monthly tax-free pension">שריון להגדלת הקצבה החודשית הפטורה</option>
+        <option value="lumpsum" data-he="שריון להיוון חד-פעמי פטור ממס" data-en="Reserve for tax-free lump-sum commutation">שריון להיוון חד-פעמי פטור ממס</option>
+      </select>
+    </label>
+  </div>
+  <div style="overflow-x:auto;margin-bottom:12px">
+    <table>
+      <thead>
+        <tr>
+          <th data-he="שנה" data-en="Year">שנה</th>
+          <th data-he="אחוז פטור (§9א)" data-en="Exemption %">אחוז פטור (§9א)</th>
+          <th data-he="תקרת קצבה פטורה/חודש" data-en="Monthly Exempt Cap">תקרת קצבה פטורה/חודש</th>
+          <th data-he="סל פטור מלא (לאדם)" data-en="Full Basket (Single)">סל פטור מלא (לאדם)</th>
+          <th data-he="תוספת פעימות עד 2028" data-en="Future Tranches to 2028">תוספת פעימות עד 2028</th>
+        </tr>
+      </thead>
+      <tbody id="s161-rows"></tbody>
+    </table>
+  </div>
+  <div id="s161-rec" style="font-size:0.94rem"></div>
+</section>
+
 <section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
 
 <h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
@@ -1650,6 +1713,62 @@ function runOptimizer() {
     }
   }
 
+  // 6d. Form 161d (§9a) 2025-2028 Ramp-Up & Future-Tranche Reservation (Form161dSchedule.lean)
+  const s161Year = +document.getElementById('s161-year').value || 2026;
+  const s161AllocPref = document.getElementById('s161-alloc').value || 'auto';
+  const schedule = [
+    { y: 2025, pct: 57.0 },
+    { y: 2026, pct: 57.5 },
+    { y: 2027, pct: 62.5 },
+    { y: 2028, pct: 67.0 },
+  ];
+  const cap9a = PARAMS_2026.qualifyingPensionCap; // 9,430 NIS
+  const basket2028 = 180 * 0.67 * cap9a; // 1,137,258 NIS
+  const curRow = schedule.find(r => r.y === s161Year) || schedule[1];
+  const curMonthlyExemptCap = (curRow.pct / 100) * cap9a;
+  const curBasketSingle = 180 * curMonthlyExemptCap;
+  const futureTrancheSingle = Math.max(0, basket2028 - curBasketSingle);
+  const futureTrancheTotal = futureTrancheSingle * (COUPLE_MODE ? 2 : 1);
+  const futureMonthlyBoost = futureTrancheSingle / 180;
+  const autoRec = baseMonthlyPension > curMonthlyExemptCap ? 'pension' : 'lumpsum';
+  const chosenAlloc = s161AllocPref === 'auto' ? autoRec : s161AllocPref;
+
+  document.getElementById('s161-rows').innerHTML = schedule.map(r => {
+    const mCap = (r.pct / 100) * cap9a;
+    const bsk = 180 * mCap;
+    const fut = Math.max(0, basket2028 - bsk);
+    const active = r.y === s161Year ? ' style="background:var(--accent-soft);font-weight:600"' : '';
+    return `<tr${active}>
+      <td>${r.y}${r.y === 2028 ? '+' : ''}${r.y === s161Year ? ' (נבחר)' : ''}</td>
+      <td class="num">${r.pct.toFixed(1)}%</td>
+      <td class="num">${fmt(mCap)}</td>
+      <td class="num">${fmt(bsk)}</td>
+      <td class="num ${fut > 0 ? 'delta-pos' : ''}">${fut > 0 ? '+' + fmt(fut) : 'שיא המתווה'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('s161-rec').innerHTML = futureTrancheSingle > 0
+    ? `<strong>המלצת שריון פעימות (${s161Year} → 2028):</strong> תוספת סל פטור עתידית של <span class="num delta-pos">+${fmt(futureTrancheTotal)}</span>${COUPLE_MODE ? ' (לזוג)' : ' (לאדם)'}. ` +
+      (chosenAlloc === 'pension'
+        ? `<span class="badge">שריין להגדלת הקצבה החודשית</span> — הקצבה הצפויה (${fmt(baseMonthlyPension)}) גבוהה מתקרת הפטור של ${s161Year} (${fmt(curMonthlyExemptCap)}), ולכן שריון לקצבה יוסיף אוטומטית <span class="num">+${fmt(futureMonthlyBoost)}/חודש</span> פטור ממס עד 2028 (חיסכון מס של כ-${fmt(futureTrancheTotal * postTax)}).`
+        : `<span class="badge">שריין להיוון חד-פעמי פטור</span> — הקצבה הצפויה (${fmt(baseMonthlyPension)}) קרובה או נמוכה מתקרת הפטור (${fmt(curMonthlyExemptCap)}), ולכן עדיף לשריין את ${fmt(futureTrancheTotal)} למשיכה הונית פטורה ממס ב-2028.`)
+    : `<span class="badge">✓ משנת 2028 ואילך הפטור עומד על שיא המתווה (67.0% — סל מלא של ${fmt(basket2028)} לאדם).</span>`;
+
+  if (futureTrancheTotal > 0) {
+    actions.push({
+      id: 'form161d-tranches',
+      law: `סעיף 9א (טופס 161ד) — שריון פעימות העלאת הפטור (${s161Year} → 2028)`,
+      leanProof: 'IlPension.Form161dSchedule.futureTrancheFrom2026Exact',
+      title: chosenAlloc === 'pension'
+        ? `שריין בטופס 161ד את פעימות 2027–2028 (+${fmt(futureTrancheTotal)}) להגדלת הקצבה הפטורה`
+        : `שריין בטופס 161ד את פעימות 2027–2028 (+${fmt(futureTrancheTotal)}) להיוון חד-פעמי פטור`,
+      impactNis: futureTrancheTotal * postTax,
+      monthlyBoost: chosenAlloc === 'pension' ? (futureMonthlyBoost * postTax) : 0,
+      severity: 'medium',
+      detail: `אחוז הפטור עולה מ-${curRow.pct}% ב-${s161Year} ל-67.0% ב-2028 — תוספת של ${fmt(futureTrancheTotal)} לסל הפטור. סימון נכון בסעיף 5 של טופס 161ד חוסך כ-${fmt(futureTrancheTotal * postTax)} במס ללא צורך בהגשה מחדש.`,
+    });
+  }
+
   // 7. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
   const deferNiMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05;
   const deferPensionMonthly = baseMonthlyPension * 0.03;
@@ -1765,7 +1884,7 @@ function applyMislakaResult(res) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('input').forEach(el => {
+  document.querySelectorAll('input, select').forEach(el => {
     if (el.id !== 'mislaka-file') {
       el.addEventListener('input', runOptimizer);
       el.addEventListener('change', runOptimizer);

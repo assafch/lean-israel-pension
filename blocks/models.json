@@ -74,6 +74,16 @@
       "leanFile": "IlPension/OwnerOpt.lean",
       "docFile": "blocks/retirement-optimization.md",
       "status": "verified-by-lean-pending-legal-review"
+    },
+    {
+      "id": "form-161d-schedule",
+      "titleHe": "מתווה העלאת הפטור ב-161ד (2025–2028: 57% → 67%) ושריון פעימות",
+      "titleEn": "Form 161d §9a Ramp-Up Schedule (2025–2028) & Future Tranche Reservation",
+      "instrumentIds": ["income-tax-pension"],
+      "sections": ["§9א"],
+      "leanFile": "IlPension/Form161dSchedule.lean",
+      "docFile": "blocks/retirement-optimization.md",
+      "status": "verified-by-lean-pending-legal-review"
     }
   ]
 }
