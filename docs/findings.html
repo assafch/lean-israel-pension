@@ -249,6 +249,42 @@
           <p style="margin:0;color:var(--muted)" data-he="אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון." data-en="Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%).">אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.</p>
         </article>
         
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/EdgeReleases.lean :: pre2008ExemptAt60</span>
+            <span class="badge">✓ simp</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד" data-en="Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback">כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א." data-en="Proves pre-2008 provident deposits withdrawn at 60+ incur 0% tax and 0 clawback on the §9a basket.">מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/EdgeReleases.lean :: lowerFactorGivesHigherPension</span>
+            <span class="badge">✓ Nat.div_le_div_left</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר" data-en="Guaranteed conversion factor: lower factor (e.g. 155 vs 200) strictly yields higher monthly pension">ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד." data-en="Proves the lifetime monthly pension advantage of a lower guaranteed factor before deciding whether to port.">מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/EdgeReleases.lean :: sec9_5UnlocksFullCommutation</span>
+            <span class="badge">✓ rfl</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס" data-en="Combining §9(5) disability exemption with Form 161d unlocks 100% of the basket for tax-free commutation">שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה." data-en="Since monthly pension is already exempt under §9(5), 100% of the Form 161d basket can be used for lump-sum commutation.">מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה.</p>
+        </article>
+        
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="code">IlPension/EdgeReleases.lean :: bestSpreadNeverWorse</span>
+            <span class="badge">✓ omega</span>
+          </div>
+          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי" data-en="§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax rate">פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי</h2>
+          <p style="margin:0;color:var(--muted)" data-he="מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר." data-en="Proves comparing backward vs forward 6-year spreading always achieves the lowest effective tax rate.">מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.</p>
+        </article>
+        
 </div>
 
 </main>

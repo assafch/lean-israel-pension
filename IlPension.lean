@@ -9,5 +9,6 @@ import IlPension.CouplesOpt
 import IlPension.DrawdownOrder
 import IlPension.OwnerOpt
 import IlPension.Form161dSchedule
+import IlPension.EdgeReleases
 import IlPension.Mislaka
 import Gen.Instruments

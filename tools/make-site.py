@@ -353,6 +353,46 @@ THEOREMS = [
         "descHe": "אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.",
         "descEn": "Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%).",
     },
+    {
+        "name": "pre2008ExemptAt60",
+        "file": "IlPension/EdgeReleases.lean",
+        "method": "simp",
+        "category": "edge",
+        "titleHe": "כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד",
+        "titleEn": "Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback",
+        "descHe": "מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א.",
+        "descEn": "Proves pre-2008 provident deposits withdrawn at 60+ incur 0% tax and 0 clawback on the §9a basket.",
+    },
+    {
+        "name": "lowerFactorGivesHigherPension",
+        "file": "IlPension/EdgeReleases.lean",
+        "method": "Nat.div_le_div_left",
+        "category": "edge",
+        "titleHe": "ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר",
+        "titleEn": "Guaranteed conversion factor: lower factor (e.g. 155 vs 200) strictly yields higher monthly pension",
+        "descHe": "מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.",
+        "descEn": "Proves the lifetime monthly pension advantage of a lower guaranteed factor before deciding whether to port.",
+    },
+    {
+        "name": "sec9_5UnlocksFullCommutation",
+        "file": "IlPension/EdgeReleases.lean",
+        "method": "rfl",
+        "category": "edge",
+        "titleHe": "שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס",
+        "titleEn": "Combining §9(5) disability exemption with Form 161d unlocks 100% of the basket for tax-free commutation",
+        "descHe": "מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה.",
+        "descEn": "Since monthly pension is already exempt under §9(5), 100% of the Form 161d basket can be used for lump-sum commutation.",
+    },
+    {
+        "name": "bestSpreadNeverWorse",
+        "file": "IlPension/EdgeReleases.lean",
+        "method": "omega",
+        "category": "edge",
+        "titleHe": "פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי",
+        "titleEn": "§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax rate",
+        "descHe": "מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.",
+        "descEn": "Proves comparing backward vs forward 6-year spreading always achieves the lowest effective tax rate.",
+    },
 ]
 
 STYLE_CSS = """\
@@ -1258,6 +1298,63 @@ def build_optimize() -> str:
   <div id="s161-rec" style="font-size:0.94rem"></div>
 </section>
 
+<section class="card" style="margin-bottom:22px;border-inline-start:4px solid #be185d">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+    <h2 style="margin:0;font-size:1.12rem" data-he="מקרי קצה ושחרור מוצרים מיוחדים (10 תקנות קצה)" data-en="Edge-Case Releases & Special Products (10 Statutory Rules)">
+      מקרי קצה ושחרור מוצרים מיוחדים (10 תקנות קצה)
+    </h2>
+    <span class="code">IlPension.EdgeReleases</span>
+  </div>
+  <div class="form-grid">
+    <label class="field">
+      <span data-he="כספים הוניים לפני 1.1.2008 (0% מס, ₪)" data-en="Pre-2008 lump-sum funds (0% tax, NIS)">כספים הוניים לפני 1.1.2008 (0% מס, ₪)</span>
+      <input id="e-pre2008" type="number" min="0" step="10000" value="0">
+    </label>
+    <label class="field">
+      <span data-he="צבירת קצבה מוכרת / תשלומים פטורים (₪)" data-en="Recognized annuity / exempt payments (NIS)">צבירת קצבה מוכרת / תשלומים פטורים (₪)</span>
+      <input id="e-recognized" type="number" min="0" step="10000" value="0">
+    </label>
+    <label class="field">
+      <span data-he="ביטוח מנהלים עם מקדם מובטח — יתרה (₪)" data-en="Guaranteed-factor policy balance (NIS)">ביטוח מנהלים עם מקדם מובטח — יתרה (₪)</span>
+      <input id="e-gf-bal" type="number" min="0" step="25000" value="0">
+    </label>
+    <label class="field">
+      <span data-he="מקדם ההמרה המובטח בפוליסה (למשל 155)" data-en="Guaranteed conversion factor (e.g. 155)">מקדם ההמרה המובטח בפוליסה (למשל 155)</span>
+      <input id="e-gf-factor" type="number" min="100" max="260" step="1" value="155">
+    </label>
+    <label class="field">
+      <span data-he="דמי ניהול מצבירה בביטוח המנהלים (%)" data-en="Managers insurance accum. fee (%)">דמי ניהול מצבירה בביטוח המנהלים (%)</span>
+      <input id="e-gf-fee" type="number" min="0" max="3" step="0.05" value="1.05">
+    </label>
+    <label class="field">
+      <span data-he="ותק בקרן פנסיה ותיקה (שנים — שיא 35)" data-en="Old pension fund service years (cap 35)">ותק בקרן פנסיה ותיקה (שנים — שיא 35)</span>
+      <input id="e-oldfund-years" type="number" min="0" max="50" step="1" value="0">
+    </label>
+    <label class="field">
+      <span data-he="קופות קטנות / לא פעילות (תקנה 38א, ₪)" data-en="Small/inactive funds (Reg. 38a, NIS)">קופות קטנות / לא פעילות (תקנה 38א, ₪)</span>
+      <input id="e-small-fund" type="number" min="0" step="1000" value="0">
+    </label>
+    <label class="field">
+      <span data-he="מס שולי ממוצע ב-6 השנים האחרונות (פריסה אחורה, %)" data-en="Avg tax rate last 6 yrs (backward spread, %)">מס שולי ממוצע ב-6 השנים האחרונות (פריסה אחורה, %)</span>
+      <input id="e-bwd-tax" type="number" min="0" max="50" step="1" value="35">
+    </label>
+    <label class="field">
+      <span data-he="מסלול פרישה בקרן הפנסיה (שאירים + הבטחה)" data-en="Pension payout track (survivors + guarantee)">מסלול פרישה בקרן הפנסיה (שאירים + הבטחה)</span>
+      <select id="e-track">
+        <option value="0.96" selected data-he="ברירת מחדל: 60% לבן זוג + 60 ח׳ הבטחה" data-en="Default: 60% spouse + 60mo guarantee">ברירת מחדל: 60% לבן זוג + 60 ח׳ הבטחה</option>
+        <option value="0.88" data-he="מלא: 100% לבן זוג + 240 ח׳ הבטחה (-8% קצבה)" data-en="Full: 100% spouse + 240mo (-8% payout)">מלא: 100% לבן זוג + 240 ח׳ הבטחה (-8% קצבה)</option>
+        <option value="1.08" data-he="רווק / ללא שאירים + 0 ח׳ הבטחה (+12.5% קצבה)" data-en="Single / no survivors (+12.5% payout)">רווק / ללא שאירים + 0 ח׳ הבטחה (+12.5% קצבה)</option>
+      </select>
+    </label>
+  </div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px">
+    <label class="check"><input id="e-sec9-5" type="checkbox"> <span data-he="זכאות לפטור נכות רפואית §9(5) (90%/100%)" data-en="§9(5) medical disability exemption">זכאות לפטור נכות רפואית §9(5) (90%/100%)</span></label>
+    <label class="check"><input id="e-reg34" type="checkbox"> <span data-he="עמידה בתנאי תקנה 34 (נכות 75% / רפואי / הכנסה נמוכה)" data-en="Reg. 34 hardship exemption (0% penalty)">עמידה בתנאי תקנה 34 (נכות 75% / רפואי / הכנסה נמוכה)</span></label>
+    <label class="check"><input id="e-ni-work" type="checkbox"> <span data-he="עבודה חלקית בגיל 67–70 (§245(ב) + דחיית ביטוח לאומי)" data-en="Part-time work age 67-70 (§245(b) + NI deferral)">עבודה חלקית בגיל 67–70 (§245(ב) + דחיית ביטוח לאומי)</span></label>
+  </div>
+  <div id="edge-summary" style="margin-top:12px;font-size:0.93rem"></div>
+</section>
+
 <section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
 
 <h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
@@ -1792,6 +1889,193 @@ function runOptimizer() {
       detail: `אחוז הפטור עולה מ-${curRow.pct}% ב-${s161Year} ל-67.0% ב-2028 — תוספת של ${fmt(futureTrancheTotal)} לסל הפטור. סימון נכון בסעיף 5 של טופס 161ד חוסך כ-${fmt(futureTrancheTotal * postTax)} במס ללא צורך בהגשה מחדש.`,
     });
   }
+
+  // 6e. All 10 Edge-Case Releases & Special Products (IlPension/EdgeReleases.lean)
+  const ePre2008 = Math.max(0, numVal('e-pre2008', 0));
+  const eRecognized = Math.max(0, numVal('e-recognized', 0));
+  const eGfBal = Math.max(0, numVal('e-gf-bal', 0));
+  const eGfFactor = Math.max(100, numVal('e-gf-factor', 155));
+  const eGfFee = Math.max(0, numVal('e-gf-fee', 1.05)) / 100;
+  const eOldFundYears = Math.max(0, numVal('e-oldfund-years', 0));
+  const eSmallFund = Math.max(0, numVal('e-small-fund', 0));
+  const eBwdTax = Math.min(50, Math.max(0, numVal('e-bwd-tax', 35))) / 100;
+  const eTrackFactor = Number(document.getElementById('e-track').value || 0.96);
+  const eSec9_5 = document.getElementById('e-sec9-5').checked;
+  const eReg34 = document.getElementById('e-reg34').checked;
+  const eNiWork = document.getElementById('e-ni-work').checked;
+
+  const edgeBadges = [];
+
+  if (ePre2008 > 0) {
+    const taxAvoided = ePre2008 * postTax;
+    edgeBadges.push(`✓ כספים לפני 2008: ${fmt(ePre2008)} פטורים ממס מלא (0%) מחוץ ל-161ד`);
+    actions.push({
+      id: 'edge-pre2008',
+      law: 'תיקון 3 לחוק קופות גמל — כספים הוניים לפני 1.1.2008',
+      leanProof: 'IlPension.EdgeReleases.pre2008ExemptAt60',
+      title: `שחרר ${fmt(ePre2008)} כספים הוניים (לפני 2008) ב-0% מס ללא פגיעה בסל 161ד`,
+      impactNis: taxAvoided,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `תגמולים שהופקדו לפני 2008 פטורים ממס במשיכה הונית מגיל 60 ואינם שורפים שקל מסל הפטור של 161ד. אל תמיר אותם לקצבה חייבת ואל תנייד אותם לקופה שמוחקת את מעמדם ההוני.`,
+    });
+  }
+
+  if (eRecognized > 0) {
+    const monthlyRec = eRecognized / PARAMS_2026.conversionFactor;
+    const doubleTaxSaved15y = monthlyRec * postTax * 180;
+    edgeBadges.push(`✓ קצבה מוכרת: ${fmt(monthlyRec)}/חודש פטורה ממס מחוץ ל-161ד`);
+    actions.push({
+      id: 'edge-recognized',
+      law: 'סעיף 9א + §3(ה3) — קצבה מוכרת (הודעה על תשלומים פטורים)',
+      leanProof: 'IlPension.EdgeReleases.filingExemptPaymentsSavesTax',
+      title: `הגש "הודעה על תשלומים פטורים" על ${fmt(eRecognized)} כדי למנוע מס כפול`,
+      impactNis: doubleTaxSaved15y,
+      monthlyBoost: monthlyRec * postTax,
+      severity: 'high',
+      detail: `כספים שכבר שולם עליהם מס בהפקדה מזכים בקצבה מוכרת של ~${fmt(monthlyRec)}/חודש ב-0% מס לכל החיים, מחוץ לסל 161ד. הגשת האישור לקרן חוסכת כ-${fmt(doubleTaxSaved15y)} במס כפול על פני 15 שנה.`,
+    });
+  }
+
+  if (eGfBal > 0) {
+    // Compare keeping guaranteed-factor policy (higher fee, eGfFactor) vs porting to 0.22% pension fund (factor 200)
+    const keepBal = eGfBal * Math.pow(1 + Math.max(0, nomRet - eGfFee), yearsToRetire);
+    const portBal = eGfBal * Math.pow(1 + Math.max(0, nomRet - 0.0022), yearsToRetire);
+    const keepMonthly = keepBal / eGfFactor;
+    const portMonthly = portBal / PARAMS_2026.conversionFactor;
+    const keepWins = keepMonthly >= portMonthly;
+    const diff15y = Math.abs(keepMonthly - portMonthly) * 180;
+    edgeBadges.push(keepWins
+      ? `✓ ביטוח מנהלים (מקדם ${eGfFactor}): השאר בפוליסה! (+${fmt(keepMonthly - portMonthly)}/חודש)`
+      : `⚠ ביטוח מנהלים (מקדם ${eGfFactor}): דמי הניהול שוחקים את המקדם — בדוק ניוד`);
+    actions.push({
+      id: 'edge-gf',
+      law: 'ביטוח מנהלים ותיק — נקודת איזון מקדם מובטח מול דמי ניהול',
+      leanProof: 'IlPension.EdgeReleases.lowerFactorGivesHigherPension',
+      title: keepWins
+        ? `אל תנייד את ביטוח המנהלים! המקדם המובטח (${eGfFactor}) שווה +${fmt(keepMonthly - portMonthly)}/חודש`
+        : `שקול ניוד ביטוח המנהלים — דמי הניהול (${(eGfFee*100).toFixed(2)}%) שוחקים את יתרון המקדם`,
+      impactNis: diff15y,
+      monthlyBoost: keepWins ? (keepMonthly - portMonthly) : (portMonthly - keepMonthly),
+      severity: keepWins ? 'high' : 'warn',
+      detail: `לאחר ${yearsToRetire} שנות דמי ניהול: הישארות בפוליסה תניב ~${fmt(keepMonthly)}/חודש (מקדם ${eGfFactor}) מול ~${fmt(portMonthly)}/חודש בקרן פנסיה (מקדם 200, דמי ניהול 0.22%) — פער של ${fmt(diff15y)} ל-15 שנה.`,
+    });
+  }
+
+  if (eOldFundYears > 35) {
+    const excessYrs = eOldFundYears - 35;
+    edgeBadges.push(`⚠ קרן פנסיה ותיקה: ${excessYrs} שנים עודפות מעל תקרת 70%`);
+    actions.push({
+      id: 'edge-oldfund',
+      law: 'קרן פנסיה ותיקה (תקנון אחיד) — תקרת 70% זכויות (35 שנות ותק)',
+      leanProof: 'IlPension.EdgeReleases.oldFundCappedAt70Pct',
+      title: `בדוק מענק שנים עודפות והפניית הפקדות עתידיות לקופה חדשה (${excessYrs} שנות עודף)`,
+      impactNis: salary * 0.185 * 12 * excessYrs * 0.25,
+      monthlyBoost: 0,
+      severity: 'warn',
+      detail: `צברת ${eOldFundYears} שנות ותק (מעל תקרת 35 שנה = 70% זכויות). הפקדות נוספות מעבר ל-35 שנה אינן מגדילות את אחוז הזכויות — בדוק זכאות למענק שנים עודפות והסטת הפקדות שוטפות לקופת גמל/פנסיה חדשה.`,
+    });
+  }
+
+  if (eSmallFund > 0 && (eSmallFund <= 8000 || (retireAge >= 60 && eSmallFund <= 108000))) {
+    const saved35 = eSmallFund * 0.35;
+    edgeBadges.push(`✓ תקנה 38א: קופה קטנה (${fmt(eSmallFund)}) ניתנת למשיכה ב-0% מס`);
+    actions.push({
+      id: 'edge-reg38a',
+      law: 'תקנה 38א לתקנות קופות גמל — משיכת קופות קטנות / לא פעילות',
+      leanProof: 'IlPension.EdgeReleases.eligibleReg38aSmallTotal',
+      title: `משוך את הקופה הקטנה (${fmt(eSmallFund)}) בפטור מלא ממס (0%) ללא 161ד`,
+      impactNis: saved35,
+      monthlyBoost: 0,
+      severity: 'medium',
+      detail: `${eSmallFund <= 8000 ? 'קופה לא פעילה עד 8,000 ₪' : 'צבירה כוללת מתחת לתקרת 108,000 ₪ בגיל 60+'} ניתנת למשיכה בפטור מלא ממס (חיסכון קנס 35% = ${fmt(saved35)}) ללא פגיעה בסל הפטור של 161ד.`,
+    });
+  }
+
+  if (eSec9_5) {
+    const unlockedComm = fullBasket * (COUPLE_MODE ? 1 : 1);
+    const taxVal = unlockedComm * Math.max(postTax, 0.25);
+    edgeBadges.push(`✓ פטור נכות §9(5): הפנה 100% מסל 161ד (${fmt(unlockedComm)}) להיוון פטור`);
+    actions.push({
+      id: 'edge-sec9-5',
+      law: 'סעיף 9(5) לפקודת מס הכנסה (פטור נכות) + טופס 161ד',
+      leanProof: 'IlPension.EdgeReleases.sec9_5UnlocksFullCommutation',
+      title: `הפנה 100% מסל הפטור של 161ד (${fmt(unlockedComm)}) להיוון חד-פעמי פטור ממס`,
+      impactNis: taxVal,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `מאחר שהקצבה החודשית שלך פטורה ממס תחת סעיף 9(5) (עד ~445,000 ₪/שנה), אל תבזבז את סל 161ד על הקצבה — נצל את כל ${fmt(unlockedComm)} למשיכה הונית פטורה ממס.`,
+    });
+  }
+
+  if (eReg34) {
+    edgeBadges.push(`✓ תקנה 34: זכאות למשיכת תגמולים ב-0% מס (חיסכון קנס 35%)`);
+    actions.push({
+      id: 'edge-reg34',
+      law: 'תקנה 34 לתקנות קופות גמל (נכות 75% / הוצאות רפואיות / הכנסה נמוכה)',
+      leanProof: 'IlPension.EdgeReleases.reg34Saves35PctPenalty',
+      title: 'נצל פטור תקנה 34 למשיכת כספי תגמולים ללא קנס 35% בכל גיל',
+      impactNis: Math.min(pensionBal, 100000) * 0.35,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: 'עמידה באחד מתנאי תקנה 34 (נכות צמיתה ≥75%, הוצאות רפואיות מעל 50% מההכנסה, או הכנסה מתחת לשכר מינימום) מאפשרת משיכת תגמולים ב-0% מס במקום קנס של 35%.',
+    });
+  }
+
+  if (sevTaxable > 0 && eBwdTax < Math.min(curTax, postTax)) {
+    const extraBwdSave = sevTaxable * (Math.min(curTax, postTax) - eBwdTax);
+    edgeBadges.push(`✓ פריסה אחורה (§8(ג)) עדיפה על פריסה קדימה (+${fmt(extraBwdSave)})`);
+    actions.push({
+      id: 'edge-bwd-spread',
+      law: 'סעיף 8(ג) — פריסת מס אחורה (עד 6 שנים) עדיפה על פריסה קדימה',
+      leanProof: 'IlPension.EdgeReleases.bestSpreadNeverWorse',
+      title: `בצע פריסת מס אחורה (${Math.round(eBwdTax*100)}%) במקום קדימה (${Math.round(postTax*100)}%)`,
+      impactNis: extraBwdSave,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `מדרגת המס הממוצעת שלך ב-6 השנים האחרונות (${Math.round(eBwdTax*100)}%) נמוכה גם ממדרגת הפרישה (${Math.round(postTax*100)}%) — פריסה אחורה חוסכת עוד ${fmt(extraBwdSave)} מעבר לפריסה קדימה.`,
+    });
+  }
+
+  if (eTrackFactor !== 0.96) {
+    const trackDiffMonthly = baseMonthlyPension * (eTrackFactor - 0.96);
+    const trackDiff15y = Math.abs(trackDiffMonthly) * 180;
+    edgeBadges.push(trackDiffMonthly > 0
+      ? `✓ מסלול פרישה ללא שאירים: +${fmt(trackDiffMonthly)}/חודש (+${fmt(trackDiff15y)} ל-15 שנה)`
+      : `ℹ מסלול 100% שאירים + 240 ח׳: עלות של ${fmt(Math.abs(trackDiffMonthly))}/חודש`);
+    if (trackDiffMonthly > 0) {
+      actions.push({
+        id: 'edge-track',
+        law: 'תקנון קרן הפנסיה — בחירת מסלול פרישה (שאירים ותקופת הבטחה)',
+        leanProof: 'IlPension.EdgeReleases.higherTrackFactorIncreasesPayout',
+        title: `בחירת מסלול ללא שאירים מגדילה את הקצבה ב-+${fmt(trackDiffMonthly)}/חודש לכל החיים`,
+        impactNis: trackDiff15y,
+        monthlyBoost: trackDiffMonthly,
+        severity: 'high',
+        detail: `ויתור על כיסוי שאירים ותקופת הבטחה (לרווק/אלמן או כשבן הזוג בעל הכנסה עצמאית) משפר את מקדם ההמרה ומוסיף ~${fmt(trackDiffMonthly)}/חודש (${fmt(trackDiff15y)} על פני 15 שנה).`,
+      });
+    }
+  }
+
+  if (eNiWork) {
+    const defer3yMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.15; // +15% for 3 years deferral (67->70)
+    const defer3y15y = defer3yMonthly * 180;
+    edgeBadges.push(`✓ עבודה בגיל 67–70: קצבת פנסיה פטורה ממבחן §245(ב) + דחייה ל-70 (+15% = ${fmt(defer3yMonthly)}/חודש)`);
+    actions.push({
+      id: 'edge-ni-work',
+      law: 'סעיף 245(ב) + §249 לחוק הביטוח הלאומי (עבודה בגיל 67–70 ודחייה)',
+      leanProof: 'IlPension.EdgeReleases.niDeferralCappedAt25Pct',
+      title: `דחה קצבת אזרח ותיק עד גיל 70 בזמן עבודה חלקית (+15% לכל החיים = +${fmt(defer3yMonthly)}/חודש)`,
+      impactNis: defer3y15y,
+      monthlyBoost: defer3yMonthly,
+      severity: 'medium',
+      detail: `קצבת פנסיה אינה פוגעת במבחן ההכנסות של ביטוח לאומי (§245(ב)), אבל שכר עבודה מעל התקרה כן מקצץ אותה. דחיית הקצבה ל-70 מעניקה תוספת דחייה של 15% (5%/שנה) לכל החיים — שווי ~${fmt(defer3y15y)} ל-15 שנה.`,
+    });
+  }
+
+  document.getElementById('edge-summary').innerHTML = edgeBadges.length > 0
+    ? edgeBadges.map(b => `<div style="margin-top:4px">${b}</div>`).join('')
+    : '<span style="color:var(--muted)">הזן סכומים או סמן מתגים למעלה כדי לבדוק אוטומטית את 10 תקנות הקצה.</span>';
 
   // 7. Deferral option (+1 year: §249 5% National Insurance + ~2.5% better conversion factor)
   const deferNiMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05;

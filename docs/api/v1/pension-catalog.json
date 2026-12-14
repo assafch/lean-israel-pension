@@ -375,6 +375,46 @@
       "titleEn": "Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person (NIS 322,506 per couple)",
       "descHe": "אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.",
       "descEn": "Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%)."
+    },
+    {
+      "name": "pre2008ExemptAt60",
+      "file": "IlPension/EdgeReleases.lean",
+      "method": "simp",
+      "category": "edge",
+      "titleHe": "כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד",
+      "titleEn": "Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback",
+      "descHe": "מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א.",
+      "descEn": "Proves pre-2008 provident deposits withdrawn at 60+ incur 0% tax and 0 clawback on the §9a basket."
+    },
+    {
+      "name": "lowerFactorGivesHigherPension",
+      "file": "IlPension/EdgeReleases.lean",
+      "method": "Nat.div_le_div_left",
+      "category": "edge",
+      "titleHe": "ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר",
+      "titleEn": "Guaranteed conversion factor: lower factor (e.g. 155 vs 200) strictly yields higher monthly pension",
+      "descHe": "מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.",
+      "descEn": "Proves the lifetime monthly pension advantage of a lower guaranteed factor before deciding whether to port."
+    },
+    {
+      "name": "sec9_5UnlocksFullCommutation",
+      "file": "IlPension/EdgeReleases.lean",
+      "method": "rfl",
+      "category": "edge",
+      "titleHe": "שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס",
+      "titleEn": "Combining §9(5) disability exemption with Form 161d unlocks 100% of the basket for tax-free commutation",
+      "descHe": "מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה.",
+      "descEn": "Since monthly pension is already exempt under §9(5), 100% of the Form 161d basket can be used for lump-sum commutation."
+    },
+    {
+      "name": "bestSpreadNeverWorse",
+      "file": "IlPension/EdgeReleases.lean",
+      "method": "omega",
+      "category": "edge",
+      "titleHe": "פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי",
+      "titleEn": "§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax rate",
+      "descHe": "מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.",
+      "descEn": "Proves comparing backward vs forward 6-year spreading always achieves the lowest effective tax rate."
     }
   ]
 }
