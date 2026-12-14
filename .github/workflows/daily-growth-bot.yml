@@ -1,0 +1,42 @@
+name: Daily SEO & GEO Blog Bot (Nano Banana + GitHub Pages)
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC (08:00/09:00 Israel time)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate daily SEO/GEO article + Nano Banana image + rebuild site
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 tools/daily_blog_bot.py
+
+      - name: Commit and push new article & updated site
+        run: |
+          git config user.name "open-pension-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add content/ docs/
+            git commit -m "chore(blog): publish daily SEO/GEO pension article"
+            git push
+          else
+            echo "No new article to publish."
+          fi

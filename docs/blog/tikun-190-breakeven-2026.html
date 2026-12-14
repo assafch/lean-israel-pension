@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס | פנסיה פתוחה</title>
+  <meta name="description" content="ניתוח מתמטי מאומת לתיקון 190: כלל האיזון המדויק (אינפלציה מתחת ל-40% מהתשואה), תנאי קצבה מזערית 5,306 ₪, הרובד הנעול ותרשים זרימה להפקדה.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="canonical" href="https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="https://assafch.github.io/lean-israel-pension/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="פנסיה פתוחה">
+  <meta property="og:title" content="תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס | פנסיה פתוחה">
+  <meta property="og:description" content="ניתוח מתמטי מאומת לתיקון 190: כלל האיזון המדויק (אינפלציה מתחת ל-40% מהתשואה), תנאי קצבה מזערית 5,306 ₪, הרובד הנעול ותרשים זרימה להפקדה.">
+  <meta property="og:url" content="https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html">
+  <meta property="og:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-tikun190.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס | פנסיה פתוחה">
+  <meta name="twitter:description" content="ניתוח מתמטי מאומת לתיקון 190: כלל האיזון המדויק (אינפלציה מתחת ל-40% מהתשואה), תנאי קצבה מזערית 5,306 ₪, הרובד הנעול ותרשים זרימה להפקדה.">
+  <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-tikun190.jpg">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס","description":"ניתוח מתמטי מאומת לתיקון 190: כלל האיזון המדויק (אינפלציה מתחת ל-40% מהתשואה), תנאי קצבה מזערית 5,306 ₪, הרובד הנעול ותרשים זרימה להפקדה.","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://assafch.github.io/lean-israel-pension/assets/blog-tikun190.jpg","inLanguage":"he","author":{"@type":"Organization","name":"פנסיה פתוחה (Open Pension IL)"},"publisher":{"@type":"Organization","name":"פנסיה פתוחה"},"mainEntityOfPage":"https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם אפשר להפקיד לתיקון 190 לפני גיל 60?","acceptedAnswer":{"@type":"Answer","text":"כן. אפשר להפקיד בכל גיל כדי ליהנות מדחיית מס וממעבר מסלולים ללא אירוע מס, אך המשיכה ב-15% נומינלי או כקצבה מוכרת פתוחה רק מגיל 60 ומעלה."}},{"@type":"Question","name":"מה קורה לכסף בתיקון 190 במקרה פטירה?","acceptedAnswer":{"@type":"Answer","text":"בפטירה לפני גיל 75 המוטבים מקבלים את הכסף בפטור מלא ממס רווחי הון (0%). לאחר גיל 75 משלמים 15% מס נומינלי בלבד."}}]}]</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <a href="../optimize.html" data-he="אופטימייזר פרישה" data-en="Optimizer">אופטימייזר פרישה</a>
+      <a href="../blog.html" aria-current="page" data-he="בלוג ומדריכים" data-en="Blog & Guides">בלוג ומדריכים</a>
+      <a href="../rules.html" data-he="מחשבון הפקדה ומס" data-en="Calculators">מחשבון הפקדה ומס</a>
+      <a href="../laws.html" data-he="מאגר החקיקה" data-en="Laws">מאגר החקיקה</a>
+      <a href="../findings.html" data-he="הוכחות Lean 4" data-en="Lean Proofs">הוכחות Lean 4</a>
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap">
+
+<p class="small"><a href="../blog.html">← חזרה לכל המדריכים</a> · 2026-12-13</p>
+<h1>תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס</h1>
+<img class="article-hero" src="../assets/blog-tikun190.jpg" alt="איור מדרגות זכוכית ואבן המייצגות צמיחה פטורה ממס בתיקון 190" width="1024" height="576">
+
+<section class="tldr-box">
+  <h2 style="margin-bottom:8px">שורה תחתונה (נתוני 2026 מאומתים)</h2>
+  <p style="margin:0">בתיקון 190 משלמים 15% מס נומינלי במשיכה הונית (עדיף על 25% ריאלי בכל מצב שבו האינפלציה קטנה מ-40% מהתשואה הנומינלית) או 0% מס לכל החיים במשיכה כקצבה מוכרת. תנאי סף: גיל 60+ וקצבה מזערית של 5,306 ₪ בחודש.</p>
+</section>
+
+<h2 style="margin-top:28px">תרשים זרימה ליישום בפועל</h2>
+<div class="flowchart" role="list">
+        <div class="flow-step">
+          <div class="flow-num">שלב 1</div>
+          <h3>אימות תנאי הסף (גיל 60+ וקצבה מזערית)</h3>
+          <p class="small" style="margin:0">מוודאים שיש קצבה צפויה של 5,306 ₪ בחודש לפחות (למשיכה הונית).</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 2</div>
+          <h3>בדיקת רובד ראשון נעול (38,412 ₪)</h3>
+          <p class="small" style="margin:0">הפקדה ראשונה של כ-38,412 ₪ נעולה לקצבה בלבד, ולכן כדאי להפקיד סכום משמעותי מעליה.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 3</div>
+          <h3>פתיחת קופת גמל במעמד עצמאי</h3>
+          <p class="small" style="margin:0">מתמקחים על דמי ניהול מצבירה של עד 0.60% ומסווגים את הכסף כתשלומים פטורים.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 4</div>
+          <h3>בחירת מסלול שחרור בגיל 60+</h3>
+          <p class="small" style="margin:0">משיכה הונית ב-15% נומינלי (עם 3 תלושי קצבה) או המרה לקצבה מוכרת ב-0% מס.</p>
+        </div>
+        
+        </div>
+
+<div style="margin:24px 0">
+  <a class="btn" href="../optimize.html">בדוק את המספרים שלך באופטימייזר החינמי</a>
+</div>
+
+<section style="margin-top:24px"><h2>נוסחת נקודת האיזון שהוכחה ב-Lean 4</h2><p>השאלה הנפוצה ביותר על תיקון 190 היא מתי 15% מס על הרווח הנומינלי זול יותר מ-25% מס על הרווח הריאלי. ההוכחה שלנו ב-IlPension/RetirementOpt.lean מראה תנאי מדויק אחד: כאשר 3 פעמים הרווח הנומינלי קטן מ-5 פעמים הרווח הריאלי (כלומר האינפלציה אוכלת פחות מ-40% מהתשואה). בתשואה שנתית של 6% ואינפלציה של 2%, תיקון 190 מנצח בבירור.</p></section><section style="margin-top:24px"><h2>היתרון הגדול באמת: 0% מס בקצבה מוכרת</h2><p>מי שלא חייב למשוך את הכסף במכה אחת אלא ממיר אותו לקצבה מוכרת מגיל 60 משלם 0% מס רווחי הון ו-0% מס הכנסה על הקצבה לכל החיים. בנוסף, הקצבה המוכרת אינה פוגעת בסל הפטור של טופס 161ד.</p></section>
+
+<section class="surface" style="margin-top:28px">
+  <h2>שאלות נפוצות</h2>
+  <div class="divider-list"><div><h3>האם אפשר להפקיד לתיקון 190 לפני גיל 60?</h3><p class="muted" style="margin:0">כן. אפשר להפקיד בכל גיל כדי ליהנות מדחיית מס וממעבר מסלולים ללא אירוע מס, אך המשיכה ב-15% נומינלי או כקצבה מוכרת פתוחה רק מגיל 60 ומעלה.</p></div><div><h3>מה קורה לכסף בתיקון 190 במקרה פטירה?</h3><p class="muted" style="margin:0">בפטירה לפני גיל 75 המוטבים מקבלים את הכסף בפטור מלא ממס רווחי הון (0%). לאחר גיל 75 משלמים 15% מס נומינלי בלבד.</p></div></div>
+  <p class="small" style="margin-top:14px">הוכחה פורמלית ב-Lean 4: <a href="../findings.html">IlPension.RetirementOpt.amendment190BeatsRealTaxWhenLowInflation</a></p>
+</section>
+
+
+    <div class="share-bar no-print">
+      <span class="small">שתף מדריך זה (בלי שום נתון אישי):</span>
+      <a class="btn secondary sm" href="https://wa.me/?text=תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס — https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+      <a class="btn secondary sm" href="https://t.me/share/url?url=https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html&text=תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס" target="_blank" rel="noopener">שתף בטלגרם</a>
+    </div>
+    
+
+    <section class="surface" style="margin-top:32px">
+      <h2>מדריכים ומחשבונים נוספים באתר</h2>
+      <div class="cluster-links"><a href="../161d.html">מחשבון טופס 161ד (קיבוע זכויות 2026) ומלכודת ה-1.35×</a><a href="../prisa-pitzuim.html">מחשבון פריסת מס על פיצויים (סעיף 8(ג) וטופס 116ג)</a><a href="../mislaka.html">פענוח קובץ ZIP ו-XML מהמסלקה הפנסיונית (100% מקומי ובחינם)</a><a href="../baal-shlita.html">פנסיה לבעל שליטה בחברה בע״מ</a><a href="../keren-hishtalmut-prisha.html">קרן השתלמות בפרישה</a><a href="../bituach-menahalim-mekadem.html">ביטוח מנהלים עם מקדם מובטח</a><a href="../pensia-le-zugot.html">תכנון פרישה לזוגות נשואים</a></div>
+    </section>
+    
+
+</main>
+<footer>
+  <div class="wrap">
+    <span data-he="כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי."
+          data-en="Free open-source Israeli retirement tax planning tool. All calculations run locally in your browser and are verified in Lean 4. Not personal financial or tax advice.">
+      כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי.
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "prisa-pitzuim-8g-guide",
+    "title": "פריסת מס על פיצויים (סעיף 8(ג)): מתי פריסה אחורה חוסכת יותר מפריסה קדימה",
+    "keyword": "פריסת פיצויים מחשבון טופס 116ג",
+    "relatedPage": "prisa-pitzuim.html",
+    "leanTheorem": "IlPension.EdgeReleases.bestSpreadNeverWorse",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Six balanced stepping stones bridging across calm water representing 6-year tax spreading. Zero text, zero numbers."
+  },
+  {
+    "slug": "baal-shlita-dividend-vs-pension",
+    "title": "בעל שליטה בחברה בע״מ: למה הפקדה לפנסיה מנצחת דיבידנד ב-46.1% מס אפקטיבי",
+    "keyword": "פנסיה לבעל שליטה תקרת פיצויים 13750",
+    "relatedPage": "baal-shlita.html",
+    "leanTheorem": "IlPension.OwnerOpt.companyPensionBeatsDividend",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two architectural pipes channeling geometric blocks, one narrow with heavy friction and one wide and clean into a vault. Zero text, zero numbers."
+  },
+  {
+    "slug": "keren-hishtalmut-drawdown-order",
+    "title": "למה אסור למשוך את קרן ההשתלמות בתחילת הפרישה (סדר משיכת נכסים)",
+    "keyword": "קרן השתלמות בפרישה סדר משיכת נכסים",
+    "relatedPage": "keren-hishtalmut-prisha.html",
+    "leanTheorem": "IlPension.DrawdownOrder.drawTaxableBeforeHishtalmutDominates",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Three minimalist stacked glass vessels of descending height with the protected emerald vessel intact at the back. Zero text, zero numbers."
+  },
+  {
+    "slug": "bituach-menahalim-guaranteed-factor",
+    "title": "ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים",
+    "keyword": "מקדם מובטח ביטוח מנהלים האם לנייד",
+    "relatedPage": "bituach-menahalim-mekadem.html",
+    "leanTheorem": "IlPension.EdgeReleases.lowerFactorGivesHigherPension",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A vintage brass architectural compass balanced against a sleek modern geometric prism on a clean stone table. Zero text, zero numbers."
+  },
+  {
+    "slug": "couples-double-tax-shelters",
+    "title": "תכנון פרישה לזוגות נשואים: איך להכפיל את סל 161ד ל-1.95 מיליון ₪",
+    "keyword": "קיבוע זכויות לזוג גמל להשקעה לזוג",
+    "relatedPage": "pensia-le-zugot.html",
+    "leanTheorem": "IlPension.CouplesOpt.coupleDoubles161dBasket",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two symmetrical twin architectural arches framing a bright shared courtyard. Zero text, zero numbers."
+  },
+  {
+    "slug": "pre-2008-lump-sum-exemption",
+    "title": "כספים הוניים לפני 2008: המשיכה הפטורה ממס שלא שורפת שקל מ-161ד",
+    "keyword": "משיכת כספים לפני 2008 קופת גמל פטור ממס",
+    "relatedPage": "optimize.html",
+    "leanTheorem": "IlPension.EdgeReleases.pre2008ExemptAt60",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. An open minimalist geometric safe door revealing clean golden-green light beams. Zero text, zero numbers."
+  },
+  {
+    "slug": "recognized-annuity-avoid-double-tax",
+    "title": "קצבה מוכרת ותשלומים פטורים: הטופס שמונע מס כפול בפרישה",
+    "keyword": "קצבה מוכרת הודעה על תשלומים פטורים",
+    "relatedPage": "optimize.html",
+    "leanTheorem": "IlPension.EdgeReleases.filingExemptPaymentsSavesTax",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Clean layered translucent receipts passing through a sleek emerald verification lens. Zero text, zero numbers."
+  },
+  {
+    "slug": "disability-9-5-with-161d",
+    "title": "שילוב פטור נכות רפואית §9(5) עם טופס 161ד: 100% היוון פטור ממס",
+    "keyword": "פטור נכות 9(5) קיבוע זכויות 161ד",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.EdgeReleases.sec9_5UnlocksFullCommutation",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two interlocking minimalist shields creating a clear bright pathway. Zero text, zero numbers."
+  },
+  {
+    "slug": "national-insurance-67-70-deferral",
+    "title": "עבודה בגיל 67 עד 70: מבחן ההכנסות בביטוח לאומי ותוספת דחייה של 5% לשנה",
+    "keyword": "מבחן הכנסות קצבת אזרח ותיק תוספת דחייה 249",
+    "relatedPage": "optimize.html",
+    "leanTheorem": "IlPension.EdgeReleases.niDeferralCappedAt25Pct",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Five ascending architectural pillars rising steadily toward a calm horizon. Zero text, zero numbers."
+  },
+  {
+    "slug": "survivors-track-single-retiree",
+    "title": "בחירת מסלול פרישה בקרן פנסיה: איך ויתור על שאירים מגדיל קצבה ב-12.5%",
+    "keyword": "ויתור על כיסוי שאירים קרן פנסיה תקופת הבטחה",
+    "relatedPage": "optimize.html",
+    "leanTheorem": "IlPension.EdgeReleases.higherTrackFactorIncreasesPayout",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean geometric dial turning smoothly toward a taller emerald bar. Zero text, zero numbers."
+  }
+]

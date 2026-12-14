@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה</title>
+  <meta name="description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="canonical" href="https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="https://assafch.github.io/lean-israel-pension/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="פנסיה פתוחה">
+  <meta property="og:title" content="קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה">
+  <meta property="og:description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
+  <meta property="og:url" content="https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html">
+  <meta property="og:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="קרן השתלמות בפרישה: סדר משיכת נכסים אופטימלי (Drawdown Order) | פנסיה פתוחה">
+  <meta name="twitter:description" content="הוכחה מתמטית וסימולטור שנה-אחר-שנה לסדר משיכת נכסים בפרישה בישראל: למה מושכים קודם פיקדונות ותיק חייב במס, ושומרים קרן השתלמות (0% מס) אחרונה.">
+  <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"פנסיה פתוחה","item":"https://assafch.github.io/lean-israel-pension/"},{"@type":"ListItem","position":2,"name":"קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)","item":"https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם קרן השתלמות נספרת בסל הפטור של טופס 161ד?","acceptedAnswer":{"@type":"Answer","text":"לא. קרן השתלמות היא מוצר הוני פטור ממס רווחי הון (§9(16א)) ואינה פוגעת בסל 161ד."}},{"@type":"Question","name":"כמה כסף שווה סדר המשיכה הנכון?","acceptedAnswer":{"@type":"Answer","text":"לדוגמה, על 300,000 ₪ במשיכה ראשונה במקום מתיק חייב, הפער מגיע לעשרות אלפי שקלים תוך 15 שנה."}}]}]</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <a href="optimize.html" data-he="אופטימייזר פרישה" data-en="Optimizer">אופטימייזר פרישה</a>
+      <a href="blog.html" aria-current="page" data-he="בלוג ומדריכים" data-en="Blog & Guides">בלוג ומדריכים</a>
+      <a href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Calculators">מחשבון הפקדה ומס</a>
+      <a href="laws.html" data-he="מאגר החקיקה" data-en="Laws">מאגר החקיקה</a>
+      <a href="findings.html" data-he="הוכחות Lean 4" data-en="Lean Proofs">הוכחות Lean 4</a>
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap">
+
+<h1>קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)</h1>
+<section class="tldr-box">
+  <h2 style="margin-bottom:8px">תשובה קצרה (מעודכן 2026)</h2>
+  <p style="margin:0">קרן השתלמות (§9(16א)) היא מקלט המס היחיד בישראל עם 0% מס רווחי הון ללא הגבלת גיל. הוכחנו ב-Lean 4 שמשיכת כספים חייבים במס לפני קרן ההשתלמות מגדילה בוודאות את ההון הנותר בעשרות אלפי שקלים לאורך הפרישה.</p>
+</section>
+
+<div style="margin:24px 0 32px">
+  <a class="btn" href="optimize.html">הרץ סימולטור סדר משיכה ל-15 שנה</a>
+</div>
+
+<h2>תרשים זרימה ליישום בפועל</h2>
+<div class="flowchart" role="list">
+        <div class="flow-step">
+          <div class="flow-num">שלב 1</div>
+          <h3>מיפוי 3 דליי הנכסים</h3>
+          <p class="small" style="margin:0">מפרידים בין פיקדונות (15% נומינלי), תיק חייב (25% ריאלי) והשתלמות (0%).</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 2</div>
+          <h3>משיכה ראשונה מפיקדונות ומזומן</h3>
+          <p class="small" style="margin:0">מממנים את הפער החודשי מעבר לקצבה קודם כל מהכסף בעל התשואה הנמוכה.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 3</div>
+          <h3>משיכה שנייה מתיק חייב במס</h3>
+          <p class="small" style="margin:0">מממשים בהדרגה את התיק החייב ב-25% מס ריאלי.</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">←</div>
+        
+        <div class="flow-step">
+          <div class="flow-num">שלב 4</div>
+          <h3>שמירת קרן ההשתלמות אחרונה</h3>
+          <p class="small" style="margin:0">נותנים לקרן ההשתלמות לצבור ריבית דריבית ב-0% מס לאורך כל שנות הפרישה.</p>
+        </div>
+        
+        </div>
+
+<section class="surface" style="margin-top:28px">
+  <h2>שאלות נפוצות</h2>
+  <div class="divider-list"><div class="faq-item"><h3>האם קרן השתלמות נספרת בסל הפטור של טופס 161ד?</h3><p class="muted" style="margin:0">לא. קרן השתלמות היא מוצר הוני פטור ממס רווחי הון (§9(16א)) ואינה פוגעת בסל 161ד.</p></div><div class="faq-item"><h3>כמה כסף שווה סדר המשיכה הנכון?</h3><p class="muted" style="margin:0">לדוגמה, על 300,000 ₪ במשיכה ראשונה במקום מתיק חייב, הפער מגיע לעשרות אלפי שקלים תוך 15 שנה.</p></div></div>
+  <p class="small" style="margin-top:14px">אימות מתמטי בקוד פתוח: <a href="findings.html">IlPension.DrawdownOrder.drawTaxableBeforeHishtalmutDominates</a></p>
+</section>
+
+
+    <div class="share-bar no-print">
+      <span class="small">שתף מדריך זה (בלי שום נתון אישי):</span>
+      <a class="btn secondary sm" href="https://wa.me/?text=קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order) — https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+      <a class="btn secondary sm" href="https://t.me/share/url?url=https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html&text=קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)" target="_blank" rel="noopener">שתף בטלגרם</a>
+    </div>
+    
+
+    <section class="surface" style="margin-top:32px">
+      <h2>מדריכים ומחשבונים נוספים באתר</h2>
+      <div class="cluster-links"><a href="161d.html">מחשבון טופס 161ד (קיבוע זכויות 2026) ומלכודת ה-1.35×</a><a href="tikun-190.html">מחשבון תיקון 190 ב-2026</a><a href="prisa-pitzuim.html">מחשבון פריסת מס על פיצויים (סעיף 8(ג) וטופס 116ג)</a><a href="mislaka.html">פענוח קובץ ZIP ו-XML מהמסלקה הפנסיונית (100% מקומי ובחינם)</a><a href="baal-shlita.html">פנסיה לבעל שליטה בחברה בע״מ</a><a href="bituach-menahalim-mekadem.html">ביטוח מנהלים עם מקדם מובטח</a><a href="pensia-le-zugot.html">תכנון פרישה לזוגות נשואים</a></div>
+    </section>
+    
+
+</main>
+<footer>
+  <div class="wrap">
+    <span data-he="כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי."
+          data-en="Free open-source Israeli retirement tax planning tool. All calculations run locally in your browser and are verified in Lean 4. Not personal financial or tax advice.">
+      כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי.
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>

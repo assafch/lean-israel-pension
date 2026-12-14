@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#0b4f6c">
   <link rel="canonical" href="https://assafch.github.io/lean-israel-pension/optimize.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="https://assafch.github.io/lean-israel-pension/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
   <meta property="og:locale:alternate" content="en_US">
@@ -16,9 +17,11 @@
   <meta property="og:title" content="אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה">
   <meta property="og:description" content="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.">
   <meta property="og:url" content="https://assafch.github.io/lean-israel-pension/optimize.html">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה">
   <meta name="twitter:description" content="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.">
+  <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"אופטימייזר פרישה ומקלטי מס בישראל","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://assafch.github.io/lean-israel-pension/optimize.html","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מהי מלכודת ה-1.35 בטופס 161ד (קיבוע זכויות)?","acceptedAnswer":{"@type":"Answer","text":"כל שקל של פיצויים פטורים ממס שנמשך ב-32 השנים שלפני הפרישה מקטין את סל הפטור על הקצבה (סעיף 9א) ב-1.35 שקל. בחירה ברצף קצבה משמרת את מלוא סל הפטור."}},{"@type":"Question","name":"איך מפיקים קובץ ZIP מהמסלקה הפנסיונית?","acceptedAnswer":{"@type":"Answer","text":"נכנסים לאתר swiftness.co.il, מזדהים עם תעודת זהות וכרטיס אשראי (כ-14 שקל), מזמינים בקשת מידע מלאה ומורידים את קובץ ה-ZIP לאחר קבלת הודעה. האופטימייזר מפענח את הקובץ מקומית בדפדפן."}},{"@type":"Question","name":"מתי תיקון 190 עדיף על מס רווחי הון רגיל?","acceptedAnswer":{"@type":"Answer","text":"במשיכה הונית בגיל 60 ומעלה (עם קצבה מזערית), 15% מס נומינלי בתיקון 190 עדיף על 25% מס ריאלי כאשר האינפלציה קטנה מ-40% מהתשואה הנומינלית. בהמרה לקצבה מוכרת המס הוא 0%."}},{"@type":"Question","name":"מהו מתווה העלאת הפטור בסעיף 9א עד 2028?","acceptedAnswer":{"@type":"Answer","text":"שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בסעיף 5 של טופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור."}}]}]</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +38,7 @@
     </a>
     <nav aria-label="ניווט ראשי">
       <a href="optimize.html" aria-current="page" data-he="אופטימייזר פרישה" data-en="Optimizer">אופטימייזר פרישה</a>
+      <a href="blog.html" data-he="בלוג ומדריכים" data-en="Blog & Guides">בלוג ומדריכים</a>
       <a href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Calculators">מחשבון הפקדה ומס</a>
       <a href="laws.html" data-he="מאגר החקיקה" data-en="Laws">מאגר החקיקה</a>
       <a href="findings.html" data-he="הוכחות Lean 4" data-en="Lean Proofs">הוכחות Lean 4</a>
@@ -110,7 +114,10 @@
 
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 14px">
   <h2 style="margin:0" data-he="תוכנית הפעולה שלך: מה עושים בפועל" data-en="Your Action Plan: What to Do Next">תוכנית הפעולה שלך: מה עושים בפועל</h2>
-  <button type="button" class="btn secondary sm no-print" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+    <a class="btn secondary sm" href="https://wa.me/?text=%D7%9B%D7%9C%D7%99+%D7%97%D7%99%D7%A0%D7%9E%D7%99+%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F+%D7%A4%D7%A8%D7%99%D7%A9%D7%94+%D7%95%D7%98%D7%95%D7%A4%D7%A1+161%D7%93+%D7%91%D7%9C%D7%99+%D7%A4%D7%A8%D7%98%D7%99%D7%9D+%D7%9E%D7%96%D7%94%D7%99%D7%9D%3A+https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Foptimize.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+    <button type="button" class="btn secondary sm" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
+  </div>
 </div>
 <p class="small" style="margin-bottom:16px" data-he="סמן V ליד כל פעולה שביצעת. פתח כל כרטיס כדי לראות למי פונים, איזה טופס מגישים, ונוסח הודעה מוכן להעתקה."
    data-en="Check off completed steps. Open any item to see who to contact, the exact form number, and a copyable letter.">

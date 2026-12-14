@@ -6,7 +6,11 @@ optimization app in `docs/` from the Lean 4 formalisation metadata.
 
 from __future__ import annotations
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import seo_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -588,6 +592,88 @@ details.drawer[open] > summary {
 }
 .drawer-body { padding: 20px; }
 
+/* SEO/GEO Blog, Flowcharts & Share Bar */
+.tldr-box {
+  background: var(--accent-soft);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+.flowchart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+  margin: 16px 0;
+}
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.flow-num {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.flow-arrow { display: none; }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.blog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.blog-thumb-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.blog-card-body { padding: 18px; flex: 1; }
+.article-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 16px 0 22px;
+}
+.share-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 24px 0;
+}
+.cluster-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.cluster-links a {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.cluster-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+
 footer {
   border-top: 1px solid var(--border);
   padding: 28px 0;
@@ -660,14 +746,17 @@ def layout(
     description: str = "",
     canonical_path: str = "",
     json_ld: dict | list | None = None,
+    asset_prefix: str = "",
+    og_image: str = "",
 ) -> str:
     def nav_item(href: str, key: str, he: str, en: str) -> str:
         cur = ' aria-current="page"' if active == key else ""
-        return f'<a href="{href}"{cur} data-he="{he}" data-en="{en}">{he}</a>'
+        return f'<a href="{asset_prefix}{href}"{cur} data-he="{he}" data-en="{en}">{he}</a>'
 
     full_title = seo_title or f"{title_he} | פנסיה פתוחה"
     meta_desc = description or "כלי קוד פתוח וחינמי לתכנון פרישה, קיבוע זכויות (טופס 161ד), תיקון 190, פריסת מס וייבוא מקומי מהמסלקה הפנסיונית בישראל."
     canonical = f"{BASE_URL}/{canonical_path}" if canonical_path else f"{BASE_URL}/"
+    og_img = og_image or f"{BASE_URL}/assets/blog-161d.jpg"
     ld_tag = ""
     if json_ld is not None:
         ld_json = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
@@ -683,7 +772,8 @@ def layout(
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b4f6c">
   <link rel="canonical" href="{canonical}">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{asset_prefix}favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="{BASE_URL}/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="he_IL">
   <meta property="og:locale:alternate" content="en_US">
@@ -691,24 +781,27 @@ def layout(
   <meta property="og:title" content="{full_title}">
   <meta property="og:description" content="{meta_desc}">
   <meta property="og:url" content="{canonical}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{og_img}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{full_title}">
   <meta name="twitter:description" content="{meta_desc}">
+  <meta name="twitter:image" content="{og_img}">
 {ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="{asset_prefix}style.css">
+  <script src="{asset_prefix}app.js" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="index.html">
+    <a class="brand" href="{asset_prefix}index.html">
       <span class="brand-mark" aria-hidden="true">פ</span>
       <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
     </a>
     <nav aria-label="ניווט ראשי">
       {nav_item("optimize.html", "optimize", "אופטימייזר פרישה", "Optimizer")}
+      {nav_item("blog.html", "blog", "בלוג ומדריכים", "Blog & Guides")}
       {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
       {nav_item("findings.html", "findings", "הוכחות Lean 4", "Lean Proofs")}
@@ -1159,7 +1252,10 @@ def build_optimize() -> str:
 
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 14px">
   <h2 style="margin:0" data-he="תוכנית הפעולה שלך: מה עושים בפועל" data-en="Your Action Plan: What to Do Next">תוכנית הפעולה שלך: מה עושים בפועל</h2>
-  <button type="button" class="btn secondary sm no-print" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+    <a class="btn secondary sm" href="https://wa.me/?text=%D7%9B%D7%9C%D7%99+%D7%97%D7%99%D7%A0%D7%9E%D7%99+%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F+%D7%A4%D7%A8%D7%99%D7%A9%D7%94+%D7%95%D7%98%D7%95%D7%A4%D7%A1+161%D7%93+%D7%91%D7%9C%D7%99+%D7%A4%D7%A8%D7%98%D7%99%D7%9D+%D7%9E%D7%96%D7%94%D7%99%D7%9D%3A+https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Foptimize.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+    <button type="button" class="btn secondary sm" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
+  </div>
 </div>
 <p class="small" style="margin-bottom:16px" data-he="סמן V ליד כל פעולה שביצעת. פתח כל כרטיס כדי לראות למי פונים, איזה טופס מגישים, ונוסח הודעה מוכן להעתקה."
    data-en="Check off completed steps. Open any item to see who to contact, the exact form number, and a copyable letter.">
@@ -2404,17 +2500,57 @@ def main() -> None:
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
     (DOCS / "findings.html").write_text(build_findings(), encoding="utf-8")
 
+    # Build 8 dedicated SEO/GEO landing pages
+    for page in seo_pages.SEO_LANDING_PAGES:
+        (DOCS / page["slug"]).write_text(
+            seo_pages.build_landing_page(page, layout, BASE_URL), encoding="utf-8"
+        )
+
+    # Build Blog Hub & Individual Illustrated Articles
+    posts = seo_pages.load_posts(ROOT / "content" / "posts")
+    blog_dir = DOCS / "blog"
+    blog_dir.mkdir(parents=True, exist_ok=True)
+    (DOCS / "blog.html").write_text(
+        seo_pages.build_blog_index(posts, layout, BASE_URL), encoding="utf-8"
+    )
+    for post in posts:
+        (blog_dir / f"{post['slug']}.html").write_text(
+            seo_pages.build_blog_post(post, layout, BASE_URL), encoding="utf-8"
+        )
+
+    # Build RSS 2.0 feed + AI Search GEO files (llms.txt & llms-full.txt)
+    (DOCS / "feed.xml").write_text(
+        seo_pages.build_rss_feed(posts, BASE_URL), encoding="utf-8"
+    )
+    llms_short, llms_full = seo_pages.build_llms_txt(posts, BASE_URL)
+    (DOCS / "llms.txt").write_text(llms_short, encoding="utf-8")
+    (DOCS / "llms-full.txt").write_text(llms_full, encoding="utf-8")
+
+    # Welcome both search engines and AI search crawlers (ChatGPT, Perplexity, Claude, Google AI)
     (DOCS / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n",
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
+        "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        f"Sitemap: {BASE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
     pages = [
-        ("", "1.0", "weekly"),
-        ("optimize.html", "1.0", "weekly"),
+        ("", "1.0", "daily"),
+        ("optimize.html", "1.0", "daily"),
+        ("blog.html", "0.9", "daily"),
         ("rules.html", "0.8", "monthly"),
         ("laws.html", "0.8", "monthly"),
         ("findings.html", "0.7", "monthly"),
     ]
+    for lp in seo_pages.SEO_LANDING_PAGES:
+        pages.append((lp["slug"], "0.9", "weekly"))
+    for post in posts:
+        pages.append((f"blog/{post['slug']}.html", "0.8", "monthly"))
+
     urls_xml = "\n".join(
         f"  <url>\n    <loc>{BASE_URL}/{p}</loc>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
         for p, prio, freq in pages

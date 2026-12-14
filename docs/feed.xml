@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>פנסיה פתוחה | מדריכי פרישה ומיסוי פנסיוני בישראל</title>
+  <link>https://assafch.github.io/lean-israel-pension/blog.html</link>
+  <description>מאמרים יומיים מאומתים ב-Lean 4 על טופס 161ד, תיקון 190, פריסת פיצויים, מסלקה פנסיונית ומקלטי מס בישראל.</description>
+  <language>he</language>
+  <item>
+    <title>מלכודת ה-1.35× בטופס 161ד: איך לשמור על 976,005 ₪ פטור ממס ב-2026</title>
+    <link>https://assafch.github.io/lean-israel-pension/blog/form-161d-clawback-guide.html</link>
+    <guid>https://assafch.github.io/lean-israel-pension/blog/form-161d-clawback-guide.html</guid>
+    <pubDate>2026-12-14</pubDate>
+    <description>מדריך מעשי עם תרשים זרימה לטופס 161ד (קיבוע זכויות): למה משיכת פיצויים פטורים שורפת 1.35× מסל הפטור, ואיך לשריין את פעימות 2027 ו-2028 עד 67%.</description>
+  </item>
+  <item>
+    <title>תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס</title>
+    <link>https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html</link>
+    <guid>https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html</guid>
+    <pubDate>2026-12-13</pubDate>
+    <description>ניתוח מתמטי מאומת לתיקון 190: כלל האיזון המדויק (אינפלציה מתחת ל-40% מהתשואה), תנאי קצבה מזערית 5,306 ₪, הרובד הנעול ותרשים זרימה להפקדה.</description>
+  </item>
+  <item>
+    <title>איך לפענח קובץ ZIP מהמסלקה הפנסיונית ב-60 שניות ולחסוך אלפי שקלים בדמי ניהול</title>
+    <link>https://assafch.github.io/lean-israel-pension/blog/mislaka-zip-fee-audit.html</link>
+    <guid>https://assafch.github.io/lean-israel-pension/blog/mislaka-zip-fee-audit.html</guid>
+    <pubDate>2026-12-12</pubDate>
+    <description>מדריך צעד-אחר-צעד להורדת קובץ מהמסלקה הפנסיונית (14 ₪), פענוח 100% מקומי בדפדפן בלי למסור מידע לאף אחד, ובדיקת עודף דמי ניהול מול הבנצ׳מרק.</description>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,30 @@
+# פנסיה פתוחה (Lean Israel Pension)
+
+> Free, open-source, 100% client-side Israeli retirement & pension tax optimization web app verified with 28 Lean 4 mathematical proofs (no Mathlib, zero PII, zero ad spend).
+
+## Core Tools
+- [Pre-Retirement Optimizer (5 anonymous questions + Mislaka ZIP importer)](https://assafch.github.io/lean-israel-pension/optimize.html)
+- [Mandatory Pension & Tax Calculator (§45a, §3(h3), Reform Simulator)](https://assafch.github.io/lean-israel-pension/rules.html)
+- [Israeli Pension Legislation & Citation Checker](https://assafch.github.io/lean-israel-pension/laws.html)
+- [28 Lean 4 Verified Mathematical Proofs](https://assafch.github.io/lean-israel-pension/findings.html)
+- [Daily Retirement Blog & Flowcharts](https://assafch.github.io/lean-israel-pension/blog.html)
+
+## Topic Guides (Hebrew, 2026 Verified Parameters)
+- [מחשבון טופס 161ד (קיבוע זכויות 2026) ומלכודת ה-1.35×](https://assafch.github.io/lean-israel-pension/161d.html): ב-2026 סל הפטור המלא בסעיף 9א עומד על 976,005 ₪ (57.5% מתקרה של 9,430 ₪ × 180) ועולה ל-1,137,258 ₪ ב-2028 (67%). כל שקל פיצויים פטור שנמשך ב-32 השנים האחרונות מקטין את הסל ב-1.35 ₪.
+- [מחשבון תיקון 190 ב-2026: 15% נומינלי מול 25% ריאלי ו-0% כקצבה](https://assafch.github.io/lean-israel-pension/tikun-190.html): בתיקון 190 (סעיפים 9א ו-125ג(ג)) משלמים 15% מס נומינלי במשיכה הונית בגיל 60+ (בתנאי קצבה מזערית של 5,306 ₪) או 0% מס כקצבה מוכרת. 15% נומינלי מנצח 25% ריאלי בכל מצב שבו האינפלציה קטנה מ-40% מהתשואה.
+- [מחשבון פריסת מס על פיצויים (סעיף 8(ג) וטופס 116ג)](https://assafch.github.io/lean-israel-pension/prisa-pitzuim.html): פריסת מס לפי סעיף 8(ג) מחלקת את הפיצויים החייבים עד 6 שנות מס קדימה (שנה לכל 4 שנות ותק) או עד 6 שנים אחורה. בכל ירידה במדרגת המס בפרישה, הפריסה חוסכת ישירות את הפרש המס כפול סכום הפיצויים החייבים.
+- [פענוח קובץ ZIP ו-XML מהמסלקה הפנסיונית (100% מקומי ובחינם)](https://assafch.github.io/lean-israel-pension/mislaka.html): כל אזרח יכול להזמין דוח מלא באתר המסלקה הפנסיונית (swiftness.co.il) ב-14 ₪. באופטימייזר שלנו ניתן להעלות את קובץ ה-ZIP ישירות בדפדפן, לראות את כל הקופות ודמי הניהול, ולקבל נוסח מייל מוכן להוזלה.
+- [פנסיה לבעל שליטה בחברה בע״מ: פנסיה מוכרת מול דיבידנד ותקרת 13,750 ₪](https://assafch.github.io/lean-israel-pension/baal-shlita.html): משיכת דיבידנד לבעל שליטה עולה 46.10% מס אפקטיבי (23% מס חברות + 30% דיבידנד) או 49.95% עם מס יסף. הפקדה מוכרת מהחברה לפנסיה חוסכת את מס החברות ומנצחת דיבידנד בכל מדרגת פרישה מתחת ל-46.1%. זכור להגביל פיצויים ל-13,750 ₪ בשנה (סעיף 32(9)).
+- [קרן השתלמות בפרישה: למה למשוך אותה אחרונה (Drawdown Order)](https://assafch.github.io/lean-israel-pension/keren-hishtalmut-prisha.html): קרן השתלמות (§9(16א)) היא מקלט המס היחיד בישראל עם 0% מס רווחי הון ללא הגבלת גיל. הוכחנו ב-Lean 4 שמשיכת כספים חייבים במס לפני קרן ההשתלמות מגדילה בוודאות את ההון הנותר בעשרות אלפי שקלים לאורך הפרישה.
+- [ביטוח מנהלים עם מקדם מובטח: להישאר או לנייד לקרן פנסיה?](https://assafch.github.io/lean-israel-pension/bituach-menahalim-mekadem.html): בפוליסות ביטוח מנהלים שנפתחו לפני 2013 קיים לרוב מקדם המרה מובטח (למשל 155 מול ~200 בקרן פנסיה) ששווה 20% עד 30% יותר קצבה לכל החיים. קרוב לגיל פרישה (5 עד 10 שנים), המקדם המובטח כמעט תמיד מנצח את דמי הניהול הגבוהים.
+- [תכנון פרישה לזוגות נשואים: הכפלת מקלטי המס ל-1.95 מיליון ₪](https://assafch.github.io/lean-israel-pension/pensia-le-zugot.html): בישראל כל תקרות המס הפנסיוניות הן אישיות: לזוג נשוי יש שני סלי פטור ב-161ד (1,952,010 ₪ ב-2026 ועד 2,274,516 ₪ ב-2028) ותקרה כפולה של 163,422 ₪ בשנה בקופת גמל להשקעה. ניתוב השקעות לבן הזוג במדרגת המס הנמוכה חוסך עשרות אלפי שקלים.
+
+## Recent Blog Articles
+- [מלכודת ה-1.35× בטופס 161ד: איך לשמור על 976,005 ₪ פטור ממס ב-2026](https://assafch.github.io/lean-israel-pension/blog/form-161d-clawback-guide.html): ב-2026 סל הפטור המלא בקיבוע זכויות (סעיף 9א) עומד על 976,005 ₪ ועולה ל-1,137,258 ₪ ב-2028. כל 1 ₪ של פיצויים פטורים שמושכים במזומן שורף 1.35 ₪ מהסל. בחירה ברצף קצבה משמרת 100% מהפטור.
+- [תיקון 190 ב-2026: מתי 15% נומינלי מנצח 25% ריאלי ואיך מקבלים 0% מס](https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html): בתיקון 190 משלמים 15% מס נומינלי במשיכה הונית (עדיף על 25% ריאלי בכל מצב שבו האינפלציה קטנה מ-40% מהתשואה הנומינלית) או 0% מס לכל החיים במשיכה כקצבה מוכרת. תנאי סף: גיל 60+ וקצבה מזערית של 5,306 ₪ בחודש.
+- [איך לפענח קובץ ZIP מהמסלקה הפנסיונית ב-60 שניות ולחסוך אלפי שקלים בדמי ניהול](https://assafch.github.io/lean-israel-pension/blog/mislaka-zip-fee-audit.html): כל אזרח ישראלי יכול להוריד דוח מלא מהמסלקה הפנסיונית (swiftness.co.il) בעלות חד-פעמית של כ-14 ₪. העלאת קובץ ה-ZIP לאתר שלנו מפענחת אותו 100% מקומית בדפדפן ומזהה מיד קופות עם דמי ניהול יקרים.
+
+## Machine-Readable API
+- [JSON Catalog](https://assafch.github.io/lean-israel-pension/api/v1/pension-catalog.json)
+- [RSS Feed](https://assafch.github.io/lean-israel-pension/feed.xml)
+- [Full Reference (llms-full.txt)](https://assafch.github.io/lean-israel-pension/llms-full.txt)
