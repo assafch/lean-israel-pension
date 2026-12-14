@@ -6,6 +6,13 @@
   <description>מאמרים יומיים מאומתים ב-Lean 4 על טופס 161ד, תיקון 190, פריסת פיצויים, מסלקה פנסיונית ומקלטי מס בישראל.</description>
   <language>he</language>
   <item>
+    <title>פריסת מס על פיצויים (סעיף 8(ג)): מתי פריסה אחורה חוסכת יותר מפריסה קדימה</title>
+    <link>https://assafch.github.io/lean-israel-pension/blog/prisa-pitzuim-8g-guide.html</link>
+    <guid>https://assafch.github.io/lean-israel-pension/blog/prisa-pitzuim-8g-guide.html</guid>
+    <pubDate>2026-12-14</pubDate>
+    <description>מדריך מקצועי על פריסת מס פיצויים לפי סעיף 8ג, מתי עדיף לפרוס אחורה או קדימה, ושימוש בטופס 116ג.</description>
+  </item>
+  <item>
     <title>מלכודת ה-1.35× בטופס 161ד: איך לשמור על 976,005 ₪ פטור ממס ב-2026</title>
     <link>https://assafch.github.io/lean-israel-pension/blog/form-161d-clawback-guide.html</link>
     <guid>https://assafch.github.io/lean-israel-pension/blog/form-161d-clawback-guide.html</guid>
