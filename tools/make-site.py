@@ -596,6 +596,36 @@ th { background: #f3f6fa; font-weight: 600; }
   font-weight: 600;
 }
 .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.12s ease;
+}
+.chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.wiz-step { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.wiz-step:last-child { border-bottom: none; padding-bottom: 0; }
+.wiz-q { font-weight: 600; margin: 0 0 10px; font-size: 0.98rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+details.adv-drawer > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.adv-drawer[open] > summary { margin-bottom: 16px; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 footer {
   border-top: 1px solid var(--border);
   padding: 24px 0;
@@ -1031,71 +1061,155 @@ def build_findings() -> str:
 
 def build_optimize() -> str:
     body = """
-<div class="badge" data-he="✓ כל נוסחאות המס והתקרות מאומתות ב-IlPension/RetirementOpt.lean"
-     data-en="✓ All tax formulas & constraints verified in IlPension/RetirementOpt.lean">
-  ✓ כל נוסחאות המס והתקרות מאומתות ב-IlPension/RetirementOpt.lean
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <span class="badge" data-he="🔒 אפס פרטים מזהים · בלי שם, בלי ת״ז, 100% מקומי בדפדפן"
+        data-en="🔒 Zero PII · No name, no ID, 100% local in browser">
+    🔒 אפס פרטים מזהים · בלי שם, בלי ת״ז, 100% מקומי בדפדפן
+  </span>
+  <span class="badge" data-he="✓ מאומת ב-28 משפטים ב-Lean 4"
+        data-en="✓ Verified by 28 Lean 4 theorems">
+    ✓ מאומת ב-28 משפטים ב-Lean 4
+  </span>
 </div>
-<h1 style="margin-top:12px" data-he="מנוע אופטימיזציה לפני פרישה ומקלטי מס"
-    data-en="Pre-Retirement Pension & Tax Shelter Optimizer">
-  מנוע אופטימיזציה לפני פרישה ומקלטי מס
+<h1 style="margin-top:12px" data-he="5 שאלות ב-45 שניות — כמה כסף אפשר לשחרר לפני הפרישה?"
+    data-en="5 Questions in 45 Seconds — Maximize Your Net Retirement">
+  5 שאלות ב-45 שניות — כמה כסף אפשר לשחרר לפני הפרישה?
 </h1>
 <p style="color:var(--muted);max-width:74ch"
-   data-he="הזן את נתוני הפורש כדי לקבל תוכנית פעולה מדורגת לפי רווח נטו בשקלים: טופס 161ד (ומלכודת ה-1.35×), פריסת מס (§8(ג)), תיקון 190, קופת גמל להשקעה, ניצול סעיף 45א/47 ודחיית פרישה."
-   data-en="Enter a pre-retiree's profile to get a ranked legal action plan in net NIS: Form 161d (1.35x clawback trap), §8(c) severance tax spreading, Amendment 190, Investment Provident Fund, §45a/§47 top-ups, and deferral.">
-  הזן את נתוני הפורש כדי לקבל תוכנית פעולה מדורגת לפי רווח נטו בשקלים: טופס 161ד (ומלכודת ה-1.35×), פריסת מס (§8(ג)), תיקון 190, קופת גמל להשקעה, ניצול סעיף 45א/47 ודחיית פרישה.
+   data-he="בחר טווחים כלליים בלבד וקבל מיד תוכנית פעולה מדורגת לפי חיסכון מס נטו בשקלים. רוצה לדייק עד השקל? תוכל לפתוח למטה את המצב המתקדם או לגרור קובץ מהמסלקה הפנסיונית."
+   data-en="Pick rough ranges to get an instant ranked tax-saving plan in NIS. Want exact precision? Expand the advanced fields or drop a local Mislaka ZIP/XML below.">
+  בחר טווחים כלליים בלבד וקבל מיד תוכנית פעולה מדורגת לפי חיסכון מס נטו בשקלים. רוצה לדייק עד השקל? תוכל לפתוח למטה את המצב המתקדם או לגרור קובץ מהמסלקה הפנסיונית.
 </p>
 
-<section class="card" style="margin-bottom:22px;border:2px dashed var(--accent);background:#f4f8fc">
-  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-    <div>
-      <h2 style="margin:0 0 4px;font-size:1.12rem" data-he="ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)" data-en="Auto-Import from Israeli Pension Clearinghouse (ZIP / XML)">
-        ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)
-      </h2>
-      <p style="margin:0;color:var(--muted);font-size:0.9rem"
-         data-he="העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת."
-         data-en="Upload a ZIP or XML file from the Pension Clearinghouse. Parsed 100% locally in your browser — zero data leaves your device.">
-        העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת.
-      </p>
+<section class="card" id="quick-wizard" style="margin-bottom:24px;border:2px solid var(--accent)">
+  <div class="wiz-step">
+    <div class="wiz-q">
+      <span data-he="1. מה הגיל שלך?" data-en="1. What is your age?">1. מה הגיל שלך?</span>
+      <span class="pill" id="wiz-age-badge" style="font-size:1rem">62</span>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <label class="btn" style="cursor:pointer">
-        <span data-he="בחר קובץ ZIP / XML" data-en="Choose ZIP / XML">בחר קובץ ZIP / XML</span>
-        <input id="mislaka-file" type="file" accept=".zip,.xml" multiple style="display:none">
-      </label>
-      <button type="button" class="btn secondary" id="mislaka-sample-btn" data-he="טען קובץ מסלקה לדוגמה" data-en="Load sample Mislaka XML">טען קובץ מסלקה לדוגמה</button>
+    <input id="wiz-age" type="range" min="45" max="72" value="62" style="width:100%;accent-color:var(--accent)">
+  </div>
+
+  <div class="wiz-step">
+    <div class="wiz-q"><span data-he="2. מצב משפחתי ומעמד" data-en="2. Household & work status">2. מצב משפחתי ומעמד</span></div>
+    <div class="chip-row" style="margin-bottom:8px">
+      <button type="button" class="chip active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
+      <button type="button" class="chip" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי (פיצול מקלטי מס)" data-en="Married Couple">זוג נשוי (פיצול מקלטי מס)</button>
+    </div>
+    <div class="chip-row">
+      <button type="button" class="chip active" id="status-employee" onclick="setWorkStatus('employee')" data-he="שכיר" data-en="Employee">שכיר</button>
+      <button type="button" class="chip" id="status-self" onclick="setWorkStatus('self')" data-he="עצמאי" data-en="Self-Employed">עצמאי</button>
+      <button type="button" class="chip" id="status-owner" onclick="setWorkStatus('owner')" data-he="בעל שליטה (חברה בע״מ)" data-en="Controlling Shareholder (Ltd)">בעל שליטה (חברה בע״מ)</button>
     </div>
   </div>
-  <div id="mislaka-status" style="margin-top:10px;font-size:0.9rem"></div>
-  <div id="mislaka-holdings-wrap" style="display:none;margin-top:14px;overflow-x:auto">
-    <table>
-      <thead>
-        <tr>
-          <th data-he="יצרן" data-en="Provider">יצרן</th>
-          <th data-he="מוצר / תכנית" data-en="Product / Plan">מוצר / תכנית</th>
-          <th data-he="תגמולים" data-en="Savings">תגמולים</th>
-          <th data-he="פיצויים" data-en="Severance">פיצויים</th>
-          <th data-he="דמי ניהול מצבירה" data-en="Accum. Fee">דמי ניהול מצבירה</th>
-          <th data-he="עודף דמי ניהול/שנה" data-en="Excess Fee/yr">עודף דמי ניהול/שנה</th>
-        </tr>
-      </thead>
-      <tbody id="mislaka-rows"></tbody>
-    </table>
+
+  <div class="wiz-step">
+    <div class="wiz-q"><span data-he="3. טווח הכנסה חודשית ברוטו (הערכה גסה)" data-en="3. Gross monthly income range">3. טווח הכנסה חודשית ברוטו (הערכה גסה)</span></div>
+    <div class="chip-row" id="wiz-income-row">
+      <button type="button" class="chip" data-inc="low" onclick="setWizIncome('low')">עד 12,000 ₪</button>
+      <button type="button" class="chip" data-inc="mid" onclick="setWizIncome('mid')">12K–22K ₪</button>
+      <button type="button" class="chip active" data-inc="high" onclick="setWizIncome('high')">22K–35K ₪</button>
+      <button type="button" class="chip" data-inc="top" onclick="setWizIncome('top')">35,000+ ₪</button>
+    </div>
+  </div>
+
+  <div class="wiz-step">
+    <div class="wiz-q"><span data-he="4. סדר גודל פיצויים / מענקי פרישה צפויים" data-en="4. Expected severance / retirement grant">4. סדר גודל פיצויים / מענקי פרישה צפויים</span></div>
+    <div class="chip-row" id="wiz-sev-row">
+      <button type="button" class="chip" data-sev="none" onclick="setWizSev('none')">אין / מעט</button>
+      <button type="button" class="chip active" data-sev="mid" onclick="setWizSev('mid')">100K–300K ₪</button>
+      <button type="button" class="chip" data-sev="high" onclick="setWizSev('high')">300,000+ ₪</button>
+    </div>
+  </div>
+
+  <div class="wiz-step">
+    <div class="wiz-q"><span data-he="5. סמן מה יש לך (כן/לא בלבד, בלי סכומים)" data-en="5. Check what applies to you (no amounts needed)">5. סמן מה יש לך (כן/לא בלבד, בלי סכומים)</span></div>
+    <div class="chip-row" id="wiz-flags-row">
+      <button type="button" class="chip active" data-flag="hishtalmut" onclick="toggleWizFlag(this)">✓ קרן השתלמות</button>
+      <button type="button" class="chip active" data-flag="liquid" onclick="toggleWizFlag(this)">✓ הון פנוי 200K+ ₪</button>
+      <button type="button" class="chip" data-flag="gf" onclick="toggleWizFlag(this)">ביטוח מנהלים לפני 2013</button>
+      <button type="button" class="chip" data-flag="pre2008" onclick="toggleWizFlag(this)">כספים לפני 2008</button>
+      <button type="button" class="chip" data-flag="sec95" onclick="toggleWizFlag(this)">פטור נכות §9(5)</button>
+      <button type="button" class="chip" data-flag="niwork" onclick="toggleWizFlag(this)">עבודה חלקית בגיל 67–70</button>
+    </div>
   </div>
 </section>
 
-<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
-  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-    <strong style="font-size:0.9rem;color:var(--muted)" data-he="מצב משפחתי:" data-en="Household:">מצב משפחתי:</strong>
-    <button type="button" class="tab-btn active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
-    <button type="button" class="tab-btn" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי (פיצול מקלטי מס)" data-en="Married Couple">זוג נשוי (פיצול מקלטי מס)</button>
-  </div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-    <strong style="font-size:0.9rem;color:var(--muted)" data-he="מעמד:" data-en="Status:">מעמד:</strong>
-    <button type="button" class="tab-btn active" id="status-employee" onclick="setWorkStatus('employee')" data-he="שכיר" data-en="Employee">שכיר</button>
-    <button type="button" class="tab-btn" id="status-self" onclick="setWorkStatus('self')" data-he="עצמאי" data-en="Self-Employed">עצמאי</button>
-    <button type="button" class="tab-btn" id="status-owner" onclick="setWorkStatus('owner')" data-he="בעל שליטה (חברה בע״מ)" data-en="Controlling Shareholder (Ltd)">בעל שליטה (חברה בע״מ)</button>
-  </div>
-</div>
+<section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
+
+<h2 class="section-title" data-he="תוכנית הפעולה שלך — מדורגת לפי רווח נטו בשקלים" data-en="Your Ranked Action Plan by Net NIS Impact">
+  תוכנית הפעולה שלך — מדורגת לפי רווח נטו בשקלים
+</h2>
+<div id="opt-plan" class="grid" style="grid-template-columns:1fr;margin-bottom:28px"></div>
+
+<h2 class="section-title" data-he="השוואה: ללא תכנון מול אסטרטגיה ממוטבת" data-en="Comparison: Baseline vs Optimized Strategy">
+  השוואה: ללא תכנון מול אסטרטגיה ממוטבת
+</h2>
+<table style="margin-bottom:28px">
+  <thead>
+    <tr>
+      <th data-he="מדד" data-en="Metric">מדד</th>
+      <th data-he="ברירת מחדל (ללא תכנון)" data-en="Baseline (No Planning)">ברירת מחדל (ללא תכנון)</th>
+      <th data-he="אסטרטגיה ממוטבת (מאומתת Lean)" data-en="Optimized (Lean-Verified)">אסטרטגיה ממוטבת (מאומתת Lean)</th>
+      <th data-he="שיפור נטו" data-en="Net Gain">שיפור נטו</th>
+    </tr>
+  </thead>
+  <tbody id="opt-compare"></tbody>
+</table>
+
+<details class="adv-drawer" id="mislaka-drawer" style="margin-bottom:16px">
+  <summary>
+    <span data-he="📂 מדרגה 3: דיוק עד השקל — העלאת קובץ ZIP / XML מהמסלקה הפנסיונית (100% מקומי)" data-en="📂 Stage 3: Exact Precision — Upload Local Mislaka ZIP / XML">
+      📂 מדרגה 3: דיוק עד השקל — העלאת קובץ ZIP / XML מהמסלקה הפנסיונית (100% מקומי)
+    </span>
+    <span class="pill" data-he="פתח / סגור" data-en="Toggle">פתח / סגור</span>
+  </summary>
+  <section class="card" style="margin-bottom:0;border:2px dashed var(--accent);background:#f4f8fc">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:1.12rem" data-he="ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)" data-en="Auto-Import from Israeli Pension Clearinghouse (ZIP / XML)">
+          ייבוא אוטומטי מהמסלקה הפנסיונית (ZIP / XML)
+        </h2>
+        <p style="margin:0;color:var(--muted);font-size:0.9rem"
+           data-he="העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת."
+           data-en="Upload a ZIP or XML file from the Pension Clearinghouse. Parsed 100% locally in your browser — zero data leaves your device.">
+          העלה קובץ ZIP או XML מהמסלקה הפנסיונית (swiftness.co.il). הקובץ מפוענח 100% מקומית בדפדפן — שום מידע לא נשלח לשום שרת.
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="btn" style="cursor:pointer">
+          <span data-he="בחר קובץ ZIP / XML" data-en="Choose ZIP / XML">בחר קובץ ZIP / XML</span>
+          <input id="mislaka-file" type="file" accept=".zip,.xml" multiple style="display:none">
+        </label>
+        <button type="button" class="btn secondary" id="mislaka-sample-btn" data-he="טען קובץ מסלקה לדוגמה" data-en="Load sample Mislaka XML">טען קובץ מסלקה לדוגמה</button>
+      </div>
+    </div>
+    <div id="mislaka-status" style="margin-top:10px;font-size:0.9rem"></div>
+    <div id="mislaka-holdings-wrap" style="display:none;margin-top:14px;overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th data-he="יצרן" data-en="Provider">יצרן</th>
+            <th data-he="מוצר / תכנית" data-en="Product / Plan">מוצר / תכנית</th>
+            <th data-he="תגמולים" data-en="Savings">תגמולים</th>
+            <th data-he="פיצויים" data-en="Severance">פיצויים</th>
+            <th data-he="דמי ניהול מצבירה" data-en="Accum. Fee">דמי ניהול מצבירה</th>
+            <th data-he="עודף דמי ניהול/שנה" data-en="Excess Fee/yr">עודף דמי ניהול/שנה</th>
+          </tr>
+        </thead>
+        <tbody id="mislaka-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</details>
+
+<details class="adv-drawer" id="advanced-drawer" style="margin-bottom:24px">
+  <summary>
+    <span data-he="⚙️ מדרגה 2: עריכת כל הנתונים המדויקים, זוגות, עצמאים/בעל שליטה, Drawdown, מתווה 161ד ו-10 תקנות הקצה" data-en="⚙️ Stage 2: Fine-Tune Exact Numbers, Couples, Owner, Drawdown, 161d & 10 Edge Rules">
+      ⚙️ מדרגה 2: עריכת כל הנתונים המדויקים, זוגות, עצמאים/בעל שליטה, Drawdown, מתווה 161ד ו-10 תקנות הקצה
+    </span>
+    <span class="pill" data-he="פתח / סגור" data-en="Toggle">פתח / סגור</span>
+  </summary>
 
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
   <strong style="font-size:0.9rem;color:var(--muted)" data-he="פרופילים לדוגמה:" data-en="Quick presets:">פרופילים לדוגמה:</strong>
@@ -1354,28 +1468,7 @@ def build_optimize() -> str:
   </div>
   <div id="edge-summary" style="margin-top:12px;font-size:0.93rem"></div>
 </section>
-
-<section class="grid" id="opt-kpis" style="margin-bottom:24px"></section>
-
-<h2 class="section-title" data-he="תוכנית פעולה מדורגת לפי רווח נטו בשקלים" data-en="Ranked Action Plan by Net NIS Impact">
-  תוכנית פעולה מדורגת לפי רווח נטו בשקלים
-</h2>
-<div id="opt-plan" class="grid" style="grid-template-columns:1fr;margin-bottom:28px"></div>
-
-<h2 class="section-title" data-he="השוואה: ללא תכנון מול אסטרטגיה ממוטבת" data-en="Comparison: Baseline vs Optimized Strategy">
-  השוואה: ללא תכנון מול אסטרטגיה ממוטבת
-</h2>
-<table>
-  <thead>
-    <tr>
-      <th data-he="מדד" data-en="Metric">מדד</th>
-      <th data-he="ברירת מחדל (ללא תכנון)" data-en="Baseline (No Planning)">ברירת מחדל (ללא תכנון)</th>
-      <th data-he="אסטרטגיה ממוטבת (מאומתת Lean)" data-en="Optimized (Lean-Verified)">אסטרטגיה ממוטבת (מאומתת Lean)</th>
-      <th data-he="שיפור נטו" data-en="Net Gain">שיפור נטו</th>
-    </tr>
-  </thead>
-  <tbody id="opt-compare"></tbody>
-</table>
+</details>
 """
     script = """
 <script src="mislaka.js"></script>
@@ -1399,6 +1492,57 @@ function setWorkStatus(st) {
   });
   document.getElementById('owner-self-card').style.display = st === 'self' ? 'block' : 'none';
   document.getElementById('owner-ltd-card').style.display = st === 'owner' ? 'block' : 'none';
+  runOptimizer();
+}
+
+function setWizIncome(tier) {
+  document.querySelectorAll('#wiz-income-row .chip').forEach(b => b.classList.toggle('active', b.dataset.inc === tier));
+  const map = {
+    low:  { sal: 10000, unins: 0,    cur: 14, post: 10, pen: 850000,  sProf: 120000, wProf: 25000 },
+    mid:  { sal: 18000, unins: 1500, cur: 31, post: 14, pen: 1350000, sProf: 210000, wProf: 40000 },
+    high: { sal: 26000, unins: 3000, cur: 35, post: 20, pen: 1750000, sProf: 290000, wProf: 60000 },
+    top:  { sal: 40000, unins: 6000, cur: 47, post: 20, pen: 2450000, sProf: 450000, wProf: 90000 },
+  };
+  const m = map[tier];
+  if (!m) return;
+  document.getElementById('o-salary').value = m.sal;
+  document.getElementById('o-uninsured').value = m.unins;
+  document.getElementById('o-curtax').value = m.cur;
+  document.getElementById('o-posttax').value = m.post;
+  document.getElementById('o-pension').value = m.pen;
+  document.getElementById('s-profit').value = m.sProf;
+  document.getElementById('w-profit').value = m.wProf;
+  runOptimizer();
+}
+
+function setWizSev(tier) {
+  document.querySelectorAll('#wiz-sev-row .chip').forEach(b => b.classList.toggle('active', b.dataset.sev === tier));
+  const map = {
+    none: { ex: 0,      tax: 0 },
+    mid:  { ex: 180000, tax: 80000 },
+    high: { ex: 240000, tax: 200000 },
+  };
+  const m = map[tier];
+  if (!m) return;
+  document.getElementById('o-sev-exempt').value = m.ex;
+  document.getElementById('o-sev-taxable').value = m.tax;
+  runOptimizer();
+}
+
+function toggleWizFlag(btn) {
+  const on = btn.classList.toggle('active');
+  const flag = btn.dataset.flag;
+  const label = btn.textContent.replace(/^✓\\s*/, '');
+  btn.textContent = on ? '✓ ' + label : label;
+  if (flag === 'hishtalmut') document.getElementById('d-hishtalmut').value = on ? 310000 : 0;
+  if (flag === 'liquid') {
+    document.getElementById('o-liquid').value = on ? 450000 : 0;
+    document.getElementById('d-taxable').value = on ? 300000 : 0;
+  }
+  if (flag === 'gf') document.getElementById('e-gf-bal').value = on ? 450000 : 0;
+  if (flag === 'pre2008') document.getElementById('e-pre2008').value = on ? 120000 : 0;
+  if (flag === 'sec95') document.getElementById('e-sec9-5').checked = on;
+  if (flag === 'niwork') document.getElementById('e-ni-work').checked = on;
   runOptimizer();
 }
 
@@ -2196,8 +2340,18 @@ function applyMislakaResult(res) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const wizAge = document.getElementById('wiz-age');
+  wizAge.addEventListener('input', () => {
+    const a = Number(wizAge.value);
+    document.getElementById('wiz-age-badge').textContent = a;
+    document.getElementById('o-age').value = a;
+    if (Number(document.getElementById('o-retire').value) < a) {
+      document.getElementById('o-retire').value = Math.max(67, a);
+    }
+    runOptimizer();
+  });
   document.querySelectorAll('input, select').forEach(el => {
-    if (el.id !== 'mislaka-file') {
+    if (el.id !== 'mislaka-file' && el.id !== 'wiz-age') {
       el.addEventListener('input', runOptimizer);
       el.addEventListener('change', runOptimizer);
     }
