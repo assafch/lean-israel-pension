@@ -2,6 +2,9 @@
 
 מערכת קוד פתוח למידול פורמלי, אימות הפניות ואופטימיזציית פרישה ומקלטי מס בישראל באמצעות **Lean 4** (Core Lean 4 בלבד, ללא Mathlib).
 
+* **אתר ואפליקציה חיה (GitHub Pages):** https://assafch.github.io/lean-israel-pension/
+* **אופטימייזר פרישה (5 שאלות · אפס פרטים מזהים):** https://assafch.github.io/lean-israel-pension/optimize.html
+
 ## מה כלול בפרויקט (17 משימות בנייה, 28 משפטים מוכחים)
 
 1. **אימות הפניות בין חוקים וצווים** ([IlPension/Basic.lean](IlPension/Basic.lean), [Gen/Instruments.lean](Gen/Instruments.lean)) — 6 דברי חקיקה ו-29 הפניות מאומתות בקרנל.
