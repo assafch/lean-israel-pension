@@ -72,14 +72,18 @@
     },
     {
       "id": "income-tax-pension",
-      "titleHe": "פקודת מס הכנסה [נוסח חדש] — סעיפי פנסיה וגמל",
-      "titleEn": "Income Tax Ordinance [New Version] — Pension Provisions",
+      "titleHe": "פקודת מס הכנסה [נוסח חדש]: סעיפי פנסיה וגמל",
+      "titleEn": "Income Tax Ordinance [New Version]: Pension Provisions",
       "layer": "statute",
       "layerHe": "חוק / פקודה",
       "layerEn": "Statute",
       "sourceUrl": "https://he.wikisource.org/wiki/פקודת_מס_הכנסה",
       "sections": [
         "3(ה3)",
+        "8(ג)",
+        "9(5)",
+        "9(7א)",
+        "9(16א)",
         "9א",
         "45א",
         "47",
@@ -89,8 +93,8 @@
       "externalRefs": 2,
       "faults": 0,
       "leanModule": "Gen.Instruments.incomeTaxOrdinancePension",
-      "summaryHe": "זיכוי מס 35% (§45א), ניכוי (§47), זקיפת הכנסה מעל תקרת הפקדת מעסיק (§3(ה3)) ופטור קצבה (§9א).",
-      "summaryEn": "35% tax credit (§45a), deduction (§47), employer deposit imputed income (§3(h3)), and pension exemption (§9a)."
+      "summaryHe": "זיכוי מס 35% (§45א), ניכוי (§47), זקיפת הכנסה (§3(ה3)), קיבוע זכויות 161ד (§9א), פריסת מס (§8(ג)) ותיקון 190.",
+      "summaryEn": "35% credit (§45a), deduction (§47), imputed income (§3(h3)), Form 161d (§9a), tax spreading (§8(c)), and Amendment 190."
     },
     {
       "id": "severance-pay-1963",
@@ -125,14 +129,14 @@
         "1",
         "19",
         "34",
-        "38"
+        "38א"
       ],
       "internalRefs": 2,
       "externalRefs": 2,
       "faults": 0,
       "leanModule": "Gen.Instruments.providentFundRegulations",
-      "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19) וכללי משיכה מוקדמת (תקנות 34, 38).",
-      "summaryEn": "Provident fund administration, deposit deadlines (Reg. 19), and early withdrawal rules (Regs. 34, 38)."
+      "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19), משיכה פטורה במצבי קצה (תקנה 34) וקופות קטנות (תקנה 38א).",
+      "summaryEn": "Fund administration, deposit deadlines (Reg. 19), hardship exemptions (Reg. 34), and small funds (Reg. 38a)."
     }
   ],
   "theorems": [
@@ -140,89 +144,80 @@
       "name": "allInternalRefsValid",
       "file": "Gen/Instruments.lean",
       "method": "decide +kernel",
-      "category": "citations",
       "titleHe": "כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות",
       "titleEn": "All internal section references across all 6 instruments resolve cleanly",
       "descHe": "הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.",
-      "descEn": "Lean 4 kernel verifies all 17 internal references point to an existing section in the same context."
+      "descEn": "Lean 4 kernel verifies all 17 internal references point to an existing section."
     },
     {
       "name": "allExternalRefsValid",
       "file": "Gen/Instruments.lean",
       "method": "decide +kernel",
-      "category": "citations",
       "titleHe": "כל ההפניות החיצוניות בין חוקים וצווים תקינות",
-      "titleEn": "All external cross-references between laws and orders resolve against the index",
+      "titleEn": "All external cross-references resolve against the index",
       "descHe": "אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.",
-      "descEn": "Verifies all 12 cross-instrument references against the canonical title index."
+      "descEn": "Verifies all 12 cross-instrument references against the title index."
     },
     {
       "name": "insuredSalaryBoundedByCap",
       "file": "IlPension/MandatoryPension.lean",
       "method": "omega",
-      "category": "mandatory",
       "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק",
       "titleEn": "Insured salary under the statutory floor never exceeds the average wage",
       "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.",
-      "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary at averageWage."
+      "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary."
     },
     {
       "name": "fullSection14DominatesFloor",
       "file": "IlPension/MandatoryPension.lean",
       "method": "omega",
-      "category": "mandatory",
       "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד",
-      "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor for every worker",
+      "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor",
       "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.",
-      "descEn": "Universal proof across all wages, tenures, and ages that total monthly deposit never decreases under 8.33%."
+      "descEn": "Universal proof across all wages, tenures, and ages."
     },
     {
       "name": "existingPensionAdvantage",
       "file": "IlPension/MandatoryPension.lean",
       "method": "decide +kernel",
-      "category": "mandatory",
       "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית",
-      "titleEn": "Workers with an existing pension get a strictly shorter waiting period and retroactive coverage",
-      "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו)).",
-      "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive (§6(e)–(f))."
+      "titleEn": "Existing pension gives shorter waiting period and retroactive coverage",
+      "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).",
+      "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive."
     },
     {
       "name": "section45aCreditUpperBound",
       "file": "IlPension/TaxBenefits.lean",
       "method": "omega",
-      "category": "tax",
       "titleHe": "חסם עליון מתמטי לזיכוי מס לפי סעיף 45א",
       "titleEn": "Strict upper bound on §45a monthly pension tax credit",
-      "descHe": "זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה).",
-      "descEn": "Monthly tax credit never exceeds 35% × 7% of the qualifying income cap (2.45% of cap)."
+      "descHe": "זיכוי המס החודשי לעולם אינו עולה על 35% מתוך 7% מתקרת ההכנסה המזכה.",
+      "descEn": "Monthly tax credit never exceeds 35% of 7% of the qualifying income cap."
     },
     {
       "name": "zeroImputedSavingsWithinCap",
       "file": "IlPension/TaxBenefits.lean",
       "method": "omega",
-      "category": "tax",
       "titleHe": "אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע",
-      "titleEn": "Zero §3(h3) imputed income when employer savings stay within 7.5% × 2.5× average wage",
+      "titleEn": "Zero §3(h3) imputed income within 7.5% of 2.5x average wage",
       "descHe": "מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית.",
-      "descEn": "Proves any employer savings deposit at or below the statutory ceiling incurs zero imputed income."
+      "descEn": "Proves employer savings deposits within the statutory ceiling incur zero imputed income."
     },
     {
       "name": "allReformsNoLoss",
       "file": "IlPension/PensionClaims.lean",
       "method": "noLoss + decide",
-      "category": "policy",
       "titleHe": "אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד",
-      "titleEn": "None of the three pension reform proposals reduces any worker's monthly deposit",
-      "descHe": "מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss.",
-      "descEn": "Proved universally for all possible workers via the general Covers → noLoss theorem."
+      "titleEn": "None of the three pension reform proposals reduces any worker's deposit",
+      "descHe": "מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers.",
+      "descEn": "Proved universally for all possible workers via the general noLoss theorem."
     },
     {
       "name": "capAndSec14Incomparable",
       "file": "IlPension/PensionClaims.lean",
       "method": "decide +kernel",
-      "category": "policy",
       "titleHe": "דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות",
-      "titleEn": "Counterexample: raising the wage cap and mandating 8.33% severance are incomparable",
+      "titleEn": "Counterexample: wage cap raise and 8.33% severance are incomparable",
       "descHe": "לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר.",
       "descEn": "For NIS 22,000 earners, raising the cap pays more; for NIS 10,000 earners, 8.33% severance pays more."
     },
@@ -230,191 +225,172 @@
       "name": "dayOneHelpsNewHire",
       "file": "IlPension/PensionClaims.lean",
       "method": "decide +kernel",
-      "category": "policy",
       "titleHe": "דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני",
-      "titleEn": "Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension",
+      "titleEn": "Counterexample: only Day-1 enrollment helps a new hire in month 2",
       "descHe": "העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.",
-      "descEn": "Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850."
+      "descEn": "Cap raise and 8.33% severance yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850."
     },
     {
       "name": "severanceClawbackExceedsNominal",
       "file": "IlPension/RetirementOpt.lean",
       "method": "omega",
-      "category": "retirement",
       "titleHe": "מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים",
-      "titleEn": "Form 161d (§9a) 1.35x clawback trap: exempt severance burns more basket than its nominal value",
+      "titleEn": "Form 161d 1.35x clawback trap: exempt severance burns more basket than its nominal value",
       "descHe": "מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.",
-      "descEn": "Proves that for any positive exempt severance withdrawal, the 1.35x basket reduction strictly exceeds the amount withdrawn."
+      "descEn": "Proves the 1.35x basket reduction strictly exceeds the exempt severance withdrawn."
     },
     {
       "name": "spreadingSavesWhenPostRateLower",
       "file": "IlPension/RetirementOpt.lean",
       "method": "omega",
-      "category": "retirement",
       "titleHe": "פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה",
-      "titleEn": "§8(c) severance tax spreading strictly saves tax whenever post-retirement rate is lower",
-      "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה.",
-      "descEn": "Proves strictly positive tax savings whenever post-retirement marginal tax rate is below the pre-retirement rate."
+      "titleEn": "§8(c) severance tax spreading strictly saves tax when post-retirement rate is lower",
+      "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה הנוכחית.",
+      "descEn": "Proves strictly positive tax savings whenever post-retirement tax rate is lower."
     },
     {
       "name": "amendment190BeatsRealTaxWhenLowInflation",
       "file": "IlPension/RetirementOpt.lean",
       "method": "omega",
-      "category": "retirement",
-      "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה",
-      "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain",
-      "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.",
-      "descEn": "Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax."
+      "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה מתחת ל-40% מהתשואה",
+      "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real when inflation is below 40% of gain",
+      "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו תיקון 190 זול ממס רווחי הון רגיל.",
+      "descEn": "Proves 3*nominalGain < 5*realGain makes Amendment 190 strictly cheaper than 25% real tax."
     },
     {
       "name": "lowerFeeReducesDrag",
       "file": "IlPension/Mislaka.lean",
       "method": "Nat.mul_le_mul_left",
-      "category": "mislaka",
       "titleHe": "הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית",
       "titleEn": "Lowering accumulation fee on any Mislaka holding reduces annual fee drag",
-      "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה או משמרת את עלות דמי הניהול השנתית.",
-      "descEn": "Proves for every parsed Mislaka holding that reducing accumulation fee never increases annual fee cost."
+      "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה את עלות דמי הניהול השנתית.",
+      "descEn": "Proves reducing accumulation fee never increases annual fee cost."
     },
     {
       "name": "sampleExcessFeeCheck",
       "file": "IlPension/Mislaka.lean",
       "method": "decide +kernel",
-      "category": "mislaka",
-      "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול בנצ׳מרק 0.22% על מיליון ₪ = 2,800 ₪/שנה)",
-      "titleEn": "Verified excess fee check (0.50% vs 0.22% benchmark on NIS 1M = NIS 2,800/yr)",
+      "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)",
+      "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)",
       "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
-      "descEn": "Kernel-checked exact calculation of annual excess management fee above default-fund benchmark."
+      "descEn": "Kernel-checked calculation of annual excess management fee above default-fund benchmark."
     },
     {
       "name": "coupleDoubles161dBasket",
       "file": "IlPension/CouplesOpt.lean",
       "method": "omega",
-      "category": "couples",
-      "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2026 — לכל בן זוג בנפרד)",
-      "titleEn": "Married couples have double the §9a Form 161d exemption basket (NIS 1,935,036 in 2026)",
+      "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2025, לכל בן זוג בנפרד)",
+      "titleEn": "Married couples have double the §9a Form 161d exemption basket",
       "descHe": "מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.",
-      "descEn": "Proves that the §9a exemption basket applies individually to each spouse, doubling household exemption capacity."
+      "descEn": "Proves that the §9a exemption basket applies individually to each spouse."
     },
     {
       "name": "coupleDoublesGmlCap",
       "file": "IlPension/CouplesOpt.lean",
       "method": "omega",
-      "category": "couples",
       "titleHe": "פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪",
       "titleEn": "Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422",
-      "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את סכום המקלט הפטור ממס.",
-      "descEn": "Proves that for any positive horizon, using both spouses' annual caps strictly increases tax-free shelter capacity."
+      "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את המקלט הפטור ממס.",
+      "descEn": "Proves using both spouses' annual caps strictly increases tax-free shelter capacity."
     },
     {
       "name": "splittingToLowerTaxSpouseSaves",
       "file": "IlPension/CouplesOpt.lean",
       "method": "omega",
-      "category": "couples",
       "titleHe": "ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח",
-      "titleEn": "Routing taxable income to the lower-bracket spouse guarantees positive tax savings",
+      "titleEn": "Routing taxable income to the lower-bracket spouse guarantees tax savings",
       "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.",
-      "descEn": "Proves strictly positive household tax savings whenever post-retirement marginal brackets differ."
+      "descEn": "Proves strictly positive household tax savings whenever brackets differ."
     },
     {
       "name": "drawTaxableBeforeHishtalmutDominates",
       "file": "IlPension/DrawdownOrder.lean",
       "method": "omega",
-      "category": "drawdown",
-      "titleHe": "סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה מתמטית",
-      "titleEn": "Drawdown order: withdrawing taxable assets before Keren Hishtalmut (§9(16a)) strictly dominates",
-      "descHe": "מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה בוודאות את ההון הנותר.",
-      "descEn": "Proves universally that keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth."
+      "titleHe": "סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה",
+      "titleEn": "Drawdown order: withdrawing taxable assets before Keren Hishtalmut strictly dominates",
+      "descHe": "מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה את ההון הנותר.",
+      "descEn": "Proves keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth."
     },
     {
       "name": "hishtalmutDrawdownExample",
       "file": "IlPension/DrawdownOrder.lean",
       "method": "decide +kernel",
-      "category": "drawdown",
-      "titleHe": "דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מקרן השתלמות חוסכת 4,500 ₪ בשנה הראשונה בלבד",
-      "titleEn": "Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1 alone",
-      "descHe": "בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית.",
-      "descEn": "Kernel-checked exact single-year advantage W * (rExempt - rTaxable) before multi-year compounding."
+      "titleHe": "דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מהשתלמות חוסכת 4,500 ₪ בשנה הראשונה",
+      "titleEn": "Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1",
+      "descHe": "בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד.",
+      "descEn": "Kernel-checked single-year advantage before multi-year compounding."
     },
     {
       "name": "companyPensionBeatsDividend",
       "file": "IlPension/OwnerOpt.lean",
       "method": "omega",
-      "category": "owner",
       "titleHe": "בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%",
-      "titleEn": "Controlling shareholder: deductible company pension strictly beats dividend whenever post-retirement tax < 46.1%",
-      "descHe": "מוכיח כי מס חברות 23% + דיבידנד 30% משאירים 53.9% נטו בלבד (46.1% מס אפקטיבי), ולכן הפקדה מוכרת עדיפה מתמטית.",
-      "descEn": "Proves 23% corporate + 30% dividend tax leaves only 53.9% net (46.1% effective tax), so deductible company pension strictly wins."
+      "titleEn": "Controlling shareholder: deductible company pension beats dividend below 46.1% retirement tax",
+      "descHe": "מוכיח כי מס חברות 23% ודיבידנד 30% משאירים 53.9% נטו בלבד, ולכן הפקדה מוכרת עדיפה מתמטית.",
+      "descEn": "Proves 23% corporate plus 30% dividend tax leaves 53.9% net, so deductible company pension wins."
     },
     {
       "name": "ownerPensionVsDividendExample",
       "file": "IlPension/OwnerOpt.lean",
       "method": "decide +kernel",
-      "category": "owner",
-      "titleHe": "דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד (חיסכון 13,050 ₪)",
-      "titleEn": "Controlling shareholder example: NIS 50k company profit yields NIS 40k via pension vs NIS 26,950 via dividend",
-      "descHe": "אימות קרנל מדויק לפער הנטו בין משיכת דיבידנד להפקדה פנסיונית מוכרת מהחברה.",
-      "descEn": "Kernel-checked exact net comparison between dividend extraction and deductible company pension contribution."
+      "titleHe": "דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד",
+      "titleEn": "Owner example: NIS 50k company profit yields NIS 40k via pension vs NIS 26,950 via dividend",
+      "descHe": "אימות קרנל מדויק לחיסכון של 13,050 ₪ על כל 50,000 ₪ רווח חברה.",
+      "descEn": "Kernel-checked exact net comparison saving NIS 13,050 per NIS 50,000 profit."
     },
     {
       "name": "scheduleMonotone2025to2028",
       "file": "IlPension/Form161dSchedule.lean",
       "method": "decide +kernel",
-      "category": "form161d",
-      "titleHe": "מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)",
-      "titleEn": "§9a statutory exemption rises strictly each year: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)",
+      "titleHe": "מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) ל-57.5% (2026), 62.5% (2027) ו-67% (2028)",
+      "titleEn": "§9a statutory exemption rises strictly each year from 57% (2025) to 67% (2028)",
       "descHe": "מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028.",
-      "descEn": "Verifies the strict year-by-year statutory ramp-up of the §9a qualified pension exemption through 2028."
+      "descEn": "Verifies the strict year-by-year statutory ramp-up through 2028."
     },
     {
       "name": "futureTrancheFrom2026Exact",
       "file": "IlPension/Form161dSchedule.lean",
       "method": "decide +kernel",
-      "category": "form161d",
-      "titleHe": "שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: +161,253 ₪ לאדם (322,506 ₪ לזוג)",
-      "titleEn": "Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person (NIS 322,506 per couple)",
+      "titleHe": "שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: תוספת של 161,253 ₪ לאדם",
+      "titleEn": "Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person",
       "descHe": "אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.",
-      "descEn": "Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%)."
+      "descEn": "Kernel-checked exact additional exemption basket unlocked between 2026 and 2028."
     },
     {
       "name": "pre2008ExemptAt60",
       "file": "IlPension/EdgeReleases.lean",
       "method": "simp",
-      "category": "edge",
       "titleHe": "כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד",
       "titleEn": "Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback",
-      "descHe": "מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א.",
-      "descEn": "Proves pre-2008 provident deposits withdrawn at 60+ incur 0% tax and 0 clawback on the §9a basket."
+      "descHe": "מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור.",
+      "descEn": "Proves pre-2008 deposits withdrawn at 60+ incur 0% tax and 0 clawback."
     },
     {
       "name": "lowerFactorGivesHigherPension",
       "file": "IlPension/EdgeReleases.lean",
       "method": "Nat.div_le_div_left",
-      "category": "edge",
-      "titleHe": "ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר",
-      "titleEn": "Guaranteed conversion factor: lower factor (e.g. 155 vs 200) strictly yields higher monthly pension",
+      "titleHe": "ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (155 מול 200) מניב קצבה גבוהה יותר",
+      "titleEn": "Guaranteed conversion factor: lower factor (155 vs 200) yields higher monthly pension",
       "descHe": "מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.",
-      "descEn": "Proves the lifetime monthly pension advantage of a lower guaranteed factor before deciding whether to port."
+      "descEn": "Proves the lifetime monthly pension advantage of a lower guaranteed factor."
     },
     {
       "name": "sec9_5UnlocksFullCommutation",
       "file": "IlPension/EdgeReleases.lean",
       "method": "rfl",
-      "category": "edge",
       "titleHe": "שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס",
-      "titleEn": "Combining §9(5) disability exemption with Form 161d unlocks 100% of the basket for tax-free commutation",
-      "descHe": "מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה.",
-      "descEn": "Since monthly pension is already exempt under §9(5), 100% of the Form 161d basket can be used for lump-sum commutation."
+      "titleEn": "§9(5) disability exemption unlocks 100% of the Form 161d basket for commutation",
+      "descHe": "מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור למשיכה הונית פטורה.",
+      "descEn": "Since monthly pension is exempt under §9(5), 100% of the basket can be commuted tax-free."
     },
     {
       "name": "bestSpreadNeverWorse",
       "file": "IlPension/EdgeReleases.lean",
       "method": "omega",
-      "category": "edge",
       "titleHe": "פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי",
-      "titleEn": "§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax rate",
+      "titleEn": "§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax",
       "descHe": "מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.",
-      "descEn": "Proves comparing backward vs forward 6-year spreading always achieves the lowest effective tax rate."
+      "descEn": "Proves comparing backward vs forward spreading always achieves the lowest effective tax rate."
     }
   ]
 }

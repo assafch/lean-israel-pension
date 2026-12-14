@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>סקירה — Lean Israel Pension</title>
+  <title>דף הבית | פנסיה פתוחה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,97 +14,80 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="brand-mark">⊢</span>
-      <span>Lean Israel Pension</span>
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
     </a>
-    <nav>
-      <a href="index.html" aria-current="page" data-he="סקירה" data-en="Overview">סקירה</a>
-      <a href="optimize.html" data-he="אופטימיזציית פרישה" data-en="Retirement Optimizer">אופטימיזציית פרישה</a>
-      <a href="laws.html" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
-      <a href="rules.html" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
-      <a href="findings.html" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="optimize.html" data-he="אופטימייזר פרישה" data-en="Optimizer">אופטימייזר פרישה</a>
+      <a href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Calculators">מחשבון הפקדה ומס</a>
+      <a href="laws.html" data-he="מאגר החקיקה" data-en="Laws">מאגר החקיקה</a>
+      <a href="findings.html" data-he="הוכחות Lean 4" data-en="Lean Proofs">הוכחות Lean 4</a>
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
 </header>
 <main class="wrap">
 
-<section class="hero">
-  <div class="badge" data-he="✓ כל מודולי ההוכחות ב-Lean 4 עברו את הבדיקה (lake build)"
-       data-en="✓ All Lean 4 proof modules passed (lake build)">
-    ✓ כל מודולי ההוכחות ב-Lean 4 עברו את הבדיקה (lake build)
-  </div>
-  <h1 data-he="חוקי הביטוח הפנסיוני בישראל, סעיף אחר סעיף."
-      data-en="Israeli pension law, section by section.">
-    חוקי הביטוח הפנסיוני בישראל, סעיף אחר סעיף.
+<section class="landing-hero">
+  <h1 data-he="שחרר יותר כסף מהפנסיה שלך, לפי החוק."
+      data-en="Keep more of your Israeli pension, by the book.">
+    שחרר יותר כסף מהפנסיה שלך, לפי החוק.
   </h1>
-  <p data-he="מידול פורמלי ב-Lean 4 של צו ההרחבה לפנסיה חובה, חוק קופות גמל, סעיף 14 ופקודת מס הכנסה (§45א, §3(ה3)), עם אימות הפניות, הוכחת טענות וסימולטור רפורמות."
-     data-en="Formal Lean 4 models of Israel's Mandatory Pension Extension Order, Provident Funds Law, Section 14, and Income Tax Ordinance (§45a, §3(h3)), with citation checking, proved claims, and a reform simulator.">
-    מידול פורמלי ב-Lean 4 של צו ההרחבה לפנסיה חובה, חוק קופות גמל, סעיף 14 ופקודת מס הכנסה (§45א, §3(ה3)), עם אימות הפניות, הוכחת טענות וסימולטור רפורמות.
+  <p data-he="כלי קוד פתוח וחינמי לחלוטין. 5 שאלות בלי פרטים מזהים, ותוכנית פעולה מעשית עם טפסים ונוסחים מוכנים לשליחה."
+     data-en="Free, open-source, and 100% local. Five anonymous questions give you a ranked action plan with exact Israeli tax forms and ready-to-send letters.">
+    כלי קוד פתוח וחינמי לחלוטין. 5 שאלות בלי פרטים מזהים, ותוכנית פעולה מעשית עם טפסים ונוסחים מוכנים לשליחה.
   </p>
-  <form class="search-box" action="laws.html" method="get">
-    <input name="q" type="search"
-           data-placeholder-he="חפש חוק, צו הרחבה או סעיף (למשל: פנסיה חובה, 45א, סעיף 14)..."
-           data-placeholder-en="Search law, extension order, or section (e.g. mandatory pension, 45a, §14)..."
-           placeholder="חפש חוק, צו הרחבה או סעיף (למשל: פנסיה חובה, 45א, סעיף 14)...">
-    <button class="btn" type="submit" data-he="חיפוש" data-en="Search">חיפוש</button>
-    <a class="btn secondary" href="optimize.html" data-he="לאופטימייזר הפרישה ←" data-en="Open Retirement Optimizer →">לאופטימייזר הפרישה ←</a>
-  </form>
+  <a class="btn" href="optimize.html" data-he="התחל בדיקה ב-45 שניות" data-en="Start 45-second check">התחל בדיקה ב-45 שניות</a>
 </section>
 
-<section class="grid">
-  <div class="card">
-    <div class="stat-num">6</div>
-    <div class="stat-label" data-he="דברי חקיקה וצווי הרחבה במאגר" data-en="Pension laws & extension orders indexed">דברי חקיקה וצווי הרחבה במאגר</div>
+<section class="split-3" style="margin-bottom:48px">
+  <div>
+    <h2 data-he="אפס פרטים מזהים" data-en="Zero personal data">אפס פרטים מזהים</h2>
+    <p class="muted" data-he="לא מבקשים שם, טלפון, מייל או תעודת זהות. גם אם תעלה קובץ מהמסלקה הפנסיונית, הפענוח רץ על המחשב שלך בלבד."
+       data-en="No name, phone, email, or ID number. Even if you load a Mislaka ZIP file, everything parses locally on your device.">
+      לא מבקשים שם, טלפון, מייל או תעודת זהות. גם אם תעלה קובץ מהמסלקה הפנסיונית, הפענוח רץ על המחשב שלך בלבד.
+    </p>
   </div>
-  <div class="card">
-    <div class="stat-num">29</div>
-    <div class="stat-label" data-he="הפניות פנימיות וחיצוניות מאומתות ב-Lean 4" data-en="Internal & external citations kernel-checked">הפניות פנימיות וחיצוניות מאומתות ב-Lean 4</div>
+  <div>
+    <h2 data-he="נוסחאות מאומתות ב-Lean 4" data-en="Verified in Lean 4">נוסחאות מאומתות ב-Lean 4</h2>
+    <p class="muted" data-he="כל 28 כללי המס, התקרות והפניות ב-6 חוקים וצווים (29 הפניות) נבדקים מתמטית בקוד פתוח כדי למנוע טעויות חישוב."
+       data-en="All 28 tax rules and 29 citations across 6 Israeli statutes and orders are mathematically verified in open-source Lean 4.">
+      כל 28 כללי המס, התקרות והפניות ב-6 חוקים וצווים (29 הפניות) נבדקים מתמטית בקוד פתוח כדי למנוע טעויות חישוב.
+    </p>
   </div>
-  <div class="card">
-    <div class="stat-num">28</div>
-    <div class="stat-label" data-he="משפטים והוכחות נגדיות מאומתות" data-en="Proved theorems & counterexamples">משפטים והוכחות נגדיות מאומתות</div>
-  </div>
-  <div class="card">
-    <div class="stat-num">0</div>
-    <div class="stat-label" data-he="שגיאות הפניה או חישוב (Core Lean 4)" data-en="Citation or proof failures (Core Lean 4)">שגיאות הפניה או חישוב (Core Lean 4)</div>
+  <div>
+    <h2 data-he="פעולות ברורות לביצוע" data-en="Concrete next steps">פעולות ברורות לביצוע</h2>
+    <p class="muted" data-he="לכל המלצה מצורף הטופס המדויק (161ד, 116ג, תשלומים פטורים), למי פונים, ונוסח מייל מוכן להעתקה ולהדפסה."
+       data-en="Every recommendation includes the exact form (161d, 116g, exempt payments), who to contact, and a copy-pasteable letter.">
+      לכל המלצה מצורף הטופס המדויק (161ד, 116ג, תשלומים פטורים), למי פונים, ונוסח מייל מוכן להעתקה ולהדפסה.
+    </p>
   </div>
 </section>
 
-<h2 class="section-title" data-he="שיטת הבדיקה" data-en="Methodology">שיטת הבדיקה</h2>
-<section class="grid">
-  <div class="card">
-    <h3 data-he="1. גרף הפניות מאומת" data-en="1. Verified Citation Graph">1. גרף הפניות מאומת</h3>
-    <p data-he="כל חוק, תקנה וצו הרחבה מקודדים כמבני נתונים ב-Lean 4. הקרנל מוודא שכל הפניה לסעיף או לחוק אחר אכן קיימת."
-       data-en="Every statute, regulation, and extension order is encoded as Lean 4 data. The kernel certifies every internal and external reference.">
-      כל חוק, תקנה וצו הרחבה מקודדים כמבני נתונים ב-Lean 4. הקרנל מוודא שכל הפניה לסעיף או לחוק אחר אכן קיימת.
-    </p>
-    <a href="laws.html" data-he="למאגר החקיקה ←" data-en="Browse legislation →">למאגר החקיקה ←</a>
-  </div>
-  <div class="card">
-    <h3 data-he="2. מודל כללים עם מתגי פרשנות" data-en="2. Explicit Reading Switches">2. מודל כללים עם מתגי פרשנות</h3>
-    <p data-he="נקודות פתוחות או הסדרים מיטיבים (תקרת השכר הממוצע, פיצויים 8.33%) מיוצגים כמתגים מפורשים במבנה Reading, ללא הנחות סמויות."
-       data-en="Contractual and interpretive choices (average-wage cap, full 8.33% §14 severance) are explicit Reading switches, never hidden assumptions.">
-      נקודות פתוחות או הסדרים מיטיבים (תקרת השכר הממוצע, פיצויים 8.33%) מיוצגים כמתגים מפורשים במבנה Reading, ללא הנחות סמויות.
-    </p>
-    <a href="rules.html" data-he="למחשבונים ולסימולטור ←" data-en="Open calculators & simulator →">למחשבונים ולסימולטור ←</a>
-  </div>
-  <div class="card">
-    <h3 data-he="3. הוכחת השפעת רפורמות" data-en="3. Proved Reform Impact">3. הוכחת השפעת רפורמות</h3>
-    <p data-he="במקום דגימה חלקית בלבד, Lean 4 מוכיח טענות אוניברסליות (כגון noLoss) ומייצר דוגמאות נגדיות מדויקות להשוואת הצעות חוק."
-       data-en="Beyond sampling, Lean 4 proves universal properties (such as noLoss) and checks concrete counterexamples distinguishing reform proposals.">
-      במקום דגימה חלקית בלבד, Lean 4 מוכיח טענות אוניברסליות (כגון noLoss) ומייצר דוגמאות נגדיות מדויקות להשוואת הצעות חוק.
-    </p>
-    <a href="findings.html" data-he="לממצאים ולהוכחות ←" data-en="View findings & proofs →">לממצאים ולהוכחות ←</a>
+<section class="surface">
+  <h2 data-he="מה הכלי בודק עבורך" data-en="What the tool checks">מה הכלי בודק עבורך</h2>
+  <div class="divider-list">
+    <div>
+      <h3>טופס 161ד, מלכודת ה-1.35× ומתווה 2025–2028</h3>
+      <p class="muted" style="margin:0">מחשב מתי משיכת פיצויים פטורים שורפת יותר פטור משוויים, ואיך לשריין את פעימות העלאת הפטור עד 67%.</p>
+    </div>
+    <div>
+      <h3>מקלטי מס, זוגות, עצמאים ובעלי שליטה</h3>
+      <p class="muted" style="margin:0">תיקון 190, קופת גמל להשקעה, פיצול תקרות כפולות לזוג, פנסיה מול דיבידנד לבעל שליטה, וסדר משיכת נכסים סביב קרן השתלמות.</p>
+    </div>
+    <div>
+      <h3>10 תקנות קצה ומוצרים מיוחדים</h3>
+      <p class="muted" style="margin:0">כספים לפני 2008, קצבה מוכרת, נקודת איזון למקדם מובטח בביטוח מנהלים, קרן ותיקה, תקנות 34 ו-38א, פטור נכות §9(5) וביטוח לאומי.</p>
+    </div>
   </div>
 </section>
 
 </main>
 <footer>
   <div class="wrap">
-    <span data-he="פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי."
-          data-en="Formal verification research project in Lean 4 for Israeli pension legislation. Not legal, pension, or tax advice.">
-      פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי.
+    <span data-he="כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי."
+          data-en="Free open-source Israeli retirement tax planning tool. All calculations run locally in your browser and are verified in Lean 4. Not personal financial or tax advice.">
+      כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי.
     </span>
   </div>
 </footer>

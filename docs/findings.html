@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ממצאים והוכחות — Lean Israel Pension</title>
+  <title>הוכחות Lean 4 | פנסיה פתוחה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -11,278 +14,193 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="brand-mark">⊢</span>
-      <span>Lean Israel Pension</span>
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
     </a>
-    <nav>
-      <a href="index.html" data-he="סקירה" data-en="Overview">סקירה</a>
-      <a href="optimize.html" data-he="אופטימיזציית פרישה" data-en="Retirement Optimizer">אופטימיזציית פרישה</a>
-      <a href="laws.html" data-he="מאגר החקיקה" data-en="Legislation">מאגר החקיקה</a>
-      <a href="rules.html" data-he="מחשבונים וסימולטור" data-en="Calculators & Simulator">מחשבונים וסימולטור</a>
-      <a href="findings.html" aria-current="page" data-he="ממצאים והוכחות" data-en="Findings & Proofs">ממצאים והוכחות</a>
+    <nav aria-label="ניווט ראשי">
+      <a href="optimize.html" data-he="אופטימייזר פרישה" data-en="Optimizer">אופטימייזר פרישה</a>
+      <a href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Calculators">מחשבון הפקדה ומס</a>
+      <a href="laws.html" data-he="מאגר החקיקה" data-en="Laws">מאגר החקיקה</a>
+      <a href="findings.html" aria-current="page" data-he="הוכחות Lean 4" data-en="Lean Proofs">הוכחות Lean 4</a>
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
 </header>
 <main class="wrap">
 
-<h1 data-he="ממצאים והוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Findings & Theorems">ממצאים והוכחות מאומתות ב-Lean 4</h1>
-<p style="color:var(--muted)" data-he="כל הטענות שלהלן נבדקו ואומתו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-   data-en="Every theorem below is verified by the Lean 4 kernel via lake build with zero external dependencies.">
-  כל הטענות שלהלן נבדקו ואומתו בקרנל של Lean 4 באמצעות <span class="code">lake build</span> ללא ספריות חיצוניות.
+<h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
+<p class="muted" data-he="כל 28 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+   data-en="All 28 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+  כל 28 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
 </p>
-<div class="grid" style="grid-template-columns:1fr">
+<div class="surface divider-list">
   
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">Gen/Instruments.lean :: allInternalRefsValid</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות" data-en="All internal section references across all 6 instruments resolve cleanly">כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות</h2>
-          <p style="margin:0;color:var(--muted)" data-he="הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר." data-en="Lean 4 kernel verifies all 17 internal references point to an existing section in the same context.">הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.</p>
+        <article>
+          <div class="small">Gen/Instruments.lean :: allInternalRefsValid · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות" data-en="All internal section references across all 6 instruments resolve cleanly">כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות</h3>
+          <p class="muted" style="margin:0" data-he="הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר." data-en="Lean 4 kernel verifies all 17 internal references point to an existing section.">הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">Gen/Instruments.lean :: allExternalRefsValid</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כל ההפניות החיצוניות בין חוקים וצווים תקינות" data-en="All external cross-references between laws and orders resolve against the index">כל ההפניות החיצוניות בין חוקים וצווים תקינות</h2>
-          <p style="margin:0;color:var(--muted)" data-he="אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים." data-en="Verifies all 12 cross-instrument references against the canonical title index.">אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.</p>
+        <article>
+          <div class="small">Gen/Instruments.lean :: allExternalRefsValid · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="כל ההפניות החיצוניות בין חוקים וצווים תקינות" data-en="All external cross-references resolve against the index">כל ההפניות החיצוניות בין חוקים וצווים תקינות</h3>
+          <p class="muted" style="margin:0" data-he="אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים." data-en="Verifies all 12 cross-instrument references against the title index.">אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/MandatoryPension.lean :: insuredSalaryBoundedByCap</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק" data-en="Insured salary under the statutory floor never exceeds the average wage">השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק</h2>
-          <p style="margin:0;color:var(--muted)" data-he="לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה." data-en="For every gross salary and average wage parameter, §6(c) caps insured salary at averageWage.">לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.</p>
+        <article>
+          <div class="small">IlPension/MandatoryPension.lean :: insuredSalaryBoundedByCap · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק" data-en="Insured salary under the statutory floor never exceeds the average wage">השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק</h3>
+          <p class="muted" style="margin:0" data-he="לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה." data-en="For every gross salary and average wage parameter, §6(c) caps insured salary.">לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/MandatoryPension.lean :: fullSection14DominatesFloor</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד" data-en="Full §14 severance (8.33%) weakly dominates the 6% statutory floor for every worker">הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד</h2>
-          <p style="margin:0;color:var(--muted)" data-he="הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%." data-en="Universal proof across all wages, tenures, and ages that total monthly deposit never decreases under 8.33%.">הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.</p>
+        <article>
+          <div class="small">IlPension/MandatoryPension.lean :: fullSection14DominatesFloor · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד" data-en="Full §14 severance (8.33%) weakly dominates the 6% statutory floor">הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד</h3>
+          <p class="muted" style="margin:0" data-he="הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%." data-en="Universal proof across all wages, tenures, and ages.">הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/MandatoryPension.lean :: existingPensionAdvantage</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית" data-en="Workers with an existing pension get a strictly shorter waiting period and retroactive coverage">עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית</h2>
-          <p style="margin:0;color:var(--muted)" data-he="3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו))." data-en="3 months retroactive from day 1 vs. 6 months non-retroactive (§6(e)–(f)).">3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה)–(ו)).</p>
+        <article>
+          <div class="small">IlPension/MandatoryPension.lean :: existingPensionAdvantage · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית" data-en="Existing pension gives shorter waiting period and retroactive coverage">עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית</h3>
+          <p class="muted" style="margin:0" data-he="3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו))." data-en="3 months retroactive from day 1 vs. 6 months non-retroactive.">3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/TaxBenefits.lean :: section45aCreditUpperBound</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="חסם עליון מתמטי לזיכוי מס לפי סעיף 45א" data-en="Strict upper bound on §45a monthly pension tax credit">חסם עליון מתמטי לזיכוי מס לפי סעיף 45א</h2>
-          <p style="margin:0;color:var(--muted)" data-he="זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה)." data-en="Monthly tax credit never exceeds 35% × 7% of the qualifying income cap (2.45% of cap).">זיכוי המס החודשי לעולם אינו עולה על 35% × 7% מתקרת ההכנסה המזכה (2.45% מהתקרה).</p>
+        <article>
+          <div class="small">IlPension/TaxBenefits.lean :: section45aCreditUpperBound · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="חסם עליון מתמטי לזיכוי מס לפי סעיף 45א" data-en="Strict upper bound on §45a monthly pension tax credit">חסם עליון מתמטי לזיכוי מס לפי סעיף 45א</h3>
+          <p class="muted" style="margin:0" data-he="זיכוי המס החודשי לעולם אינו עולה על 35% מתוך 7% מתקרת ההכנסה המזכה." data-en="Monthly tax credit never exceeds 35% of 7% of the qualifying income cap.">זיכוי המס החודשי לעולם אינו עולה על 35% מתוך 7% מתקרת ההכנסה המזכה.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/TaxBenefits.lean :: zeroImputedSavingsWithinCap</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע" data-en="Zero §3(h3) imputed income when employer savings stay within 7.5% × 2.5× average wage">אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית." data-en="Proves any employer savings deposit at or below the statutory ceiling incurs zero imputed income.">מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית.</p>
+        <article>
+          <div class="small">IlPension/TaxBenefits.lean :: zeroImputedSavingsWithinCap · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע" data-en="Zero §3(h3) imputed income within 7.5% of 2.5x average wage">אפס זקיפת הכנסה לפי סעיף 3(ה3) בתוך תקרת 2.5× השכר הממוצע</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית." data-en="Proves employer savings deposits within the statutory ceiling incur zero imputed income.">מוכיח כי כל הפקדת תגמולי מעסיק עד התקרה פטורה לחלוטין מזקיפת הכנסה חודשית.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/PensionClaims.lean :: allReformsNoLoss</span>
-            <span class="badge">✓ noLoss + decide</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד" data-en="None of the three pension reform proposals reduces any worker's monthly deposit">אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss." data-en="Proved universally for all possible workers via the general Covers → noLoss theorem.">מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers → noLoss.</p>
+        <article>
+          <div class="small">IlPension/PensionClaims.lean :: allReformsNoLoss · <span class="status-ok">noLoss + decide</span></div>
+          <h3 style="margin:6px 0" data-he="אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד" data-en="None of the three pension reform proposals reduces any worker's deposit">אף אחת משלוש הצעות הרפורמה אינה מקטינה הפקדה לאף עובד</h3>
+          <p class="muted" style="margin:0" data-he="מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers." data-en="Proved universally for all possible workers via the general noLoss theorem.">מוכח לכל עובד אפשרי באמצעות משפט השליטה הכללי Covers.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/PensionClaims.lean :: capAndSec14Incomparable</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות" data-en="Counterexample: raising the wage cap and mandating 8.33% severance are incomparable">דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות</h2>
-          <p style="margin:0;color:var(--muted)" data-he="לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר." data-en="For NIS 22,000 earners, raising the cap pays more; for NIS 10,000 earners, 8.33% severance pays more.">לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר.</p>
+        <article>
+          <div class="small">IlPension/PensionClaims.lean :: capAndSec14Incomparable · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות" data-en="Counterexample: wage cap raise and 8.33% severance are incomparable">דוגמה נגדית: העלאת תקרת השכר והשלמת 8.33% פיצויים אינן שקולות</h3>
+          <p class="muted" style="margin:0" data-he="לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר." data-en="For NIS 22,000 earners, raising the cap pays more; for NIS 10,000 earners, 8.33% severance pays more.">לבעל שכר 22,000 ₪ העלאת התקרה מניבה יותר; לבעל שכר 10,000 ₪ השלמת הפיצויים מניבה יותר.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/PensionClaims.lean :: dayOneHelpsNewHire</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני" data-en="Counterexample: only Day-1 enrollment helps a new hire in month 2 without existing pension">דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני</h2>
-          <p style="margin:0;color:var(--muted)" data-he="העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪." data-en="Cap raise and 8.33% severance both yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850.">העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.</p>
+        <article>
+          <div class="small">IlPension/PensionClaims.lean :: dayOneHelpsNewHire · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני" data-en="Counterexample: only Day-1 enrollment helps a new hire in month 2">דוגמה נגדית: רק ביטול תקופת ההמתנה מסייע לעובד חדש בחודש השני</h3>
+          <p class="muted" style="margin:0" data-he="העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪." data-en="Cap raise and 8.33% severance yield NIS 0 in month 2; Day-1 enrollment yields NIS 1,850.">העלאת תקרה והשלמת 8.33% משאירות הפקדה של 0 ₪ בחודש השני; ביטול ההמתנה מניב 1,850 ₪.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/RetirementOpt.lean :: severanceClawbackExceedsNominal</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים" data-en="Form 161d (§9a) 1.35x clawback trap: exempt severance burns more basket than its nominal value">מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך." data-en="Proves that for any positive exempt severance withdrawal, the 1.35x basket reduction strictly exceeds the amount withdrawn.">מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.</p>
+        <article>
+          <div class="small">IlPension/RetirementOpt.lean :: severanceClawbackExceedsNominal · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים" data-en="Form 161d 1.35x clawback trap: exempt severance burns more basket than its nominal value">מלכודת ה-1.35× בטופס 161ד (§9א): משיכת פיצויים פטורים שורפת יותר פטור משוויים</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך." data-en="Proves the 1.35x basket reduction strictly exceeds the exempt severance withdrawn.">מוכיח שלכל סכום פיצויים פטור חיובי, הפגיעה בסל הפטור (1.35×) גדולה ממשית מהסכום שנמשך.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/RetirementOpt.lean :: spreadingSavesWhenPostRateLower</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה" data-en="§8(c) severance tax spreading strictly saves tax whenever post-retirement rate is lower">פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה." data-en="Proves strictly positive tax savings whenever post-retirement marginal tax rate is below the pre-retirement rate.">מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה בשנה האחרונה לעבודה.</p>
+        <article>
+          <div class="small">IlPension/RetirementOpt.lean :: spreadingSavesWhenPostRateLower · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה" data-en="§8(c) severance tax spreading strictly saves tax when post-retirement rate is lower">פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה הנוכחית." data-en="Proves strictly positive tax savings whenever post-retirement tax rate is lower.">מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה הנוכחית.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/RetirementOpt.lean :: amendment190BeatsRealTaxWhenLowInflation</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה" data-en="Amendment 190 break-even: 15% nominal beats 25% real whenever inflation is under 40% of nominal gain">נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה < 40% מהתשואה</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל." data-en="Proves the exact condition 3*nominalGain < 5*realGain under which Amendment 190 lump-sum tax strictly beats 25% real tax.">מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו משיכה הונית בתיקון 190 זולה ממס רווחי הון רגיל.</p>
+        <article>
+          <div class="small">IlPension/RetirementOpt.lean :: amendment190BeatsRealTaxWhenLowInflation · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה מתחת ל-40% מהתשואה" data-en="Amendment 190 break-even: 15% nominal beats 25% real when inflation is below 40% of gain">נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה מתחת ל-40% מהתשואה</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו תיקון 190 זול ממס רווחי הון רגיל." data-en="Proves 3*nominalGain < 5*realGain makes Amendment 190 strictly cheaper than 25% real tax.">מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו תיקון 190 זול ממס רווחי הון רגיל.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/Mislaka.lean :: lowerFeeReducesDrag</span>
-            <span class="badge">✓ Nat.mul_le_mul_left</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית" data-en="Lowering accumulation fee on any Mislaka holding reduces annual fee drag">הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה או משמרת את עלות דמי הניהול השנתית." data-en="Proves for every parsed Mislaka holding that reducing accumulation fee never increases annual fee cost.">מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה או משמרת את עלות דמי הניהול השנתית.</p>
+        <article>
+          <div class="small">IlPension/Mislaka.lean :: lowerFeeReducesDrag · <span class="status-ok">Nat.mul_le_mul_left</span></div>
+          <h3 style="margin:6px 0" data-he="הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית" data-en="Lowering accumulation fee on any Mislaka holding reduces annual fee drag">הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה את עלות דמי הניהול השנתית." data-en="Proves reducing accumulation fee never increases annual fee cost.">מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה את עלות דמי הניהול השנתית.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/Mislaka.lean :: sampleExcessFeeCheck</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="אימות חישוב עודף דמי ניהול (0.50% מול בנצ׳מרק 0.22% על מיליון ₪ = 2,800 ₪/שנה)" data-en="Verified excess fee check (0.50% vs 0.22% benchmark on NIS 1M = NIS 2,800/yr)">אימות חישוב עודף דמי ניהול (0.50% מול בנצ׳מרק 0.22% על מיליון ₪ = 2,800 ₪/שנה)</h2>
-          <p style="margin:0;color:var(--muted)" data-he="בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל." data-en="Kernel-checked exact calculation of annual excess management fee above default-fund benchmark.">בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.</p>
+        <article>
+          <div class="small">IlPension/Mislaka.lean :: sampleExcessFeeCheck · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)" data-en="Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)">אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)</h3>
+          <p class="muted" style="margin:0" data-he="בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל." data-en="Kernel-checked calculation of annual excess management fee above default-fund benchmark.">בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/CouplesOpt.lean :: coupleDoubles161dBasket</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2026 — לכל בן זוג בנפרד)" data-en="Married couples have double the §9a Form 161d exemption basket (NIS 1,935,036 in 2026)">לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2026 — לכל בן זוג בנפרד)</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי." data-en="Proves that the §9a exemption basket applies individually to each spouse, doubling household exemption capacity.">מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.</p>
+        <article>
+          <div class="small">IlPension/CouplesOpt.lean :: coupleDoubles161dBasket · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2025, לכל בן זוג בנפרד)" data-en="Married couples have double the §9a Form 161d exemption basket">לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2025, לכל בן זוג בנפרד)</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי." data-en="Proves that the §9a exemption basket applies individually to each spouse.">מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/CouplesOpt.lean :: coupleDoublesGmlCap</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪" data-en="Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422">פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את סכום המקלט הפטור ממס." data-en="Proves that for any positive horizon, using both spouses' annual caps strictly increases tax-free shelter capacity.">מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את סכום המקלט הפטור ממס.</p>
+        <article>
+          <div class="small">IlPension/CouplesOpt.lean :: coupleDoublesGmlCap · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪" data-en="Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422">פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את המקלט הפטור ממס." data-en="Proves using both spouses' annual caps strictly increases tax-free shelter capacity.">מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את המקלט הפטור ממס.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/CouplesOpt.lean :: splittingToLowerTaxSpouseSaves</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח" data-en="Routing taxable income to the lower-bracket spouse guarantees positive tax savings">ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה." data-en="Proves strictly positive household tax savings whenever post-retirement marginal brackets differ.">מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.</p>
+        <article>
+          <div class="small">IlPension/CouplesOpt.lean :: splittingToLowerTaxSpouseSaves · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח" data-en="Routing taxable income to the lower-bracket spouse guarantees tax savings">ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה." data-en="Proves strictly positive household tax savings whenever brackets differ.">מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/DrawdownOrder.lean :: drawTaxableBeforeHishtalmutDominates</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה מתמטית" data-en="Drawdown order: withdrawing taxable assets before Keren Hishtalmut (§9(16a)) strictly dominates">סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה מתמטית</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה בוודאות את ההון הנותר." data-en="Proves universally that keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth.">מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה בוודאות את ההון הנותר.</p>
+        <article>
+          <div class="small">IlPension/DrawdownOrder.lean :: drawTaxableBeforeHishtalmutDominates · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה" data-en="Drawdown order: withdrawing taxable assets before Keren Hishtalmut strictly dominates">סדר משיכת נכסים: משיכת תיק חייב במס לפני קרן השתלמות (§9(16א)) תמיד עדיפה</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה את ההון הנותר." data-en="Proves keeping tax-exempt Keren Hishtalmut compounding last strictly increases ending net wealth.">מוכיח לכל סכום משיכה ותשואה כי השארת קרן ההשתלמות הפטורה ממס לצבירה אחרונה מגדילה את ההון הנותר.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/DrawdownOrder.lean :: hishtalmutDrawdownExample</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מקרן השתלמות חוסכת 4,500 ₪ בשנה הראשונה בלבד" data-en="Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1 alone">דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מקרן השתלמות חוסכת 4,500 ₪ בשנה הראשונה בלבד</h2>
-          <p style="margin:0;color:var(--muted)" data-he="בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית." data-en="Kernel-checked exact single-year advantage W * (rExempt - rTaxable) before multi-year compounding.">בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד לפני אפקט הריבית דריבית.</p>
+        <article>
+          <div class="small">IlPension/DrawdownOrder.lean :: hishtalmutDrawdownExample · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מהשתלמות חוסכת 4,500 ₪ בשנה הראשונה" data-en="Verified example: drawing NIS 300k from taxable before Hishtalmut saves NIS 4,500 in year 1">דוגמה מאומתת: משיכת 300,000 ₪ מהתיק החייב במקום מהשתלמות חוסכת 4,500 ₪ בשנה הראשונה</h3>
+          <p class="muted" style="margin:0" data-he="בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד." data-en="Kernel-checked single-year advantage before multi-year compounding.">בדיקת קרנל מדויקת של הפער W × (rExempt - rTaxable) בשנה אחת בלבד.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/OwnerOpt.lean :: companyPensionBeatsDividend</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%" data-en="Controlling shareholder: deductible company pension strictly beats dividend whenever post-retirement tax < 46.1%">בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח כי מס חברות 23% + דיבידנד 30% משאירים 53.9% נטו בלבד (46.1% מס אפקטיבי), ולכן הפקדה מוכרת עדיפה מתמטית." data-en="Proves 23% corporate + 30% dividend tax leaves only 53.9% net (46.1% effective tax), so deductible company pension strictly wins.">מוכיח כי מס חברות 23% + דיבידנד 30% משאירים 53.9% נטו בלבד (46.1% מס אפקטיבי), ולכן הפקדה מוכרת עדיפה מתמטית.</p>
+        <article>
+          <div class="small">IlPension/OwnerOpt.lean :: companyPensionBeatsDividend · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%" data-en="Controlling shareholder: deductible company pension beats dividend below 46.1% retirement tax">בעל שליטה: הפקדה מוכרת מהחברה לפנסיה עדיפה על דיבידנד בכל מדרגת פרישה מתחת ל-46.1%</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי מס חברות 23% ודיבידנד 30% משאירים 53.9% נטו בלבד, ולכן הפקדה מוכרת עדיפה מתמטית." data-en="Proves 23% corporate plus 30% dividend tax leaves 53.9% net, so deductible company pension wins.">מוכיח כי מס חברות 23% ודיבידנד 30% משאירים 53.9% נטו בלבד, ולכן הפקדה מוכרת עדיפה מתמטית.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/OwnerOpt.lean :: ownerPensionVsDividendExample</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד (חיסכון 13,050 ₪)" data-en="Controlling shareholder example: NIS 50k company profit yields NIS 40k via pension vs NIS 26,950 via dividend">דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד (חיסכון 13,050 ₪)</h2>
-          <p style="margin:0;color:var(--muted)" data-he="אימות קרנל מדויק לפער הנטו בין משיכת דיבידנד להפקדה פנסיונית מוכרת מהחברה." data-en="Kernel-checked exact net comparison between dividend extraction and deductible company pension contribution.">אימות קרנל מדויק לפער הנטו בין משיכת דיבידנד להפקדה פנסיונית מוכרת מהחברה.</p>
+        <article>
+          <div class="small">IlPension/OwnerOpt.lean :: ownerPensionVsDividendExample · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד" data-en="Owner example: NIS 50k company profit yields NIS 40k via pension vs NIS 26,950 via dividend">דוגמת בעל שליטה: 50,000 ₪ רווח חברה מניבים 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד</h3>
+          <p class="muted" style="margin:0" data-he="אימות קרנל מדויק לחיסכון של 13,050 ₪ על כל 50,000 ₪ רווח חברה." data-en="Kernel-checked exact net comparison saving NIS 13,050 per NIS 50,000 profit.">אימות קרנל מדויק לחיסכון של 13,050 ₪ על כל 50,000 ₪ רווח חברה.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/Form161dSchedule.lean :: scheduleMonotone2025to2028</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)" data-en="§9a statutory exemption rises strictly each year: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)">מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) → 57.5% (2026) → 62.5% (2027) → 67% (2028)</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028." data-en="Verifies the strict year-by-year statutory ramp-up of the §9a qualified pension exemption through 2028.">מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028.</p>
+        <article>
+          <div class="small">IlPension/Form161dSchedule.lean :: scheduleMonotone2025to2028 · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) ל-57.5% (2026), 62.5% (2027) ו-67% (2028)" data-en="§9a statutory exemption rises strictly each year from 57% (2025) to 67% (2028)">מתווה סעיף 9א עולה ממש בכל שנה: 57% (2025) ל-57.5% (2026), 62.5% (2027) ו-67% (2028)</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028." data-en="Verifies the strict year-by-year statutory ramp-up through 2028.">מוכיח את העלייה ההדרגתית של אחוז הפטור על הקצבה המזכה עד 2028.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/Form161dSchedule.lean :: futureTrancheFrom2026Exact</span>
-            <span class="badge">✓ decide +kernel</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: +161,253 ₪ לאדם (322,506 ₪ לזוג)" data-en="Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person (NIS 322,506 per couple)">שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: +161,253 ₪ לאדם (322,506 ₪ לזוג)</h2>
-          <p style="margin:0;color:var(--muted)" data-he="אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון." data-en="Kernel-checked exact additional exemption basket unlocked between 2026 (57.5%) and 2028 (67%).">אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.</p>
+        <article>
+          <div class="small">IlPension/Form161dSchedule.lean :: futureTrancheFrom2026Exact · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: תוספת של 161,253 ₪ לאדם" data-en="Exact future §9a tranches from 2026 to 2028: +NIS 161,253 per person">שווי הפעימות העתידיות מ-2026 עד 2028 בטופס 161ד: תוספת של 161,253 ₪ לאדם</h3>
+          <p class="muted" style="margin:0" data-he="אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון." data-en="Kernel-checked exact additional exemption basket unlocked between 2026 and 2028.">אימות קרנל מדויק של תוספת סל הפטור בין 2026 (57.5%) ל-2028 (67%) שניתן לשריין לקצבה או להיוון.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/EdgeReleases.lean :: pre2008ExemptAt60</span>
-            <span class="badge">✓ simp</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד" data-en="Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback">כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א." data-en="Proves pre-2008 provident deposits withdrawn at 60+ incur 0% tax and 0 clawback on the §9a basket.">מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור של סעיף 9א.</p>
+        <article>
+          <div class="small">IlPension/EdgeReleases.lean :: pre2008ExemptAt60 · <span class="status-ok">simp</span></div>
+          <h3 style="margin:6px 0" data-he="כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד" data-en="Pre-2008 lump-sum funds: 0% tax at age 60+ with zero Form 161d clawback">כספים הוניים לפני 2008 (תיקון 3): פטור מלא (0%) מגיל 60 וללא פגיעה בסל 161ד</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור." data-en="Proves pre-2008 deposits withdrawn at 60+ incur 0% tax and 0 clawback.">מוכיח שמשיכת תגמולים שהופקדו לפני 1.1.2008 בגיל 60+ פטורה ממס ואינה מקטינה את סל הפטור.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/EdgeReleases.lean :: lowerFactorGivesHigherPension</span>
-            <span class="badge">✓ Nat.div_le_div_left</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר" data-en="Guaranteed conversion factor: lower factor (e.g. 155 vs 200) strictly yields higher monthly pension">ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (למשל 155 מול 200) מניב קצבה גבוהה יותר</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד." data-en="Proves the lifetime monthly pension advantage of a lower guaranteed factor before deciding whether to port.">מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.</p>
+        <article>
+          <div class="small">IlPension/EdgeReleases.lean :: lowerFactorGivesHigherPension · <span class="status-ok">Nat.div_le_div_left</span></div>
+          <h3 style="margin:6px 0" data-he="ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (155 מול 200) מניב קצבה גבוהה יותר" data-en="Guaranteed conversion factor: lower factor (155 vs 200) yields higher monthly pension">ביטוח מנהלים עם מקדם מובטח: מקדם נמוך יותר (155 מול 200) מניב קצבה גבוהה יותר</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד." data-en="Proves the lifetime monthly pension advantage of a lower guaranteed factor.">מוכיח מתמטית את יתרון המקדם המובטח (6,451 ₪ מול 5,000 ₪ על מיליון ₪) לפני החלטת ניוד.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/EdgeReleases.lean :: sec9_5UnlocksFullCommutation</span>
-            <span class="badge">✓ rfl</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס" data-en="Combining §9(5) disability exemption with Form 161d unlocks 100% of the basket for tax-free commutation">שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה." data-en="Since monthly pension is already exempt under §9(5), 100% of the Form 161d basket can be used for lump-sum commutation.">מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור של 161ד למשיכה הונית פטורה.</p>
+        <article>
+          <div class="small">IlPension/EdgeReleases.lean :: sec9_5UnlocksFullCommutation · <span class="status-ok">rfl</span></div>
+          <h3 style="margin:6px 0" data-he="שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס" data-en="§9(5) disability exemption unlocks 100% of the Form 161d basket for commutation">שילוב פטור נכות §9(5) עם 161ד משחרר 100% מסל הפטור להיוון חד-פעמי פטור ממס</h3>
+          <p class="muted" style="margin:0" data-he="מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור למשיכה הונית פטורה." data-en="Since monthly pension is exempt under §9(5), 100% of the basket can be commuted tax-free.">מאחר שהקצבה החודשית פטורה תחת §9(5), ניתן להפנות את כל סל הפטור למשיכה הונית פטורה.</p>
         </article>
         
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-            <span class="code">IlPension/EdgeReleases.lean :: bestSpreadNeverWorse</span>
-            <span class="badge">✓ omega</span>
-          </div>
-          <h2 style="margin:10px 0 6px;font-size:1.15rem" data-he="פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי" data-en="§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax rate">פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי</h2>
-          <p style="margin:0;color:var(--muted)" data-he="מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר." data-en="Proves comparing backward vs forward 6-year spreading always achieves the lowest effective tax rate.">מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.</p>
+        <article>
+          <div class="small">IlPension/EdgeReleases.lean :: bestSpreadNeverWorse · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי" data-en="§8(c) severance spreading: choosing min(current, forward, backward) guarantees minimal tax">פריסת פיצויים §8(ג): השוואת פריסה אחורה, קדימה וללא פריסה בוחרת תמיד את המס המינימלי</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר." data-en="Proves comparing backward vs forward spreading always achieves the lowest effective tax rate.">מוכיח שהשוואת פריסה אחורה (6 שנים) מול פריסה קדימה (6 שנים) משיגה תמיד את שיעור המס הנמוך ביותר.</p>
         </article>
         
 </div>
@@ -290,9 +208,9 @@
 </main>
 <footer>
   <div class="wrap">
-    <span data-he="פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי."
-          data-en="Formal verification research project in Lean 4 for Israeli pension legislation. Not legal, pension, or tax advice.">
-      פרויקט מחקר ואימות פורמלי ב-Lean 4 לחקיקה הפנסיונית בישראל. אינו מהווה ייעוץ משפטי, פנסיוני או מיסויי.
+    <span data-he="כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי."
+          data-en="Free open-source Israeli retirement tax planning tool. All calculations run locally in your browser and are verified in Lean 4. Not personal financial or tax advice.">
+      כלי קוד פתוח וחינמי לתכנון פרישה ומיסוי פנסיוני בישראל. כל החישובים רצים מקומית בדפדפן ומאומתים ב-Lean 4. אינו מהווה ייעוץ פנסיוני או מיסויי אישי.
     </span>
   </div>
 </footer>
