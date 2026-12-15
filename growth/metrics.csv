@@ -1,2 +1,2 @@
 date,daily_uniques,pageviews,gsc_impressions,gsc_clicks,gsc_ctr_pct,top_source,top_page,notes
-2026-12-15,0,0,0,0,0.0,launch,/optimize.html,Baseline launch day (18 pages + daily Nano Banana bot active)
+2026-12-15,0,0,0,0,0.0,launch,/optimize.html,"Baseline launch day (18 pages + daily bot active); GSC verified+sitemap submitted 15.12, no GSC data yet (2-3 day lag); Bing+Cloudflare not connected yet"
