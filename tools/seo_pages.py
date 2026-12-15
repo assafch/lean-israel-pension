@@ -421,7 +421,7 @@ def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
 <section class="surface" style="margin-top:28px">
   <h2>שאלות נפוצות</h2>
   <div class="divider-list">{faq_html}</div>
-  <p class="small" style="margin-top:14px">אימות מתמטי בקוד פתוח: <a href="findings.html">{html.escape(page['lean'])}</a></p>
+  <p class="small" style="margin-top:14px"><a href="findings.html">בדיקת הנוסחה לפי סעיפי החוק ←</a></p>
 </section>
 
 {render_share_bar(page['h1'], url)}
@@ -493,7 +493,7 @@ def build_blog_index(posts: list[dict], layout_fn, base_url: str) -> str:
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="מדריכי פרישה ומקלטי מס (מתעדכן מדי יום)" data-en="Daily Retirement & Pension Tax Guides">מדריכי פרישה ומקלטי מס (מתעדכן מדי יום)</h1>
-    <p>מדריכים חדים ומעשיים עם תרשימי זרימה ונתוני 2026 מאומתים ב-Lean 4. ניתן להירשם גם דרך <a href="feed.xml">עדכון RSS</a>.</p>
+    <p>מדריכים מעשיים עם תרשימי זרימה ונתוני 2026 לפי סעיפי החוק. ניתן להירשם גם דרך <a href="feed.xml">עדכון RSS</a>.</p>
   </div>
 </section>
 <div class="blog-grid">{"".join(cards)}</div>
@@ -555,7 +555,7 @@ def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
 <section class="surface" style="margin-top:28px">
   <h2>שאלות נפוצות</h2>
   <div class="divider-list">{faq_html}</div>
-  <p class="small" style="margin-top:14px">הוכחה פורמלית ב-Lean 4: <a href="../findings.html">{html.escape(post.get('leanTheorem', ''))}</a></p>
+  <p class="small" style="margin-top:14px"><a href="../findings.html">בדיקת הנוסחה לפי סעיפי החוק ←</a></p>
 </section>
 
 {render_share_bar(post['title'], url)}

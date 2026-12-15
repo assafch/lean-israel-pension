@@ -158,20 +158,20 @@ THEOREMS = [
 
 STYLE_CSS = """\
 :root {
-  --bg: #f6f8fa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-tint: #eef3f7;
+  --surface-tint: #f6f8fa;
   --ink: #0f1c2e;
   --muted: #4b5b6e;
   --accent: #0b4f6c;
   --accent-hover: #083b52;
-  --accent-soft: #e4f0f5;
+  --accent-soft: #eef5f8;
   --ok: #0d6e4f;
   --ok-soft: #e6f5ef;
   --warn: #92400e;
   --warn-soft: #fef3c7;
   --border: #d8e1eb;
-  --radius: 10px;
+  --radius: 8px;
   --text-h2: 1.375rem;
   --text-body: 1rem;
   --text-sm: 0.875rem;
@@ -190,15 +190,18 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-/* Header: unified deep-marine civic fintech masthead */
+/* Header: flat white civic masthead */
 header.top {
-  background: rgba(7, 19, 36, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -213,20 +216,19 @@ header.top {
 .brand {
   font-weight: 800;
   font-size: 1.15rem;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   gap: 10px;
   white-space: nowrap;
 }
-.brand:hover { text-decoration: none; color: #ffffff; }
+.brand:hover { text-decoration: none; color: var(--ink); }
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
-  background: #10b981;
-  color: #052016;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
   display: inline-grid;
   place-items: center;
   font-weight: 800;
@@ -234,64 +236,66 @@ header.top {
 }
 nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
 nav a {
-  padding: 6px 12px;
-  border-radius: 7px;
-  color: #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--muted);
   font-weight: 500;
   font-size: var(--text-sm);
   white-space: nowrap;
-  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 nav a[aria-current="page"], nav a:hover {
-  background: rgba(16, 185, 129, 0.18);
-  color: #34d399;
+  background: var(--accent-soft);
+  color: var(--accent);
   text-decoration: none;
 }
+nav a[aria-current="page"] { font-weight: 700; }
 .lang-btn {
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 38px;
   padding: 6px 12px;
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
 }
-.lang-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: #34d399; }
+.lang-btn:hover { background: var(--surface-tint); border-color: var(--accent); }
 
-/* Inner page dark-navy header band (matches index hero) */
+/* Inner page flat header band */
 .page-hero {
-  background: linear-gradient(155deg, #071324 0%, #0d2b45 65%, #0b4f6c 100%);
-  color: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 36px;
-  padding: 40px 24px 44px;
+  padding: 36px 24px 32px;
 }
 .page-hero-inner {
   max-width: 1040px;
   margin: 0 auto;
 }
 .page-hero h1 {
-  color: #ffffff;
-  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
-  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  margin: 0 0 10px;
 }
 .page-hero p {
-  color: #cbd5e1;
+  color: var(--muted);
   margin: 0;
   max-width: 66ch;
 }
-.page-hero a { color: #34d399; }
+.page-hero a { color: var(--accent); }
 
 /* Main typography */
 main { padding: 40px 0 72px; }
 h1 {
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
   margin: 0 0 14px;
   color: var(--ink);
 }
@@ -299,7 +303,6 @@ h2 {
   font-size: var(--text-h2);
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: -0.015em;
   margin: 0 0 12px;
   color: var(--ink);
 }
@@ -314,38 +317,39 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .small { font-size: var(--text-sm); color: var(--muted); }
 .section-title { margin: 40px 0 16px; }
 
-/* Landing Hero: bold full-bleed dark-navy fintech stage */
+/* Landing Hero: clean flat stage */
 .hero-band {
-  background: linear-gradient(155deg, #071324 0%, #0d2b45 58%, #0b4f6c 100%);
-  color: #ffffff;
-  margin: -40px calc(50% - 50vw) 48px;
-  padding: 56px 24px 60px;
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  margin: -40px calc(50% - 50vw) 44px;
+  padding: 44px 24px 48px;
 }
 .hero-inner {
-  max-width: 960px;
+  max-width: 820px;
   margin: 0 auto;
-  text-align: center;
+  text-align: start;
 }
 .hero-band h1 {
-  color: #ffffff;
-  max-width: 20ch;
-  margin: 0 auto 16px;
-  font-size: clamp(2.1rem, 5vw, 3.6rem);
-  line-height: 1.12;
+  color: var(--ink);
+  max-width: 24ch;
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.14;
 }
 .hero-band .hero-sub {
-  color: #cbd5e1;
-  max-width: 54ch;
-  margin: 0 auto 30px;
-  font-size: 1.08rem;
+  color: var(--muted);
+  max-width: 58ch;
+  margin: 0 0 26px;
+  font-size: 1.05rem;
 }
 .teaser-box {
-  max-width: 680px;
-  margin: 0 auto 28px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: 22px 24px;
+  max-width: 720px;
+  margin: 0 0 24px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
   text-align: start;
 }
 .teaser-head {
@@ -354,44 +358,44 @@ p { margin: 0 0 14px; max-width: 65ch; }
   align-items: baseline;
   gap: 12px;
   margin-bottom: 10px;
-  color: #e2e8f0;
+  color: var(--ink);
   font-weight: 600;
 }
 .teaser-val {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 800;
-  color: #34d399;
+  color: var(--accent);
   white-space: nowrap;
 }
 .teaser-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 20px;
   margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 .teaser-stat {
-  background: rgba(7, 19, 36, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  padding: 14px;
+  padding: 0;
 }
 .teaser-num {
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.15;
 }
-.teaser-num.amber { color: #fbbf24; }
-.teaser-num.emerald { color: #34d399; }
-.teaser-lbl { font-size: var(--text-sm); color: #cbd5e1; margin-top: 4px; }
+.teaser-num.amber { color: var(--warn); }
+.teaser-num.emerald { color: var(--ok); }
+.teaser-lbl { font-size: var(--text-sm); color: var(--muted); margin-top: 4px; }
 .btn.btn-emerald {
-  background: #10b981;
-  border-color: #10b981;
-  color: #052016;
-  font-weight: 800;
-  padding: 14px 28px;
-  font-size: 1.05rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 12px 24px;
+  font-size: 1rem;
 }
-.btn.btn-emerald:hover { background: #34d399; border-color: #34d399; color: #052016; }
+.btn.btn-emerald:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
 
 /* Buttons */
 .btn {
@@ -400,33 +404,33 @@ p { margin: 0 0 14px; max-width: 65ch; }
   justify-content: center;
   gap: 8px;
   background: var(--accent);
-  color: #fff;
+  color: #ffffff;
   border: 1px solid var(--accent);
-  padding: 11px 22px;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
   font-family: inherit;
   font-weight: 600;
   cursor: pointer;
   font-size: var(--text-body);
-  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+  transition: background-color 140ms var(--ease);
 }
-.btn:hover { background: var(--accent-hover); text-decoration: none; }
-.btn:active { transform: translateY(1px); }
+.btn:hover { background: var(--accent-hover); text-decoration: none; color: #ffffff; }
 .btn.secondary {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--border);
 }
-.btn.secondary:hover { background: var(--surface-tint); border-color: var(--accent); }
-.btn.sm { padding: 6px 12px; font-size: var(--text-sm); }
+.btn.secondary:hover { background: var(--surface-tint); border-color: var(--accent); color: var(--ink); }
+.btn.sm { min-height: 38px; padding: 6px 12px; font-size: var(--text-sm); }
 
-/* Connected Segmented Controls (replaces loose button walls) */
+/* Connected Segmented Controls */
 .seg-group {
   display: inline-flex;
   flex-wrap: wrap;
   background: var(--surface-tint);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 3px;
   gap: 3px;
 }
@@ -434,22 +438,23 @@ p { margin: 0 0 14px; max-width: 65ch; }
   border: none;
   background: transparent;
   color: var(--muted);
+  min-height: 38px;
   padding: 7px 14px;
   border-radius: 6px;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
 .seg-btn:hover { color: var(--ink); }
 .seg-btn.active {
   background: var(--surface);
   color: var(--accent);
-  box-shadow: 0 1px 2px rgba(15, 28, 46, 0.08);
+  border: 1px solid var(--border);
 }
 
-/* Interactive toggle switches for Step 5 checkboxes */
+/* Interactive toggle switches */
 .toggle-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -459,14 +464,15 @@ p { margin: 0 0 14px; max-width: 65ch; }
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 44px;
   padding: 10px 12px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
   font-size: var(--text-sm);
   font-weight: 500;
-  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .toggle-item:hover { border-color: var(--accent); }
 .toggle-item.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
@@ -476,11 +482,10 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .surface {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 24px;
-  box-shadow: 0 4px 18px rgba(7, 19, 36, 0.04);
 }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .split-3 { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .divider-list > * {
   padding: 20px 0;
@@ -532,15 +537,19 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .kpi-num.positive { color: var(--ok); }
 .kpi-label { font-size: var(--text-sm); color: var(--muted); margin-top: 6px; }
 
-/* Action Plan Items with Active Execution Kit */
-.action-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  margin-bottom: 14px;
+/* Action Plan Rows (flat divider list, no nested cards) */
+#opt-plan {
+  border-top: 1px solid var(--border);
 }
-.action-item.done { opacity: 0.68; background: var(--surface-tint); }
+.action-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 20px 0;
+  margin: 0;
+}
+.action-item.done { opacity: 0.6; }
 .action-head {
   display: flex;
   justify-content: space-between;
@@ -558,11 +567,11 @@ p { margin: 0 0 14px; max-width: 65ch; }
 }
 .action-check-wrap > div { min-width: 0; flex: 1; }
 .action-check-wrap input[type="checkbox"] {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   margin-top: 3px;
   flex-shrink: 0;
-  accent-color: var(--ok);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 .action-impact {
@@ -581,9 +590,8 @@ p { margin: 0 0 14px; max-width: 65ch; }
   word-break: break-word;
 }
 .exec-box {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-inline-start: 32px;
 }
 .exec-box summary {
   cursor: pointer;
@@ -591,7 +599,13 @@ p { margin: 0 0 14px; max-width: 65ch; }
   font-size: var(--text-sm);
   color: var(--accent);
   list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
 }
+.exec-box summary::after { content: "▾"; font-size: 0.85em; }
+.exec-box[open] summary::after { content: "▴"; }
 .exec-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -600,9 +614,9 @@ p { margin: 0 0 14px; max-width: 65ch; }
   font-size: var(--text-sm);
 }
 .letter-box {
-  background: var(--bg);
+  background: var(--surface-tint);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 12px 14px;
   font-size: var(--text-sm);
   white-space: pre-wrap;
@@ -625,9 +639,10 @@ label.field {
   font-weight: 600;
 }
 label.field input[type="number"], label.field select, .search-box input {
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   font-family: inherit;
   font-size: var(--text-body);
   background: var(--surface);
@@ -639,9 +654,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-top: 1px solid var(--border);
 }
 th, td {
   padding: 12px 14px;
@@ -657,82 +670,74 @@ th { background: var(--surface-tint); font-weight: 700; color: var(--ink); }
 
 /* Drawers */
 details.drawer {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--surface);
-  margin-bottom: 14px;
+  margin-bottom: -1px;
 }
 details.drawer > summary {
   list-style: none;
   cursor: pointer;
-  padding: 16px 20px;
+  min-height: 52px;
+  padding: 16px 4px;
   font-weight: 700;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
+details.drawer > summary::after {
+  content: "▾";
+  color: var(--muted);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
 details.drawer[open] > summary {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-tint);
   color: var(--accent);
 }
-.drawer-body { padding: 20px; }
+details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
+.drawer-body { padding: 8px 4px 24px; }
 
 /* SEO/GEO Blog, Flowcharts & Share Bar */
 .tldr-box {
-  background: var(--accent-soft);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  margin: 18px 0;
+  background: var(--surface-tint);
+  border-inline-start: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin: 20px 0 28px;
 }
 .flowchart {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 20px;
   align-items: stretch;
-  margin: 18px 0;
-  position: relative;
+  margin: 18px 0 28px;
 }
 .flow-step {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 18px 16px;
-  box-shadow: 0 2px 8px rgba(15, 28, 46, 0.04);
-  position: relative;
+  border-top: 2px solid var(--accent);
+  padding: 14px 0 0;
 }
 .flow-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #ffffff;
   font-size: var(--text-sm);
   font-weight: 800;
-  margin-bottom: 10px;
+  color: var(--accent);
+  margin-bottom: 6px;
 }
 .flow-arrow { display: none; }
 @media (max-width: 780px) {
-  .flowchart { grid-template-columns: 1fr; }
+  .flowchart { grid-template-columns: 1fr; gap: 16px; }
 }
 .blog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-.blog-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+.blog-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
 }
 .blog-thumb-link img {
   display: block;
@@ -740,8 +745,10 @@ details.drawer[open] > summary {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
 }
-.blog-card-body { padding: 18px; flex: 1; }
+.blog-card-body { padding: 0; min-width: 0; }
 .article-hero {
   display: block;
   width: 100%;
@@ -762,26 +769,24 @@ details.drawer[open] > summary {
 .cluster-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
+  gap: 8px 16px;
   font-size: var(--text-sm);
   font-weight: 600;
 }
 .cluster-links a {
-  padding: 10px 12px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
 }
-.cluster-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+.cluster-links a:hover { color: var(--accent-hover); }
 
 footer {
-  background: #071324;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 36px 0;
-  color: #94a3b8;
+  background: var(--surface-tint);
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  color: var(--muted);
   font-size: var(--text-sm);
 }
-footer a { color: #34d399; }
+footer a { color: var(--accent); }
 .footer-row {
   display: flex;
   justify-content: space-between;
@@ -794,18 +799,20 @@ footer a { color: #34d399; }
 @media (max-width: 640px) {
   .wrap { padding: 0 14px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
-  .bar nav { order: 3; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 8px; justify-content: flex-start; }
+  .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
   .surface { padding: 16px; }
-  .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 30px 16px 34px; }
+  .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 28px 16px 30px; }
   .teaser-box { padding: 16px; }
-  .teaser-grid { grid-template-columns: 1fr; }
+  .teaser-grid { grid-template-columns: 1fr; gap: 12px; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi-cell { padding: 14px; }
   .kpi-num { font-size: 1.35rem; }
-  .action-item { padding: 16px; }
+  .action-item { padding: 16px 0; }
   .action-head { flex-direction: column; align-items: stretch; gap: 8px; }
-  .action-impact { padding-inline-start: 31px; }
+  .action-impact { padding-inline-start: 32px; }
+  .exec-box { padding-inline-start: 0; }
+  .blog-card { grid-template-columns: 1fr; gap: 12px; }
   th, td { padding: 8px 10px; }
 }
 /* Share + embed. Cloudflare Web Analytics drops query strings, so each share
@@ -818,7 +825,7 @@ footer a { color: #34d399; }
   min-width: 0;
 }
 .virality-label { font-weight: 700; flex: 1 1 100%; }
-.page-hero .virality-label { color: #fff; }
+.page-hero .virality-label { color: var(--ink); }
 .share-actions {
   display: flex;
   flex-wrap: wrap;
@@ -832,23 +839,23 @@ footer a { color: #34d399; }
   text-align: center;
 }
 a.share-wa, button.share-wa {
-  background: #128C7E;
-  border-color: #0e6f64;
-  color: #fff;
-  font-weight: 800;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
 }
-a.share-wa:hover, button.share-wa:hover { background: #0e6f64; color: #fff; text-decoration: none; }
+a.share-wa:hover, button.share-wa:hover { background: var(--accent-hover); color: #ffffff; text-decoration: none; }
 .page-hero a.btn { text-decoration: none; }
-.page-hero a.btn.share-wa { color: #fff; }
+.page-hero a.btn.share-wa { color: #ffffff; }
 .page-hero a.btn.secondary { color: var(--ink); }
 .page-hero a.btn.btn-emerald,
-.page-hero button.btn.btn-emerald { color: #052016; }
+.page-hero button.btn.btn-emerald { color: #ffffff; }
 .btn.embed-cta { padding: 10px 16px; }
 .embed-panel {
-  background: #fff;
+  background: var(--surface-tint);
   color: var(--ink);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 14px;
   margin-top: 12px;
   max-width: 100%;
@@ -1371,7 +1378,7 @@ def layout(
       {nav_item("blog.html", "blog", "בלוג ומדריכים", "Blog & Guides")}
       {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
-      {nav_item("findings.html", "findings", "הוכחות Lean 4", "Lean Proofs")}
+      {nav_item("findings.html", "findings", "איך זה נבדק", "How It's Verified")}
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
@@ -1396,7 +1403,7 @@ def layout(
       {nav_item("blog.html", "blog", "בלוג ומדריכים", "Blog & Guides")}
       {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
-      {nav_item("findings.html", "findings", "הוכחות Lean 4", "Lean Proofs")}
+      {nav_item("findings.html", "findings", "איך זה נבדק", "How It's Verified")}
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
@@ -1451,15 +1458,15 @@ def layout(
 </main>
 <footer>
   <div class="wrap footer-row">
-    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי."
-          data-en="Open Pension IL · Free & open-source · 100% local in your browser · Verified in Lean 4. Not personal financial advice.">
-      פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי.
+    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי."
+          data-en="Open Pension IL · Free & open-source · Information and calculations only, not personal advice.">
+      פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי.
     </span>
     <div class="footer-links">
       <a href="{asset_prefix}optimize.html">אופטימייזר</a>
       <a href="{asset_prefix}blog.html">בלוג</a>
+      <a href="{asset_prefix}findings.html">איך זה נבדק</a>
       <a href="{asset_prefix}feed.xml">RSS</a>
-      <a href="{asset_prefix}llms.txt">llms.txt</a>
       <a href="https://github.com/assafch/lean-israel-pension" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -1505,7 +1512,7 @@ def build_index(posts: list[dict]) -> str:
         <span>הזז לפי סכום הפיצויים או מענק הפרישה הצפוי שלך:</span>
         <span class="teaser-val" id="hero-sev-val">220,000 ₪</span>
       </div>
-      <input id="hero-sev" type="range" min="50000" max="500000" step="10000" value="220000" aria-label="סכום פיצויים" style="width:100%;accent-color:#10b981">
+      <input id="hero-sev" type="range" min="50000" max="500000" step="10000" value="220000" aria-label="סכום פיצויים" style="width:100%;accent-color:var(--accent)">
       <div class="teaser-grid">
         <div class="teaser-stat">
           <div class="teaser-num amber" id="hero-burn">297,000 ₪</div>
@@ -1528,24 +1535,24 @@ def build_index(posts: list[dict]) -> str:
 
 <section class="split-3" style="margin-bottom:44px">
   <div>
-    <h2 data-he="אפס פרטים מזהים" data-en="Zero personal data">אפס פרטים מזהים</h2>
-    <p class="muted" data-he="בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך. גם קובץ ה-ZIP מהמסלקה מפוענח 100% על המחשב שלך."
-       data-en="No name, phone, or sales calls. Even your Mislaka ZIP parses 100% locally in your browser.">
-      בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך. גם קובץ ה-ZIP מהמסלקה מפוענח 100% על המחשב שלך.
+    <h2 data-he="בלי פרטים מזהים" data-en="No personal details">בלי פרטים מזהים</h2>
+    <p class="muted" data-he="בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך."
+       data-en="No name, no phone number, and no sales callbacks.">
+      בלי שם, בלי טלפון ובלי נציג מכירות שחוזר אליך.
     </p>
   </div>
   <div>
-    <h2 data-he="מאומת מתמטית ב-Lean 4" data-en="Verified in Lean 4">מאומת מתמטית ב-Lean 4</h2>
-    <p class="muted" data-he="{n_theorems} הוכחות מתמטיות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מבטיחות שהחישובים תואמים לסעיפי החוק."
-       data-en="{n_theorems} formal Lean 4 proofs and {n_refs} citations across {n_instr} Israeli statutes verify every rule.">
-      {n_theorems} הוכחות מתמטיות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מבטיחות שהחישובים תואמים לסעיפי החוק.
+    <h2 data-he="נוסחאות בדוקות מול החוק" data-en="Formulas checked against the law">נוסחאות בדוקות מול החוק</h2>
+    <p class="muted" data-he="{n_theorems} בדיקות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק."
+       data-en="{n_theorems} formal checks and {n_refs} citations across {n_instr} Israeli statutes verify every calculation.">
+      {n_theorems} בדיקות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק.
     </p>
   </div>
   <div>
     <h2 data-he="טפסים ונוסחים מוכנים לשליחה" data-en="Ready-to-send forms & letters">טפסים ונוסחים מוכנים לשליחה</h2>
-    <p class="muted" data-he="לא רק תיאוריה: מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה."
+    <p class="muted" data-he="מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה."
        data-en="Get exact form numbers (161d, 116g) and personalized letters ready to copy and send.">
-      לא רק תיאוריה: מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה.
+      מקבלים את שם הטופס המדויק (161ד, 116ג, תשלומים פטורים) ונוסח מייל מוכן להעתקה.
     </p>
   </div>
 </section>
@@ -1881,9 +1888,9 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="כמה מס מיותר אפשר לחסוך לפני הפרישה?" data-en="How Much Retirement Tax Can You Legally Save?">כמה מס מיותר אפשר לחסוך לפני הפרישה?</h1>
-    <p data-he="ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים."
-       data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
-      ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
+    <p data-he="ענה על 5 שאלות כלליות (בלי שם ובלי טלפון) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים."
+       data-en="Answer 5 anonymous questions to get a ranked action plan with exact tax forms and ready-to-send letters.">
+      ענה על 5 שאלות כלליות (בלי שם ובלי טלפון) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
     </p>
 @@VIRALITY_TOP@@
   </div>
@@ -1977,8 +1984,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
 
 <details class="drawer" id="mislaka-drawer">
   <summary>
-    <span data-he="דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית (100% מקומי)" data-en="Exact Precision: Load Local Mislaka ZIP / XML">דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית (100% מקומי)</span>
-    <span class="small">פתח / סגור</span>
+    <span data-he="דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית" data-en="Exact Precision: Load Mislaka ZIP / XML">דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית</span>
   </summary>
   <div class="drawer-body">
     <p class="muted" style="margin-bottom:14px">הקובץ מפוענח 100% בדפדפן שלך. אפשר אפילו לנתק את האינטרנט לפני ההעלאה.</p>
@@ -2023,7 +2029,6 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
 <details class="drawer" id="advanced-drawer">
   <summary>
     <span data-he="מצב מתקדם: עריכת כל השדות המדויקים, זוגות, עצמאים, Drawdown, מתווה 161ד ו-10 תקנות הקצה" data-en="Advanced Mode: Fine-Tune All Exact Fields, Couples, Owner, Drawdown, 161d & 10 Edge Rules">מצב מתקדם: עריכת כל השדות המדויקים, זוגות, עצמאים, Drawdown, מתווה 161ד ו-10 תקנות הקצה</span>
-    <span class="small">פתח / סגור</span>
   </summary>
   <div class="drawer-body divider-list">
     <div>
@@ -2161,7 +2166,6 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
       <strong data-he="הטמע את המחשבון" data-en="Embed this calculator">הטמע את המחשבון</strong>
       <div class="small" data-he="חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי." data-en="Free, no signup, no personal data. Information only, not personal advice.">חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי.</div>
     </div>
-    <span class="chev">▾</span>
   </summary>
   <div class="drawer-body" data-embed-panel>
     <p class="small" style="margin-top:0" data-he="הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי." data-en="Paste this into a site, blog, or portal. The attribution link is included. Open-source information only, not personal pension or tax advice.">הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי.</p>
@@ -2943,14 +2947,21 @@ function runOptimizer() {
   actions.sort((a, b) => b.impactNis - a.impactNis);
 
   const totalTaxSaved = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.impactNis, 0);
-  const totalMonthlyBoost = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.monthlyBoost, 0);
   const actionableCount = actions.filter(a => a.impactNis > 0).length;
   const displayedBasket = COUPLE_MODE ? 2 * fullBasket : fullBasket;
   const displayedNaiveBasket = COUPLE_MODE ? (remainingNaive + Math.max(0, fullBasket - spouseBClawbackBurn)) : remainingNaive;
 
+  const naiveNetPension = baseMonthlyPension * (1 - postTax) + (remainingNaive / 180) * postTax;
+  const extraMonthlyExcluding161d = actions
+    .filter(a => a.id !== 'defer' && a.id !== '161d' && a.id !== 'drawdown-order')
+    .reduce((s, a) => s + a.monthlyBoost, 0);
+  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax +
+    (sevExempt > 0 ? sevExempt / PARAMS_2026.conversionFactor : 0) + extraMonthlyExcluding161d;
+  const netMonthlyGain = Math.max(0, optNetPension - naiveNetPension);
+
   document.getElementById('opt-kpis').innerHTML = `
     <div class="kpi-cell"><div class="kpi-num positive">${fmt(totalTaxSaved)}</div><div class="kpi-label">פוטנציאל חיסכון מס נטו</div></div>
-    <div class="kpi-cell"><div class="kpi-num">+${fmt(totalMonthlyBoost)}</div><div class="kpi-label">תוספת משוערת בחודש נטו</div></div>
+    <div class="kpi-cell"><div class="kpi-num positive">+${fmt(netMonthlyGain)}</div><div class="kpi-label">תוספת משוערת בחודש נטו</div></div>
     <div class="kpi-cell"><div class="kpi-num">${fmt(displayedBasket)}</div><div class="kpi-label">${COUPLE_MODE ? 'סל פטור זוגי (161ד)' : 'סל פטור שמור (161ד)'}</div></div>
     <div class="kpi-cell"><div class="kpi-num">${actionableCount}</div><div class="kpi-label">פעולות מומלצות לביצוע</div></div>
   `;
@@ -2965,7 +2976,7 @@ function runOptimizer() {
             <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleActionDone('${a.id}', this.checked)" aria-label="סמן כבוצע">
             <div>
               <h3>${idx + 1}. ${escapeHtml(a.title)}</h3>
-              <div class="action-meta">${escapeHtml(a.law)} · ${escapeHtml(a.leanProof)}</div>
+              <div class="action-meta">${escapeHtml(a.law)}</div>
               <p class="muted" style="margin:0">${escapeHtml(a.detail)}</p>
             </div>
           </div>
@@ -2974,7 +2985,7 @@ function runOptimizer() {
           </div>
         </div>
         <details class="exec-box">
-          <summary>מה עושים בפועל? (למי פונים, איזה טופס ונוסח מוכן להעתקה)</summary>
+          <summary>מה עושים בפועל</summary>
           <div class="exec-grid">
             <div><strong>למי פונים:</strong><br>${escapeHtml(a.who)}</div>
             <div><strong>טופס נדרש:</strong><br>${escapeHtml(a.form)}</div>
@@ -2986,12 +2997,6 @@ function runOptimizer() {
     `;
   }).join('');
 
-  const naiveNetPension = baseMonthlyPension * (1 - postTax) + (remainingNaive / 180) * postTax;
-  const extraMonthlyExcluding161d = actions
-    .filter(a => a.id !== 'defer' && a.id !== '161d' && a.id !== 'drawdown-order')
-    .reduce((s, a) => s + a.monthlyBoost, 0);
-  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax +
-    (sevExempt > 0 ? sevExempt / PARAMS_2026.conversionFactor : 0) + extraMonthlyExcluding161d;
   const naiveSevTax = sevTaxable * curTax;
   const optSevTax = sevTaxable * Math.min(curTax, postTax);
 
@@ -3012,7 +3017,7 @@ function runOptimizer() {
       <td><strong>קצבה חודשית נטו משוערת</strong></td>
       <td class="num">${fmt(naiveNetPension)}</td>
       <td class="num">${fmt(optNetPension)}</td>
-      <td class="num delta-pos">+${fmt(Math.max(0, optNetPension - naiveNetPension))} בחודש</td>
+      <td class="num delta-pos">+${fmt(netMonthlyGain)} בחודש</td>
     </tr>
     <tr>
       <td><strong>פוטנציאל חיסכון מס כולל</strong></td>
