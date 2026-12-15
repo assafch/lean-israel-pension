@@ -6,7 +6,7 @@
   <title>הוכחות Lean 4 לחוקי פנסיה ומיסוי פרישה בישראל | פנסיה פתוחה</title>
   <meta name="description" content="28 משפטים פורמליים המאומתים בקרנל של Lean 4 על חוקי הביטוח הפנסיוני, טופס 161ד, תיקון 190, סדר משיכת נכסים ומיסוי בעלי שליטה בישראל.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b4f6c">
+  <meta name="theme-color" content="#121826">
   <link rel="canonical" href="https://assafch.github.io/lean-israel-pension/findings.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="https://assafch.github.io/lean-israel-pension/feed.xml">
@@ -25,7 +25,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"פנסיה פתוחה","item":"https://assafch.github.io/lean-israel-pension/"},{"@type":"ListItem","position":2,"name":"הוכחות Lean 4","item":"https://assafch.github.io/lean-israel-pension/findings.html"}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -51,9 +51,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
-    <p data-he="כל 28 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-       data-en="All 28 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
-      כל 28 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
+    <p data-he="כל 29 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+       data-en="All 29 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+      כל 29 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
     </p>
   </div>
 </section>
@@ -61,14 +61,20 @@
   
         <article>
           <div class="small">Gen/Instruments.lean :: allInternalRefsValid · <span class="status-ok">decide +kernel</span></div>
-          <h3 style="margin:6px 0" data-he="כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות" data-en="All internal section references across all 6 instruments resolve cleanly">כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות</h3>
-          <p class="muted" style="margin:0" data-he="הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר." data-en="Lean 4 kernel verifies all 17 internal references point to an existing section.">הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.</p>
+          <h3 style="margin:6px 0" data-he="כל ההפניות הפנימיות ב-20 דברי החקיקה והחוזרים תקינות" data-en="All internal section references across all 20 instruments resolve cleanly">כל ההפניות הפנימיות ב-20 דברי החקיקה והחוזרים תקינות</h3>
+          <p class="muted" style="margin:0" data-he="הקרנל של Lean 4 מאמת שכל 57 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר." data-en="Lean 4 kernel verifies all 57 internal references point to an existing section.">הקרנל של Lean 4 מאמת שכל 57 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.</p>
         </article>
         
         <article>
           <div class="small">Gen/Instruments.lean :: allExternalRefsValid · <span class="status-ok">decide +kernel</span></div>
-          <h3 style="margin:6px 0" data-he="כל ההפניות החיצוניות בין חוקים וצווים תקינות" data-en="All external cross-references resolve against the index">כל ההפניות החיצוניות בין חוקים וצווים תקינות</h3>
-          <p class="muted" style="margin:0" data-he="אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים." data-en="Verifies all 12 cross-instrument references against the title index.">אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.</p>
+          <h3 style="margin:6px 0" data-he="כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות" data-en="All external cross-references across all 20 instruments resolve against the index">כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות</h3>
+          <p class="muted" style="margin:0" data-he="אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון." data-en="Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars.">אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.</p>
+        </article>
+        
+        <article>
+          <div class="small">Gen/Instruments.lean :: allFourLayersCovered · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל" data-en="All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered">כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון." data-en="Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars.">מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.</p>
         </article>
         
         <article>

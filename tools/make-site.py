@@ -35,13 +35,13 @@ INSTRUMENTS = [
         "layerHe": "חוק / פקודה",
         "layerEn": "Statute",
         "sourceUrl": "https://he.wikisource.org/wiki/חוק_הפיקוח_על_שירותים_פיננסיים_(קופות_גמל)",
-        "sections": ["1", "13", "20", "21", "23", "26"],
-        "internalRefs": 4,
-        "externalRefs": 3,
+        "sections": ["1", "13", "20", "21", "23", "26", "32"],
+        "internalRefs": 5,
+        "externalRefs": 4,
         "faults": 0,
         "leanModule": "Gen.Instruments.providentFundsLaw",
-        "summaryHe": "מסגרת הפיקוח, בחירת קופה (סעיף 20), ניוד כספים וכללי משיכה (סעיף 23).",
-        "summaryEn": "Supervision framework, employee fund choice (§20), portability, and withdrawal rules (§23).",
+        "summaryHe": "מסגרת הפיקוח, בחירת קופה (סעיף 20), ניוד כספים, כללי משיכה (§23) ודמי ניהול (§32).",
+        "summaryEn": "Supervision framework, employee fund choice (§20), portability, withdrawal rules (§23), and fees (§32).",
     },
     {
         "id": "mandatory-pension-2008",
@@ -53,7 +53,7 @@ INSTRUMENTS = [
         "sourceUrl": "https://www.nevo.co.il/law_html/law01/999_912.htm",
         "sections": ["1", "3", "4", "6", "7", "9"],
         "internalRefs": 4,
-        "externalRefs": 2,
+        "externalRefs": 3,
         "faults": 0,
         "leanModule": "Gen.Instruments.mandatoryPensionOrder2008",
         "summaryHe": "חובת ביטוח פנסיוני לכל שכיר, גיל זכאות (21/20), תקרת השכר הממוצע ותקופות המתנה (3/6 חודשים).",
@@ -77,19 +77,19 @@ INSTRUMENTS = [
     },
     {
         "id": "income-tax-pension",
-        "titleHe": "פקודת מס הכנסה [נוסח חדש]: סעיפי פנסיה וגמל",
-        "titleEn": "Income Tax Ordinance [New Version]: Pension Provisions",
+        "titleHe": "פקודת מס הכנסה [נוסח חדש]: סעיפי פנסיה, גמל ורווחי הון",
+        "titleEn": "Income Tax Ordinance [New Version]: Pension & Capital Gains Provisions",
         "layer": "statute",
         "layerHe": "חוק / פקודה",
         "layerEn": "Statute",
         "sourceUrl": "https://he.wikisource.org/wiki/פקודת_מס_הכנסה",
-        "sections": ["3(ה3)", "8(ג)", "9(5)", "9(7א)", "9(16א)", "9א", "45א", "47", "125ג"],
-        "internalRefs": 3,
-        "externalRefs": 2,
+        "sections": ["3(ה)", "3(ה3)", "8(ג)", "9(5)", "9(7א)", "9(16א)", "9א", "17(5א)", "32(9)", "45א", "47", "88", "91", "100א", "121ב", "125ג", "125ד"],
+        "internalRefs": 7,
+        "externalRefs": 3,
         "faults": 0,
         "leanModule": "Gen.Instruments.incomeTaxOrdinancePension",
-        "summaryHe": "זיכוי מס 35% (§45א), ניכוי (§47), זקיפת הכנסה (§3(ה3)), קיבוע זכויות 161ד (§9א), פריסת מס (§8(ג)) ותיקון 190.",
-        "summaryEn": "35% credit (§45a), deduction (§47), imputed income (§3(h3)), Form 161d (§9a), tax spreading (§8(c)), and Amendment 190.",
+        "summaryHe": "קה\"ש (§3(ה), §9(16א), §17(5א)), זיכוי 35% (§45א), ניכוי (§47), 161ד (§9א), פריסה (§8(ג)), בעל שליטה (§32(9)), מט\"ח כמדד (§88/91), מס יציאה (§100א), יסף (§121ב), תיקון 190 (§125ג) ו-§125ד.",
+        "summaryEn": "Hishtalmut (§3(e), §9(16a), §17(5a)), 35% credit (§45a), deduction (§47), Form 161d (§9a), spreading (§8(c)), owner cap (§32(9)), FX indexation (§88/91), exit tax (§100a), surtax (§121b), Amendment 190 (§125c), and §125d.",
     },
     {
         "id": "severance-pay-1963",
@@ -101,7 +101,7 @@ INSTRUMENTS = [
         "sourceUrl": "https://he.wikisource.org/wiki/חוק_פיצויי_פיטורים",
         "sections": ["1", "12", "14", "26"],
         "internalRefs": 2,
-        "externalRefs": 1,
+        "externalRefs": 2,
         "faults": 0,
         "leanModule": "Gen.Instruments.severancePayLaw",
         "summaryHe": "הסדר סעיף 14 (הפקדה חודשית של 8.33% במקום השלמת פיצויים) והגנת כספי פיצויים (§26).",
@@ -115,19 +115,244 @@ INSTRUMENTS = [
         "layerHe": "תקנות",
         "layerEn": "Regulations",
         "sourceUrl": "https://he.wikisource.org/wiki/תקנות_מס_הכנסה_(כללים_לאישור_וניהול_קופות_גמל)",
-        "sections": ["1", "19", "34", "38א"],
-        "internalRefs": 2,
+        "sections": ["1", "19", "34", "34(ב)(2)", "38", "38א"],
+        "internalRefs": 3,
         "externalRefs": 2,
         "faults": 0,
         "leanModule": "Gen.Instruments.providentFundRegulations",
-        "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19), משיכה פטורה במצבי קצה (תקנה 34) וקופות קטנות (תקנה 38א).",
-        "summaryEn": "Fund administration, deposit deadlines (Reg. 19), hardship exemptions (Reg. 34), and small funds (Reg. 38a).",
+        "summaryHe": "כללי ניהול קופות גמל, מועדי הפקדה (תקנה 19), משיכה פטורה במצבי קצה ומיעוט הכנסות (תקנה 34(ב)(2) / טופס 159א) וקופות קטנות (תקנה 38א).",
+        "summaryEn": "Fund administration, deposit deadlines (Reg. 19), hardship & low-income exemptions (Reg. 34(b)(2) / Form 159a), and small funds (Reg. 38a).",
+    },
+    {
+        "id": "national-insurance-1995",
+        "titleHe": 'חוק הביטוח הלאומי [נוסח משולב], התשנ"ה-1995',
+        "titleEn": "National Insurance Law [Consolidated Version], 5755-1995",
+        "layer": "statute",
+        "layerHe": "חוק / פקודה",
+        "layerEn": "Statute",
+        "sourceUrl": "https://he.wikisource.org/wiki/חוק_הביטוח_הלאומי",
+        "sections": ["244", "245", "248", "249", "345"],
+        "internalRefs": 3,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.nationalInsuranceLaw",
+        "summaryHe": "קצבת אזרח ותיק (§244), מבחן הכנסות בגיל 67–70 (§245(ב)), תוספת ותק (§248), תוספת דחייה 5% לשנה (§249) ודמי ביטוח לאומי לעצמאים (§345).",
+        "summaryEn": "Old-age pension (§244), ages 67–70 earnings test (§245(b)), seniority bonus (§248), 5%/yr deferral bonus (§249), and self-employed NI (§345).",
+    },
+    {
+        "id": "self-employed-pension-2016",
+        "titleHe": 'חוק ההתייעלות הכלכלית (2017–2018), התשע"ז-2016 — פרק ב\' (פנסיה חובה לעצמאים)',
+        "titleEn": "Economic Efficiency Law (2017–2018), Chapter B — Mandatory Pension for Self-Employed",
+        "layer": "statute",
+        "layerHe": "חוק / פקודה",
+        "layerEn": "Statute",
+        "sourceUrl": "https://www.nevo.co.il/law_html/law01/501_577.htm",
+        "sections": ["3", "4", "7", "14"],
+        "internalRefs": 3,
+        "externalRefs": 3,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.selfEmployedMandatoryPensionLaw",
+        "summaryHe": "חובת הפקדה לפנסיה לעצמאים (4.45% עד מחצית השכר הממוצע + 12.55% עד השכר הממוצע), מנגנון סיוע במצב אבטלה וקנס אי-הפקדה.",
+        "summaryEn": "Mandatory self-employed pension rates (4.45% up to half average wage + 12.55% up to average wage), unemployment tier, and non-compliance fine.",
+    },
+    {
+        "id": "retirement-age-2004",
+        "titleHe": 'חוק גיל פרישה, התשס"ד-2004',
+        "titleEn": "Retirement Age Law, 5764-2004 (incl. Women's 62→65 Schedule)",
+        "layer": "statute",
+        "layerHe": "חוק / פקודה",
+        "layerEn": "Statute",
+        "sourceUrl": "https://he.wikisource.org/wiki/חוק_גיל_פרישה",
+        "sections": ["3", "4", "5", "sch1:1"],
+        "internalRefs": 3,
+        "externalRefs": 1,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.retirementAgeLaw",
+        "summaryHe": "גיל פרישה חוקי (67 גברים, מדרג 62–65 נשים בתוספת א'), גיל פרישת חובה (67, §4) וגיל פרישה מוקדמת (60, §5).",
+        "summaryEn": "Statutory retirement age (67 men, phased 62–65 women in Schedule 1), mandatory retirement (67, §4), and early retirement (60, §5).",
+    },
+    {
+        "id": "pension-advice-clearinghouse-2005",
+        "titleHe": 'חוק הפיקוח על שירותים פיננסיים (ייעוץ, שיווק ומערכת סליקה פנסיונית), התשס"ה-2005',
+        "titleEn": "Control of Financial Services (Pension Advice, Marketing & Clearinghouse) Law, 5765-2005",
+        "layer": "statute",
+        "layerHe": "חוק / פקודה",
+        "layerEn": "Statute",
+        "sourceUrl": "https://he.wikisource.org/wiki/חוק_הפיקוח_על_שירותים_פיננסיים_(ייעוץ,_שיווק_ומערכת_סליקה_פנסיונית)",
+        "sections": ["1", "11", "16", "19א"],
+        "internalRefs": 3,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.pensionAdviceClearinghouseLaw",
+        "summaryHe": "המקור החוקי של המסלקה הפנסיונית (§19א), ההפרדה בין יועץ פנסיוני בלתי תלוי לסוכן/משווק (§11) וחובות גילוי ואיסור ניגוד עניינים (§16).",
+        "summaryEn": "Statutory basis of the Pension Clearinghouse (§19a), separation between independent advisor and marketing agent (§11), and conflict-of-interest rules (§16).",
+    },
+    {
+        "id": "insurance-supervision-1981",
+        "titleHe": 'חוק הפיקוח על שירותים פיננסיים (ביטוח), התשמ"א-1981',
+        "titleEn": "Control of Financial Services (Insurance) Law, 5741-1981 — Old Funds & Yield Guarantee",
+        "layer": "statute",
+        "layerHe": "חוק / פקודה",
+        "layerEn": "Statute",
+        "sourceUrl": "https://he.wikisource.org/wiki/חוק_הפיקוח_על_שירותים_פיננסיים_(ביטוח)",
+        "sections": ["78א", "78ו", "78ט"],
+        "internalRefs": 2,
+        "externalRefs": 1,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.insuranceSupervisionLaw",
+        "summaryHe": "הסדר קרנות הפנסיה הוותיקות (תקרת 70% לאחר 35 שנות ותק) ומנגנון הבטחת התשואה הריאלית (5.15% על 30% מהנכסים).",
+        "summaryEn": "Old pension funds arrangement (70% ceiling after 35 years) and the 5.15% real yield guarantee mechanism on 30% of assets.",
+    },
+    {
+        "id": "management-fees-2012",
+        "titleHe": 'תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (דמי ניהול), התשע"ב-2012',
+        "titleEn": "Provident Funds (Management Fees) Regulations, 5772-2012",
+        "layer": "regulation",
+        "layerHe": "תקנות",
+        "layerEn": "Regulations",
+        "sourceUrl": "https://www.nevo.co.il/law_html/law01/500_645.htm",
+        "sections": ["2", "3", "4"],
+        "internalRefs": 2,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.managementFeesRegulations",
+        "summaryHe": "תקרות דמי הניהול המרביים (פנסיה 0.5%/6%, גמל ומנהלים 1.05%/4%, קה\"ש 2%) וכללי דמי ניהול בחשבונות לא פעילים.",
+        "summaryEn": "Statutory management fee ceilings (pension 0.5%/6%, provident/managers 1.05%/4%, Hishtalmut 2%) and dormant account fee rules.",
+    },
+    {
+        "id": "investment-rules-ira-2012",
+        "titleHe": 'תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (כללי השקעה החלים על גופים מוסדיים), התשע"ב-2012',
+        "titleEn": "Institutional Investors Investment Rules Regulations, 5772-2012 — Chapter E (IRA)",
+        "layer": "regulation",
+        "layerHe": "תקנות",
+        "layerEn": "Regulations",
+        "sourceUrl": "https://www.nevo.co.il/law_html/law01/500_664.htm",
+        "sections": ["41א", "41ב", "41ג", "41ד"],
+        "internalRefs": 3,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.investmentRulesIraRegulations",
+        "summaryHe": "כללי קופת גמל וקרן השתלמות בניהול אישי (IRA): מגבלת 10% לנייר בודד, איסור השקעה אקטיבית מתחת לקצבה מזערית ותקרת צבירה.",
+        "summaryEn": "Self-directed IRA provident & Hishtalmut rules: 10% single-security cap, passive-only below minimal pension, and accumulation ceiling.",
+    },
+    {
+        "id": "fund-portability-2008",
+        "titleHe": 'תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (העברת כספים בין קופות גמל), התשס"ח-2008',
+        "titleEn": "Provident Funds (Transfer of Funds / Portability) Regulations, 5768-2008",
+        "layer": "regulation",
+        "layerHe": "תקנות",
+        "layerEn": "Regulations",
+        "sourceUrl": "https://www.nevo.co.il/law_html/law01/999_914.htm",
+        "sections": ["2", "5", "8"],
+        "internalRefs": 2,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.fundPortabilityRegulations",
+        "summaryHe": "זכות הניוד החופשי בין קרנות פנסיה, קופות גמל, ביטוחי מנהלים ו-IRA ללא אירוע מס, שמירת ותק בקה\"ש ולוחות זמנים (10 ימי עסקים).",
+        "summaryEn": "Tax-free portability across pension, provident, managers insurance, and IRA accounts, seniority preservation, and 10-business-day SLA.",
+    },
+    {
+        "id": "direct-expenses-2008",
+        "titleHe": 'תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (הוצאות ישירות בשל ביצוע עסקאות), התשס"ח-2008',
+        "titleEn": "Provident Funds (Direct Transaction Expenses Cap) Regulations, 5768-2008",
+        "layer": "regulation",
+        "layerHe": "תקנות",
+        "layerEn": "Regulations",
+        "sourceUrl": "https://www.nevo.co.il/law_html/law01/999_908.htm",
+        "sections": ["1", "2", "3"],
+        "internalRefs": 2,
+        "externalRefs": 1,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.directExpensesRegulations",
+        "summaryHe": "תקרת הוצאות ניהול השקעות ישירות (0.25% ומסלולים ללא מגבלה) — המקור החוקי לבחינת \"דמי הניהול הכפולים\".",
+        "summaryEn": "Cap on direct investment transaction expenses (0.25% vs uncapped tracks) — the legal basis for auditing indirect fee drag.",
+    },
+    {
+        "id": "section-14-general-approval-1998",
+        "titleHe": 'האישור הכללי בדבר תשלומי מעבידים לקרן פנסיה ולקופת ביטוח במקום פיצויי פיטורים, התשנ"ח-1998',
+        "titleEn": "General Approval under Section 14 of the Severance Pay Law, 5758-1998",
+        "layer": "extensionOrder",
+        "layerHe": "צו הרחבה / אישור כללי",
+        "layerEn": "Extension Order / General Approval",
+        "sourceUrl": "https://www.gov.il/he/pages/general-approval-section-14",
+        "sections": ["1", "2", "3"],
+        "internalRefs": 2,
+        "externalRefs": 1,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.section14GeneralApproval",
+        "summaryHe": "תנאי החלת סעיף 14 המלא (8.33% פיצויים, ויתור המעסיק על משיכת הכספים ומועד חתימה עד 3 חודשים מתחילת עבודה).",
+        "summaryEn": "Operative terms of full Section 14 (8.33% severance, employer waiver of clawback, and 3-month signing window).",
+    },
+    {
+        "id": "cma-default-pension-2024",
+        "titleHe": 'חוזר רשות שוק ההון — בחירת קרנות פנסיה נבחרות (ברירת מחדל), 2024–2029',
+        "titleEn": "CMA Circular — Selected Default Pension Funds Tender (2024–2029)",
+        "layer": "circular",
+        "layerHe": "חוזר רשות שוק ההון",
+        "layerEn": "CMA Circular",
+        "sourceUrl": "https://www.gov.il/he/departments/topics/default_pension_funds",
+        "sections": ["1", "2", "3"],
+        "internalRefs": 2,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.defaultPensionFundsCircular",
+        "summaryHe": "תקרות דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי — עד 0.22% צבירה / 1% הפקדה) והבנצ'מרק הרשמי לביקורת המסלקה.",
+        "summaryEn": "Selected default pension fund fee ceilings (up to 0.22% accumulation / 1% deposit) — official benchmark for Mislaka fee audits.",
+    },
+    {
+        "id": "cma-standard-bylaws-2018",
+        "titleHe": "תקנון תקני לקרן פנסיה חדשה מקיפה (חוזר רשות שוק ההון, 2018)",
+        "titleEn": "CMA Standard Bylaws for Comprehensive New Pension Funds (2018)",
+        "layer": "circular",
+        "layerHe": "חוזר רשות שוק ההון",
+        "layerEn": "CMA Circular",
+        "sourceUrl": "https://www.gov.il/he/pages/pension_standard_bylaws",
+        "sections": ["1", "23", "33", "47"],
+        "internalRefs": 3,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.standardPensionBylawsCircular",
+        "summaryHe": "כיסוי נכות (75% + 133% בסיעוד, 90 יום המתנה), קצבת שארים (60%+40%), ויתור שארים לרווקים כל 24 חודש, איזון אקטוארי ומסלולי פרישה.",
+        "summaryEn": "Disability cover (75% + 133% nursing, 90-day wait), survivors cover (60%+40%), single-member waiver every 24m, actuarial balance, and payout tracks.",
+    },
+    {
+        "id": "cma-investment-tracks-2024",
+        "titleHe": 'חוזר רשות שוק ההון — מסלולי השקעה בקופות גמל (מודל חכ"ם ורפורמת המסלולים 2024)',
+        "titleEn": "CMA Circular — Provident Fund Investment Tracks (Age-Based Model & 2024 Reform)",
+        "layer": "circular",
+        "layerHe": "חוזר רשות שוק ההון",
+        "layerEn": "CMA Circular",
+        "sourceUrl": "https://www.gov.il/he/pages/investment_tracks_reform",
+        "sections": ["1", "2", "4"],
+        "internalRefs": 2,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.investmentTracksCircular",
+        "summaryHe": "מסלולי ברירת המחדל תלויי הגיל (חכ\"ם) ורפורמת האחדת המסלולים מיולי 2024 (מחקה מדד S&P 500, עוקב מדדים גמיש ומסלולים מתמחים).",
+        "summaryEn": "Chilean age-based default tracks and the July 2024 track standardization reform (S&P 500, flexible index-tracking, and specialist tracks).",
+    },
+    {
+        "id": "cma-mislaka-xml-interface",
+        "titleHe": "חוזר רשות שוק ההון — ממשק אחזקות (מבנה XML של המסלקה הפנסיונית)",
+        "titleEn": "CMA Circular — Pension Clearinghouse (Mislaka) Holdings XML Interface",
+        "layer": "circular",
+        "layerHe": "חוזר רשות שוק ההון",
+        "layerEn": "CMA Circular",
+        "sourceUrl": "https://www.gov.il/he/pages/mislaka_xml_interface",
+        "sections": ["1", "2", "3"],
+        "internalRefs": 2,
+        "externalRefs": 2,
+        "faults": 0,
+        "leanModule": "Gen.Instruments.mislakaXmlInterfaceCircular",
+        "summaryHe": "תקן קובצי ה-XML של המסלקה הפנסיונית (YeshutYatzran, Mutzar, יתרות תגמולים ופיצויים, דמי ניהול מצבירה ומהפקדה) המשמש את מפענח המסלקה המקומי.",
+        "summaryEn": "Official XML schema for Mislaka holdings files (balances, severance, accumulation & deposit fees) powering the local browser parser.",
     },
 ]
 
 THEOREMS = [
-    {"name": "allInternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות הפנימיות ב-6 דברי החקיקה תקינות", "titleEn": "All internal section references across all 6 instruments resolve cleanly", "descHe": "הקרנל של Lean 4 מאמת שכל 17 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.", "descEn": "Lean 4 kernel verifies all 17 internal references point to an existing section."},
-    {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין חוקים וצווים תקינות", "titleEn": "All external cross-references resolve against the index", "descHe": "אימות מלא של 12 הפניות בין חוק קופות גמל, צווי ההרחבה, פקודת מס הכנסה וחוק פיצויי פיטורים.", "descEn": "Verifies all 12 cross-instrument references against the title index."},
+    {"name": "allInternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות הפנימיות ב-20 דברי החקיקה והחוזרים תקינות", "titleEn": "All internal section references across all 20 instruments resolve cleanly", "descHe": "הקרנל של Lean 4 מאמת שכל 57 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.", "descEn": "Lean 4 kernel verifies all 57 internal references point to an existing section."},
+    {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות", "titleEn": "All external cross-references across all 20 instruments resolve against the index", "descHe": "אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.", "descEn": "Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars."},
+    {"name": "allFourLayersCovered", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל", "titleEn": "All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered", "descHe": "מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.", "descEn": "Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars."},
     {"name": "insuredSalaryBoundedByCap", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק", "titleEn": "Insured salary under the statutory floor never exceeds the average wage", "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.", "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary."},
     {"name": "fullSection14DominatesFloor", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד", "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor", "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.", "descEn": "Universal proof across all wages, tenures, and ages."},
     {"name": "existingPensionAdvantage", "file": "IlPension/MandatoryPension.lean", "method": "decide +kernel", "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית", "titleEn": "Existing pension gives shorter waiting period and retroactive coverage", "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).", "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive."},
@@ -158,23 +383,29 @@ THEOREMS = [
 
 STYLE_CSS = """\
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-tint: #f6f8fa;
-  --ink: #0f1c2e;
-  --muted: #4b5b6e;
-  --accent: #0b4f6c;
-  --accent-hover: #083b52;
-  --accent-soft: #eef5f8;
-  --ok: #0d6e4f;
-  --ok-soft: #e6f5ef;
-  --warn: #92400e;
-  --warn-soft: #fef3c7;
-  --border: #d8e1eb;
-  --radius: 8px;
-  --text-h2: 1.375rem;
-  --text-body: 1rem;
-  --text-sm: 0.875rem;
+  --bg: #F6F5F1;
+  --surface: #FFFFFF;
+  --surface-tint: #F3F2ED;
+  --ink: #121826;
+  --muted: #3E4757;
+  --accent: #1E46B4;
+  --accent-hover: #142F7A;
+  --accent-soft: #EEF1F8;
+  --ok: #157347;
+  --ok-soft: #E8F5EE;
+  --warn: #92400E;
+  --warn-soft: #FEF3C7;
+  --border: #E3E1DA;
+  --border-input: #C9C6BC;
+  --divider: #ECEAE3;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --text-h2: 1.45rem;
+  --text-body: 1.02rem;
+  --text-sm: 0.9rem;
+  --font-serif: "Frank Ruhl Libre", "David", Georgia, serif;
+  --font-sans: "Assistant", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 * { box-sizing: border-box; }
@@ -182,7 +413,7 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   overflow-x: clip;
-  font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--ink);
   font-size: var(--text-body);
@@ -191,14 +422,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+a:hover { color: var(--accent-hover); text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-/* Header: flat white civic masthead */
+/* Header: verified legal document masthead */
 header.top {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -210,96 +441,106 @@ header.top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
+  gap: 20px;
+  min-height: 72px;
 }
 .brand {
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-weight: 700;
+  font-size: 1.125rem;
   color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   white-space: nowrap;
 }
 .brand:hover { text-decoration: none; color: var(--ink); }
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #FFFFFF;
   display: inline-grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 1rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
 nav a {
-  padding: 10px 12px;
-  border-radius: 6px;
-  color: var(--muted);
-  font-weight: 500;
-  font-size: var(--text-sm);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #4A5364;
+  font-weight: 600;
+  font-size: 0.96rem;
   white-space: nowrap;
   transition: background-color 140ms var(--ease), color 140ms var(--ease);
 }
-nav a[aria-current="page"], nav a:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
+nav a:hover {
+  background: var(--surface-tint);
+  color: var(--ink);
   text-decoration: none;
 }
-nav a[aria-current="page"] { font-weight: 700; }
+nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
 .lang-btn {
-  border: 1px solid var(--border);
+  border: 1px solid #D3D0C6;
   background: var(--surface);
   color: var(--ink);
-  min-height: 38px;
-  padding: 6px 12px;
-  border-radius: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
   cursor: pointer;
   font-family: inherit;
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-size: 0.94rem;
+  font-weight: 600;
   white-space: nowrap;
   transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
 }
 .lang-btn:hover { background: var(--surface-tint); border-color: var(--accent); }
 
-/* Inner page flat header band */
+/* Inner page warm paper header band */
 .page-hero {
   background: var(--bg);
   color: var(--ink);
   border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 36px;
-  padding: 36px 24px 32px;
+  padding: 40px 28px 34px;
 }
 .page-hero-inner {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 .page-hero h1 {
+  font-family: var(--font-serif);
   color: var(--ink);
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
   margin: 0 0 10px;
 }
 .page-hero p {
   color: var(--muted);
   margin: 0;
-  max-width: 66ch;
+  max-width: 68ch;
+  font-size: 1.06rem;
 }
 .page-hero a { color: var(--accent); }
 
 /* Main typography */
 main { padding: 40px 0 72px; }
 h1 {
-  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-weight: 700;
   line-height: 1.15;
   margin: 0 0 14px;
   color: var(--ink);
 }
 h2 {
+  font-family: var(--font-serif);
   font-size: var(--text-h2);
   font-weight: 700;
   line-height: 1.25;
@@ -307,49 +548,52 @@ h2 {
   color: var(--ink);
 }
 h3 {
-  font-size: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
   font-weight: 700;
   margin: 0 0 6px;
   color: var(--ink);
 }
-p { margin: 0 0 14px; max-width: 65ch; }
+p { margin: 0 0 14px; max-width: 66ch; }
 .muted { color: var(--muted); }
 .small { font-size: var(--text-sm); color: var(--muted); }
 .section-title { margin: 40px 0 16px; }
+code, pre { font-family: var(--font-mono); }
 
-/* Landing Hero: clean flat stage */
+/* Landing Hero: archival paper stage */
 .hero-band {
   background: var(--bg);
   color: var(--ink);
   border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 44px;
-  padding: 44px 24px 48px;
+  padding: 48px 28px 52px;
 }
 .hero-inner {
-  max-width: 820px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: start;
 }
 .hero-band h1 {
+  font-family: var(--font-serif);
   color: var(--ink);
   max-width: 24ch;
   margin: 0 0 14px;
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  line-height: 1.14;
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
+  line-height: 1.12;
 }
 .hero-band .hero-sub {
   color: var(--muted);
   max-width: 58ch;
-  margin: 0 0 26px;
-  font-size: 1.05rem;
+  margin: 0 0 28px;
+  font-size: 1.1rem;
 }
 .teaser-box {
-  max-width: 720px;
-  margin: 0 0 24px;
-  background: var(--surface-tint);
+  max-width: 740px;
+  margin: 0 0 26px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px 22px;
+  padding: 24px 26px;
   text-align: start;
 }
 .teaser-head {
@@ -359,11 +603,12 @@ p { margin: 0 0 14px; max-width: 65ch; }
   gap: 12px;
   margin-bottom: 10px;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 .teaser-val {
+  font-family: var(--font-mono);
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
 }
@@ -371,16 +616,17 @@ p { margin: 0 0 14px; max-width: 65ch; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--divider);
 }
 .teaser-stat {
   padding: 0;
 }
 .teaser-num {
+  font-family: var(--font-mono);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
 }
 .teaser-num.amber { color: var(--warn); }
@@ -389,13 +635,13 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .btn.btn-emerald {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: 700;
-  min-height: 46px;
-  padding: 12px 24px;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 12px 26px;
+  font-size: 1.02rem;
 }
-.btn.btn-emerald:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+.btn.btn-emerald:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
 
 /* Buttons */
 .btn {
@@ -404,25 +650,25 @@ p { margin: 0 0 14px; max-width: 65ch; }
   justify-content: center;
   gap: 8px;
   background: var(--accent);
-  color: #ffffff;
+  color: #FFFFFF;
   border: 1px solid var(--accent);
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: var(--radius);
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
   font-family: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  font-size: var(--text-body);
+  font-size: 1rem;
   transition: background-color 140ms var(--ease);
 }
-.btn:hover { background: var(--accent-hover); text-decoration: none; color: #ffffff; }
+.btn:hover { background: var(--accent-hover); text-decoration: none; color: #FFFFFF; }
 .btn.secondary {
   background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-input);
 }
 .btn.secondary:hover { background: var(--surface-tint); border-color: var(--accent); color: var(--ink); }
-.btn.sm { min-height: 38px; padding: 6px 12px; font-size: var(--text-sm); }
+.btn.sm { min-height: 40px; padding: 6px 14px; font-size: var(--text-sm); }
 
 /* Connected Segmented Controls */
 .seg-group {
@@ -430,17 +676,17 @@ p { margin: 0 0 14px; max-width: 65ch; }
   flex-wrap: wrap;
   background: var(--surface-tint);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   padding: 3px;
   gap: 3px;
 }
 .seg-btn {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  min-height: 38px;
+  min-height: 40px;
   padding: 7px 14px;
-  border-radius: 6px;
+  border-radius: 7px;
   font-family: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
@@ -451,7 +697,7 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .seg-btn.active {
   background: var(--surface);
   color: var(--accent);
-  border: 1px solid var(--border);
+  border-color: var(--border);
 }
 
 /* Interactive toggle switches */
@@ -464,39 +710,39 @@ p { margin: 0 0 14px; max-width: 65ch; }
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 10px 12px;
+  min-height: 46px;
+  padding: 10px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   transition: border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .toggle-item:hover { border-color: var(--accent); }
-.toggle-item.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.toggle-item input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.toggle-item.active { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.toggle-item input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
 
 /* Surfaces & Layout */
 .surface {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 28px;
 }
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .split-3 { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .divider-list > * {
   padding: 20px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
 }
 .divider-list > *:last-child { border-bottom: none; }
 
 /* Wizard rows */
 .wiz-row {
   padding: 18px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
 }
 .wiz-row:first-child { padding-top: 0; }
 .wiz-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -505,11 +751,12 @@ p { margin: 0 0 14px; max-width: 65ch; }
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 10px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .age-readout {
+  font-family: var(--font-mono);
   font-size: var(--text-h2);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -526,29 +773,34 @@ p { margin: 0 0 14px; max-width: 65ch; }
 }
 .kpi-cell {
   background: var(--surface);
-  padding: 20px;
+  padding: 22px;
 }
 .kpi-num {
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--ink);
 }
 .kpi-num.positive { color: var(--ok); }
 .kpi-label { font-size: var(--text-sm); color: var(--muted); margin-top: 6px; }
 
-/* Action Plan Rows (flat divider list, no nested cards) */
+/* Action Plan Rows (white sheet with hairline dividers) */
 #opt-plan {
-  border-top: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 24px;
 }
 .action-item {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
   border-radius: 0;
   padding: 20px 0;
   margin: 0;
 }
+.action-item:last-child { border-bottom: none; }
 .action-item.done { opacity: 0.6; }
 .action-head {
   display: flex;
@@ -575,9 +827,10 @@ p { margin: 0 0 14px; max-width: 65ch; }
   cursor: pointer;
 }
 .action-impact {
-  font-weight: 800;
+  font-family: var(--font-mono);
+  font-weight: 600;
   color: var(--ok);
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -595,7 +848,7 @@ p { margin: 0 0 14px; max-width: 65ch; }
 }
 .exec-box summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--text-sm);
   color: var(--accent);
   list-style: none;
@@ -614,10 +867,10 @@ p { margin: 0 0 14px; max-width: 65ch; }
   font-size: var(--text-sm);
 }
 .letter-box {
-  background: var(--surface-tint);
+  background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
   font-size: var(--text-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -628,7 +881,7 @@ p { margin: 0 0 14px; max-width: 65ch; }
 /* Forms & Tables */
 .form-grid {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
 }
 label.field {
@@ -639,12 +892,12 @@ label.field {
   font-weight: 600;
 }
 label.field input[type="number"], label.field select, .search-box input {
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: var(--text-body);
+  font-size: 1.05rem;
   background: var(--surface);
   color: var(--ink);
 }
@@ -652,34 +905,38 @@ label.field input[type="number"], label.field select, .search-box input {
 .search-box input { flex: 1; }
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   background: var(--surface);
-  border-top: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 th, td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--divider);
   text-align: start;
-  font-size: var(--text-sm);
+  font-size: 0.96rem;
 }
-th { background: var(--surface-tint); font-weight: 700; color: var(--ink); }
-.num { font-weight: 700; direction: ltr; unicode-bidi: embed; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+th { background: var(--surface-tint); font-weight: 700; font-size: var(--text-sm); color: var(--muted); }
+.num { font-family: var(--font-mono); font-weight: 600; direction: ltr; unicode-bidi: embed; }
 .delta-pos { color: var(--ok); }
 .status-ok { color: var(--ok); font-weight: 700; }
 .status-warn { color: var(--warn); font-weight: 700; }
 
 /* Drawers */
 details.drawer {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
-  margin-bottom: -1px;
+  margin-bottom: 14px;
 }
 details.drawer > summary {
   list-style: none;
   cursor: pointer;
-  min-height: 52px;
-  padding: 16px 4px;
+  min-height: 54px;
+  padding: 16px 22px;
   font-weight: 700;
   display: flex;
   justify-content: space-between;
@@ -693,59 +950,70 @@ details.drawer > summary::after {
   flex-shrink: 0;
 }
 details.drawer[open] > summary {
+  border-bottom: 1px solid var(--divider);
   color: var(--accent);
 }
 details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
-.drawer-body { padding: 8px 4px 24px; }
+.drawer-body { padding: 20px 22px; }
 
 /* SEO/GEO Blog, Flowcharts & Share Bar */
 .tldr-box {
-  background: var(--surface-tint);
-  border-inline-start: 3px solid var(--accent);
-  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
   margin: 20px 0 28px;
 }
 .flowchart {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
   align-items: stretch;
   margin: 18px 0 28px;
 }
 .flow-step {
-  border-top: 2px solid var(--accent);
-  padding: 14px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 18px;
 }
 .flow-num {
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent);
   margin-bottom: 6px;
 }
 .flow-arrow { display: none; }
 @media (max-width: 780px) {
-  .flowchart { grid-template-columns: 1fr; gap: 16px; }
+  .flowchart { grid-template-columns: 1fr; gap: 14px; }
 }
 .blog-grid {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 24px;
 }
 .blog-card {
   display: grid;
   grid-template-columns: 240px 1fr;
-  gap: 20px;
+  gap: 22px;
   align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 22px 0;
+  border-bottom: 1px solid var(--divider);
 }
+.blog-card:last-child { border-bottom: none; }
 .blog-thumb-link img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--border);
 }
 .blog-card-body { padding: 0; min-width: 0; }
@@ -775,12 +1043,12 @@ details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
 }
 .cluster-links a {
   padding: 8px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
 }
 .cluster-links a:hover { color: var(--accent-hover); }
 
 footer {
-  background: var(--surface-tint);
+  background: var(--surface);
   border-top: 1px solid var(--border);
   padding: 32px 0;
   color: var(--muted);
@@ -797,13 +1065,14 @@ footer a { color: var(--accent); }
 .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 640px) {
-  .wrap { padding: 0 14px; }
+  .wrap { padding: 0 16px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
   .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
-  .surface { padding: 16px; }
+  .surface { padding: 18px; }
+  #opt-plan, .blog-grid { padding: 0 16px; }
   .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 28px 16px 30px; }
-  .teaser-box { padding: 16px; }
+  .teaser-box { padding: 18px; }
   .teaser-grid { grid-template-columns: 1fr; gap: 12px; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi-cell { padding: 14px; }
@@ -813,7 +1082,7 @@ footer a { color: var(--accent); }
   .action-impact { padding-inline-start: 32px; }
   .exec-box { padding-inline-start: 0; }
   .blog-card { grid-template-columns: 1fr; gap: 12px; }
-  th, td { padding: 8px 10px; }
+  th, td { padding: 10px 12px; }
 }
 /* Share + embed. Cloudflare Web Analytics drops query strings, so each share
    channel is a real path under /r/<channel>.html and each embedding host is
@@ -1429,7 +1698,7 @@ def layout(
   <title>{full_title}</title>
   <meta name="description" content="{meta_desc}">
   <meta name="robots" content="{robots}">
-  <meta name="theme-color" content="#0b4f6c">
+  <meta name="theme-color" content="#121826">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{asset_prefix}favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="{BASE_URL}/feed.xml">
@@ -1447,7 +1716,7 @@ def layout(
   <meta name="twitter:image" content="{og_img}">
 {ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{asset_prefix}style.css">
   <script src="{asset_prefix}app.js" defer></script>
 {share_tag}</head>
@@ -1609,13 +1878,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 def build_laws() -> str:
     data_json = json.dumps(INSTRUMENTS, ensure_ascii=False)
-    body = """
+    n_instr = len(INSTRUMENTS)
+    n_refs = sum(i["internalRefs"] + i["externalRefs"] for i in INSTRUMENTS)
+    body = f"""
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="מאגר החקיקה הפנסיונית" data-en="Pension Legislation Catalog">מאגר החקיקה הפנסיונית</h1>
-    <p data-he="כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean."
-       data-en="All 29 internal and external citations across statutes, regulations, and extension orders are verified in Gen/Instruments.lean.">
-      כל 29 ההפניות הפנימיות והחיצוניות בין החוקים, התקנות וצווי ההרחבה אומתו ב-Gen/Instruments.lean.
+    <p data-he="כל {n_refs} ההפניות הפנימיות והחיצוניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean."
+       data-en="All {n_refs} internal and external citations across {n_instr} statutes, regulations, extension orders, and CMA circulars are verified in Gen/Instruments.lean.">
+      כל {n_refs} ההפניות הפנימיות והחיצוניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean.
     </p>
   </div>
 </section>
@@ -1625,10 +1896,11 @@ def build_laws() -> str:
          data-placeholder-en="Filter by law title, section, or keyword..."
          placeholder="סינון לפי שם חוק, סעיף או מילת מפתח...">
   <select id="layer-filter" style="padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface)">
-    <option value="all" data-he="כל השכבות" data-en="All layers">כל השכבות</option>
+    <option value="all" data-he="כל השכבות ({n_instr})" data-en="All layers ({n_instr})">כל השכבות ({n_instr})</option>
     <option value="statute" data-he="חוק / פקודה" data-en="Statute">חוק / פקודה</option>
-    <option value="extensionOrder" data-he="צו הרחבה" data-en="Extension Order">צו הרחבה</option>
     <option value="regulation" data-he="תקנות" data-en="Regulations">תקנות</option>
+    <option value="extensionOrder" data-he="צו הרחבה / אישור כללי" data-en="Extension Order / General Approval">צו הרחבה / אישור כללי</option>
+    <option value="circular" data-he="חוזר רשות שוק ההון" data-en="CMA Circular">חוזר רשות שוק ההון</option>
   </select>
 </div>
 <div id="law-list" class="divider-list surface"></div>
