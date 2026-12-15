@@ -41,7 +41,7 @@ Verified 2026 Israeli Pension Statutory Parameters (Lean 4 checked):
 - Amendment 190 minimal pension threshold: 5,306 NIS/month; locked first tier: 38,412 NIS; lump-sum 15% nominal beats 25% real when inflation < 40% of nominal gain; annuity = 0% tax
 - Investment Provident Fund (קופת גמל להשקעה) annual cap: 81,711 NIS/year per person (163,422 NIS/couple)
 - Controlling shareholder (בעל שליטה) §32(9) deductible severance cap: 13,750 NIS/year; dividend effective tax: 46.10% (23% corp + 30% div) or 49.95% with 5% surtax
-- Self-employed optimal pension: 16.5% up to 232,800 NIS; Keren Hishtalmut 4.5% deductible up to 293,397 NIS, max tax-exempt deposit 20,566 NIS/year
+- Self-employed optimal pension: 16.5% up to 232,800 NIS (DERIVED: arithmetic from the 9,700 NIS/month self-employed income cap under sec. 47(a), i.e. 19,400 x 12; not an annual figure in the Tax Authority booklet, so say 'about'/'calculated', never 'official annual cap'); Keren Hishtalmut 4.5% deductible up to the 293,397 NIS annual determining-income cap (sec. 17(5a)); 20,566 NIS/year is the annual preferential-deposit cap (הפקדה מוטבת 9(16א)/(16ב)) - an annual benefit-eligible deposit cap, NOT 'tax-exempt' and NOT a deduction
 - Reg. 38a small total balance <= 108,000 NIS (age 60+), inactive <= 8,000 NIS
 """
 
