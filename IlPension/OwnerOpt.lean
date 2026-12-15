@@ -8,7 +8,7 @@ Formalises two core Israeli business-owner pension regimes:
    - Optimal 16.5% tax-advantaged pension deposit (§45א 5.5% × 35% credit +
      §47 11.0% × marginal tax deduction) up to the annual qualifying cap.
    - Self-employed Keren Hishtalmut (§17(5א)): 4.5% deductible up to income cap,
-     full NIS 20,566/year tax-exempt capital gains ceiling.
+     NIS 20,566/year preferential-deposit ceiling (הפקדה מוטבת 9(16א)/(16ב)).
 2. **Controlling Shareholder in a Ltd Company (בעל שליטה — §32(9)):**
    - Company deductible severance cap for a controlling shareholder: NIS 13,750/year.
    - Mathematical comparison of **Dividend Extraction** (23% corporate tax + 30%
@@ -23,11 +23,19 @@ namespace IlPension.OwnerOpt
 structure OwnerParams where
   /-- 12 × average monthly wage (NIS 165,228 in 2026). -/
   annualAvgWage : Nat
-  /-- Annual qualifying income cap for self-employed 16.5% pension (§47, NIS 232,800). -/
+  /-- Annual qualifying income cap for self-employed 16.5% pension (§47, NIS 232,800).
+      DERIVED, not an official annual figure: the Tax Authority 2026 monthly-deductions booklet
+      (edition 2, ch. ג §ב, p. 12) lists only monthly ceilings (`תקרת הכנסה לעמית עצמאי 47(א)` 9,700 and
+      `תקרת הכנסה נוספת 47(א)(5)` 24,250). 232,800 = 19,400 × 12 (= 2 × 9,700 × 12); the
+      booklet does not state this combination. -/
   selfEmployedPensionCap : Nat
-  /-- Annual income cap for self-employed 4.5% Keren Hishtalmut deduction (§17(5א), NIS 293,397). -/
+  /-- Annual income cap for self-employed 4.5% Keren Hishtalmut deduction (§17(5א), NIS 293,397).
+      Official: Tax Authority 2026 monthly-deductions booklet (edition 2), ch. ג §ב, p. 12,
+      `תקרת הכנסה קובעת בקרן השתלמות לעצמאיים 17(5א)` (annual). The 4.5% rate is not in that booklet. -/
   selfEmployedHishIncomeCap : Nat
-  /-- Annual tax-exempt Keren Hishtalmut deposit ceiling for self-employed (NIS 20,566). -/
+  /-- Annual preferential-deposit ceiling (`הפקדה מוטבת 9(16א)/(16ב)`) for self-employed
+      Keren Hishtalmut (NIS 20,566). Official: Tax Authority 2026 monthly-deductions booklet
+      (edition 2), ch. ג §ב, p. 12 (annual). It is a benefit-eligible deposit ceiling, not a deduction. -/
   selfEmployedHishDepositCap : Nat
   /-- Annual recognized severance deposit cap for controlling shareholder (§32(9), NIS 13,750). -/
   ownerSeveranceCap : Nat
@@ -56,9 +64,13 @@ def selfEmployedMandatoryAnnual (p : OwnerParams) (annualProfit : Nat) : Nat :=
   let slice2 := min annualProfit p.annualAvgWage - slice1
   slice1 * 445 + slice2 * 1255
 
-/-- Annual tax saved by optimal 16.5% self-employed pension deposit in `10⁻⁶` NIS:
-    `5.5% × 35%` (§45א credit = `1925` per `10⁶`) + `11% × marginalRateBp` (§47 deduction).
-    Input: `annualProfit` (whole NIS), `marginalRateBp` (e.g., 3500 = 35%). -/
+/-- Annual tax saved by optimal 16.5% self-employed pension deposit in `10⁻⁵` NIS
+    (divide the result by `100000` for whole NIS; e.g. profit 232,800 at 3500 bp gives
+    `1344420000` = 13,444.2 NIS):
+    `5.5% × 35%` (§45א credit = `1925` per `10⁵` = 1.925%) + `11% × marginalRateBp` (§47 deduction,
+    `11 * (marginalRateBp / 10)` per `10⁵`).
+    Input: `annualProfit` (whole NIS), `marginalRateBp` (e.g., 3500 = 35%; integer division by 10
+    truncates to 0.1%). -/
 def selfEmployedOptimalTaxSave (p : OwnerParams) (annualProfit marginalRateBp : Nat) : Nat :=
   let eligible := min annualProfit p.selfEmployedPensionCap
   eligible * (1925 + 11 * (marginalRateBp / 10))
