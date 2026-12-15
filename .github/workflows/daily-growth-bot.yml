@@ -1,9 +1,10 @@
-name: Daily SEO & GEO Blog Bot (Nano Banana + GitHub Pages)
+name: Twice-Daily SEO & GEO Blog Bot (Nano Banana + IndexNow + GitHub Pages)
 
 on:
   schedule:
-    # Runs daily at 06:00 UTC (08:00/09:00 Israel time)
+    # Runs twice daily: 06:00 UTC (morning IL) and 14:00 UTC (afternoon IL)
     - cron: "0 6 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate daily SEO/GEO article + Nano Banana image + rebuild site
+      - name: Generate SEO/GEO article + Nano Banana image + rebuild site
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -35,8 +36,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
             git add content/ docs/
-            git commit -m "chore(blog): publish daily SEO/GEO pension article"
+            git commit -m "chore(blog): publish SEO/GEO pension article"
+            git pull --rebase origin main
             git push
           else
             echo "No new article to publish."
           fi
+
+      - name: Ping IndexNow (Bing, ChatGPT Search, Yandex)
+        run: |
+          sleep 45
+          python3 tools/indexnow_ping.py

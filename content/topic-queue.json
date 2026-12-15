@@ -83,8 +83,104 @@
     "slug": "survivors-track-single-retiree",
     "title": "בחירת מסלול פרישה בקרן פנסיה: איך ויתור על שאירים מגדיל קצבה ב-12.5%",
     "keyword": "ויתור על כיסוי שאירים קרן פנסיה תקופת הבטחה",
-    "relatedPage": "optimize.html",
+    "relatedPage": "maslul-shairim-pensia.html",
     "leanTheorem": "IlPension.EdgeReleases.higherTrackFactorIncreasesPayout",
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean geometric dial turning smoothly toward a taller emerald bar. Zero text, zero numbers."
+  },
+  {
+    "slug": "form-161d-2026-to-2028-tranches",
+    "title": "שריון פעימות 161ד (57.5% ל-67%): הסימון בסעיף 5 שמוסיף 161,253 ₪ פטורים בלי הגשה חוזרת",
+    "keyword": "שריון פעימות טופס 161ד 2026 2028",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.Form161dSchedule.futureTrancheFrom2026Exact",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four ascending marble steps culminating in a bright emerald terrace. Zero text, zero numbers."
+  },
+  {
+    "slug": "reg-38a-small-inactive-funds-2026",
+    "title": "קופות קטנות ורדומות (תקנה 38א): מתי אפשר למשוך עד 8,000 ₪ או 108,000 ₪ ב-0% מס",
+    "keyword": "משיכת קופת גמל קטנה תקנה 38א 2026",
+    "relatedPage": "kupot-ktanot-38a.html",
+    "leanTheorem": "IlPension.EdgeReleases.reg34Saves35PctPenalty",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Small geometric vaults opening simultaneously with a bright emerald key. Zero text, zero numbers."
+  },
+  {
+    "slug": "old-pension-fund-35-years-70-cap",
+    "title": "קרן פנסיה ותיקה אחרי 35 שנות ותק (תקרת 70%): למה המשך הפקדה שוחק תשואה",
+    "keyword": "קרן פנסיה ותיקה 70 אחוז תקרת ותק 35 שנה",
+    "relatedPage": "optimize.html",
+    "leanTheorem": "IlPension.EdgeReleases.oldFundCappedAt70Pct",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A geometric column reaching a solid horizontal beam while new flow redirects smoothly into a parallel emerald channel. Zero text, zero numbers."
+  },
+  {
+    "slug": "gemel-lehashkaa-couple-163422-2026",
+    "title": "קופת גמל להשקעה לזוג ב-2026: איך מפקידים 163,422 ₪ בשנה ויוצאים עם 0% מס כקצבה",
+    "keyword": "קופת גמל להשקעה תקרה 2026 81711 זוג",
+    "relatedPage": "gemel-lehashkaa-2026.html",
+    "leanTheorem": "IlPension.CouplesOpt.coupleDoublesGmlCap",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Twin geometric glass reservoirs filling evenly into a single luminous emerald stream. Zero text, zero numbers."
+  },
+  {
+    "slug": "section-3h3-imputed-income-high-earners",
+    "title": "שכר מעל 34,423 ₪? זקיפת מס לפי סעיף 3(ה3) ואיך הופכים אותה לקצבה מוכרת ב-0% מס",
+    "keyword": "סעיף 3(ה3) זקיפת הכנסה פנסיה תקרה 2026",
+    "relatedPage": "kitzba-mezaka-mukeret.html",
+    "leanTheorem": "IlPension.TaxBenefits.zeroImputedSavingsWithinCap",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean horizontal threshold line filtering vertical navy bars into a bright emerald upper zone. Zero text, zero numbers."
+  },
+  {
+    "slug": "section-45a-credit-35-percent-employees",
+    "title": "זיכוי מס 35% לפנסיה (סעיף 45א): איך בודקים בתלוש שלא פספסתם החזר מס שנתי",
+    "keyword": "סעיף 45א זיכוי פנסיה 35 אחוז חישוב",
+    "relatedPage": "rules.html",
+    "leanTheorem": "IlPension.TaxBenefits.section45aCreditUpperBound",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A minimalist architectural prism splitting a navy beam cleanly into a glowing emerald refund slice. Zero text, zero numbers."
+  },
+  {
+    "slug": "section-14-vs-6-percent-severance-math",
+    "title": "סעיף 14 (8.33%) מול רצפת 6% פיצויים: כמה שווה הפער בקרן הפנסיה בהתפטרות ובפרישה",
+    "keyword": "סעיף 14 פיצויים 8.33 מול 6 אחוז",
+    "relatedPage": "seif-14-pitzuim.html",
+    "leanTheorem": "IlPension.MandatoryPension.fullSection14DominatesFloor",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two parallel geometric bridges of unequal height with the taller emerald bridge reaching farther across water. Zero text, zero numbers."
+  },
+  {
+    "slug": "waiting-period-new-job-3-vs-6-months",
+    "title": "החלפת עבודה? ההבדל בין 3 חודשי המתנה רטרואקטיבית ל-6 חודשים בפנסיית חובה",
+    "keyword": "תקופת המתנה פנסיית חובה 3 חודשים רטרואקטיבית",
+    "relatedPage": "rules.html",
+    "leanTheorem": "IlPension.MandatoryPension.existingPensionAdvantage",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two clean architectural timelines on a light background, the upper one lighting up in emerald from step one. Zero text, zero numbers."
+  },
+  {
+    "slug": "couple-lower-tax-bracket-routing",
+    "title": "פער הכנסות בין בני זוג בפרישה? איך ניתוב הפקדות לבן הזוג במדרגה הנמוכה חוסך מס מובטח",
+    "keyword": "תכנון מס לזוג בפרישה מדרגת מס נמוכה",
+    "relatedPage": "pensia-le-zugot.html",
+    "leanTheorem": "IlPension.CouplesOpt.splittingToLowerTaxSpouseSaves",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A balanced architectural scale leveling two geometric columns into calm symmetry. Zero text, zero numbers."
+  },
+  {
+    "slug": "fee-drag-half-percent-vs-022-million",
+    "title": "0.50% מול 0.22% דמי ניהול על מיליון ₪: ההוכחה שמסבירה איפה נעלמים 2,800 ₪ בכל שנה",
+    "keyword": "דמי ניהול קרן פנסיה 0.22 אחוז השוואה",
+    "relatedPage": "dmei-nihul-pensia.html",
+    "leanTheorem": "IlPension.Mislaka.sampleExcessFeeCheck",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean minimalist vessel losing drops through a tiny crack versus a sealed emerald vessel standing full. Zero text, zero numbers."
+  },
+  {
+    "slug": "reg-34-hardship-withdrawal-zero-penalty",
+    "title": "קנס משיכה מוקדמת 35% מפנסיה: ארבעת התנאים בתקנה 34 שפותחים פטור מלא מקנס",
+    "keyword": "משיכת פנסיה ללא מס 35 אחוז תקנה 34",
+    "relatedPage": "kupot-ktanot-38a.html",
+    "leanTheorem": "IlPension.EdgeReleases.reg34Saves35PctPenalty",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four solid stone pillars lifting a heavy barrier to reveal a clear emerald passage. Zero text, zero numbers."
+  },
+  {
+    "slug": "owner-50k-profit-pension-vs-dividend",
+    "title": "50,000 ₪ רווח בחברה בע״מ: 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד — החישוב המלא ל-2026",
+    "keyword": "בעל שליטה דיבידנד או פנסיה חישוב 2026",
+    "relatedPage": "baal-shlita.html",
+    "leanTheorem": "IlPension.OwnerOpt.ownerPensionVsDividendExample",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two geometric towers side by side, the emerald tower noticeably taller against a crisp alabaster skyline. Zero text, zero numbers."
   }
 ]

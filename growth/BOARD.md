@@ -20,10 +20,12 @@
 ### בוצע
 - [x] Google Search Console אומת ו-`sitemap.xml` הוגש — 15.12.2026, אסף.
 - [x] Bing Webmaster Tools (מזין גם ChatGPT Search ו-AI Performance) אומת ו-`sitemap.xml` הוגש (18 URLs זוהו, 0 שגיאות, 0 אזהרות) — 15.12.2026, אסף.
-- [x] Cloudflare Web Analytics (ללא עוגיות) הוקם עבור `assafch.github.io` והוטמע ב-`tools/make-site.py` בכל 18 העמודים — 15.12.2026, אסף.
+- [x] Cloudflare Web Analytics (ללא עוגיות) הוקם עבור `assafch.github.io` והוטמע ב-`tools/make-site.py` בכל העמודים — 15.12.2026, אסף.
+- [x] שדרוג תנופה מלאה (15.12.2026): נוספו 10 עמודי SEO חדשים (סה״כ 28 עמודים באתר), ווידג׳ט הטמעת `<iframe>` חינמי ל-Backlinks ב-`optimize.html`, קצב בלוג הוכפל ל-2 מאמרים ביום (06:00 + 14:00 UTC) עם Nano Banana 3, והופעל IndexNow אוטומטי ל-Bing/ChatGPT.
 
-### חסם לאסף
-- אין חסמים טכניים פתוחים (GSC + Bing + Cloudflare Web Analytics פעילים). טיוטות ההשקה של נועה ממתינות לאישור ב-`growth/distribution-log.md`.
+### הנחיית מנכ"ל (אסף, 15.12.2026 — אוטונומיה מלאה!)
+- **אור ירוק מלא לריצה מהירה ללא המתנה לאישור אסף** על עמודי SEO חדשים, מאמרים, שיפורי CRO/CTR, קמפיינים לבקשת חוות דעת על המחשבון החינמי ו-Backlinks (כולל PRs לאינדקסים ב-GitHub, פניות לבלוגרים ורואי חשבון עם קוד ההטמעה החינמי, וערוצי הפרויקט המורשים).
+- **גבול אחד קשיח (מעבר לבידוד מאורגת ואמת Lean 4):** לא לעקוף CAPTCHA ולא לפתוח חשבונות מזויפים בפורומים סגורים כדי למנוע חסימת דומיין (Domain Ban). לשרשורים בפורומים סגורים, נועה מייצרת יומית ב-`growth/READY_TO_POST.md` לינק ישיר לשרשור + טקסט מוכן להדבקה.
 
 ### אורי (SEO / GEO / תוכן)
 - [ ] **ביקורת sitemap (עד יום ג׳ 16.12):** לוודא ש-`https://assafch.github.io/lean-israel-pension/sitemap.xml` מכיל את כל העמודים החיים (כיום 18 כתובות: דף הבית, 13 עמודי כלים — optimize, blog, rules, laws, findings, 161d, tikun-190, prisa-pitzuim, mislaka, baal-shlita, keren-hishtalmut-prisha, bituach-menahalim-mekadem, pensia-le-zugot — ו-4 מאמרי `blog/`) ושכל ה-URL מחזירים 200. תוצר: שורה ביומן עם התוצאה.

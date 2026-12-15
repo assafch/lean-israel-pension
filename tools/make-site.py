@@ -1634,6 +1634,22 @@ def build_optimize() -> str:
     </div>
   </div>
 </details>
+
+<details class="drawer no-print" style="margin-top:14px">
+  <summary>
+    <div>
+      <strong>הטמע את המחשבון באתר, בבלוג או בפורטל HR שלך (חינם, קוד פתוח)</strong>
+      <div class="small">רואי חשבון, בלוגרים ויועצים יכולים להטמיע את האופטימייזר ללא עלות וללא איסוף מידע אישי.</div>
+    </div>
+    <span class="chev">▾</span>
+  </summary>
+  <div class="drawer-body">
+    <p class="small" style="margin-top:0">העתק את הקוד והדבק בכל עמוד HTML או WordPress:</p>
+    <pre class="letter-box" id="embed-code" dir="ltr" style="text-align:left;overflow-x:auto">&lt;iframe src="https://assafch.github.io/lean-israel-pension/optimize.html" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px" title="פנסיה פתוחה — מחשבון אופטימיזציית פרישה ו-161ד" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:13px"&gt;מחשבון קוד פתוח חינמי: &lt;a href="https://assafch.github.io/lean-israel-pension/" target="_blank" rel="noopener"&gt;פנסיה פתוחה — חוקי פנסיה ו-161ד מאומתים ב-Lean 4&lt;/a&gt;&lt;/p&gt;</pre>
+    <button class="btn secondary sm" type="button" onclick="navigator.clipboard.writeText(document.getElementById('embed-code').textContent);this.textContent='הועתק ✓';setTimeout(()=>this.textContent='העתק קוד הטמעה',1800)">העתק קוד הטמעה</button>
+  </div>
+</details>
 """
     script = """
 <script src="mislaka.js"></script>
@@ -2744,6 +2760,14 @@ def main() -> None:
     sample_src = ROOT / "samples" / "mislaka-sample.xml"
     if sample_src.exists():
         (DOCS / "mislaka-sample.xml").write_text(sample_src.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # Search engine ownership & IndexNow verification files (Bing / ChatGPT / Yandex / GSC)
+    (DOCS / "7f4c9a2e8b1d4e6fa03c5d7e9b2a1f48.txt").write_text(
+        "7f4c9a2e8b1d4e6fa03c5d7e9b2a1f48\n", encoding="utf-8"
+    )
+    (DOCS / "google4196d6296d8123fa.html").write_text(
+        "google-site-verification: google4196d6296d8123fa.html\n", encoding="utf-8"
+    )
 
     catalog = {
         "schemaVersion": "1.0",
