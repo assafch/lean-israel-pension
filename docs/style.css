@@ -41,7 +41,12 @@ body {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-a { color: var(--accent); text-decoration: none; }
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+input, textarea, select { caret-color: var(--accent); }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
@@ -124,7 +129,7 @@ nav a[aria-current="page"] {
   color: var(--ink);
   border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 36px;
-  padding: 40px 28px 34px;
+  padding: 52px 28px 36px;
 }
 .page-hero-inner {
   max-width: 1120px;
@@ -135,7 +140,9 @@ nav a[aria-current="page"] {
   color: var(--ink);
   font-size: clamp(2rem, 3.8vw, 2.75rem);
   font-weight: 700;
-  margin: 0 0 10px;
+  line-height: 1.18;
+  text-wrap: balance;
+  margin: 0 0 12px;
 }
 .page-hero p {
   color: var(--muted);
@@ -239,7 +246,6 @@ code, pre { font-family: var(--font-mono); }
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   padding: 26px 28px;
   text-align: start;
@@ -679,33 +685,39 @@ details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
 
 /* SEO/GEO Blog, Flowcharts & Share Bar */
 .tldr-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #D3DCF0;
   border-radius: var(--radius);
-  padding: 20px 22px;
-  margin: 20px 0 28px;
+  padding: 22px 24px;
+  margin: 20px 0 32px;
 }
 .flowchart {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
-  margin: 18px 0 28px;
+  margin: 18px 0 32px;
 }
 .flow-step {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 18px;
+  padding: 20px;
 }
 .flow-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
   color: var(--accent);
-  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 .flow-arrow { display: none; }
 @media (max-width: 780px) {

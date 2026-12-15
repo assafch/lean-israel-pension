@@ -350,6 +350,80 @@ INSTRUMENTS = [
     },
 ]
 
+# Single Source of Truth: feeds BOTH docs/api/v1/*.json AND docs/optimize.html JS.
+TAX_PARAMS_HISTORY = {
+    "schemaVersion": "1.0",
+    "sourceNote": "Official Israel Tax Authority, National Insurance Institute, and CMA ceilings (2025–2026) + frozen Hishtalmut employee cap erosion tracker.",
+    "frozenCapsAlert": {
+        "employeeHishtalmutSalaryCapMonthly": 15712,
+        "employeeHishtalmutAnnualDepositCap": 18854,
+        "frozenSinceYear": 2004,
+        "estimatedRealErosionPct": 49,
+        "legalRef": "פקודת מס הכנסה §3(ה)",
+    },
+    "years": {
+        "2025": {
+            "avgWageMonthly": 13316,
+            "qualifyingPensionCap9a": 9430,
+            "form161dExemptPct": 57.0,
+            "form161dFullBasket": 967518,
+            "minimalPensionThreshold": 5183,
+            "amendment190LockedTier": 38412,
+            "investmentProvidentAnnualCap": 81711,
+            "selfEmployedHishtalmutCap": 20566,
+            "selfEmployedPensionEligibleProfitCap": 232800,
+            "selfEmployedOptimalPensionDeposit16_5": 38412,
+            "ownerSeveranceCap32_9": 13750,
+            "minWageMonthly": 6247,
+        },
+        "2026": {
+            "avgWageMonthly": 13769,
+            "qualifyingPensionCap9a": 9430,
+            "form161dExemptPct": 57.5,
+            "form161dFullBasket": 976005,
+            "minimalPensionThreshold": 5306,
+            "amendment190LockedTier": 38412,
+            "investmentProvidentAnnualCap": 81711,
+            "conversionFactor": 200,
+            "oldAgeBaseMonthly": 2600,
+            "selfEmployedHishtalmutCap": 20566,
+            "selfEmployedHishtalmutDeductIncomeCap": 293397,
+            "selfEmployedPensionEligibleProfitCap": 232800,
+            "selfEmployedOptimalPensionDeposit16_5": 38412,
+            "ownerSeveranceCap32_9": 13750,
+            "taxCap45a47Monthly": 9700,
+            "minWageMonthly": 6247,
+            "defaultPensionAccumFeeBenchmarkPct": 0.22,
+            "defaultPensionDepositFeeBenchmarkPct": 1.00,
+            "dormantMaxAccumFeePct": 0.50,
+            "directExpensesCapPct": 0.25,
+        },
+    },
+}
+
+MARGINAL_TAX_MATRIX_2026 = {
+    "schemaVersion": "1.0",
+    "year": 2026,
+    "legalRefs": ["פקודת מס הכנסה §121, §121ב", "חוק הביטוח הלאומי §345"],
+    "notesHe": "מדרגות מס הכנסה מוקפאות + דמי ביטוח לאומי ומס בריאות + מס יסף (3% פירותי + 2% הוני מעל התקרה). כבר בשכר ~19,000 ₪ המס השולי המצרפי קופץ ל-43%, ומגיע עד 59% במרבי.",
+    "employeeBracketsMonthlyNis": [
+        {"from": 0, "to": 7010, "incomeTaxPct": 10, "niAndHealthPct": 3.5, "combinedPct": 13.5},
+        {"from": 7011, "to": 7522, "incomeTaxPct": 14, "niAndHealthPct": 3.5, "combinedPct": 17.5},
+        {"from": 7523, "to": 10060, "incomeTaxPct": 14, "niAndHealthPct": 12.0, "combinedPct": 26.0},
+        {"from": 10061, "to": 16150, "incomeTaxPct": 20, "niAndHealthPct": 12.0, "combinedPct": 32.0},
+        {"from": 16151, "to": 22440, "incomeTaxPct": 31, "niAndHealthPct": 12.0, "combinedPct": 43.0},
+        {"from": 22441, "to": 46690, "incomeTaxPct": 35, "niAndHealthPct": 12.0, "combinedPct": 47.0},
+        {"from": 46691, "to": 50695, "incomeTaxPct": 47, "niAndHealthPct": 12.0, "combinedPct": 59.0},
+        {"from": 50696, "to": 60130, "incomeTaxPct": 47, "niAndHealthPct": 0.0, "combinedPct": 47.0},
+        {"from": 60131, "to": None, "incomeTaxPct": 50, "niAndHealthPct": 0.0, "combinedPct": 50.0, "surtaxNote": "כולל 3% מס יסף פירותי (+2% הוני על רווחי הון/דיבידנד)"},
+    ],
+    "selfEmployedNiRates": {
+        "reducedUpTo60PctAvgWagePct": 5.97,
+        "fullAbove60PctAvgWagePct": 16.23,
+        "deductibleNiSharePct": 52,
+    },
+}
+
 THEOREMS = [
     {"name": "allInternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות הפנימיות ב-20 דברי החקיקה והחוזרים תקינות", "titleEn": "All internal section references across all 20 instruments resolve cleanly", "descHe": "הקרנל של Lean 4 מאמת שכל 57 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.", "descEn": "Lean 4 kernel verifies all 57 internal references point to an existing section."},
     {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות", "titleEn": "All external cross-references across all 20 instruments resolve against the index", "descHe": "אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.", "descEn": "Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars."},
@@ -448,7 +522,12 @@ body {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-a { color: var(--accent); text-decoration: none; }
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+input, textarea, select { caret-color: var(--accent); }
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); text-decoration: underline; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
@@ -531,7 +610,7 @@ nav a[aria-current="page"] {
   color: var(--ink);
   border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 36px;
-  padding: 40px 28px 34px;
+  padding: 52px 28px 36px;
 }
 .page-hero-inner {
   max-width: 1120px;
@@ -542,7 +621,9 @@ nav a[aria-current="page"] {
   color: var(--ink);
   font-size: clamp(2rem, 3.8vw, 2.75rem);
   font-weight: 700;
-  margin: 0 0 10px;
+  line-height: 1.18;
+  text-wrap: balance;
+  margin: 0 0 12px;
 }
 .page-hero p {
   color: var(--muted);
@@ -646,7 +727,6 @@ code, pre { font-family: var(--font-mono); }
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   padding: 26px 28px;
   text-align: start;
@@ -1086,33 +1166,39 @@ details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
 
 /* SEO/GEO Blog, Flowcharts & Share Bar */
 .tldr-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #D3DCF0;
   border-radius: var(--radius);
-  padding: 20px 22px;
-  margin: 20px 0 28px;
+  padding: 22px 24px;
+  margin: 20px 0 32px;
 }
 .flowchart {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   align-items: stretch;
-  margin: 18px 0 28px;
+  margin: 18px 0 32px;
 }
 .flow-step {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 18px;
+  padding: 20px;
 }
 .flow-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
   color: var(--accent);
-  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 .flow-arrow { display: none; }
 @media (max-width: 780px) {
@@ -2118,9 +2204,9 @@ def build_rules() -> str:
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="מחשבון פנסיה חובה, מס וסימולטור רפורמות" data-en="Mandatory Pension, Tax & Reform Simulator">מחשבון פנסיה חובה, מס וסימולטור רפורמות</h1>
-    <p data-he="משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean."
-       data-en="Mirrors exact integer arithmetic from MandatoryPension.lean, TaxBenefits.lean, and PolicyImpact.lean.">
-      משכפל במדויק את הנוסחאות השלמות ב-MandatoryPension.lean, TaxBenefits.lean ו-PolicyImpact.lean.
+    <p data-he="חישוב הפקדות חובה, זיכוי מס (§45א), זקיפת הכנסה (§3(ה3)) וסימולטור רפורמות לפי נתוני 2026."
+       data-en="Mandatory pension deposits, §45a tax credit, §3(h3) imputed income, and reform simulator for 2026.">
+      חישוב הפקדות חובה, זיכוי מס (§45א), זקיפת הכנסה (§3(ה3)) וסימולטור רפורמות לפי נתוני 2026.
     </p>
   </div>
 </section>
@@ -2483,7 +2569,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
         <label class="field"><span>גיל פרישה מתוכנן</span><input id="o-retire" type="number" min="60" max="75" value="67"></label>
         <label class="field"><span>שכר ברוטו חודשי (₪)</span><input id="o-salary" type="number" min="0" step="1000" value="26000"></label>
         <label class="field"><span>רכיבי שכר לא מבוטחים בחודש (₪)</span><input id="o-uninsured" type="number" min="0" step="500" value="3000"></label>
-        <label class="field"><span>מס שולי נוכחי (%)</span><input id="o-curtax" type="number" min="0" max="50" step="1" value="35"></label>
+        <label class="field"><span>מס שולי נוכחי (%) <small id="curtax-auto-hint" style="color:var(--accent)"></small></span><input id="o-curtax" type="number" min="0" max="50" step="1" value="35"></label>
         <label class="field"><span>מס שולי צפוי בפרישה (%)</span><input id="o-posttax" type="number" min="0" max="50" step="1" value="20"></label>
         <label class="field"><span>צבירה נוכחית בקרן הפנסיה (₪)</span><input id="o-pension" type="number" min="0" step="50000" value="1750000"></label>
         <label class="field"><span>פיצויים פטורים ממס (§9(7א), ₪)</span><input id="o-sev-exempt" type="number" min="0" step="10000" value="180000"></label>
@@ -2652,16 +2738,43 @@ let WORK_STATUS = 'employee';
 let LIFE_STAGE = 'preretire';
 let DONE_MAP = JSON.parse(localStorage.getItem('open_pension_done') || '{}');
 
+const RAW_PARAMS_2026 = @@PARAMS_2026_JSON@@;
+const MARGINAL_MATRIX_2026 = @@MARGINAL_MATRIX_JSON@@;
 const PARAMS_2026 = {
-  qualifyingPensionCap: 9430,
-  minimalPensionThreshold: 5306,
-  amendment190LockedTier: 38412,
-  investmentProvidentAnnualCap: 81711,
-  conversionFactor: 200,
-  avgWage: 13769,
-  taxCap47: 9700,
-  oldAgeBaseMonthly: 2600,
+  qualifyingPensionCap: RAW_PARAMS_2026.qualifyingPensionCap9a,
+  minimalPensionThreshold: RAW_PARAMS_2026.minimalPensionThreshold,
+  amendment190LockedTier: RAW_PARAMS_2026.amendment190LockedTier,
+  investmentProvidentAnnualCap: RAW_PARAMS_2026.investmentProvidentAnnualCap,
+  conversionFactor: RAW_PARAMS_2026.conversionFactor,
+  avgWage: RAW_PARAMS_2026.avgWageMonthly,
+  taxCap47: RAW_PARAMS_2026.taxCap45a47Monthly,
+  oldAgeBaseMonthly: RAW_PARAMS_2026.oldAgeBaseMonthly,
 };
+let CURTAX_MANUAL_OVERRIDE = false;
+
+function deriveMarginalFromMatrix(monthlyGross) {
+  const g = Math.max(0, Number(monthlyGross) || 0);
+  const rows = MARGINAL_MATRIX_2026.employeeBracketsMonthlyNis || [];
+  for (const r of rows) {
+    if (r.to === null || g <= r.to) return r;
+  }
+  return rows[rows.length - 1] || { incomeTaxPct: 35, niAndHealthPct: 12, combinedPct: 47 };
+}
+
+function syncAutoMarginalTax() {
+  const monthlyIncome = WORK_STATUS === 'self'
+    ? Math.max(0, numVal('s-profit', 290000)) / 12
+    : Math.max(0, numVal('o-salary', 26000));
+  const br = deriveMarginalFromMatrix(monthlyIncome);
+  if (!CURTAX_MANUAL_OVERRIDE) {
+    const el = document.getElementById('o-curtax');
+    if (el) el.value = br.incomeTaxPct;
+  }
+  const hint = document.getElementById('curtax-auto-hint');
+  if (hint) {
+    hint.textContent = `(אוטומטי: ${br.incomeTaxPct}% · מצרפי כולל בט״ל: ${br.combinedPct}%)`;
+  }
+}
 
 function fmt(n) {
   return Math.round(n).toLocaleString('he-IL') + ' ₪';
@@ -2848,6 +2961,7 @@ function applyPreset(key) {
 }
 
 function runOptimizer() {
+  syncAutoMarginalTax();
   const age = Math.max(22, numVal('o-age', 62));
   const isAccumulator = LIFE_STAGE === 'accumulator' || age < 50;
   const retireAge = Math.max(age, numVal('o-retire', 67));
@@ -3821,7 +3935,13 @@ document.addEventListener('DOMContentLoaded', () => {
     runOptimizer();
   });
   document.querySelectorAll('input, select').forEach(el => {
-    if (el.id !== 'mislaka-file' && el.id !== 'wiz-age' && !el.dataset.flag) {
+    if (el.id === 'o-curtax') {
+      el.addEventListener('input', () => { CURTAX_MANUAL_OVERRIDE = true; runOptimizer(); });
+      el.addEventListener('change', () => { CURTAX_MANUAL_OVERRIDE = true; runOptimizer(); });
+    } else if (el.id === 'o-salary' || el.id === 's-profit') {
+      el.addEventListener('input', () => { CURTAX_MANUAL_OVERRIDE = false; runOptimizer(); });
+      el.addEventListener('change', () => { CURTAX_MANUAL_OVERRIDE = false; runOptimizer(); });
+    } else if (el.id !== 'mislaka-file' && el.id !== 'wiz-age' && !el.dataset.flag) {
       el.addEventListener('input', runOptimizer);
       el.addEventListener('change', runOptimizer);
     }
@@ -3900,10 +4020,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
     asset_prefix = "../" if channel else ""
     slim = embed or not_found
-    body = body.replace("@@VIRALITY_TOP@@", render_virality_bar(include_panel=not slim))
-    body = body.replace("@@VIRALITY_MID@@", render_virality_bar(include_panel=False))
+    body = body.replace("@@VIRALITY_TOP@@", "")
+    body = body.replace("@@VIRALITY_MID@@", render_virality_bar(include_panel=not slim))
     body = body.replace("@@EMBED_SNIPPET@@", escape(embed_snippet()))
     script = script.replace("@@ASSET@@", asset_prefix)
+    script = script.replace("@@PARAMS_2026_JSON@@", json.dumps(TAX_PARAMS_HISTORY["years"]["2026"], ensure_ascii=False))
+    script = script.replace("@@MARGINAL_MATRIX_JSON@@", json.dumps(MARGINAL_TAX_MATRIX_2026, ensure_ascii=False))
     robots = "noindex, follow" if (slim or channel) else "index, follow"
     og_url = ""
     if channel:
@@ -3968,7 +4090,7 @@ def build_findings() -> str:
         "findings",
         body,
         seo_title="הוכחות Lean 4 לחוקי פנסיה ומיסוי פרישה בישראל | פנסיה פתוחה",
-        description="28 משפטים פורמליים המאומתים בקרנל של Lean 4 על חוקי הביטוח הפנסיוני, טופס 161ד, תיקון 190, סדר משיכת נכסים ומיסוי בעלי שליטה בישראל.",
+        description=f"{len(THEOREMS)} משפטים פורמליים המאומתים בקרנל של Lean 4 על חוקי הביטוח הפנסיוני, טופס 161ד, תיקון 190, סדר משיכת נכסים ומיסוי בעלי שליטה בישראל.",
         canonical_path="findings.html",
         json_ld=ld,
     )
@@ -4080,81 +4202,11 @@ def main() -> None:
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    tax_params_history = {
-        "schemaVersion": "1.0",
-        "sourceNote": "Official Israel Tax Authority, National Insurance Institute, and CMA ceilings (2025–2026) + frozen Hishtalmut employee cap erosion tracker.",
-        "frozenCapsAlert": {
-            "employeeHishtalmutSalaryCapMonthly": 15712,
-            "employeeHishtalmutAnnualDepositCap": 18854,
-            "frozenSinceYear": 2004,
-            "estimatedRealErosionPct": 49,
-            "legalRef": "פקודת מס הכנסה §3(ה)",
-        },
-        "years": {
-            "2025": {
-                "avgWageMonthly": 13316,
-                "qualifyingPensionCap9a": 9430,
-                "form161dExemptPct": 57.0,
-                "form161dFullBasket": 967518,
-                "minimalPensionThreshold": 5183,
-                "amendment190LockedTier": 38412,
-                "investmentProvidentAnnualCap": 81711,
-                "selfEmployedHishtalmutCap": 20566,
-                "selfEmployedPensionEligibleProfitCap": 232800,
-                "selfEmployedOptimalPensionDeposit16_5": 38412,
-                "ownerSeveranceCap32_9": 13750,
-                "minWageMonthly": 6247,
-            },
-            "2026": {
-                "avgWageMonthly": 13769,
-                "qualifyingPensionCap9a": 9430,
-                "form161dExemptPct": 57.5,
-                "form161dFullBasket": 976005,
-                "minimalPensionThreshold": 5306,
-                "amendment190LockedTier": 38412,
-                "investmentProvidentAnnualCap": 81711,
-                "selfEmployedHishtalmutCap": 20566,
-                "selfEmployedHishtalmutDeductIncomeCap": 293397,
-                "selfEmployedPensionEligibleProfitCap": 232800,
-                "selfEmployedOptimalPensionDeposit16_5": 38412,
-                "ownerSeveranceCap32_9": 13750,
-                "taxCap45a47Monthly": 9700,
-                "minWageMonthly": 6247,
-                "defaultPensionAccumFeeBenchmarkPct": 0.22,
-                "defaultPensionDepositFeeBenchmarkPct": 1.00,
-                "dormantMaxAccumFeePct": 0.50,
-                "directExpensesCapPct": 0.25,
-            },
-        },
-    }
     (API_DIR / "tax-params-history.json").write_text(
-        json.dumps(tax_params_history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(TAX_PARAMS_HISTORY, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-
-    marginal_tax_matrix = {
-        "schemaVersion": "1.0",
-        "year": 2026,
-        "legalRefs": ["פקודת מס הכנסה §121, §121ב", "חוק הביטוח הלאומי §345"],
-        "notesHe": "מדרגות מס הכנסה מוקפאות + דמי ביטוח לאומי ומס בריאות + מס יסף (3% פירותי + 2% הוני מעל התקרה). כבר בשכר ~19,000 ₪ המס השולי המצרפי קופץ ל-43%, ומגיע עד 59% במרבי.",
-        "employeeBracketsMonthlyNis": [
-            {"from": 0, "to": 7010, "incomeTaxPct": 10, "niAndHealthPct": 3.5, "combinedPct": 13.5},
-            {"from": 7011, "to": 7522, "incomeTaxPct": 14, "niAndHealthPct": 3.5, "combinedPct": 17.5},
-            {"from": 7523, "to": 10060, "incomeTaxPct": 14, "niAndHealthPct": 12.0, "combinedPct": 26.0},
-            {"from": 10061, "to": 16150, "incomeTaxPct": 20, "niAndHealthPct": 12.0, "combinedPct": 32.0},
-            {"from": 16151, "to": 22440, "incomeTaxPct": 31, "niAndHealthPct": 12.0, "combinedPct": 43.0},
-            {"from": 22441, "to": 46690, "incomeTaxPct": 35, "niAndHealthPct": 12.0, "combinedPct": 47.0},
-            {"from": 46691, "to": 50695, "incomeTaxPct": 47, "niAndHealthPct": 12.0, "combinedPct": 59.0},
-            {"from": 50696, "to": 60130, "incomeTaxPct": 47, "niAndHealthPct": 0.0, "combinedPct": 47.0},
-            {"from": 60131, "to": None, "incomeTaxPct": 50, "niAndHealthPct": 0.0, "combinedPct": 50.0, "surtaxNote": "כולל 3% מס יסף פירותי (+2% הוני על רווחי הון/דיבידנד)"},
-        ],
-        "selfEmployedNiRates": {
-            "reducedUpTo60PctAvgWagePct": 5.97,
-            "fullAbove60PctAvgWagePct": 16.23,
-            "deductibleNiSharePct": 52,
-        },
-    }
     (API_DIR / "marginal-tax-matrix-2026.json").write_text(
-        json.dumps(marginal_tax_matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(MARGINAL_TAX_MATRIX_2026, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     asset_location_matrix = {
