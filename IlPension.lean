@@ -11,4 +11,7 @@ import IlPension.OwnerOpt
 import IlPension.Form161dSchedule
 import IlPension.EdgeReleases
 import IlPension.Mislaka
+import IlPension.YearEndRoi
+import IlPension.FeeCompounding
+import IlPension.AssetLocation
 import Gen.Instruments
