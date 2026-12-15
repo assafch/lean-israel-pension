@@ -372,8 +372,8 @@
       "externalRefs": 2,
       "faults": 0,
       "leanModule": "Gen.Instruments.defaultPensionFundsCircular",
-      "summaryHe": "תקרות דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי — עד 0.22% צבירה / 1% הפקדה) והבנצ'מרק הרשמי לביקורת המסלקה.",
-      "summaryEn": "Selected default pension fund fee ceilings (up to 0.22% accumulation / 1% deposit) — official benchmark for Mislaka fee audits."
+      "summaryHe": "תקרת דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי): 0.22% מהצבירה ו-1% מההפקדה.",
+      "summaryEn": "Selected pension-fund fee cap (Meitav, Altshuler Shaham, More, Infinity): 0.22% of accumulation and 1% of deposits."
     },
     {
       "id": "cma-standard-bylaws-2018",
@@ -778,7 +778,7 @@
       "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)",
       "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)",
       "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
-      "descEn": "Kernel-checked calculation of annual excess management fee above default-fund benchmark."
+      "descEn": "Kernel-checked calculation of annual excess management fee above the selected-funds fee cap."
     },
     {
       "name": "coupleDoubles161dBasket",

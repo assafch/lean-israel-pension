@@ -297,8 +297,8 @@ INSTRUMENTS = [
         "externalRefs": 2,
         "faults": 0,
         "leanModule": "Gen.Instruments.defaultPensionFundsCircular",
-        "summaryHe": "תקרות דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי — עד 0.22% צבירה / 1% הפקדה) והבנצ'מרק הרשמי לביקורת המסלקה.",
-        "summaryEn": "Selected default pension fund fee ceilings (up to 0.22% accumulation / 1% deposit) — official benchmark for Mislaka fee audits.",
+        "summaryHe": "תקרת דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי): 0.22% מהצבירה ו-1% מההפקדה.",
+        "summaryEn": "Selected pension-fund fee cap (Meitav, Altshuler Shaham, More, Infinity): 0.22% of accumulation and 1% of deposits.",
     },
     {
         "id": "cma-standard-bylaws-2018",
@@ -462,7 +462,7 @@ THEOREMS = [
     {"name": "spreadingSavesWhenPostRateLower", "file": "IlPension/RetirementOpt.lean", "method": "omega", "titleHe": "פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה", "titleEn": "§8(c) severance tax spreading strictly saves tax when post-retirement rate is lower", "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה הנוכחית.", "descEn": "Proves strictly positive tax savings whenever post-retirement tax rate is lower."},
     {"name": "amendment190BeatsRealTaxWhenLowInflation", "file": "IlPension/RetirementOpt.lean", "method": "omega", "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה מתחת ל-40% מהתשואה", "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real when inflation is below 40% of gain", "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו תיקון 190 זול ממס רווחי הון רגיל.", "descEn": "Proves 3*nominalGain < 5*realGain makes Amendment 190 strictly cheaper than 25% real tax."},
     {"name": "lowerFeeReducesDrag", "file": "IlPension/Mislaka.lean", "method": "Nat.mul_le_mul_left", "titleHe": "הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית", "titleEn": "Lowering accumulation fee on any Mislaka holding reduces annual fee drag", "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה את עלות דמי הניהול השנתית.", "descEn": "Proves reducing accumulation fee never increases annual fee cost."},
-    {"name": "sampleExcessFeeCheck", "file": "IlPension/Mislaka.lean", "method": "decide +kernel", "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)", "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)", "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.", "descEn": "Kernel-checked calculation of annual excess management fee above default-fund benchmark."},
+    {"name": "sampleExcessFeeCheck", "file": "IlPension/Mislaka.lean", "method": "decide +kernel", "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)", "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)", "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.", "descEn": "Kernel-checked calculation of annual excess management fee above the selected-funds fee cap."},
     {"name": "coupleDoubles161dBasket", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2025, לכל בן זוג בנפרד)", "titleEn": "Married couples have double the §9a Form 161d exemption basket", "descHe": "מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.", "descEn": "Proves that the §9a exemption basket applies individually to each spouse."},
     {"name": "coupleDoublesGmlCap", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪", "titleEn": "Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422", "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את המקלט הפטור ממס.", "descEn": "Proves using both spouses' annual caps strictly increases tax-free shelter capacity."},
     {"name": "splittingToLowerTaxSpouseSaves", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח", "titleEn": "Routing taxable income to the lower-bracket spouse guarantees tax savings", "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.", "descEn": "Proves strictly positive household tax savings whenever brackets differ."},
@@ -2528,6 +2528,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
   </summary>
   <div class="drawer-body">
     <p class="muted" style="margin-bottom:14px">הקובץ מפוענח 100% בדפדפן שלך. אפשר אפילו לנתק את האינטרנט לפני ההעלאה.</p>
+    <p class="small" style="margin:0 0 14px">0.22% = תקרת דמי הניהול בקרנות הנבחרות. 0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <label class="btn" style="cursor:pointer">
         <span>בחר קובץ ZIP / XML</span>
@@ -3078,7 +3079,7 @@ function runOptimizer() {
       detail: `הפקדה של ${fmt(gmlCapTotal)}${COUPLE_MODE && gmlExtraFromCouple > 0 ? ' (כולל ' + fmt(gmlExtraFromCouple) + ' בתקרה הכפולה)' : ''} ומשיכה כקצבה מגיל 60 פטורות ממס רווחי הון (חיסכון משוער ${fmt(gmlTaxSaved)}).`,
       who: 'בית השקעות לבחירתך (פתיחה דיגיטלית ב-5 דקות)',
       form: 'טופס הצטרפות לקופת גמל להשקעה (בגיל 60+: בקשת ניוד לקרן פנסיה כקצבה מוכרת)',
-      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להשקעה במסלול מחקה מדד/כללי בדמי ניהול מצבירה של עד 0.60%${COUPLE_MODE ? ' (חשבון נפרד לכל אחד מבני הזוג לניצול תקרה שנתית של 81,711 ₪ לכל אחד)' : ' לניצול התקרה השנתית של 81,711 ₪'}.`,
+      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להשקעה במסלול מחקה מדד/כללי בדמי ניהול מצבירה של עד 0.60% (ערך השוואה של הכלי, בלי מקור רשמי)${COUPLE_MODE ? ' (חשבון נפרד לכל אחד מבני הזוג לניצול תקרה שנתית של 81,711 ₪ לכל אחד)' : ' לניצול התקרה השנתית של 81,711 ₪'}.`,
     });
   }
 
@@ -3156,7 +3157,7 @@ function runOptimizer() {
         : `הקצבה הצפויה (${fmt(baseMonthlyPension)}) נמוכה מהקצבה המזערית (${fmt(PARAMS_2026.minimalPensionThreshold)}).`,
       who: 'בית השקעות (פתיחת קופת גמל במעמד עצמאי לפי תיקון 190)',
       form: 'טופס הצטרפות לקופת גמל + אישור קבלת קצבה מזערית (3 תלושי קצבה אחרונים בעת משיכה)',
-      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להפקדה חד-פעמית לפי תיקון 190 בסך ${fmt(remLiquid)} בדמי ניהול מצבירה של עד 0.60%.\\nאודה לקבלת טפסי ההצטרפות והאישור כי הכספים יסווגו כ"תשלומים פטורים" לקצבה מוכרת.`,
+      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להפקדה חד-פעמית לפי תיקון 190 בסך ${fmt(remLiquid)} בדמי ניהול מצבירה של עד 0.60% (ערך השוואה של הכלי, בלי מקור רשמי).\\nאודה לקבלת טפסי ההצטרפות והאישור כי הכספים יסווגו כ"תשלומים פטורים" לקצבה מוכרת.`,
     });
   }
 
@@ -3232,10 +3233,10 @@ function runOptimizer() {
       impactNis: feeSavingsHorizon,
       monthlyBoost: feeSavingsHorizon / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. בנצ׳מרק: 0.22% צבירה / 1% הפקדה בפנסיה, 0.60% בהשתלמות.`,
+      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. 0.22% = תקרת דמי הניהול בקרנות הנבחרות (1% מההפקדה). 0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי.`,
       who: 'מחלקת שימור לקוחות של קרן הפנסיה / בית ההשקעות',
       form: 'בקשת עדכון דמי ניהול בכתב + טופס איחוד קופות לא פעילות (תקנות העברת כספים 2008)',
-      letter: `שלום רב,\\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול בקופותיי (צבירה ו/או הפקדה) גבוהים מתקרות הקרנות הנבחרות (0.22% צבירה / 1% הפקדה).\\nאבקש לעדכן את דמי הניהול ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
+      letter: `שלום רב,\\nאבקש לעדכן את דמי הניהול בקרן הפנסיה לתקרת דמי הניהול בקרנות הנבחרות: 0.22% מהצבירה ו-1% מההפקדה.\\n0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי. אבקש הצעה בכתב גם בשאר הקופות, ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
     });
   }
 
@@ -3344,7 +3345,7 @@ function runOptimizer() {
         detail: `בישראל מניות ממוסות ב-25% ריאלי ואג״ח ב-15% נומינלי. הצבת ${fmt(alMisplaced)} מניות במעטפה פטורה במקום בתיק חייב מוסיפה ${fmt(alNetAdvantage)} נטו על פני ${alHorizon} שנה (מבלי לשנות את רמת הסיכון הכוללת של התיק!).`,
         who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
         form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
-        letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+        letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50% (ערך השוואה של הכלי, בלי מקור רשמי), ללא אירוע מס ותוך שמירת הוותק הקיים.`,
       });
     }
   }
