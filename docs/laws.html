@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8a7a60fc">
+  <link rel="stylesheet" href="style.css?v=c67696fa">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -51,9 +51,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="מאגר החקיקה הפנסיונית" data-en="Pension Legislation Catalog">מאגר החקיקה הפנסיונית</h1>
-    <p data-he="כל 98 ההפניות הפנימיות והחיצוניות בין 20 חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean."
-       data-en="All 98 internal and external citations across 20 statutes, regulations, extension orders, and CMA circulars are verified in Gen/Instruments.lean.">
-      כל 98 ההפניות הפנימיות והחיצוניות בין 20 חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean.
+    <p data-he="כל 98 ההפניות בין 20 חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון מאומתות ומקושרות למקור הרשמי."
+       data-en="All 98 citations across 20 Israeli pension statutes, regulations, extension orders, and CMA circulars are verified and linked to official sources.">
+      כל 98 ההפניות בין 20 חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון מאומתות ומקושרות למקור הרשמי.
     </p>
   </div>
 </section>
@@ -62,7 +62,7 @@
          data-placeholder-he="סינון לפי שם חוק, סעיף או מילת מפתח..."
          data-placeholder-en="Filter by law title, section, or keyword..."
          placeholder="סינון לפי שם חוק, סעיף או מילת מפתח...">
-  <select id="layer-filter" style="padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface)">
+  <select id="layer-filter" aria-label="סינון לפי שכבת חקיקה">
     <option value="all" data-he="כל השכבות (20)" data-en="All layers (20)">כל השכבות (20)</option>
     <option value="statute" data-he="חוק / פקודה" data-en="Statute">חוק / פקודה</option>
     <option value="regulation" data-he="תקנות" data-en="Regulations">תקנות</option>
@@ -70,7 +70,7 @@
     <option value="circular" data-he="חוזר רשות שוק ההון" data-en="CMA Circular">חוזר רשות שוק ההון</option>
   </select>
 </div>
-<div id="law-list" class="divider-list surface"></div>
+<div id="law-list" class="law-grid"></div>
 
 </main>
 <footer>
@@ -103,11 +103,14 @@ function renderLaws() {
   });
   const container = document.getElementById('law-list');
   container.innerHTML = filtered.map(i => `
-    <article>
-      <div class="small">${lang === 'he' ? i.layerHe : i.layerEn} · <span class="status-ok">${i.internalRefs} פנימיות, ${i.externalRefs} חיצוניות מאומתות</span></div>
-      <h2 style="margin:6px 0"><a href="${i.sourceUrl}" target="_blank" rel="noopener">${lang === 'he' ? i.titleHe : i.titleEn}</a></h2>
-      <p class="muted" style="margin:0 0 8px">${lang === 'he' ? i.summaryHe : i.summaryEn}</p>
-      <div class="small">סעיפים ממודלים: ${i.sections.map(s => '§' + s).join(', ')} · ${i.leanModule}</div>
+    <article class="law-card">
+      <div class="law-card-top">
+        <span class="law-badge">${lang === 'he' ? i.layerHe : i.layerEn}</span>
+        <span class="small status-ok">${i.internalRefs + i.externalRefs} הפניות מאומתות</span>
+      </div>
+      <h2 style="margin:0;font-size:1.22rem"><a href="${i.sourceUrl}" target="_blank" rel="noopener">${lang === 'he' ? i.titleHe : i.titleEn}</a></h2>
+      <p class="muted" style="margin:0;font-size:0.95rem">${lang === 'he' ? i.summaryHe : i.summaryEn}</p>
+      <div class="law-sections">${i.sections.map(s => `<span class="sec-chip">§${s}</span>`).join('')}</div>
     </article>
   `).join('') || '<p>לא נמצאו תוצאות.</p>';
 }

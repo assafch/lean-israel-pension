@@ -17,6 +17,14 @@
     investmentProvident: 0.65,
   };
 
+  const BENCHMARK_DEPOSIT_FEE_PCT = {
+    pensionFund: 1.00,
+    managersInsurance: 0.00,
+    hishtalmut: 0.00,
+    providentFund: 0.00,
+    investmentProvident: 0.00,
+  };
+
   const KIND_LABEL_HE = {
     pensionFund: 'קרן פנסיה',
     managersInsurance: 'ביטוח מנהלים',
@@ -200,12 +208,21 @@
           const depositFeePct = firstNumber(item, [
             'SHIUR-DMEI-NIHUL-HAFKADA', 'DMEI-NIHUL-ME-HAFKADA'
           ]);
+          const statusRaw = firstText(item, ['STATUS-POLISA-O-CHESHBON', 'STATUS-CHESHBON', 'MATZAV-POLISA']);
+          const isDormant = /לא פעיל|מסולק|סגור|2|3/.test(statusRaw) ||
+            (kind === 'pensionFund' && accumFeePct >= 0.48 && depositFeePct === 0);
 
           const totalBal = tagmulim + pitzuim;
           if (totalBal <= 0) continue;
 
           const bench = BENCHMARK_FEE_PCT[kind] ?? 0.60;
-          const excessAnnualFee = accumFeePct > bench ? totalBal * ((accumFeePct - bench) / 100) : 0;
+          const benchDeposit = BENCHMARK_DEPOSIT_FEE_PCT[kind] ?? 0.00;
+          const annualAccumFee = totalBal * (accumFeePct / 100);
+          const estAnnualDeposit = (!isDormant && kind === 'pensionFund' && sal > 0) ? sal * 0.185 * 12 : 0;
+          const annualDepositFee = estAnnualDeposit * (depositFeePct / 100);
+          const excessAccumFee = accumFeePct > bench ? totalBal * ((accumFeePct - bench) / 100) : 0;
+          const excessDepositFee = depositFeePct > benchDeposit ? estAnnualDeposit * ((depositFeePct - benchDeposit) / 100) : 0;
+          const excessAnnualFee = excessAccumFee + excessDepositFee;
 
           // If XML didn't split exempt vs taxable severance, estimate 70% exempt / 30% taxable
           const estExempt = pitzuimExempt > 0 || pitzuimTaxable > 0 ? pitzuimExempt : Math.round(pitzuim * 0.7);
@@ -225,6 +242,9 @@
             accumFeePct,
             depositFeePct,
             benchmarkFeePct: bench,
+            benchmarkDepositFeePct: benchDeposit,
+            isDormant,
+            annualFeeInvoice: Math.round(annualAccumFee + annualDepositFee),
             excessAnnualFee: Math.round(excessAnnualFee),
           });
         }
@@ -240,6 +260,14 @@
       .filter(h => h.kind === 'hishtalmut')
       .reduce((s, h) => s + h.totalBalance, 0);
     const totalExcessAnnualFee = holdings.reduce((s, h) => s + h.excessAnnualFee, 0);
+    const totalAnnualFeeInvoice = holdings.reduce((s, h) => s + h.annualFeeInvoice, 0);
+    const dormantHoldings = holdings.filter(h => h.isDormant);
+    const dormantCount = dormantHoldings.length;
+    const dormantExcessFee = dormantHoldings.reduce((s, h) => s + h.excessAnnualFee, 0);
+    // 25-year compound drag of annual excess fees at 5.5% nominal return: FV of annuity
+    const compoundDrag25y = totalExcessAnnualFee > 0
+      ? Math.round(totalExcessAnnualFee * ((Math.pow(1.055, 25) - 1) / 0.055))
+      : 0;
 
     return {
       filesParsed,
@@ -252,6 +280,10 @@
         taxableSeverance: totalTaxableSev,
         hishtalmut: totalHishtalmut,
         excessAnnualFee: totalExcessAnnualFee,
+        annualFeeInvoice: totalAnnualFeeInvoice,
+        dormantCount,
+        dormantExcessFee,
+        compoundDrag25y,
       },
     };
   }

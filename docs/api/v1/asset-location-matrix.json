@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "leanTheorem": "IlPension.AssetLocation.equityInExemptDominates",
+  "principleHe": "בישראל מניות ממוסות ב-25% ריאלי ואג\"ח שקלי ב-15% נומינלי — הפוך מארה\"ב. לכן מרכזים מניות במעטפות פטורות (קה\"ש, פנסיה, גמל) ואג\"ח בתיק החייב.",
+  "wrappers": [
+    {
+      "id": "hishtalmut",
+      "labelHe": "קרן השתלמות (עד התקרה)",
+      "capGainsTax": "0%",
+      "rebalanceTaxEvent": false,
+      "idealAssets": [
+        "מניות עולמיות (קרן אירית צוברת / מסלול מנייתי)",
+        "REIT"
+      ]
+    },
+    {
+      "id": "hishtalmut_ira",
+      "labelHe": "קרן השתלמות IRA",
+      "capGainsTax": "0% (עד התקרה)",
+      "rebalanceTaxEvent": false,
+      "idealAssets": [
+        "קרן סל אירית צוברת עולמית"
+      ],
+      "avoidAssets": [
+        "קרן נאמנות חייבת",
+        "ETF אמריקני מחלק (25% ניכוי דיבידנד במקור)"
+      ]
+    },
+    {
+      "id": "pension_gemel",
+      "labelHe": "קרן פנסיה / קופת גמל",
+      "capGainsTax": "0% בצבירה (קצבה מגיל 60)",
+      "rebalanceTaxEvent": false,
+      "idealAssets": [
+        "מסלול מחקה מדד מניות (לצעירים וצוברים)"
+      ]
+    },
+    {
+      "id": "gml_hashkaa",
+      "labelHe": "קופת גמל להשקעה (תיקון 21)",
+      "capGainsTax": "25% ריאלי בהון / 0% כקצבה מגיל 60",
+      "rebalanceTaxEvent": false,
+      "idealAssets": [
+        "מרחב איזון (מניות + אג\"ח) ללא אירוע מס"
+      ]
+    },
+    {
+      "id": "amendment_190",
+      "labelHe": "תיקון 190 (מעל 60 + קצבה מזערית)",
+      "capGainsTax": "15% נומינלי בהון / 0% כקצבה",
+      "rebalanceTaxEvent": false,
+      "idealAssets": [
+        "מניות/כללי באינפלציה נמוכה (<40% מהתשואה)"
+      ]
+    },
+    {
+      "id": "taxable",
+      "labelHe": "תיק השקעות חייב במס",
+      "capGainsTax": "25% ריאלי מניות / 15% נומינלי אג\"ח שקלי",
+      "rebalanceTaxEvent": true,
+      "idealAssets": [
+        "אג\"ח ממשלתי שקלי / מק\"מ / קרן כספית",
+        "יתרת מניות לאחר מילוי המעטפות הפטורות"
+      ]
+    }
+  ]
+}

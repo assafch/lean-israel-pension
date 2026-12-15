@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8a7a60fc">
+  <link rel="stylesheet" href="style.css?v=c67696fa">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -51,9 +51,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
-    <p data-he="כל 29 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-       data-en="All 29 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
-      כל 29 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
+    <p data-he="כל 40 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+       data-en="All 40 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+      כל 40 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
     </p>
   </div>
 </section>
@@ -75,6 +75,72 @@
           <div class="small">Gen/Instruments.lean :: allFourLayersCovered · <span class="status-ok">decide +kernel</span></div>
           <h3 style="margin:6px 0" data-he="כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל" data-en="All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered">כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל</h3>
           <p class="muted" style="margin:0" data-he="מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון." data-en="Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars.">מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/YearEndRoi.lean :: equivGrossExceedsTaxSaved · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס" data-en="Self-employed year-end deposit: equivalent pre-tax market gain strictly exceeds nominal tax saved">הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק)." data-en="Proves 25% capital gains tax implies net tax savings equal 4/3 gross market gain.">מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/YearEndRoi.lean :: selfEmployed2026TopBracketCheck · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה" data-en="2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return">אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה</h3>
+          <p class="muted" style="margin:0" data-he="מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט"ל." data-en="Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings.">מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט"ל.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/YearEndRoi.lean :: niSavingsStrictlyAdds · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי" data-en="National Insurance §345 deduction strictly increases self-employed year-end savings">חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה." data-en="Proves the 11% deductible portion adds strictly positive NI savings.">מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/YearEndRoi.lean :: upgrade6To7SavesTax · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)" data-en="Upgrading employee pension deposit from 6% to 7% yields a strictly positive §45a credit">הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי." data-en="Proves upgrading employee savings from 6% to 7% strictly saves tax.">מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/YearEndRoi.lean :: form159aZeroPenaltyBeats35Pct · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%" data-en="Reg. 34(b)(2) (Form 159a): low-income withdrawal strictly beats the 35% penalty">תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת." data-en="Proves Form 159a saves 35% penalty whenever household income is below the statutory threshold.">מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FeeCompounding.lean :: defaultFundBeatsDormantMaxFee · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="איחוד קופה לא פעילה (0.50%) לקרן ברירת מחדל (0.22%) מקטין ישירות את השחיקה" data-en="Consolidating a dormant fund (0.50% max) into a default fund (0.22%) strictly lowers annual drag">איחוד קופה לא פעילה (0.50%) לקרן ברירת מחדל (0.22%) מקטין ישירות את השחיקה</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח לכל יתרה מעל 10,000 ₪ כי מעבר מקופה רדומה לקרן נבחרת חוסך דמי ניהול שנתיים." data-en="Proves default pension fund ceiling strictly dominates dormant 0.50% max fee.">מוכיח לכל יתרה מעל 10,000 ₪ כי מעבר מקופה רדומה לקרן נבחרת חוסך דמי ניהול שנתיים.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FeeCompounding.lean :: lowerTotalFeesReducesDrag · <span class="status-ok">Nat.add_le_add</span></div>
+          <h3 style="margin:6px 0" data-he="הוזלת דמי ניהול מצבירה, מהפקדה או מהוצאות ישירות מקטינה את העלות הכוללת" data-en="Reducing accumulation, deposit, or direct investment fees reduces total annual fee drag">הוזלת דמי ניהול מצבירה, מהפקדה או מהוצאות ישירות מקטינה את העלות הכוללת</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח מונוטוניות של מודל העלות המשולב (תקנות דמי ניהול 2012 + תקנות הוצאות ישירות 2008)." data-en="Proves monotonicity of combined fee drag across all three fee components.">מוכיח מונוטוניות של מודל העלות המשולב (תקנות דמי ניהול 2012 + תקנות הוצאות ישירות 2008).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FeeCompounding.lean :: maxVsDefaultExample · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמת קרנל: תקרה מקסימלית (0.5%/6%/0.25%) = 3,300 ₪/שנה מול ברירת מחדל = 1,040 ₪/שנה" data-en="Kernel example: statutory max fees cost NIS 3,300/yr vs default fund NIS 1,040/yr">דוגמת קרנל: תקרה מקסימלית (0.5%/6%/0.25%) = 3,300 ₪/שנה מול ברירת מחדל = 1,040 ₪/שנה</h3>
+          <p class="muted" style="margin:0" data-he="בדיקת קרנל מדויקת על יתרה של 200,000 ₪ והפקדה של 30,000 ₪/שנה (חיסכון 2,260 ₪/שנה)." data-en="Exact kernel check saving NIS 2,260/yr on NIS 200k balance + NIS 30k/yr deposit.">בדיקת קרנל מדויקת על יתרה של 200,000 ₪ והפקדה של 30,000 ₪/שנה (חיסכון 2,260 ₪/שנה).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AssetLocation.lean :: equityInExemptDominates · <span class="status-ok">omega +calc</span></div>
+          <h3 style="margin:6px 0" data-he="מיקום נכסים בישראל (תיק אחד): מניות במעטפה פטורה ואג"ח בחייב שולטים על הסידור ההפוך" data-en="Israeli Asset Location: equities in exempt wrapper + bonds in taxable strictly dominates">מיקום נכסים בישראל (תיק אחד): מניות במעטפה פטורה ואג"ח בחייב שולטים על הסידור ההפוך</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח אוניברסלית לכל תיק חיובי שבו 5×תשואת מניות > 3×תשואת אג"ח כי הצבת מניות בקה"ש/פנסיה מניבה נטו גבוה יותר." data-en="Proves universally for any positive sleeve with 5*rEq > 3*rBond that placing equities in exempt accounts strictly dominates.">מוכיח אוניברסלית לכל תיק חיובי שבו 5×תשואת מניות > 3×תשואת אג"ח כי הצבת מניות בקה"ש/פנסיה מניבה נטו גבוה יותר.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AssetLocation.lean :: equityInExemptWhenEqBeatsBond · <span class="status-ok">corollary</span></div>
+          <h3 style="margin:6px 0" data-he="מסקנת תיק אחד: בכל תשואת מניות גבוהה או שווה לאג"ח — המניות שייכות לקה"ש ולפנסיה" data-en="Corollary: whenever equity return >= bond return, equities belong in exempt wrappers">מסקנת תיק אחד: בכל תשואת מניות גבוהה או שווה לאג"ח — המניות שייכות לקה"ש ולפנסיה</h3>
+          <p class="muted" style="margin:0" data-he="מסקנה ישירה ממיסוי ישראלי (25% ריאלי על מניות מול 15% נומינלי על אג"ח — הפוך מארה"ב)." data-en="Direct corollary of Israeli tax rates (25% real equity vs 15% nominal bond — opposite of the US).">מסקנה ישירה ממיסוי ישראלי (25% ריאלי על מניות מול 15% נומינלי על אג"ח — הפוך מארה"ב).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AssetLocation.lean :: haSolidit300kExample · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה" data-en="Kernel example (NIS 300k 50/50): optimal Asset Location saves NIS 2,175 in year 1 alone">דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה</h3>
+          <p class="muted" style="margin:0" data-he="אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה." data-en="Exact check on NIS 150k equity at 7% + NIS 150k bond at 2% before 20-year compounding.">אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה.</p>
         </article>
         
         <article>

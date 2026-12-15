@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8a7a60fc">
+  <link rel="stylesheet" href="style.css?v=c67696fa">
   <script src="app.js" defer></script>
   <script src="share.js" defer></script>
 </head>
@@ -99,11 +99,19 @@
 
 <section class="surface" id="quick-wizard" style="margin-bottom:28px">
   <div class="wiz-row">
+    <div class="wiz-label"><span data-he="שלב חיים (2 מצבים):" data-en="Life stage (2 modes):">שלב חיים (2 מצבים):</span></div>
+    <div class="seg-group" role="group" aria-label="שלב חיים">
+      <button type="button" class="seg-btn" id="stage-acc" onclick="setLifeStage('accumulator')" data-he="צובר / FIRE (גיל 22–49)" data-en="Accumulator / FIRE (Age 22–49)">צובר / FIRE (גיל 22–49)</button>
+      <button type="button" class="seg-btn active" id="stage-pre" onclick="setLifeStage('preretire')" data-he="לקראת פרישה (גיל 50+)" data-en="Pre-Retirement (Age 50+)">לקראת פרישה (גיל 50+)</button>
+    </div>
+  </div>
+
+  <div class="wiz-row">
     <div class="wiz-label">
       <span data-he="1. מה הגיל שלך?" data-en="1. What is your age?">1. מה הגיל שלך?</span>
       <span class="age-readout" id="wiz-age-badge">62</span>
     </div>
-    <input id="wiz-age" type="range" min="45" max="72" value="62" aria-label="גיל" style="width:100%;accent-color:var(--accent)">
+    <input id="wiz-age" type="range" min="22" max="72" value="62" aria-label="גיל" style="width:100%;accent-color:var(--accent)">
   </div>
 
   <div class="wiz-row">
@@ -131,7 +139,7 @@
     </div>
   </div>
 
-  <div class="wiz-row">
+  <div class="wiz-row" id="wiz-sev-wrap">
     <div class="wiz-label"><span data-he="4. סדר גודל פיצויים או מענקי פרישה צפויים" data-en="4. Expected severance / retirement grant">4. סדר גודל פיצויים או מענקי פרישה צפויים</span></div>
     <div class="seg-group" id="wiz-sev-row" role="group" aria-label="פיצויים">
       <button type="button" class="seg-btn" data-sev="none" onclick="setWizSev('none')">אין / מעט</button>
@@ -145,10 +153,10 @@
     <div class="toggle-grid" id="wiz-flags-row">
       <label class="toggle-item active"><input type="checkbox" checked data-flag="hishtalmut" onchange="toggleWizFlag(this)"><span>קרן השתלמות</span></label>
       <label class="toggle-item active"><input type="checkbox" checked data-flag="liquid" onchange="toggleWizFlag(this)"><span>הון פנוי 200K+ ₪</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="niwork" onchange="toggleWizFlag(this)"><span>עבודה חלקית בגיל 67 עד 70</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="niwork" onchange="toggleWizFlag(this)"><span>עבודה חלקית בגיל 67 עד 70</span></label>
     </div>
   </div>
 </section>
@@ -252,7 +260,7 @@
     <div>
       <h3>נתוני הפורש והצבירות</h3>
       <div class="form-grid">
-        <label class="field"><span>גיל נוכחי</span><input id="o-age" type="number" min="40" max="75" value="62"></label>
+        <label class="field"><span>גיל נוכחי</span><input id="o-age" type="number" min="22" max="75" value="62"></label>
         <label class="field"><span>גיל פרישה מתוכנן</span><input id="o-retire" type="number" min="60" max="75" value="67"></label>
         <label class="field"><span>שכר ברוטו חודשי (₪)</span><input id="o-salary" type="number" min="0" step="1000" value="26000"></label>
         <label class="field"><span>רכיבי שכר לא מבוטחים בחודש (₪)</span><input id="o-uninsured" type="number" min="0" step="500" value="3000"></label>
@@ -306,6 +314,16 @@
         <label class="field"><span>אופק משיכה בפרישה (שנים)</span><input id="d-years" type="number" min="1" max="30" step="1" value="15"></label>
       </div>
       <div id="drawdown-summary" class="small" style="margin-top:12px"></div>
+    </div>
+
+    <div>
+      <h3>תיק השקעות אחד: אופטימיזציית מיקום נכסים (Asset Location בישראל)</h3>
+      <div class="form-grid">
+        <label class="field"><span>יעד מניות כולל בתיק (%)</span><input id="al-target-eq" type="number" min="0" max="100" step="5" value="60"></label>
+        <label class="field"><span>אחוז מניות נוכחי בקה״ש / מעטפה פטורה (%)</span><input id="al-exempt-eq" type="number" min="0" max="100" step="5" value="40"></label>
+        <label class="field"><span>אופק צבירה (שנים)</span><input id="al-horizon" type="number" min="1" max="35" step="1" value="20"></label>
+      </div>
+      <div id="al-summary" class="small" style="margin-top:10px"></div>
     </div>
 
     <div>
@@ -402,9 +420,10 @@
 
 <script src="mislaka.js"></script>
 <script>
-let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0, annualFeeInvoice: 0, dormantCount: 0, dormantExcessFee: 0, compoundDrag25y: 0 };
 let COUPLE_MODE = false;
 let WORK_STATUS = 'employee';
+let LIFE_STAGE = 'preretire';
 let DONE_MAP = JSON.parse(localStorage.getItem('open_pension_done') || '{}');
 
 const PARAMS_2026 = {
@@ -454,6 +473,38 @@ function copyLetter(btn, encodedText) {
       setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   }
+}
+
+function setLifeStage(stage, skipAgeSync) {
+  LIFE_STAGE = stage === 'accumulator' ? 'accumulator' : 'preretire';
+  const accBtn = document.getElementById('stage-acc');
+  const preBtn = document.getElementById('stage-pre');
+  if (accBtn) accBtn.classList.toggle('active', LIFE_STAGE === 'accumulator');
+  if (preBtn) preBtn.classList.toggle('active', LIFE_STAGE === 'preretire');
+  const sevWrap = document.getElementById('wiz-sev-wrap');
+  if (sevWrap) sevWrap.style.display = LIFE_STAGE === 'accumulator' ? 'none' : '';
+  document.querySelectorAll('.pre-only-flag').forEach(el => {
+    el.style.display = LIFE_STAGE === 'accumulator' ? 'none' : '';
+  });
+  if (!skipAgeSync) {
+    const curAge = numVal('o-age', 62);
+    const nextAge = LIFE_STAGE === 'accumulator' ? (curAge >= 50 ? 34 : curAge) : (curAge < 50 ? 62 : curAge);
+    document.getElementById('o-age').value = nextAge;
+    document.getElementById('wiz-age').value = nextAge;
+    document.getElementById('wiz-age-badge').textContent = nextAge;
+    if (LIFE_STAGE === 'accumulator') {
+      document.getElementById('o-pension').value = 320000;
+      document.getElementById('o-sev-exempt').value = 0;
+      document.getElementById('o-sev-taxable').value = 0;
+      document.getElementById('o-liquid').value = 220000;
+    } else if (curAge < 50) {
+      document.getElementById('o-pension').value = 1750000;
+      document.getElementById('o-sev-exempt').value = 180000;
+      document.getElementById('o-sev-taxable').value = 80000;
+      document.getElementById('o-liquid').value = 450000;
+    }
+  }
+  runOptimizer();
 }
 
 function setCoupleMode(enabled) {
@@ -571,7 +622,8 @@ function applyPreset(key) {
 }
 
 function runOptimizer() {
-  const age = Math.max(40, numVal('o-age', 62));
+  const age = Math.max(22, numVal('o-age', 62));
+  const isAccumulator = LIFE_STAGE === 'accumulator' || age < 50;
   const retireAge = Math.max(age, numVal('o-retire', 67));
   const yearsToRetire = Math.max(0, retireAge - age);
   const depositYears = Math.max(1, yearsToRetire);
@@ -608,8 +660,8 @@ function runOptimizer() {
   const basketTaxValue = clawbackBurn * postTax;
   const monthly161dBoost = (clawbackBurn / 180) * postTax;
 
-  // 1. Form 161d + Continuum
-  if (sevExempt > 0) {
+  // 1. Form 161d + Continuum (Pre-retirement 50+ mode)
+  if (!isAccumulator && sevExempt > 0) {
     actions.push({
       id: '161d',
       law: 'סעיף 9א (טופס 161ד) ורצף קצבה',
@@ -625,8 +677,8 @@ function runOptimizer() {
     });
   }
 
-  // 2. §8(c) Spreading
-  const spreadSavings = sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
+  // 2. §8(c) Spreading (Pre-retirement 50+ mode)
+  const spreadSavings = !isAccumulator && sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
   if (spreadSavings > 0) {
     actions.push({
       id: 'spread8c',
@@ -721,10 +773,10 @@ function runOptimizer() {
     }
   }
 
-  // 4. Amendment 190
+  // 4. Amendment 190 (Pre-retirement 50+ mode)
   const remLiquid = Math.max(0, liquid - gmlCapTotal);
   const eligible190 = retireAge >= 60 && baseMonthlyPension >= PARAMS_2026.minimalPensionThreshold;
-  if (remLiquid > PARAMS_2026.amendment190LockedTier) {
+  if (!isAccumulator && remLiquid > PARAMS_2026.amendment190LockedTier) {
     const amFinal = remLiquid * Math.pow(1 + nomRet, horizon);
     const amNomGain = Math.max(0, amFinal - remLiquid);
     const amInflPart = remLiquid * (Math.pow(1 + infl, horizon) - 1);
@@ -770,21 +822,61 @@ function runOptimizer() {
     });
   }
 
-  // 6. Mislaka Fee Optimization
+  // 5b. Accumulator (Age 22-49) Lean-verified levers
+  if (isAccumulator && WORK_STATUS === 'employee' && salary >= 1000) {
+    const insured45a = Math.min(salary, PARAMS_2026.taxCap47);
+    const extraAnnual6To7 = insured45a * 12 * 0.01;
+    const annualCredit6To7 = extraAnnual6To7 * 0.35;
+    const horizonAcc = Math.min(25, Math.max(1, yearsToRetire));
+    actions.push({
+      id: 'acc-6to7',
+      law: 'סעיף 45א: הגדלת הפקדת עובד מ-6% ל-7%',
+      leanProof: 'IlPension.YearEndRoi.upgrade6To7SavesTax',
+      title: `הגדל הפקדת עובד מ-6% ל-7% וקבל זיכוי מס אוטומטי של ${fmt(annualCredit6To7)} בשנה`,
+      impactNis: annualCredit6To7 * horizonAcc,
+      monthlyBoost: (extraAnnual6To7 * horizonAcc) / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `תוספת של ${fmt(extraAnnual6To7 / 12)} בחודש בלבד מגדילה את הצבירה הפנסיונית ומזכה ב-35% זיכוי מס מיידי בתלוש (חיסכון של ${fmt(annualCredit6To7 * horizonAcc)} ל-${horizonAcc} שנה).`,
+      who: 'מחלקת שכר / משאבי אנוש אצל המעסיק',
+      form: 'בקשה בכתב לעדכון ניכוי תגמולי עובד ל-7%',
+      letter: `שלום רב,\nאבקש להגדיל את שיעור הפקדת תגמולי העובד שלי לקרן הפנסיה מ-6% ל-7% החל מהמשכורת הקרובה, לניצול מלא של זיכוי המס לפי סעיף 45א לפקודת מס הכנסה.`,
+    });
+  }
+  if (isAccumulator && !COUPLE_MODE) {
+    actions.push({
+      id: 'acc-survivors-waiver',
+      law: 'תקנון תקני לקרן פנסיה (חוזר רשות שוק ההון, §33)',
+      leanProof: 'Gen.Instruments.allFourLayersCovered',
+      title: 'רווק/ה ללא ילדים? ויתור על ביטוח שארים (כל 24 חודש) מגדיל ישירות את הצבירה',
+      impactNis: Math.round(salary * 0.008 * 12 * Math.min(10, depositYears)),
+      monthlyBoost: 0,
+      severity: 'medium',
+      detail: 'ברירת המחדל בקרן פנסיה גובה עלות ביטוח שארים גם מרווקים ללא תלויים. הצהרה דיגיטלית דו-שנתית מעבירה 100% מעלות הכיסוי ישירות לחיסכון.',
+      who: 'האזור האישי של קרן הפנסיה',
+      form: 'טופס הצהרת ויתור על כיסוי שארים לרווק/ה (תוקף ל-24 חודשים)',
+      letter: `שלום רב,\nבהיותי רווק/ה ללא ילדים תלויים, אבקש לעדכן ויתור על כיסוי ביטוח שארים בקרן הפנסיה שלי בהתאם לתקנון התקני, כך שמלוא הסכום יופנה לצבירת החיסכון.`,
+    });
+  }
+
+  // 6. Mislaka Fee Optimization (Accumulation + Deposit + Dormant Funds)
   if (MISLAKA_STATE.excessAnnualFee > 0) {
-    const feeSavingsToRetire = MISLAKA_STATE.excessAnnualFee * depositYears;
+    const feeSavingsHorizon = isAccumulator && MISLAKA_STATE.compoundDrag25y > 0
+      ? MISLAKA_STATE.compoundDrag25y
+      : MISLAKA_STATE.excessAnnualFee * depositYears;
     actions.push({
       id: 'mislaka-fees',
-      law: 'הוזלת דמי ניהול מהמסלקה (בנצ׳מרק ברירת מחדל)',
-      leanProof: 'IlPension.Mislaka.lowerFeeReducesDrag',
-      title: `הוזל דמי ניהול בקופות היקרות וחסוך ${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה`,
-      impactNis: feeSavingsToRetire,
-      monthlyBoost: feeSavingsToRetire / PARAMS_2026.conversionFactor,
+      law: 'תקנות דמי ניהול 2012 + חוזר קרנות נבחרות 2024–2029',
+      leanProof: MISLAKA_STATE.dormantCount > 0 ? 'IlPension.FeeCompounding.defaultFundBeatsDormantMaxFee' : 'IlPension.FeeCompounding.lowerTotalFeesReducesDrag',
+      title: MISLAKA_STATE.dormantCount > 0
+        ? `אחד ${MISLAKA_STATE.dormantCount} קופות לא פעילות והוזל דמי ניהול — חיסכון של ${fmt(MISLAKA_STATE.excessAnnualFee)} בשנה`
+        : `הוזל דמי ניהול (צבירה + הפקדה) וחסוך ${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה`,
+      impactNis: feeSavingsHorizon,
+      monthlyBoost: feeSavingsHorizon / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `בקובץ המסלקה זוהו קופות מעל הבנצ׳מרק (0.22% בפנסיה, 0.50% במנהלים, 0.60% בהשתלמות).`,
+      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. בנצ׳מרק: 0.22% צבירה / 1% הפקדה בפנסיה, 0.60% בהשתלמות.`,
       who: 'מחלקת שימור לקוחות של קרן הפנסיה / בית ההשקעות',
-      form: 'בקשת עדכון דמי ניהול בכתב (או בקשת ניוד לקרן ברירת מחדל)',
-      letter: `שלום רב,\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול מצבירה בקופה שלי גבוהים משמעותית מקרנות ברירת המחדל (0.22% בפנסיה / 0.60% בהשתלמות).\nאבקש לעדכן את דמי הניהול בהתאם לבנצ׳מרק בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
+      form: 'בקשת עדכון דמי ניהול בכתב + טופס איחוד קופות לא פעילות (תקנות העברת כספים 2008)',
+      letter: `שלום רב,\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול בקופותיי (צבירה ו/או הפקדה) גבוהים מתקרות הקרנות הנבחרות (0.22% צבירה / 1% הפקדה).\nאבקש לעדכן את דמי הניהול ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
     });
   }
 
@@ -850,30 +942,86 @@ function runOptimizer() {
     });
   }
 
-  // 6c. Self-Employed & Owner
+  // 6b2. Whole-Portfolio Asset Location Optimizer (Israeli One-Portfolio Rule)
+  const alTargetEq = Math.min(100, Math.max(0, numVal('al-target-eq', 60))) / 100;
+  const alCurExemptEq = Math.min(100, Math.max(0, numVal('al-exempt-eq', 40))) / 100;
+  const alHorizon = Math.max(1, numVal('al-horizon', 20));
+  const alExemptPool = dHish;
+  const alTaxablePool = dTaxable + dCash;
+  const alMisplaced = Math.min(alExemptPool * Math.max(0, 1 - alCurExemptEq), alTaxablePool * alTargetEq);
+  if (alExemptPool > 0 && alTaxablePool > 0) {
+    const rEq = Math.max(nomRet + 0.015, 0.07);
+    const rBond = Math.max(infl, 0.02);
+    // Compare 20y net wealth of optimal placement (equities in exempt, bonds in taxable) vs inverted
+    const eqExemptEnd = alMisplaced * Math.pow(1 + rEq, alHorizon);
+    const bondTaxableGain = alMisplaced * (Math.pow(1 + rBond, alHorizon) - 1);
+    const bondTaxableEnd = alMisplaced + bondTaxableGain * 0.85;
+    const optPairEnd = eqExemptEnd + bondTaxableEnd;
+
+    const bondExemptEnd = alMisplaced * Math.pow(1 + rBond, alHorizon);
+    const eqTaxableNomGain = alMisplaced * (Math.pow(1 + rEq, alHorizon) - 1);
+    const eqTaxableInfl = alMisplaced * (Math.pow(1 + infl, alHorizon) - 1);
+    const eqTaxableRealGain = Math.max(0, eqTaxableNomGain - eqTaxableInfl);
+    const eqTaxableEnd = alMisplaced + eqTaxableNomGain - eqTaxableRealGain * 0.25;
+    const invPairEnd = bondExemptEnd + eqTaxableEnd;
+
+    const alNetAdvantage = Math.max(0, optPairEnd - invPairEnd);
+    const optExemptEqPct = Math.round(Math.min(1, ((alExemptPool + alTaxablePool) * alTargetEq) / alExemptPool) * 100);
+    const alSummaryEl = document.getElementById('al-summary');
+    if (alSummaryEl) {
+      alSummaryEl.innerHTML = alMisplaced > 5000
+        ? `זוהתה הטיה ("טעות בתיה"): כ-${fmt(alMisplaced)} של אג״ח/סולידי יושבים במעטפה הפטורה במקום מניות. העברת המניות לקה״ש (${optExemptEqPct}% מניות) ואג״ח לתיק החייב מוסיפה <span class="status-ok">+${fmt(alNetAdvantage)} נטו</span> ל-${alHorizon} שנה. <em>(אזהרה: לעולם לא להחזיק קרן נאמנות חייבת בתוך חשבון פטור; ב-IRA להעדיף קרן אירית צוברת על ETF אמריקני מחלק.)</em>`
+        : `<span class="status-ok">מיקום הנכסים שלך מיטבי:</span> המניות מרוכזות במעטפה הפטורה (0% מס) והאג״ח בתיק החייב (15% נומינלי).`;
+    }
+    if (alMisplaced > 5000 && alNetAdvantage > 1000) {
+      actions.push({
+        id: 'asset-location',
+        law: 'עיקרון "תיק השקעות אחד" (§9(16א) מול §91 ו-§125ג)',
+        leanProof: 'IlPension.AssetLocation.equityInExemptDominates',
+        title: `העבר את קרן ההשתלמות למסלול מנייתי (${optExemptEqPct}%) ורכז אג״ח בתיק החייב (+${fmt(alNetAdvantage)})`,
+        impactNis: alNetAdvantage,
+        monthlyBoost: alNetAdvantage / (alHorizon * 12),
+        severity: 'high',
+        detail: `בישראל מניות ממוסות ב-25% ריאלי ואג״ח ב-15% נומינלי. הצבת ${fmt(alMisplaced)} מניות במעטפה פטורה במקום בתיק חייב מוסיפה ${fmt(alNetAdvantage)} נטו על פני ${alHorizon} שנה (מבלי לשנות את רמת הסיכון הכוללת של התיק!).`,
+        who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
+        form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
+        letter: `שלום רב,\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+      });
+    }
+  }
+
+  // 6c. Self-Employed & Owner (with Lean-verified Year-End Equivalent Market Return & NI savings)
   if (WORK_STATUS === 'self') {
     const sProfit = Math.max(0, numVal('s-profit', 0));
     const halfAvg = 165228 / 2;
     const mandatory = Math.min(sProfit, halfAvg) * 0.0445 + Math.max(0, Math.min(sProfit, 165228) - halfAvg) * 0.1255;
     const eligPen = Math.min(sProfit, 232800);
     const optDeposit = eligPen * 0.165;
-    const annualPenTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    const annualPenIncomeTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    // National Insurance §345 saving on the 11% deductible portion (16.23% above 60% avg wage, 5.97% below)
+    const niRate = sProfit > 99137 ? 0.1623 : 0.0597;
+    const annualNiSave = (eligPen * 0.11) * niRate;
+    const annualPenTotalSave = annualPenIncomeTaxSave + annualNiSave;
+    const equivGrossGain = (4 * annualPenTotalSave) / 3;
+    const equivReturnPct = optDeposit > 0 ? Math.round((equivGrossGain / optDeposit) * 1000) / 10 : 0;
     const hishDeduct = Math.min(sProfit, 293397) * 0.045;
     const annualHishTaxSave = hishDeduct * curTax;
-    const totalSelfTaxSave = (annualPenTaxSave + annualHishTaxSave) * depositYears;
-    document.getElementById('self-summary').innerHTML = `חובת הפקדה: ${fmt(mandatory)} · אופטימלי 16.5%: ${fmt(optDeposit)} · חיסכון מס שנתי: <span class="status-ok">${fmt(annualPenTaxSave + annualHishTaxSave)}</span>`;
+    const annualTotalAll = annualPenTotalSave + annualHishTaxSave;
+    const totalSelfTaxSave = annualTotalAll * depositYears;
+    document.getElementById('self-summary').innerHTML =
+      `חובת הפקדה: ${fmt(mandatory)} · אופטימלי 16.5%: ${fmt(optDeposit)} · חיסכון שנתי (מס + בט״ל): <span class="status-ok">${fmt(annualTotalAll)}</span> · תשואה מקבילה בבורסה (ללא סיכון): <strong class="delta-pos">${equivReturnPct}% ברוטו</strong>`;
     actions.push({
       id: 'self-opt',
-      law: 'עצמאי: סעיפים 45א, 47 ו-17(5א)',
-      leanProof: 'IlPension.OwnerOpt.selfEmployedTaxBenefitPositive',
-      title: `הפקד ${fmt(optDeposit)} לפנסיה ו-20,566 ₪ לקרן השתלמות לפני סוף שנה`,
+      law: 'עצמאי: סעיפים 45א, 47, 17(5א) וביטוח לאומי §345',
+      leanProof: 'IlPension.YearEndRoi.equivGrossExceedsTaxSaved',
+      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש עד 31.12`,
       impactNis: totalSelfTaxSave,
       monthlyBoost: (optDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `ניצול 16.5% פנסיה ו-4.5% הוצאה מוכרת בקרן השתלמות חוסך ${fmt(annualPenTaxSave + annualHishTaxSave)} במס בכל שנה.`,
+      detail: `חיסכון מיידי של ${fmt(annualPenIncomeTaxSave)} במס הכנסה + ${fmt(annualNiSave)} בביטוח לאומי + ${fmt(annualHishTaxSave)} בקה״ש = ${fmt(annualTotalAll)} בשנה. כדי להשיג סכום נטו זהה בבורסה אחרי 25% מס רווחי הון נדרש רווח ברוטו של ${fmt(equivGrossGain)} (${equivReturnPct}% ללא סיכון שוק).`,
       who: 'רואה החשבון שלך + קרן הפנסיה וקרן ההשתלמות',
-      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301)',
-      letter: `שלום לרואה החשבון,\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}.`,
+      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — חובה להיקלט לפני 31 בדצמבר',
+      letter: `שלום לרואה החשבון,\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345).`,
     });
   }
 
@@ -944,7 +1092,7 @@ function runOptimizer() {
     ? `תוספת פעימות ${s161Year} עד 2028: <strong class="delta-pos">+${fmt(futureTrancheTotal)}</strong>. מומלץ לשריין ${chosenAlloc === 'pension' ? 'להגדלת הקצבה החודשית' : 'להיוון חד-פעמי פטור'}.`
     : `משנת 2028 הפטור עומד על שיא המתווה (67.0%, סל מלא של ${fmt(basket2028)}).`;
 
-  if (futureTrancheTotal > 0) {
+  if (!isAccumulator && futureTrancheTotal > 0) {
     actions.push({
       id: 'form161d-tranches',
       law: `סעיף 9א (טופס 161ד): שריון פעימות ${s161Year} עד 2028`,
@@ -1258,11 +1406,16 @@ function applyMislakaResult(res) {
     excessAnnualFee: res.totals.excessAnnualFee,
     hishtalmutBalance: res.totals.hishtalmut,
     holdingsCount: res.holdings.length,
+    annualFeeInvoice: res.totals.annualFeeInvoice || 0,
+    dormantCount: res.totals.dormantCount || 0,
+    dormantExcessFee: res.totals.dormantExcessFee || 0,
+    compoundDrag25y: res.totals.compoundDrag25y || 0,
   };
   if (res.detectedAge) {
     document.getElementById('o-age').value = res.detectedAge;
     document.getElementById('wiz-age').value = res.detectedAge;
     document.getElementById('wiz-age-badge').textContent = res.detectedAge;
+    setLifeStage(res.detectedAge < 50 ? 'accumulator' : 'preretire', true);
   }
   if (res.detectedSalary > 0) document.getElementById('o-salary').value = res.detectedSalary;
   if (res.totals.pensionSavings > 0) document.getElementById('o-pension').value = res.totals.pensionSavings;
@@ -1273,15 +1426,16 @@ function applyMislakaResult(res) {
   document.getElementById('mislaka-status').innerHTML =
     `<span class="status-ok">נטענו ${res.holdings.length} קופות מ-${res.filesParsed} קובצי XML</span>` +
     (res.totals.hishtalmut > 0 ? ` · קרן השתלמות: ${fmt(res.totals.hishtalmut)}` : '') +
-    (res.totals.excessAnnualFee > 0 ? ` · <span class="status-warn">עודף דמי ניהול: ${fmt(res.totals.excessAnnualFee)} בשנה</span>` : '');
+    (res.totals.dormantCount > 0 ? ` · <span class="status-warn">${res.totals.dormantCount} קופות לא פעילות</span>` : '') +
+    (res.totals.excessAnnualFee > 0 ? ` · <span class="status-warn">עודף דמי ניהול: ${fmt(res.totals.excessAnnualFee)}/שנה (${fmt(res.totals.compoundDrag25y)} ל-25 שנה)</span>` : '');
 
   document.getElementById('mislaka-rows').innerHTML = res.holdings.map(h => `
     <tr>
       <td><strong>${escapeHtml(h.provider)}</strong></td>
-      <td>${escapeHtml(h.kindLabelHe)}: ${escapeHtml(h.planName)} (${escapeHtml(h.policyId)})</td>
+      <td>${escapeHtml(h.kindLabelHe)}: ${escapeHtml(h.planName)} (${escapeHtml(h.policyId)})${h.isDormant ? ' <span class="status-warn">[לא פעילה]</span>' : ''}</td>
       <td class="num">${fmt(h.savingsBalance)}</td>
       <td class="num">${fmt(h.severanceBalance)}</td>
-      <td class="num">${h.accumFeePct.toFixed(2)}% ${h.accumFeePct > h.benchmarkFeePct ? '<span class="status-warn">גבוה</span>' : '<span class="status-ok">תקין</span>'}</td>
+      <td class="num">${h.accumFeePct.toFixed(2)}%${h.depositFeePct > 0 ? ' / ' + h.depositFeePct.toFixed(1) + '% הפקדה' : ''} ${h.excessAnnualFee > 0 ? '<span class="status-warn">גבוה</span>' : '<span class="status-ok">תקין</span>'}</td>
       <td class="num ${h.excessAnnualFee > 0 ? 'status-warn' : 'status-ok'}">${h.excessAnnualFee > 0 ? fmt(h.excessAnnualFee) : '0 ₪'}</td>
     </tr>
   `).join('');
@@ -1297,6 +1451,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('o-age').value = a;
     if (Number(document.getElementById('o-retire').value) < a) {
       document.getElementById('o-retire').value = Math.max(67, a);
+    }
+    const targetStage = a < 50 ? 'accumulator' : 'preretire';
+    if (targetStage !== LIFE_STAGE) {
+      setLifeStage(targetStage, true);
+      return;
     }
     runOptimizer();
   });

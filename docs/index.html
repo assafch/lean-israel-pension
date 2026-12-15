@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8a7a60fc">
+  <link rel="stylesheet" href="style.css?v=c67696fa">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -50,17 +50,38 @@
 
 <section class="hero-band">
   <div class="hero-inner">
-    <h1 data-he="הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה."
-        data-en="The 100,000 NIS mistake most Israelis make right before retirement.">
-      הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה.
-    </h1>
-    <p class="hero-sub" data-he="בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה."
-       data-en="Check in 45 seconds, free and completely anonymous, how much unnecessary retirement tax you can legally avoid.">
-      בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה.
-    </p>
+    <div class="hero-copy">
+      <h1 data-he="הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה."
+          data-en="The 100,000 NIS mistake most Israelis make right before retirement.">
+        הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה.
+      </h1>
+      <p class="hero-sub" data-he="בדוק בחינם ובלי להשאיר טלפון כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה הפנסיונית."
+         data-en="Check for free, with zero personal details, how much unnecessary retirement tax you can legally avoid.">
+        בדוק בחינם ובלי להשאיר טלפון כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה הפנסיונית.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-emerald" href="optimize.html" data-he="בדוק את כל 14 מנופי החיסכון שלך" data-en="Run full retirement check">בדוק את כל 14 מנופי החיסכון שלך</a>
+        <a class="btn secondary" href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Deposit & tax calculator">מחשבון הפקדה ומס</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="hero-metric-val">40</div>
+          <div class="hero-metric-lbl">נוסחאות מאומתות</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">20</div>
+          <div class="hero-metric-lbl">חוקים וצווים</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">0 ₪</div>
+          <div class="hero-metric-lbl">קוד פתוח · ללא פרסומות</div>
+        </div>
+      </div>
+    </div>
     <div class="teaser-box">
+      <div class="teaser-title">בדיקת מלכודת ה-1.35× בטופס 161ד</div>
       <div class="teaser-head">
-        <span>הזז לפי סכום הפיצויים או מענק הפרישה הצפוי שלך:</span>
+        <span>סכום הפיצויים הפטורים הצפוי שלך:</span>
         <span class="teaser-val" id="hero-sev-val">220,000 ₪</span>
       </div>
       <input id="hero-sev" type="range" min="50000" max="500000" step="10000" value="220000" aria-label="סכום פיצויים" style="width:100%;accent-color:var(--accent)">
@@ -71,11 +92,10 @@
         </div>
         <div class="teaser-stat">
           <div class="teaser-num emerald" id="hero-save">+59,400 ₪</div>
-          <div class="teaser-lbl">מס מיותר שאפשר לחסוך בחירה נכונה ב-161ד</div>
+          <div class="teaser-lbl">מס מיותר שאפשר לחסוך ב-161ד</div>
         </div>
       </div>
     </div>
-    <a class="btn btn-emerald" href="optimize.html" data-he="בדוק את כל 14 מנופי החיסכון שלך (45 שניות)" data-en="Run full 45-second check">בדוק את כל 14 מנופי החיסכון שלך (45 שניות)</a>
   </div>
 </section>
 
@@ -127,9 +147,9 @@
   </div>
   <div>
     <h2 data-he="נוסחאות בדוקות מול החוק" data-en="Formulas checked against the law">נוסחאות בדוקות מול החוק</h2>
-    <p class="muted" data-he="29 בדיקות ו-98 הפניות ב-20 חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק."
-       data-en="29 formal checks and 98 citations across 20 Israeli statutes verify every calculation.">
-      29 בדיקות ו-98 הפניות ב-20 חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק.
+    <p class="muted" data-he="40 בדיקות ו-98 הפניות ב-20 חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק."
+       data-en="40 formal checks and 98 citations across 20 Israeli statutes verify every calculation.">
+      40 בדיקות ו-98 הפניות ב-20 חוקים וצווים מאמתות שהחישובים תואמים לסעיפי החוק.
     </p>
   </div>
   <div>

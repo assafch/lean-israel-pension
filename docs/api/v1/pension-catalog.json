@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "project": "lean-israel-pension",
   "toolchain": "leanprover/lean4:v4.23.0",
   "instruments": [
@@ -464,6 +464,105 @@
       "titleEn": "All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered",
       "descHe": "מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.",
       "descEn": "Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars."
+    },
+    {
+      "name": "equivGrossExceedsTaxSaved",
+      "file": "IlPension/YearEndRoi.lean",
+      "method": "omega",
+      "titleHe": "הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס",
+      "titleEn": "Self-employed year-end deposit: equivalent pre-tax market gain strictly exceeds nominal tax saved",
+      "descHe": "מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק).",
+      "descEn": "Proves 25% capital gains tax implies net tax savings equal 4/3 gross market gain."
+    },
+    {
+      "name": "selfEmployed2026TopBracketCheck",
+      "file": "IlPension/YearEndRoi.lean",
+      "method": "decide +kernel",
+      "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה",
+      "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return",
+      "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.",
+      "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."
+    },
+    {
+      "name": "niSavingsStrictlyAdds",
+      "file": "IlPension/YearEndRoi.lean",
+      "method": "omega",
+      "titleHe": "חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי",
+      "titleEn": "National Insurance §345 deduction strictly increases self-employed year-end savings",
+      "descHe": "מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה.",
+      "descEn": "Proves the 11% deductible portion adds strictly positive NI savings."
+    },
+    {
+      "name": "upgrade6To7SavesTax",
+      "file": "IlPension/YearEndRoi.lean",
+      "method": "omega",
+      "titleHe": "הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)",
+      "titleEn": "Upgrading employee pension deposit from 6% to 7% yields a strictly positive §45a credit",
+      "descHe": "מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי.",
+      "descEn": "Proves upgrading employee savings from 6% to 7% strictly saves tax."
+    },
+    {
+      "name": "form159aZeroPenaltyBeats35Pct",
+      "file": "IlPension/YearEndRoi.lean",
+      "method": "omega",
+      "titleHe": "תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%",
+      "titleEn": "Reg. 34(b)(2) (Form 159a): low-income withdrawal strictly beats the 35% penalty",
+      "descHe": "מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת.",
+      "descEn": "Proves Form 159a saves 35% penalty whenever household income is below the statutory threshold."
+    },
+    {
+      "name": "defaultFundBeatsDormantMaxFee",
+      "file": "IlPension/FeeCompounding.lean",
+      "method": "omega",
+      "titleHe": "איחוד קופה לא פעילה (0.50%) לקרן ברירת מחדל (0.22%) מקטין ישירות את השחיקה",
+      "titleEn": "Consolidating a dormant fund (0.50% max) into a default fund (0.22%) strictly lowers annual drag",
+      "descHe": "מוכיח לכל יתרה מעל 10,000 ₪ כי מעבר מקופה רדומה לקרן נבחרת חוסך דמי ניהול שנתיים.",
+      "descEn": "Proves default pension fund ceiling strictly dominates dormant 0.50% max fee."
+    },
+    {
+      "name": "lowerTotalFeesReducesDrag",
+      "file": "IlPension/FeeCompounding.lean",
+      "method": "Nat.add_le_add",
+      "titleHe": "הוזלת דמי ניהול מצבירה, מהפקדה או מהוצאות ישירות מקטינה את העלות הכוללת",
+      "titleEn": "Reducing accumulation, deposit, or direct investment fees reduces total annual fee drag",
+      "descHe": "מוכיח מונוטוניות של מודל העלות המשולב (תקנות דמי ניהול 2012 + תקנות הוצאות ישירות 2008).",
+      "descEn": "Proves monotonicity of combined fee drag across all three fee components."
+    },
+    {
+      "name": "maxVsDefaultExample",
+      "file": "IlPension/FeeCompounding.lean",
+      "method": "decide +kernel",
+      "titleHe": "דוגמת קרנל: תקרה מקסימלית (0.5%/6%/0.25%) = 3,300 ₪/שנה מול ברירת מחדל = 1,040 ₪/שנה",
+      "titleEn": "Kernel example: statutory max fees cost NIS 3,300/yr vs default fund NIS 1,040/yr",
+      "descHe": "בדיקת קרנל מדויקת על יתרה של 200,000 ₪ והפקדה של 30,000 ₪/שנה (חיסכון 2,260 ₪/שנה).",
+      "descEn": "Exact kernel check saving NIS 2,260/yr on NIS 200k balance + NIS 30k/yr deposit."
+    },
+    {
+      "name": "equityInExemptDominates",
+      "file": "IlPension/AssetLocation.lean",
+      "method": "omega +calc",
+      "titleHe": "מיקום נכסים בישראל (תיק אחד): מניות במעטפה פטורה ואג\"ח בחייב שולטים על הסידור ההפוך",
+      "titleEn": "Israeli Asset Location: equities in exempt wrapper + bonds in taxable strictly dominates",
+      "descHe": "מוכיח אוניברסלית לכל תיק חיובי שבו 5×תשואת מניות > 3×תשואת אג\"ח כי הצבת מניות בקה\"ש/פנסיה מניבה נטו גבוה יותר.",
+      "descEn": "Proves universally for any positive sleeve with 5*rEq > 3*rBond that placing equities in exempt accounts strictly dominates."
+    },
+    {
+      "name": "equityInExemptWhenEqBeatsBond",
+      "file": "IlPension/AssetLocation.lean",
+      "method": "corollary",
+      "titleHe": "מסקנת תיק אחד: בכל תשואת מניות גבוהה או שווה לאג\"ח — המניות שייכות לקה\"ש ולפנסיה",
+      "titleEn": "Corollary: whenever equity return >= bond return, equities belong in exempt wrappers",
+      "descHe": "מסקנה ישירה ממיסוי ישראלי (25% ריאלי על מניות מול 15% נומינלי על אג\"ח — הפוך מארה\"ב).",
+      "descEn": "Direct corollary of Israeli tax rates (25% real equity vs 15% nominal bond — opposite of the US)."
+    },
+    {
+      "name": "haSolidit300kExample",
+      "file": "IlPension/AssetLocation.lean",
+      "method": "decide +kernel",
+      "titleHe": "דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה",
+      "titleEn": "Kernel example (NIS 300k 50/50): optimal Asset Location saves NIS 2,175 in year 1 alone",
+      "descHe": "אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג\"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה.",
+      "descEn": "Exact check on NIS 150k equity at 7% + NIS 150k bond at 2% before 20-year compounding."
     },
     {
       "name": "insuredSalaryBoundedByCap",

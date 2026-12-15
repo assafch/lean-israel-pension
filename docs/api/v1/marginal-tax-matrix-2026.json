@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0",
+  "year": 2026,
+  "legalRefs": [
+    "פקודת מס הכנסה §121, §121ב",
+    "חוק הביטוח הלאומי §345"
+  ],
+  "notesHe": "מדרגות מס הכנסה מוקפאות + דמי ביטוח לאומי ומס בריאות + מס יסף (3% פירותי + 2% הוני מעל התקרה). כבר בשכר ~19,000 ₪ המס השולי המצרפי קופץ ל-43%, ומגיע עד 59% במרבי.",
+  "employeeBracketsMonthlyNis": [
+    {
+      "from": 0,
+      "to": 7010,
+      "incomeTaxPct": 10,
+      "niAndHealthPct": 3.5,
+      "combinedPct": 13.5
+    },
+    {
+      "from": 7011,
+      "to": 7522,
+      "incomeTaxPct": 14,
+      "niAndHealthPct": 3.5,
+      "combinedPct": 17.5
+    },
+    {
+      "from": 7523,
+      "to": 10060,
+      "incomeTaxPct": 14,
+      "niAndHealthPct": 12.0,
+      "combinedPct": 26.0
+    },
+    {
+      "from": 10061,
+      "to": 16150,
+      "incomeTaxPct": 20,
+      "niAndHealthPct": 12.0,
+      "combinedPct": 32.0
+    },
+    {
+      "from": 16151,
+      "to": 22440,
+      "incomeTaxPct": 31,
+      "niAndHealthPct": 12.0,
+      "combinedPct": 43.0
+    },
+    {
+      "from": 22441,
+      "to": 46690,
+      "incomeTaxPct": 35,
+      "niAndHealthPct": 12.0,
+      "combinedPct": 47.0
+    },
+    {
+      "from": 46691,
+      "to": 50695,
+      "incomeTaxPct": 47,
+      "niAndHealthPct": 12.0,
+      "combinedPct": 59.0
+    },
+    {
+      "from": 50696,
+      "to": 60130,
+      "incomeTaxPct": 47,
+      "niAndHealthPct": 0.0,
+      "combinedPct": 47.0
+    },
+    {
+      "from": 60131,
+      "to": null,
+      "incomeTaxPct": 50,
+      "niAndHealthPct": 0.0,
+      "combinedPct": 50.0,
+      "surtaxNote": "כולל 3% מס יסף פירותי (+2% הוני על רווחי הון/דיבידנד)"
+    }
+  ],
+  "selfEmployedNiRates": {
+    "reducedUpTo60PctAvgWagePct": 5.97,
+    "fullAbove60PctAvgWagePct": 16.23,
+    "deductibleNiSharePct": 52
+  }
+}

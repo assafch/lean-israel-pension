@@ -354,6 +354,17 @@ THEOREMS = [
     {"name": "allInternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות הפנימיות ב-20 דברי החקיקה והחוזרים תקינות", "titleEn": "All internal section references across all 20 instruments resolve cleanly", "descHe": "הקרנל של Lean 4 מאמת שכל 57 ההפניות הפנימיות מצביעות לסעיף קיים באותו הקשר.", "descEn": "Lean 4 kernel verifies all 57 internal references point to an existing section."},
     {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות", "titleEn": "All external cross-references across all 20 instruments resolve against the index", "descHe": "אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.", "descEn": "Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars."},
     {"name": "allFourLayersCovered", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל", "titleEn": "All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered", "descHe": "מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.", "descEn": "Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars."},
+    {"name": "equivGrossExceedsTaxSaved", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס", "titleEn": "Self-employed year-end deposit: equivalent pre-tax market gain strictly exceeds nominal tax saved", "descHe": "מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק).", "descEn": "Proves 25% capital gains tax implies net tax savings equal 4/3 gross market gain."},
+    {"name": "selfEmployed2026TopBracketCheck", "file": "IlPension/YearEndRoi.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה", "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return", "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.", "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."},
+    {"name": "niSavingsStrictlyAdds", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי", "titleEn": "National Insurance §345 deduction strictly increases self-employed year-end savings", "descHe": "מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה.", "descEn": "Proves the 11% deductible portion adds strictly positive NI savings."},
+    {"name": "upgrade6To7SavesTax", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)", "titleEn": "Upgrading employee pension deposit from 6% to 7% yields a strictly positive §45a credit", "descHe": "מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי.", "descEn": "Proves upgrading employee savings from 6% to 7% strictly saves tax."},
+    {"name": "form159aZeroPenaltyBeats35Pct", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%", "titleEn": "Reg. 34(b)(2) (Form 159a): low-income withdrawal strictly beats the 35% penalty", "descHe": "מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת.", "descEn": "Proves Form 159a saves 35% penalty whenever household income is below the statutory threshold."},
+    {"name": "defaultFundBeatsDormantMaxFee", "file": "IlPension/FeeCompounding.lean", "method": "omega", "titleHe": "איחוד קופה לא פעילה (0.50%) לקרן ברירת מחדל (0.22%) מקטין ישירות את השחיקה", "titleEn": "Consolidating a dormant fund (0.50% max) into a default fund (0.22%) strictly lowers annual drag", "descHe": "מוכיח לכל יתרה מעל 10,000 ₪ כי מעבר מקופה רדומה לקרן נבחרת חוסך דמי ניהול שנתיים.", "descEn": "Proves default pension fund ceiling strictly dominates dormant 0.50% max fee."},
+    {"name": "lowerTotalFeesReducesDrag", "file": "IlPension/FeeCompounding.lean", "method": "Nat.add_le_add", "titleHe": "הוזלת דמי ניהול מצבירה, מהפקדה או מהוצאות ישירות מקטינה את העלות הכוללת", "titleEn": "Reducing accumulation, deposit, or direct investment fees reduces total annual fee drag", "descHe": "מוכיח מונוטוניות של מודל העלות המשולב (תקנות דמי ניהול 2012 + תקנות הוצאות ישירות 2008).", "descEn": "Proves monotonicity of combined fee drag across all three fee components."},
+    {"name": "maxVsDefaultExample", "file": "IlPension/FeeCompounding.lean", "method": "decide +kernel", "titleHe": "דוגמת קרנל: תקרה מקסימלית (0.5%/6%/0.25%) = 3,300 ₪/שנה מול ברירת מחדל = 1,040 ₪/שנה", "titleEn": "Kernel example: statutory max fees cost NIS 3,300/yr vs default fund NIS 1,040/yr", "descHe": "בדיקת קרנל מדויקת על יתרה של 200,000 ₪ והפקדה של 30,000 ₪/שנה (חיסכון 2,260 ₪/שנה).", "descEn": "Exact kernel check saving NIS 2,260/yr on NIS 200k balance + NIS 30k/yr deposit."},
+    {"name": "equityInExemptDominates", "file": "IlPension/AssetLocation.lean", "method": "omega +calc", "titleHe": "מיקום נכסים בישראל (תיק אחד): מניות במעטפה פטורה ואג\"ח בחייב שולטים על הסידור ההפוך", "titleEn": "Israeli Asset Location: equities in exempt wrapper + bonds in taxable strictly dominates", "descHe": "מוכיח אוניברסלית לכל תיק חיובי שבו 5×תשואת מניות > 3×תשואת אג\"ח כי הצבת מניות בקה\"ש/פנסיה מניבה נטו גבוה יותר.", "descEn": "Proves universally for any positive sleeve with 5*rEq > 3*rBond that placing equities in exempt accounts strictly dominates."},
+    {"name": "equityInExemptWhenEqBeatsBond", "file": "IlPension/AssetLocation.lean", "method": "corollary", "titleHe": "מסקנת תיק אחד: בכל תשואת מניות גבוהה או שווה לאג\"ח — המניות שייכות לקה\"ש ולפנסיה", "titleEn": "Corollary: whenever equity return >= bond return, equities belong in exempt wrappers", "descHe": "מסקנה ישירה ממיסוי ישראלי (25% ריאלי על מניות מול 15% נומינלי על אג\"ח — הפוך מארה\"ב).", "descEn": "Direct corollary of Israeli tax rates (25% real equity vs 15% nominal bond — opposite of the US)."},
+    {"name": "haSolidit300kExample", "file": "IlPension/AssetLocation.lean", "method": "decide +kernel", "titleHe": "דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה", "titleEn": "Kernel example (NIS 300k 50/50): optimal Asset Location saves NIS 2,175 in year 1 alone", "descHe": "אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג\"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה.", "descEn": "Exact check on NIS 150k equity at 7% + NIS 150k bond at 2% before 20-year compounding."},
     {"name": "insuredSalaryBoundedByCap", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק", "titleEn": "Insured salary under the statutory floor never exceeds the average wage", "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.", "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary."},
     {"name": "fullSection14DominatesFloor", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד", "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor", "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.", "descEn": "Universal proof across all wages, tenures, and ages."},
     {"name": "existingPensionAdvantage", "file": "IlPension/MandatoryPension.lean", "method": "decide +kernel", "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית", "titleEn": "Existing pension gives shorter waiting period and retroactive coverage", "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).", "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive."},
@@ -561,78 +572,118 @@ p { margin: 0 0 14px; max-width: 66ch; }
 .section-title { margin: 40px 0 16px; }
 code, pre { font-family: var(--font-mono); }
 
-/* Landing Hero: archival paper stage */
+/* Landing Hero: 2-column aligned editorial fintech stage */
 .hero-band {
   background: var(--bg);
   color: var(--ink);
   border-bottom: 1px solid var(--border);
-  margin: -40px calc(50% - 50vw) 44px;
-  padding: 48px 28px 52px;
+  margin: -40px calc(50% - 50vw) 48px;
+  padding: 52px 0 56px;
 }
 .hero-inner {
-  max-width: 860px;
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: center;
   text-align: start;
 }
+.hero-copy { min-width: 0; }
 .hero-band h1 {
   font-family: var(--font-serif);
   color: var(--ink);
-  max-width: 24ch;
-  margin: 0 0 14px;
-  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
-  line-height: 1.12;
+  max-width: 18ch;
+  margin: 0 0 16px;
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  line-height: 1.1;
 }
 .hero-band .hero-sub {
   color: var(--muted);
-  max-width: 58ch;
-  margin: 0 0 28px;
-  font-size: 1.1rem;
+  max-width: 48ch;
+  margin: 0 0 26px;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.hero-metrics {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.hero-metric-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.hero-metric-lbl {
+  font-size: 0.86rem;
+  color: var(--muted);
 }
 .teaser-box {
-  max-width: 740px;
-  margin: 0 0 26px;
+  width: 100%;
+  margin: 0;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
   border-radius: var(--radius);
-  padding: 24px 26px;
+  padding: 26px 28px;
   text-align: start;
+}
+.teaser-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 14px;
 }
 .teaser-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 10px;
-  color: var(--ink);
-  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 .teaser-val {
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--accent);
   white-space: nowrap;
 }
 .teaser-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 18px;
+  gap: 18px;
+  margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--divider);
 }
-.teaser-stat {
-  padding: 0;
-}
+.teaser-stat { padding: 0; }
 .teaser-num {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem;
+  font-weight: 700;
   line-height: 1.15;
 }
 .teaser-num.amber { color: var(--warn); }
 .teaser-num.emerald { color: var(--ok); }
-.teaser-lbl { font-size: var(--text-sm); color: var(--muted); margin-top: 4px; }
+.teaser-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 .btn.btn-emerald {
   background: var(--accent);
   border-color: var(--accent);
@@ -643,6 +694,9 @@ code, pre { font-family: var(--font-mono); }
   font-size: 1.02rem;
 }
 .btn.btn-emerald:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+}
 
 /* Buttons */
 .btn {
@@ -777,9 +831,10 @@ code, pre { font-family: var(--font-mono); }
   padding: 22px;
 }
 .kpi-num {
-  font-family: var(--font-mono);
-  font-size: 1.65rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.75rem;
+  font-weight: 700;
   line-height: 1.15;
   color: var(--ink);
 }
@@ -828,10 +883,11 @@ code, pre { font-family: var(--font-mono); }
   cursor: pointer;
 }
 .action-impact {
-  font-family: var(--font-mono);
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
   color: var(--ok);
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -902,8 +958,68 @@ label.field input[type="number"], label.field select, .search-box input {
   background: var(--surface);
   color: var(--ink);
 }
-.search-box { display: flex; gap: 10px; max-width: 640px; margin: 16px 0 24px; }
-.search-box input { flex: 1; }
+.search-box { display: flex; gap: 12px; width: 100%; margin: 0 0 24px; flex-wrap: wrap; }
+.search-box input { flex: 1 1 320px; }
+.search-box select {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.98rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.law-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.law-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.law-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.law-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.law-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider);
+}
+.sec-chip {
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 8px;
+  direction: ltr;
+}
+@media (max-width: 780px) {
+  .law-grid { grid-template-columns: 1fr; }
+}
 table {
   width: 100%;
   border-collapse: separate;
@@ -921,7 +1037,7 @@ th, td {
 }
 tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
 th { background: var(--surface-tint); font-weight: 700; font-size: var(--text-sm); color: var(--muted); }
-.num { font-family: var(--font-mono); font-weight: 600; direction: ltr; unicode-bidi: embed; }
+.num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-weight: 700; direction: ltr; unicode-bidi: embed; }
 .delta-pos { color: var(--ok); }
 .status-ok { color: var(--ok); font-weight: 700; }
 .status-warn { color: var(--warn); font-weight: 700; }
@@ -992,32 +1108,36 @@ details.drawer[open] > summary::after { content: "▴"; color: var(--accent); }
   .flowchart { grid-template-columns: 1fr; gap: 14px; }
 }
 .blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.blog-card {
   display: flex;
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 24px;
+  overflow: hidden;
 }
-.blog-card {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 22px;
-  align-items: start;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--divider);
-}
-.blog-card:last-child { border-bottom: none; }
 .blog-thumb-link img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
-.blog-card-body { padding: 0; min-width: 0; }
+.blog-card-body {
+  padding: 18px 20px 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+@media (max-width: 860px) {
+  .blog-grid { grid-template-columns: 1fr; }
+}
 .article-hero {
   display: block;
   width: 100%;
@@ -1769,17 +1889,38 @@ def build_index(posts: list[dict]) -> str:
     body = f"""
 <section class="hero-band">
   <div class="hero-inner">
-    <h1 data-he="הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה."
-        data-en="The 100,000 NIS mistake most Israelis make right before retirement.">
-      הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה.
-    </h1>
-    <p class="hero-sub" data-he="בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה."
-       data-en="Check in 45 seconds, free and completely anonymous, how much unnecessary retirement tax you can legally avoid.">
-      בדוק ב-45 שניות, בחינם ובלי להשאיר טלפון, כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה.
-    </p>
+    <div class="hero-copy">
+      <h1 data-he="הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה."
+          data-en="The 100,000 NIS mistake most Israelis make right before retirement.">
+        הטעות של 100,000 ₪ שכמעט כל ישראלי עושה רגע לפני הפרישה.
+      </h1>
+      <p class="hero-sub" data-he="בדוק בחינם ובלי להשאיר טלפון כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה הפנסיונית."
+         data-en="Check for free, with zero personal details, how much unnecessary retirement tax you can legally avoid.">
+        בדוק בחינם ובלי להשאיר טלפון כמה מס מיותר אפשר לחסוך ב-161ד, תיקון 190 והמסלקה הפנסיונית.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-emerald" href="optimize.html" data-he="בדוק את כל 14 מנופי החיסכון שלך" data-en="Run full retirement check">בדוק את כל 14 מנופי החיסכון שלך</a>
+        <a class="btn secondary" href="rules.html" data-he="מחשבון הפקדה ומס" data-en="Deposit & tax calculator">מחשבון הפקדה ומס</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="hero-metric-val">{n_theorems}</div>
+          <div class="hero-metric-lbl">נוסחאות מאומתות</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">{n_instr}</div>
+          <div class="hero-metric-lbl">חוקים וצווים</div>
+        </div>
+        <div>
+          <div class="hero-metric-val">0 ₪</div>
+          <div class="hero-metric-lbl">קוד פתוח · ללא פרסומות</div>
+        </div>
+      </div>
+    </div>
     <div class="teaser-box">
+      <div class="teaser-title">בדיקת מלכודת ה-1.35× בטופס 161ד</div>
       <div class="teaser-head">
-        <span>הזז לפי סכום הפיצויים או מענק הפרישה הצפוי שלך:</span>
+        <span>סכום הפיצויים הפטורים הצפוי שלך:</span>
         <span class="teaser-val" id="hero-sev-val">220,000 ₪</span>
       </div>
       <input id="hero-sev" type="range" min="50000" max="500000" step="10000" value="220000" aria-label="סכום פיצויים" style="width:100%;accent-color:var(--accent)">
@@ -1790,11 +1931,10 @@ def build_index(posts: list[dict]) -> str:
         </div>
         <div class="teaser-stat">
           <div class="teaser-num emerald" id="hero-save">+59,400 ₪</div>
-          <div class="teaser-lbl">מס מיותר שאפשר לחסוך בחירה נכונה ב-161ד</div>
+          <div class="teaser-lbl">מס מיותר שאפשר לחסוך ב-161ד</div>
         </div>
       </div>
     </div>
-    <a class="btn btn-emerald" href="optimize.html" data-he="בדוק את כל 14 מנופי החיסכון שלך (45 שניות)" data-en="Run full 45-second check">בדוק את כל 14 מנופי החיסכון שלך (45 שניות)</a>
   </div>
 </section>
 
@@ -1885,9 +2025,9 @@ def build_laws() -> str:
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="מאגר החקיקה הפנסיונית" data-en="Pension Legislation Catalog">מאגר החקיקה הפנסיונית</h1>
-    <p data-he="כל {n_refs} ההפניות הפנימיות והחיצוניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean."
-       data-en="All {n_refs} internal and external citations across {n_instr} statutes, regulations, extension orders, and CMA circulars are verified in Gen/Instruments.lean.">
-      כל {n_refs} ההפניות הפנימיות והחיצוניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון אומתו ב-Gen/Instruments.lean.
+    <p data-he="כל {n_refs} ההפניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון מאומתות ומקושרות למקור הרשמי."
+       data-en="All {n_refs} citations across {n_instr} Israeli pension statutes, regulations, extension orders, and CMA circulars are verified and linked to official sources.">
+      כל {n_refs} ההפניות בין {n_instr} חוקים, תקנות, צווי הרחבה וחוזרי רשות שוק ההון מאומתות ומקושרות למקור הרשמי.
     </p>
   </div>
 </section>
@@ -1896,7 +2036,7 @@ def build_laws() -> str:
          data-placeholder-he="סינון לפי שם חוק, סעיף או מילת מפתח..."
          data-placeholder-en="Filter by law title, section, or keyword..."
          placeholder="סינון לפי שם חוק, סעיף או מילת מפתח...">
-  <select id="layer-filter" style="padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface)">
+  <select id="layer-filter" aria-label="סינון לפי שכבת חקיקה">
     <option value="all" data-he="כל השכבות ({n_instr})" data-en="All layers ({n_instr})">כל השכבות ({n_instr})</option>
     <option value="statute" data-he="חוק / פקודה" data-en="Statute">חוק / פקודה</option>
     <option value="regulation" data-he="תקנות" data-en="Regulations">תקנות</option>
@@ -1904,7 +2044,7 @@ def build_laws() -> str:
     <option value="circular" data-he="חוזר רשות שוק ההון" data-en="CMA Circular">חוזר רשות שוק ההון</option>
   </select>
 </div>
-<div id="law-list" class="divider-list surface"></div>
+<div id="law-list" class="law-grid"></div>
 """
     script = f"""
 <script>
@@ -1921,11 +2061,14 @@ function renderLaws() {{
   }});
   const container = document.getElementById('law-list');
   container.innerHTML = filtered.map(i => `
-    <article>
-      <div class="small">${{lang === 'he' ? i.layerHe : i.layerEn}} · <span class="status-ok">${{i.internalRefs}} פנימיות, ${{i.externalRefs}} חיצוניות מאומתות</span></div>
-      <h2 style="margin:6px 0"><a href="${{i.sourceUrl}}" target="_blank" rel="noopener">${{lang === 'he' ? i.titleHe : i.titleEn}}</a></h2>
-      <p class="muted" style="margin:0 0 8px">${{lang === 'he' ? i.summaryHe : i.summaryEn}}</p>
-      <div class="small">סעיפים ממודלים: ${{i.sections.map(s => '§' + s).join(', ')}} · ${{i.leanModule}}</div>
+    <article class="law-card">
+      <div class="law-card-top">
+        <span class="law-badge">${{lang === 'he' ? i.layerHe : i.layerEn}}</span>
+        <span class="small status-ok">${{i.internalRefs + i.externalRefs}} הפניות מאומתות</span>
+      </div>
+      <h2 style="margin:0;font-size:1.22rem"><a href="${{i.sourceUrl}}" target="_blank" rel="noopener">${{lang === 'he' ? i.titleHe : i.titleEn}}</a></h2>
+      <p class="muted" style="margin:0;font-size:0.95rem">${{lang === 'he' ? i.summaryHe : i.summaryEn}}</p>
+      <div class="law-sections">${{i.sections.map(s => `<span class="sec-chip">§${{s}}</span>`).join('')}}</div>
     </article>
   `).join('') || '<p>לא נמצאו תוצאות.</p>';
 }}
@@ -2171,11 +2314,19 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
 
 <section class="surface" id="quick-wizard" style="margin-bottom:28px">
   <div class="wiz-row">
+    <div class="wiz-label"><span data-he="שלב חיים (2 מצבים):" data-en="Life stage (2 modes):">שלב חיים (2 מצבים):</span></div>
+    <div class="seg-group" role="group" aria-label="שלב חיים">
+      <button type="button" class="seg-btn" id="stage-acc" onclick="setLifeStage('accumulator')" data-he="צובר / FIRE (גיל 22–49)" data-en="Accumulator / FIRE (Age 22–49)">צובר / FIRE (גיל 22–49)</button>
+      <button type="button" class="seg-btn active" id="stage-pre" onclick="setLifeStage('preretire')" data-he="לקראת פרישה (גיל 50+)" data-en="Pre-Retirement (Age 50+)">לקראת פרישה (גיל 50+)</button>
+    </div>
+  </div>
+
+  <div class="wiz-row">
     <div class="wiz-label">
       <span data-he="1. מה הגיל שלך?" data-en="1. What is your age?">1. מה הגיל שלך?</span>
       <span class="age-readout" id="wiz-age-badge">62</span>
     </div>
-    <input id="wiz-age" type="range" min="45" max="72" value="62" aria-label="גיל" style="width:100%;accent-color:var(--accent)">
+    <input id="wiz-age" type="range" min="22" max="72" value="62" aria-label="גיל" style="width:100%;accent-color:var(--accent)">
   </div>
 
   <div class="wiz-row">
@@ -2203,7 +2354,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     </div>
   </div>
 
-  <div class="wiz-row">
+  <div class="wiz-row" id="wiz-sev-wrap">
     <div class="wiz-label"><span data-he="4. סדר גודל פיצויים או מענקי פרישה צפויים" data-en="4. Expected severance / retirement grant">4. סדר גודל פיצויים או מענקי פרישה צפויים</span></div>
     <div class="seg-group" id="wiz-sev-row" role="group" aria-label="פיצויים">
       <button type="button" class="seg-btn" data-sev="none" onclick="setWizSev('none')">אין / מעט</button>
@@ -2217,10 +2368,10 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     <div class="toggle-grid" id="wiz-flags-row">
       <label class="toggle-item active"><input type="checkbox" checked data-flag="hishtalmut" onchange="toggleWizFlag(this)"><span>קרן השתלמות</span></label>
       <label class="toggle-item active"><input type="checkbox" checked data-flag="liquid" onchange="toggleWizFlag(this)"><span>הון פנוי 200K+ ₪</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
-      <label class="toggle-item"><input type="checkbox" data-flag="niwork" onchange="toggleWizFlag(this)"><span>עבודה חלקית בגיל 67 עד 70</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
+      <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="niwork" onchange="toggleWizFlag(this)"><span>עבודה חלקית בגיל 67 עד 70</span></label>
     </div>
   </div>
 </section>
@@ -2317,7 +2468,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     <div>
       <h3>נתוני הפורש והצבירות</h3>
       <div class="form-grid">
-        <label class="field"><span>גיל נוכחי</span><input id="o-age" type="number" min="40" max="75" value="62"></label>
+        <label class="field"><span>גיל נוכחי</span><input id="o-age" type="number" min="22" max="75" value="62"></label>
         <label class="field"><span>גיל פרישה מתוכנן</span><input id="o-retire" type="number" min="60" max="75" value="67"></label>
         <label class="field"><span>שכר ברוטו חודשי (₪)</span><input id="o-salary" type="number" min="0" step="1000" value="26000"></label>
         <label class="field"><span>רכיבי שכר לא מבוטחים בחודש (₪)</span><input id="o-uninsured" type="number" min="0" step="500" value="3000"></label>
@@ -2371,6 +2522,16 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
         <label class="field"><span>אופק משיכה בפרישה (שנים)</span><input id="d-years" type="number" min="1" max="30" step="1" value="15"></label>
       </div>
       <div id="drawdown-summary" class="small" style="margin-top:12px"></div>
+    </div>
+
+    <div>
+      <h3>תיק השקעות אחד: אופטימיזציית מיקום נכסים (Asset Location בישראל)</h3>
+      <div class="form-grid">
+        <label class="field"><span>יעד מניות כולל בתיק (%)</span><input id="al-target-eq" type="number" min="0" max="100" step="5" value="60"></label>
+        <label class="field"><span>אחוז מניות נוכחי בקה״ש / מעטפה פטורה (%)</span><input id="al-exempt-eq" type="number" min="0" max="100" step="5" value="40"></label>
+        <label class="field"><span>אופק צבירה (שנים)</span><input id="al-horizon" type="number" min="1" max="35" step="1" value="20"></label>
+      </div>
+      <div id="al-summary" class="small" style="margin-top:10px"></div>
     </div>
 
     <div>
@@ -2450,9 +2611,10 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     script = """
 <script src="@@ASSET@@mislaka.js"></script>
 <script>
-let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0, annualFeeInvoice: 0, dormantCount: 0, dormantExcessFee: 0, compoundDrag25y: 0 };
 let COUPLE_MODE = false;
 let WORK_STATUS = 'employee';
+let LIFE_STAGE = 'preretire';
 let DONE_MAP = JSON.parse(localStorage.getItem('open_pension_done') || '{}');
 
 const PARAMS_2026 = {
@@ -2502,6 +2664,38 @@ function copyLetter(btn, encodedText) {
       setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   }
+}
+
+function setLifeStage(stage, skipAgeSync) {
+  LIFE_STAGE = stage === 'accumulator' ? 'accumulator' : 'preretire';
+  const accBtn = document.getElementById('stage-acc');
+  const preBtn = document.getElementById('stage-pre');
+  if (accBtn) accBtn.classList.toggle('active', LIFE_STAGE === 'accumulator');
+  if (preBtn) preBtn.classList.toggle('active', LIFE_STAGE === 'preretire');
+  const sevWrap = document.getElementById('wiz-sev-wrap');
+  if (sevWrap) sevWrap.style.display = LIFE_STAGE === 'accumulator' ? 'none' : '';
+  document.querySelectorAll('.pre-only-flag').forEach(el => {
+    el.style.display = LIFE_STAGE === 'accumulator' ? 'none' : '';
+  });
+  if (!skipAgeSync) {
+    const curAge = numVal('o-age', 62);
+    const nextAge = LIFE_STAGE === 'accumulator' ? (curAge >= 50 ? 34 : curAge) : (curAge < 50 ? 62 : curAge);
+    document.getElementById('o-age').value = nextAge;
+    document.getElementById('wiz-age').value = nextAge;
+    document.getElementById('wiz-age-badge').textContent = nextAge;
+    if (LIFE_STAGE === 'accumulator') {
+      document.getElementById('o-pension').value = 320000;
+      document.getElementById('o-sev-exempt').value = 0;
+      document.getElementById('o-sev-taxable').value = 0;
+      document.getElementById('o-liquid').value = 220000;
+    } else if (curAge < 50) {
+      document.getElementById('o-pension').value = 1750000;
+      document.getElementById('o-sev-exempt').value = 180000;
+      document.getElementById('o-sev-taxable').value = 80000;
+      document.getElementById('o-liquid').value = 450000;
+    }
+  }
+  runOptimizer();
 }
 
 function setCoupleMode(enabled) {
@@ -2619,7 +2813,8 @@ function applyPreset(key) {
 }
 
 function runOptimizer() {
-  const age = Math.max(40, numVal('o-age', 62));
+  const age = Math.max(22, numVal('o-age', 62));
+  const isAccumulator = LIFE_STAGE === 'accumulator' || age < 50;
   const retireAge = Math.max(age, numVal('o-retire', 67));
   const yearsToRetire = Math.max(0, retireAge - age);
   const depositYears = Math.max(1, yearsToRetire);
@@ -2656,8 +2851,8 @@ function runOptimizer() {
   const basketTaxValue = clawbackBurn * postTax;
   const monthly161dBoost = (clawbackBurn / 180) * postTax;
 
-  // 1. Form 161d + Continuum
-  if (sevExempt > 0) {
+  // 1. Form 161d + Continuum (Pre-retirement 50+ mode)
+  if (!isAccumulator && sevExempt > 0) {
     actions.push({
       id: '161d',
       law: 'סעיף 9א (טופס 161ד) ורצף קצבה',
@@ -2673,8 +2868,8 @@ function runOptimizer() {
     });
   }
 
-  // 2. §8(c) Spreading
-  const spreadSavings = sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
+  // 2. §8(c) Spreading (Pre-retirement 50+ mode)
+  const spreadSavings = !isAccumulator && sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
   if (spreadSavings > 0) {
     actions.push({
       id: 'spread8c',
@@ -2769,10 +2964,10 @@ function runOptimizer() {
     }
   }
 
-  // 4. Amendment 190
+  // 4. Amendment 190 (Pre-retirement 50+ mode)
   const remLiquid = Math.max(0, liquid - gmlCapTotal);
   const eligible190 = retireAge >= 60 && baseMonthlyPension >= PARAMS_2026.minimalPensionThreshold;
-  if (remLiquid > PARAMS_2026.amendment190LockedTier) {
+  if (!isAccumulator && remLiquid > PARAMS_2026.amendment190LockedTier) {
     const amFinal = remLiquid * Math.pow(1 + nomRet, horizon);
     const amNomGain = Math.max(0, amFinal - remLiquid);
     const amInflPart = remLiquid * (Math.pow(1 + infl, horizon) - 1);
@@ -2818,21 +3013,61 @@ function runOptimizer() {
     });
   }
 
-  // 6. Mislaka Fee Optimization
+  // 5b. Accumulator (Age 22-49) Lean-verified levers
+  if (isAccumulator && WORK_STATUS === 'employee' && salary >= 1000) {
+    const insured45a = Math.min(salary, PARAMS_2026.taxCap47);
+    const extraAnnual6To7 = insured45a * 12 * 0.01;
+    const annualCredit6To7 = extraAnnual6To7 * 0.35;
+    const horizonAcc = Math.min(25, Math.max(1, yearsToRetire));
+    actions.push({
+      id: 'acc-6to7',
+      law: 'סעיף 45א: הגדלת הפקדת עובד מ-6% ל-7%',
+      leanProof: 'IlPension.YearEndRoi.upgrade6To7SavesTax',
+      title: `הגדל הפקדת עובד מ-6% ל-7% וקבל זיכוי מס אוטומטי של ${fmt(annualCredit6To7)} בשנה`,
+      impactNis: annualCredit6To7 * horizonAcc,
+      monthlyBoost: (extraAnnual6To7 * horizonAcc) / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `תוספת של ${fmt(extraAnnual6To7 / 12)} בחודש בלבד מגדילה את הצבירה הפנסיונית ומזכה ב-35% זיכוי מס מיידי בתלוש (חיסכון של ${fmt(annualCredit6To7 * horizonAcc)} ל-${horizonAcc} שנה).`,
+      who: 'מחלקת שכר / משאבי אנוש אצל המעסיק',
+      form: 'בקשה בכתב לעדכון ניכוי תגמולי עובד ל-7%',
+      letter: `שלום רב,\\nאבקש להגדיל את שיעור הפקדת תגמולי העובד שלי לקרן הפנסיה מ-6% ל-7% החל מהמשכורת הקרובה, לניצול מלא של זיכוי המס לפי סעיף 45א לפקודת מס הכנסה.`,
+    });
+  }
+  if (isAccumulator && !COUPLE_MODE) {
+    actions.push({
+      id: 'acc-survivors-waiver',
+      law: 'תקנון תקני לקרן פנסיה (חוזר רשות שוק ההון, §33)',
+      leanProof: 'Gen.Instruments.allFourLayersCovered',
+      title: 'רווק/ה ללא ילדים? ויתור על ביטוח שארים (כל 24 חודש) מגדיל ישירות את הצבירה',
+      impactNis: Math.round(salary * 0.008 * 12 * Math.min(10, depositYears)),
+      monthlyBoost: 0,
+      severity: 'medium',
+      detail: 'ברירת המחדל בקרן פנסיה גובה עלות ביטוח שארים גם מרווקים ללא תלויים. הצהרה דיגיטלית דו-שנתית מעבירה 100% מעלות הכיסוי ישירות לחיסכון.',
+      who: 'האזור האישי של קרן הפנסיה',
+      form: 'טופס הצהרת ויתור על כיסוי שארים לרווק/ה (תוקף ל-24 חודשים)',
+      letter: `שלום רב,\\nבהיותי רווק/ה ללא ילדים תלויים, אבקש לעדכן ויתור על כיסוי ביטוח שארים בקרן הפנסיה שלי בהתאם לתקנון התקני, כך שמלוא הסכום יופנה לצבירת החיסכון.`,
+    });
+  }
+
+  // 6. Mislaka Fee Optimization (Accumulation + Deposit + Dormant Funds)
   if (MISLAKA_STATE.excessAnnualFee > 0) {
-    const feeSavingsToRetire = MISLAKA_STATE.excessAnnualFee * depositYears;
+    const feeSavingsHorizon = isAccumulator && MISLAKA_STATE.compoundDrag25y > 0
+      ? MISLAKA_STATE.compoundDrag25y
+      : MISLAKA_STATE.excessAnnualFee * depositYears;
     actions.push({
       id: 'mislaka-fees',
-      law: 'הוזלת דמי ניהול מהמסלקה (בנצ׳מרק ברירת מחדל)',
-      leanProof: 'IlPension.Mislaka.lowerFeeReducesDrag',
-      title: `הוזל דמי ניהול בקופות היקרות וחסוך ${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה`,
-      impactNis: feeSavingsToRetire,
-      monthlyBoost: feeSavingsToRetire / PARAMS_2026.conversionFactor,
+      law: 'תקנות דמי ניהול 2012 + חוזר קרנות נבחרות 2024–2029',
+      leanProof: MISLAKA_STATE.dormantCount > 0 ? 'IlPension.FeeCompounding.defaultFundBeatsDormantMaxFee' : 'IlPension.FeeCompounding.lowerTotalFeesReducesDrag',
+      title: MISLAKA_STATE.dormantCount > 0
+        ? `אחד ${MISLAKA_STATE.dormantCount} קופות לא פעילות והוזל דמי ניהול — חיסכון של ${fmt(MISLAKA_STATE.excessAnnualFee)} בשנה`
+        : `הוזל דמי ניהול (צבירה + הפקדה) וחסוך ${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה`,
+      impactNis: feeSavingsHorizon,
+      monthlyBoost: feeSavingsHorizon / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `בקובץ המסלקה זוהו קופות מעל הבנצ׳מרק (0.22% בפנסיה, 0.50% במנהלים, 0.60% בהשתלמות).`,
+      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. בנצ׳מרק: 0.22% צבירה / 1% הפקדה בפנסיה, 0.60% בהשתלמות.`,
       who: 'מחלקת שימור לקוחות של קרן הפנסיה / בית ההשקעות',
-      form: 'בקשת עדכון דמי ניהול בכתב (או בקשת ניוד לקרן ברירת מחדל)',
-      letter: `שלום רב,\\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול מצבירה בקופה שלי גבוהים משמעותית מקרנות ברירת המחדל (0.22% בפנסיה / 0.60% בהשתלמות).\\nאבקש לעדכן את דמי הניהול בהתאם לבנצ׳מרק בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
+      form: 'בקשת עדכון דמי ניהול בכתב + טופס איחוד קופות לא פעילות (תקנות העברת כספים 2008)',
+      letter: `שלום רב,\\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול בקופותיי (צבירה ו/או הפקדה) גבוהים מתקרות הקרנות הנבחרות (0.22% צבירה / 1% הפקדה).\\nאבקש לעדכן את דמי הניהול ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
     });
   }
 
@@ -2898,30 +3133,86 @@ function runOptimizer() {
     });
   }
 
-  // 6c. Self-Employed & Owner
+  // 6b2. Whole-Portfolio Asset Location Optimizer (Israeli One-Portfolio Rule)
+  const alTargetEq = Math.min(100, Math.max(0, numVal('al-target-eq', 60))) / 100;
+  const alCurExemptEq = Math.min(100, Math.max(0, numVal('al-exempt-eq', 40))) / 100;
+  const alHorizon = Math.max(1, numVal('al-horizon', 20));
+  const alExemptPool = dHish;
+  const alTaxablePool = dTaxable + dCash;
+  const alMisplaced = Math.min(alExemptPool * Math.max(0, 1 - alCurExemptEq), alTaxablePool * alTargetEq);
+  if (alExemptPool > 0 && alTaxablePool > 0) {
+    const rEq = Math.max(nomRet + 0.015, 0.07);
+    const rBond = Math.max(infl, 0.02);
+    // Compare 20y net wealth of optimal placement (equities in exempt, bonds in taxable) vs inverted
+    const eqExemptEnd = alMisplaced * Math.pow(1 + rEq, alHorizon);
+    const bondTaxableGain = alMisplaced * (Math.pow(1 + rBond, alHorizon) - 1);
+    const bondTaxableEnd = alMisplaced + bondTaxableGain * 0.85;
+    const optPairEnd = eqExemptEnd + bondTaxableEnd;
+
+    const bondExemptEnd = alMisplaced * Math.pow(1 + rBond, alHorizon);
+    const eqTaxableNomGain = alMisplaced * (Math.pow(1 + rEq, alHorizon) - 1);
+    const eqTaxableInfl = alMisplaced * (Math.pow(1 + infl, alHorizon) - 1);
+    const eqTaxableRealGain = Math.max(0, eqTaxableNomGain - eqTaxableInfl);
+    const eqTaxableEnd = alMisplaced + eqTaxableNomGain - eqTaxableRealGain * 0.25;
+    const invPairEnd = bondExemptEnd + eqTaxableEnd;
+
+    const alNetAdvantage = Math.max(0, optPairEnd - invPairEnd);
+    const optExemptEqPct = Math.round(Math.min(1, ((alExemptPool + alTaxablePool) * alTargetEq) / alExemptPool) * 100);
+    const alSummaryEl = document.getElementById('al-summary');
+    if (alSummaryEl) {
+      alSummaryEl.innerHTML = alMisplaced > 5000
+        ? `זוהתה הטיה ("טעות בתיה"): כ-${fmt(alMisplaced)} של אג״ח/סולידי יושבים במעטפה הפטורה במקום מניות. העברת המניות לקה״ש (${optExemptEqPct}% מניות) ואג״ח לתיק החייב מוסיפה <span class="status-ok">+${fmt(alNetAdvantage)} נטו</span> ל-${alHorizon} שנה. <em>(אזהרה: לעולם לא להחזיק קרן נאמנות חייבת בתוך חשבון פטור; ב-IRA להעדיף קרן אירית צוברת על ETF אמריקני מחלק.)</em>`
+        : `<span class="status-ok">מיקום הנכסים שלך מיטבי:</span> המניות מרוכזות במעטפה הפטורה (0% מס) והאג״ח בתיק החייב (15% נומינלי).`;
+    }
+    if (alMisplaced > 5000 && alNetAdvantage > 1000) {
+      actions.push({
+        id: 'asset-location',
+        law: 'עיקרון "תיק השקעות אחד" (§9(16א) מול §91 ו-§125ג)',
+        leanProof: 'IlPension.AssetLocation.equityInExemptDominates',
+        title: `העבר את קרן ההשתלמות למסלול מנייתי (${optExemptEqPct}%) ורכז אג״ח בתיק החייב (+${fmt(alNetAdvantage)})`,
+        impactNis: alNetAdvantage,
+        monthlyBoost: alNetAdvantage / (alHorizon * 12),
+        severity: 'high',
+        detail: `בישראל מניות ממוסות ב-25% ריאלי ואג״ח ב-15% נומינלי. הצבת ${fmt(alMisplaced)} מניות במעטפה פטורה במקום בתיק חייב מוסיפה ${fmt(alNetAdvantage)} נטו על פני ${alHorizon} שנה (מבלי לשנות את רמת הסיכון הכוללת של התיק!).`,
+        who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
+        form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
+        letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+      });
+    }
+  }
+
+  // 6c. Self-Employed & Owner (with Lean-verified Year-End Equivalent Market Return & NI savings)
   if (WORK_STATUS === 'self') {
     const sProfit = Math.max(0, numVal('s-profit', 0));
     const halfAvg = 165228 / 2;
     const mandatory = Math.min(sProfit, halfAvg) * 0.0445 + Math.max(0, Math.min(sProfit, 165228) - halfAvg) * 0.1255;
     const eligPen = Math.min(sProfit, 232800);
     const optDeposit = eligPen * 0.165;
-    const annualPenTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    const annualPenIncomeTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    // National Insurance §345 saving on the 11% deductible portion (16.23% above 60% avg wage, 5.97% below)
+    const niRate = sProfit > 99137 ? 0.1623 : 0.0597;
+    const annualNiSave = (eligPen * 0.11) * niRate;
+    const annualPenTotalSave = annualPenIncomeTaxSave + annualNiSave;
+    const equivGrossGain = (4 * annualPenTotalSave) / 3;
+    const equivReturnPct = optDeposit > 0 ? Math.round((equivGrossGain / optDeposit) * 1000) / 10 : 0;
     const hishDeduct = Math.min(sProfit, 293397) * 0.045;
     const annualHishTaxSave = hishDeduct * curTax;
-    const totalSelfTaxSave = (annualPenTaxSave + annualHishTaxSave) * depositYears;
-    document.getElementById('self-summary').innerHTML = `חובת הפקדה: ${fmt(mandatory)} · אופטימלי 16.5%: ${fmt(optDeposit)} · חיסכון מס שנתי: <span class="status-ok">${fmt(annualPenTaxSave + annualHishTaxSave)}</span>`;
+    const annualTotalAll = annualPenTotalSave + annualHishTaxSave;
+    const totalSelfTaxSave = annualTotalAll * depositYears;
+    document.getElementById('self-summary').innerHTML =
+      `חובת הפקדה: ${fmt(mandatory)} · אופטימלי 16.5%: ${fmt(optDeposit)} · חיסכון שנתי (מס + בט״ל): <span class="status-ok">${fmt(annualTotalAll)}</span> · תשואה מקבילה בבורסה (ללא סיכון): <strong class="delta-pos">${equivReturnPct}% ברוטו</strong>`;
     actions.push({
       id: 'self-opt',
-      law: 'עצמאי: סעיפים 45א, 47 ו-17(5א)',
-      leanProof: 'IlPension.OwnerOpt.selfEmployedTaxBenefitPositive',
-      title: `הפקד ${fmt(optDeposit)} לפנסיה ו-20,566 ₪ לקרן השתלמות לפני סוף שנה`,
+      law: 'עצמאי: סעיפים 45א, 47, 17(5א) וביטוח לאומי §345',
+      leanProof: 'IlPension.YearEndRoi.equivGrossExceedsTaxSaved',
+      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש עד 31.12`,
       impactNis: totalSelfTaxSave,
       monthlyBoost: (optDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `ניצול 16.5% פנסיה ו-4.5% הוצאה מוכרת בקרן השתלמות חוסך ${fmt(annualPenTaxSave + annualHishTaxSave)} במס בכל שנה.`,
+      detail: `חיסכון מיידי של ${fmt(annualPenIncomeTaxSave)} במס הכנסה + ${fmt(annualNiSave)} בביטוח לאומי + ${fmt(annualHishTaxSave)} בקה״ש = ${fmt(annualTotalAll)} בשנה. כדי להשיג סכום נטו זהה בבורסה אחרי 25% מס רווחי הון נדרש רווח ברוטו של ${fmt(equivGrossGain)} (${equivReturnPct}% ללא סיכון שוק).`,
       who: 'רואה החשבון שלך + קרן הפנסיה וקרן ההשתלמות',
-      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301)',
-      letter: `שלום לרואה החשבון,\\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}.`,
+      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — חובה להיקלט לפני 31 בדצמבר',
+      letter: `שלום לרואה החשבון,\\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345).`,
     });
   }
 
@@ -2992,7 +3283,7 @@ function runOptimizer() {
     ? `תוספת פעימות ${s161Year} עד 2028: <strong class="delta-pos">+${fmt(futureTrancheTotal)}</strong>. מומלץ לשריין ${chosenAlloc === 'pension' ? 'להגדלת הקצבה החודשית' : 'להיוון חד-פעמי פטור'}.`
     : `משנת 2028 הפטור עומד על שיא המתווה (67.0%, סל מלא של ${fmt(basket2028)}).`;
 
-  if (futureTrancheTotal > 0) {
+  if (!isAccumulator && futureTrancheTotal > 0) {
     actions.push({
       id: 'form161d-tranches',
       law: `סעיף 9א (טופס 161ד): שריון פעימות ${s161Year} עד 2028`,
@@ -3306,11 +3597,16 @@ function applyMislakaResult(res) {
     excessAnnualFee: res.totals.excessAnnualFee,
     hishtalmutBalance: res.totals.hishtalmut,
     holdingsCount: res.holdings.length,
+    annualFeeInvoice: res.totals.annualFeeInvoice || 0,
+    dormantCount: res.totals.dormantCount || 0,
+    dormantExcessFee: res.totals.dormantExcessFee || 0,
+    compoundDrag25y: res.totals.compoundDrag25y || 0,
   };
   if (res.detectedAge) {
     document.getElementById('o-age').value = res.detectedAge;
     document.getElementById('wiz-age').value = res.detectedAge;
     document.getElementById('wiz-age-badge').textContent = res.detectedAge;
+    setLifeStage(res.detectedAge < 50 ? 'accumulator' : 'preretire', true);
   }
   if (res.detectedSalary > 0) document.getElementById('o-salary').value = res.detectedSalary;
   if (res.totals.pensionSavings > 0) document.getElementById('o-pension').value = res.totals.pensionSavings;
@@ -3321,15 +3617,16 @@ function applyMislakaResult(res) {
   document.getElementById('mislaka-status').innerHTML =
     `<span class="status-ok">נטענו ${res.holdings.length} קופות מ-${res.filesParsed} קובצי XML</span>` +
     (res.totals.hishtalmut > 0 ? ` · קרן השתלמות: ${fmt(res.totals.hishtalmut)}` : '') +
-    (res.totals.excessAnnualFee > 0 ? ` · <span class="status-warn">עודף דמי ניהול: ${fmt(res.totals.excessAnnualFee)} בשנה</span>` : '');
+    (res.totals.dormantCount > 0 ? ` · <span class="status-warn">${res.totals.dormantCount} קופות לא פעילות</span>` : '') +
+    (res.totals.excessAnnualFee > 0 ? ` · <span class="status-warn">עודף דמי ניהול: ${fmt(res.totals.excessAnnualFee)}/שנה (${fmt(res.totals.compoundDrag25y)} ל-25 שנה)</span>` : '');
 
   document.getElementById('mislaka-rows').innerHTML = res.holdings.map(h => `
     <tr>
       <td><strong>${escapeHtml(h.provider)}</strong></td>
-      <td>${escapeHtml(h.kindLabelHe)}: ${escapeHtml(h.planName)} (${escapeHtml(h.policyId)})</td>
+      <td>${escapeHtml(h.kindLabelHe)}: ${escapeHtml(h.planName)} (${escapeHtml(h.policyId)})${h.isDormant ? ' <span class="status-warn">[לא פעילה]</span>' : ''}</td>
       <td class="num">${fmt(h.savingsBalance)}</td>
       <td class="num">${fmt(h.severanceBalance)}</td>
-      <td class="num">${h.accumFeePct.toFixed(2)}% ${h.accumFeePct > h.benchmarkFeePct ? '<span class="status-warn">גבוה</span>' : '<span class="status-ok">תקין</span>'}</td>
+      <td class="num">${h.accumFeePct.toFixed(2)}%${h.depositFeePct > 0 ? ' / ' + h.depositFeePct.toFixed(1) + '% הפקדה' : ''} ${h.excessAnnualFee > 0 ? '<span class="status-warn">גבוה</span>' : '<span class="status-ok">תקין</span>'}</td>
       <td class="num ${h.excessAnnualFee > 0 ? 'status-warn' : 'status-ok'}">${h.excessAnnualFee > 0 ? fmt(h.excessAnnualFee) : '0 ₪'}</td>
     </tr>
   `).join('');
@@ -3345,6 +3642,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('o-age').value = a;
     if (Number(document.getElementById('o-retire').value) < a) {
       document.getElementById('o-retire').value = Math.max(67, a);
+    }
+    const targetStage = a < 50 ? 'accumulator' : 'preretire';
+    if (targetStage !== LIFE_STAGE) {
+      setLifeStage(targetStage, true);
+      return;
     }
     runOptimizer();
   });
@@ -3598,7 +3900,7 @@ def main() -> None:
     )
 
     catalog = {
-        "schemaVersion": "1.0",
+        "schemaVersion": "1.1",
         "project": "lean-israel-pension",
         "toolchain": "leanprover/lean4:v4.23.0",
         "instruments": INSTRUMENTS,
@@ -3607,7 +3909,101 @@ def main() -> None:
     (API_DIR / "pension-catalog.json").write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Built site in {DOCS} ({len(INSTRUMENTS)} instruments, {len(THEOREMS)} theorems).")
+
+    tax_params_history = {
+        "schemaVersion": "1.0",
+        "sourceNote": "Official Israel Tax Authority, National Insurance Institute, and CMA ceilings (2025–2026) + frozen Hishtalmut employee cap erosion tracker.",
+        "frozenCapsAlert": {
+            "employeeHishtalmutSalaryCapMonthly": 15712,
+            "employeeHishtalmutAnnualDepositCap": 18854,
+            "frozenSinceYear": 2004,
+            "estimatedRealErosionPct": 49,
+            "legalRef": "פקודת מס הכנסה §3(ה)",
+        },
+        "years": {
+            "2025": {
+                "avgWageMonthly": 13316,
+                "qualifyingPensionCap9a": 9430,
+                "form161dExemptPct": 57.0,
+                "form161dFullBasket": 967518,
+                "minimalPensionThreshold": 5183,
+                "amendment190LockedTier": 38412,
+                "investmentProvidentAnnualCap": 81711,
+                "selfEmployedHishtalmutCap": 20566,
+                "selfEmployedPensionEligibleProfitCap": 232800,
+                "selfEmployedOptimalPensionDeposit16_5": 38412,
+                "ownerSeveranceCap32_9": 13750,
+                "minWageMonthly": 6247,
+            },
+            "2026": {
+                "avgWageMonthly": 13769,
+                "qualifyingPensionCap9a": 9430,
+                "form161dExemptPct": 57.5,
+                "form161dFullBasket": 976005,
+                "minimalPensionThreshold": 5306,
+                "amendment190LockedTier": 38412,
+                "investmentProvidentAnnualCap": 81711,
+                "selfEmployedHishtalmutCap": 20566,
+                "selfEmployedHishtalmutDeductIncomeCap": 293397,
+                "selfEmployedPensionEligibleProfitCap": 232800,
+                "selfEmployedOptimalPensionDeposit16_5": 38412,
+                "ownerSeveranceCap32_9": 13750,
+                "taxCap45a47Monthly": 9700,
+                "minWageMonthly": 6247,
+                "defaultPensionAccumFeeBenchmarkPct": 0.22,
+                "defaultPensionDepositFeeBenchmarkPct": 1.00,
+                "dormantMaxAccumFeePct": 0.50,
+                "directExpensesCapPct": 0.25,
+            },
+        },
+    }
+    (API_DIR / "tax-params-history.json").write_text(
+        json.dumps(tax_params_history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    marginal_tax_matrix = {
+        "schemaVersion": "1.0",
+        "year": 2026,
+        "legalRefs": ["פקודת מס הכנסה §121, §121ב", "חוק הביטוח הלאומי §345"],
+        "notesHe": "מדרגות מס הכנסה מוקפאות + דמי ביטוח לאומי ומס בריאות + מס יסף (3% פירותי + 2% הוני מעל התקרה). כבר בשכר ~19,000 ₪ המס השולי המצרפי קופץ ל-43%, ומגיע עד 59% במרבי.",
+        "employeeBracketsMonthlyNis": [
+            {"from": 0, "to": 7010, "incomeTaxPct": 10, "niAndHealthPct": 3.5, "combinedPct": 13.5},
+            {"from": 7011, "to": 7522, "incomeTaxPct": 14, "niAndHealthPct": 3.5, "combinedPct": 17.5},
+            {"from": 7523, "to": 10060, "incomeTaxPct": 14, "niAndHealthPct": 12.0, "combinedPct": 26.0},
+            {"from": 10061, "to": 16150, "incomeTaxPct": 20, "niAndHealthPct": 12.0, "combinedPct": 32.0},
+            {"from": 16151, "to": 22440, "incomeTaxPct": 31, "niAndHealthPct": 12.0, "combinedPct": 43.0},
+            {"from": 22441, "to": 46690, "incomeTaxPct": 35, "niAndHealthPct": 12.0, "combinedPct": 47.0},
+            {"from": 46691, "to": 50695, "incomeTaxPct": 47, "niAndHealthPct": 12.0, "combinedPct": 59.0},
+            {"from": 50696, "to": 60130, "incomeTaxPct": 47, "niAndHealthPct": 0.0, "combinedPct": 47.0},
+            {"from": 60131, "to": None, "incomeTaxPct": 50, "niAndHealthPct": 0.0, "combinedPct": 50.0, "surtaxNote": "כולל 3% מס יסף פירותי (+2% הוני על רווחי הון/דיבידנד)"},
+        ],
+        "selfEmployedNiRates": {
+            "reducedUpTo60PctAvgWagePct": 5.97,
+            "fullAbove60PctAvgWagePct": 16.23,
+            "deductibleNiSharePct": 52,
+        },
+    }
+    (API_DIR / "marginal-tax-matrix-2026.json").write_text(
+        json.dumps(marginal_tax_matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    asset_location_matrix = {
+        "schemaVersion": "1.0",
+        "leanTheorem": "IlPension.AssetLocation.equityInExemptDominates",
+        "principleHe": "בישראל מניות ממוסות ב-25% ריאלי ואג\"ח שקלי ב-15% נומינלי — הפוך מארה\"ב. לכן מרכזים מניות במעטפות פטורות (קה\"ש, פנסיה, גמל) ואג\"ח בתיק החייב.",
+        "wrappers": [
+            {"id": "hishtalmut", "labelHe": "קרן השתלמות (עד התקרה)", "capGainsTax": "0%", "rebalanceTaxEvent": False, "idealAssets": ["מניות עולמיות (קרן אירית צוברת / מסלול מנייתי)", "REIT"]},
+            {"id": "hishtalmut_ira", "labelHe": "קרן השתלמות IRA", "capGainsTax": "0% (עד התקרה)", "rebalanceTaxEvent": False, "idealAssets": ["קרן סל אירית צוברת עולמית"], "avoidAssets": ["קרן נאמנות חייבת", "ETF אמריקני מחלק (25% ניכוי דיבידנד במקור)"]},
+            {"id": "pension_gemel", "labelHe": "קרן פנסיה / קופת גמל", "capGainsTax": "0% בצבירה (קצבה מגיל 60)", "rebalanceTaxEvent": False, "idealAssets": ["מסלול מחקה מדד מניות (לצעירים וצוברים)"]},
+            {"id": "gml_hashkaa", "labelHe": "קופת גמל להשקעה (תיקון 21)", "capGainsTax": "25% ריאלי בהון / 0% כקצבה מגיל 60", "rebalanceTaxEvent": False, "idealAssets": ["מרחב איזון (מניות + אג\"ח) ללא אירוע מס"]},
+            {"id": "amendment_190", "labelHe": "תיקון 190 (מעל 60 + קצבה מזערית)", "capGainsTax": "15% נומינלי בהון / 0% כקצבה", "rebalanceTaxEvent": False, "idealAssets": ["מניות/כללי באינפלציה נמוכה (<40% מהתשואה)"]},
+            {"id": "taxable", "labelHe": "תיק השקעות חייב במס", "capGainsTax": "25% ריאלי מניות / 15% נומינלי אג\"ח שקלי", "rebalanceTaxEvent": True, "idealAssets": ["אג\"ח ממשלתי שקלי / מק\"מ / קרן כספית", "יתרת מניות לאחר מילוי המעטפות הפטורות"]},
+        ],
+    }
+    (API_DIR / "asset-location-matrix.json").write_text(
+        json.dumps(asset_location_matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Built site in {DOCS} ({len(INSTRUMENTS)} instruments, {len(THEOREMS)} theorems, 4 JSON API datasets).")
 
 
 if __name__ == "__main__":

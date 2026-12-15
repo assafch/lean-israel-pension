@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0",
+  "sourceNote": "Official Israel Tax Authority, National Insurance Institute, and CMA ceilings (2025–2026) + frozen Hishtalmut employee cap erosion tracker.",
+  "frozenCapsAlert": {
+    "employeeHishtalmutSalaryCapMonthly": 15712,
+    "employeeHishtalmutAnnualDepositCap": 18854,
+    "frozenSinceYear": 2004,
+    "estimatedRealErosionPct": 49,
+    "legalRef": "פקודת מס הכנסה §3(ה)"
+  },
+  "years": {
+    "2025": {
+      "avgWageMonthly": 13316,
+      "qualifyingPensionCap9a": 9430,
+      "form161dExemptPct": 57.0,
+      "form161dFullBasket": 967518,
+      "minimalPensionThreshold": 5183,
+      "amendment190LockedTier": 38412,
+      "investmentProvidentAnnualCap": 81711,
+      "selfEmployedHishtalmutCap": 20566,
+      "selfEmployedPensionEligibleProfitCap": 232800,
+      "selfEmployedOptimalPensionDeposit16_5": 38412,
+      "ownerSeveranceCap32_9": 13750,
+      "minWageMonthly": 6247
+    },
+    "2026": {
+      "avgWageMonthly": 13769,
+      "qualifyingPensionCap9a": 9430,
+      "form161dExemptPct": 57.5,
+      "form161dFullBasket": 976005,
+      "minimalPensionThreshold": 5306,
+      "amendment190LockedTier": 38412,
+      "investmentProvidentAnnualCap": 81711,
+      "selfEmployedHishtalmutCap": 20566,
+      "selfEmployedHishtalmutDeductIncomeCap": 293397,
+      "selfEmployedPensionEligibleProfitCap": 232800,
+      "selfEmployedOptimalPensionDeposit16_5": 38412,
+      "ownerSeveranceCap32_9": 13750,
+      "taxCap45a47Monthly": 9700,
+      "minWageMonthly": 6247,
+      "defaultPensionAccumFeeBenchmarkPct": 0.22,
+      "defaultPensionDepositFeeBenchmarkPct": 1.0,
+      "dormantMaxAccumFeePct": 0.5,
+      "directExpensesCapPct": 0.25
+    }
+  }
+}
