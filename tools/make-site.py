@@ -5,6 +5,7 @@ optimization app in `docs/` from the Lean 4 formalisation metadata.
 """
 
 from __future__ import annotations
+import hashlib
 import json
 import sys
 from html import escape
@@ -1717,7 +1718,7 @@ def layout(
 {ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_prefix}style.css">
+  <link rel="stylesheet" href="{asset_prefix}style.css?v={hashlib.sha256(STYLE_CSS.encode('utf-8')).hexdigest()[:8]}">
   <script src="{asset_prefix}app.js" defer></script>
 {share_tag}</head>
 <body>
