@@ -161,7 +161,7 @@
   },
   {
     "slug": "fee-drag-half-percent-vs-022-million",
-    "title": "0.50% מול 0.22% דמי ניהול על מיליון ₪: ההוכחה שמסבירה איפה נעלמים 2,800 ₪ בכל שנה",
+    "title": "0.50% מול 0.22% דמי ניהול על מיליון ₪ (לדוגמה): ההוכחה שמסבירה איפה נעלמים 2,800 ₪ בכל שנה",
     "keyword": "דמי ניהול קרן פנסיה 0.22 אחוז השוואה",
     "relatedPage": "dmei-nihul-pensia.html",
     "leanTheorem": "IlPension.Mislaka.sampleExcessFeeCheck",
@@ -177,7 +177,7 @@
   },
   {
     "slug": "owner-50k-profit-pension-vs-dividend",
-    "title": "50,000 ₪ רווח בחברה בע״מ: 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד — החישוב המלא ל-2026",
+    "title": "50,000 ₪ רווח בחברה בע״מ (לדוגמה, בהנחת 20% מס בפרישה): 40,000 ₪ בפנסיה מול 26,950 ₪ בדיבידנד — החישוב המלא ל-2026",
     "keyword": "בעל שליטה דיבידנד או פנסיה חישוב 2026",
     "relatedPage": "baal-shlita.html",
     "leanTheorem": "IlPension.OwnerOpt.ownerPensionVsDividendExample",
