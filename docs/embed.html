@@ -858,14 +858,14 @@ function runOptimizer() {
       id: 'sec47',
       law: 'סעיפים 45א ו-47 (עמית מוטב על שכר לא מבוטח)',
       leanProof: 'IlPension.TaxBenefits.section45aCreditUpperBound',
-      title: `בצע הפקדה עצמאית של ${fmt(maxSelfDeposit)} לפני 31 בדצמבר`,
+      title: `בצע הפקדה עצמאית של ${fmt(maxSelfDeposit)} בדרך כלל עד סוף השנה, ודאו מול הקופה`,
       impactNis: totalTaxSave47,
       monthlyBoost: (maxSelfDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'medium',
       detail: `ניצול זיכוי 35% וניכוי במדרגת ${Math.round(curTax*100)}% על שכר לא מבוטח חוסך ${fmt(annualTaxSave47)} בכל שנה.`,
       who: 'קרן הפנסיה שלך + רשות המסים (דוח שנתי או תיאום מס)',
       form: 'אישור שנתי (טופס 867 / אישור הפקדה לפי §47) + דוח להחזר מס (טופס 135)',
-      letter: `שלום רב,\nאבקש לבצע הפקדה עצמאית במעמד עמית מוטב בסך ${fmt(maxSelfDeposit)} לפני סוף שנת המס עבור רכיבי שכר לא מבוטחים, ולקבל אישור מס לפי סעיפים 45א ו-47 להגשה למס הכנסה.`,
+      letter: `שלום רב,\nאבקש לבצע הפקדה עצמאית במעמד עמית מוטב בסך ${fmt(maxSelfDeposit)} (בדרך כלל עד סוף השנה, ודאו מול הקופה) עבור רכיבי שכר לא מבוטחים, ולקבל אישור מס לפי סעיפים 45א ו-47 להגשה למס הכנסה.`,
     });
   }
 
@@ -1196,14 +1196,14 @@ function runOptimizer() {
       id: 'self-opt',
       law: 'עצמאי: סעיפים 45א, 47, 17(5א) וביטוח לאומי §345',
       leanProof: 'IlPension.YearEndRoi.equivGrossExceedsTaxSaved',
-      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש עד 31.12`,
+      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש בדרך כלל עד סוף השנה, ודאו מול הקופה`,
       impactNis: totalSelfTaxSave,
       monthlyBoost: (optDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'high',
       detail: `חיסכון מיידי של ${fmt(annualPenIncomeTaxSave)} במס הכנסה + ${fmt(annualNiSave)} בביטוח לאומי + ${fmt(annualHishTaxSave)} בקה״ש = ${fmt(annualTotalAll)} בשנה. כדי להשיג סכום נטו זהה בבורסה אחרי 25% מס רווחי הון נדרש רווח ברוטו של ${fmt(equivGrossGain)} (${equivReturnPct}% ללא סיכון שוק).`,
       who: 'רואה החשבון שלך + קרן הפנסיה וקרן ההשתלמות',
-      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — חובה להיקלט לפני 31 בדצמבר',
-      letter: `שלום לרואה החשבון,\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345).`,
+      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — בדרך כלל עד סוף השנה, ודאו מול הקופה',
+      letter: `שלום לרואה החשבון,\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345), ולקרן השתלמות עד תקרת הפקדה מוטבת 9(16א)/(16ב) (20,566 ₪).`,
     });
   }
 
