@@ -257,7 +257,7 @@
         <label class="field"><span>גיל פרישה מתוכנן</span><input id="o-retire" type="number" min="60" max="75" value="67"></label>
         <label class="field"><span>שכר ברוטו חודשי (₪)</span><input id="o-salary" type="number" min="0" step="1000" value="26000"></label>
         <label class="field"><span>רכיבי שכר לא מבוטחים בחודש (₪)</span><input id="o-uninsured" type="number" min="0" step="500" value="3000"></label>
-        <label class="field"><span>מס שולי נוכחי (%)</span><input id="o-curtax" type="number" min="0" max="50" step="1" value="35"></label>
+        <label class="field"><span>מס שולי נוכחי (%) <small id="curtax-auto-hint" style="color:var(--accent)"></small></span><input id="o-curtax" type="number" min="0" max="50" step="1" value="35"></label>
         <label class="field"><span>מס שולי צפוי בפרישה (%)</span><input id="o-posttax" type="number" min="0" max="50" step="1" value="20"></label>
         <label class="field"><span>צבירה נוכחית בקרן הפנסיה (₪)</span><input id="o-pension" type="number" min="0" step="50000" value="1750000"></label>
         <label class="field"><span>פיצויים פטורים ממס (§9(7א), ₪)</span><input id="o-sev-exempt" type="number" min="0" step="10000" value="180000"></label>
@@ -443,16 +443,43 @@ let WORK_STATUS = 'employee';
 let LIFE_STAGE = 'preretire';
 let DONE_MAP = JSON.parse(localStorage.getItem('open_pension_done') || '{}');
 
+const RAW_PARAMS_2026 = {"avgWageMonthly": 13769, "qualifyingPensionCap9a": 9430, "form161dExemptPct": 57.5, "form161dFullBasket": 976005, "minimalPensionThreshold": 5306, "amendment190LockedTier": 38412, "investmentProvidentAnnualCap": 81711, "conversionFactor": 200, "oldAgeBaseMonthly": 2600, "selfEmployedHishtalmutCap": 20566, "selfEmployedHishtalmutDeductIncomeCap": 293397, "selfEmployedPensionEligibleProfitCap": 232800, "selfEmployedOptimalPensionDeposit16_5": 38412, "ownerSeveranceCap32_9": 13750, "taxCap45a47Monthly": 9700, "minWageMonthly": 6247, "defaultPensionAccumFeeBenchmarkPct": 0.22, "defaultPensionDepositFeeBenchmarkPct": 1.0, "dormantMaxAccumFeePct": 0.5, "directExpensesCapPct": 0.25};
+const MARGINAL_MATRIX_2026 = {"schemaVersion": "1.0", "year": 2026, "legalRefs": ["פקודת מס הכנסה §121, §121ב", "חוק הביטוח הלאומי §345"], "notesHe": "מדרגות מס הכנסה מוקפאות + דמי ביטוח לאומי ומס בריאות + מס יסף (3% פירותי + 2% הוני מעל התקרה). כבר בשכר ~19,000 ₪ המס השולי המצרפי קופץ ל-43%, ומגיע עד 59% במרבי.", "employeeBracketsMonthlyNis": [{"from": 0, "to": 7010, "incomeTaxPct": 10, "niAndHealthPct": 3.5, "combinedPct": 13.5}, {"from": 7011, "to": 7522, "incomeTaxPct": 14, "niAndHealthPct": 3.5, "combinedPct": 17.5}, {"from": 7523, "to": 10060, "incomeTaxPct": 14, "niAndHealthPct": 12.0, "combinedPct": 26.0}, {"from": 10061, "to": 16150, "incomeTaxPct": 20, "niAndHealthPct": 12.0, "combinedPct": 32.0}, {"from": 16151, "to": 22440, "incomeTaxPct": 31, "niAndHealthPct": 12.0, "combinedPct": 43.0}, {"from": 22441, "to": 46690, "incomeTaxPct": 35, "niAndHealthPct": 12.0, "combinedPct": 47.0}, {"from": 46691, "to": 50695, "incomeTaxPct": 47, "niAndHealthPct": 12.0, "combinedPct": 59.0}, {"from": 50696, "to": 60130, "incomeTaxPct": 47, "niAndHealthPct": 0.0, "combinedPct": 47.0}, {"from": 60131, "to": null, "incomeTaxPct": 50, "niAndHealthPct": 0.0, "combinedPct": 50.0, "surtaxNote": "כולל 3% מס יסף פירותי (+2% הוני על רווחי הון/דיבידנד)"}], "selfEmployedNiRates": {"reducedUpTo60PctAvgWagePct": 5.97, "fullAbove60PctAvgWagePct": 16.23, "deductibleNiSharePct": 52}};
 const PARAMS_2026 = {
-  qualifyingPensionCap: 9430,
-  minimalPensionThreshold: 5306,
-  amendment190LockedTier: 38412,
-  investmentProvidentAnnualCap: 81711,
-  conversionFactor: 200,
-  avgWage: 13769,
-  taxCap47: 9700,
-  oldAgeBaseMonthly: 2600,
+  qualifyingPensionCap: RAW_PARAMS_2026.qualifyingPensionCap9a,
+  minimalPensionThreshold: RAW_PARAMS_2026.minimalPensionThreshold,
+  amendment190LockedTier: RAW_PARAMS_2026.amendment190LockedTier,
+  investmentProvidentAnnualCap: RAW_PARAMS_2026.investmentProvidentAnnualCap,
+  conversionFactor: RAW_PARAMS_2026.conversionFactor,
+  avgWage: RAW_PARAMS_2026.avgWageMonthly,
+  taxCap47: RAW_PARAMS_2026.taxCap45a47Monthly,
+  oldAgeBaseMonthly: RAW_PARAMS_2026.oldAgeBaseMonthly,
 };
+let CURTAX_MANUAL_OVERRIDE = false;
+
+function deriveMarginalFromMatrix(monthlyGross) {
+  const g = Math.max(0, Number(monthlyGross) || 0);
+  const rows = MARGINAL_MATRIX_2026.employeeBracketsMonthlyNis || [];
+  for (const r of rows) {
+    if (r.to === null || g <= r.to) return r;
+  }
+  return rows[rows.length - 1] || { incomeTaxPct: 35, niAndHealthPct: 12, combinedPct: 47 };
+}
+
+function syncAutoMarginalTax() {
+  const monthlyIncome = WORK_STATUS === 'self'
+    ? Math.max(0, numVal('s-profit', 290000)) / 12
+    : Math.max(0, numVal('o-salary', 26000));
+  const br = deriveMarginalFromMatrix(monthlyIncome);
+  if (!CURTAX_MANUAL_OVERRIDE) {
+    const el = document.getElementById('o-curtax');
+    if (el) el.value = br.incomeTaxPct;
+  }
+  const hint = document.getElementById('curtax-auto-hint');
+  if (hint) {
+    hint.textContent = `(אוטומטי: ${br.incomeTaxPct}% · מצרפי כולל בט״ל: ${br.combinedPct}%)`;
+  }
+}
 
 function fmt(n) {
   return Math.round(n).toLocaleString('he-IL') + ' ₪';
@@ -639,6 +666,7 @@ function applyPreset(key) {
 }
 
 function runOptimizer() {
+  syncAutoMarginalTax();
   const age = Math.max(22, numVal('o-age', 62));
   const isAccumulator = LIFE_STAGE === 'accumulator' || age < 50;
   const retireAge = Math.max(age, numVal('o-retire', 67));
@@ -1612,7 +1640,13 @@ document.addEventListener('DOMContentLoaded', () => {
     runOptimizer();
   });
   document.querySelectorAll('input, select').forEach(el => {
-    if (el.id !== 'mislaka-file' && el.id !== 'wiz-age' && !el.dataset.flag) {
+    if (el.id === 'o-curtax') {
+      el.addEventListener('input', () => { CURTAX_MANUAL_OVERRIDE = true; runOptimizer(); });
+      el.addEventListener('change', () => { CURTAX_MANUAL_OVERRIDE = true; runOptimizer(); });
+    } else if (el.id === 'o-salary' || el.id === 's-profit') {
+      el.addEventListener('input', () => { CURTAX_MANUAL_OVERRIDE = false; runOptimizer(); });
+      el.addEventListener('change', () => { CURTAX_MANUAL_OVERRIDE = false; runOptimizer(); });
+    } else if (el.id !== 'mislaka-file' && el.id !== 'wiz-age' && !el.dataset.flag) {
       el.addEventListener('input', runOptimizer);
       el.addEventListener('change', runOptimizer);
     }

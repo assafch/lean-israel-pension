@@ -31,6 +31,8 @@
       "minimalPensionThreshold": 5306,
       "amendment190LockedTier": 38412,
       "investmentProvidentAnnualCap": 81711,
+      "conversionFactor": 200,
+      "oldAgeBaseMonthly": 2600,
       "selfEmployedHishtalmutCap": 20566,
       "selfEmployedHishtalmutDeductIncomeCap": 293397,
       "selfEmployedPensionEligibleProfitCap": 232800,
