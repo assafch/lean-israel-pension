@@ -649,6 +649,101 @@ footer a { color: #34d399; }
   .action-impact { padding-inline-start: 31px; }
   th, td { padding: 8px 10px; }
 }
+/* Share + embed. Cloudflare Web Analytics drops query strings, so each share
+   channel is a real path under /r/<channel>.html and each embedding host is
+   recorded as /e/<host> (hostname only). */
+[hidden] { display: none !important; }
+.virality {
+  margin-top: 18px;
+  max-width: 100%;
+  min-width: 0;
+}
+.virality-label { font-weight: 700; flex: 1 1 100%; }
+.page-hero .virality-label { color: #fff; }
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+}
+.share-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+a.share-wa, button.share-wa {
+  background: #128C7E;
+  border-color: #0e6f64;
+  color: #fff;
+  font-weight: 800;
+}
+a.share-wa:hover, button.share-wa:hover { background: #0e6f64; color: #fff; text-decoration: none; }
+.page-hero a.btn { text-decoration: none; }
+.page-hero a.btn.share-wa { color: #fff; }
+.page-hero a.btn.secondary { color: var(--ink); }
+.page-hero a.btn.btn-emerald,
+.page-hero button.btn.btn-emerald { color: #052016; }
+.btn.embed-cta { padding: 10px 16px; }
+.embed-panel {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.page-hero .embed-panel p { color: var(--muted); max-width: none; }
+.embed-code {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  word-break: break-word;
+}
+.embed-fallback-credit { display: none; }
+html.is-embed .embed-fallback-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  background: #071324;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: var(--text-sm);
+}
+html.is-embed .embed-fallback-credit a { color: #34d399; font-weight: 700; }
+html.is-embed header.site-nav { display: none; }
+html.is-embed .embed-drawer { display: none; }
+html.is-embed .page-hero {
+  margin: 0 0 20px;
+  padding: 8px 0 4px;
+  background: transparent;
+  color: var(--ink);
+}
+html.is-embed .page-hero h1 { color: var(--ink); font-size: clamp(1.45rem, 4vw, 2rem); }
+html.is-embed .page-hero p { color: var(--muted); }
+html.is-embed .page-hero .virality-label { color: var(--ink); }
+html.is-embed main.wrap { padding-top: 16px; }
+header.embed-top .bar { flex-wrap: wrap; }
+header.embed-top .embed-note {
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.not-found-panel { display: none; padding: 48px 0 24px; }
+html.is-not-found .not-found-panel { display: block; }
+html.is-not-found .embed-app,
+html.is-not-found header.top,
+html.is-not-found footer { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }

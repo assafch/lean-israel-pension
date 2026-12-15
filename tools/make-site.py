@@ -7,7 +7,9 @@ optimization app in `docs/` from the Lean 4 formalisation metadata.
 from __future__ import annotations
 import json
 import sys
+from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import seo_pages
@@ -806,6 +808,101 @@ footer a { color: #34d399; }
   .action-impact { padding-inline-start: 31px; }
   th, td { padding: 8px 10px; }
 }
+/* Share + embed. Cloudflare Web Analytics drops query strings, so each share
+   channel is a real path under /r/<channel>.html and each embedding host is
+   recorded as /e/<host> (hostname only). */
+[hidden] { display: none !important; }
+.virality {
+  margin-top: 18px;
+  max-width: 100%;
+  min-width: 0;
+}
+.virality-label { font-weight: 700; flex: 1 1 100%; }
+.page-hero .virality-label { color: #fff; }
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  max-width: 100%;
+}
+.share-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+a.share-wa, button.share-wa {
+  background: #128C7E;
+  border-color: #0e6f64;
+  color: #fff;
+  font-weight: 800;
+}
+a.share-wa:hover, button.share-wa:hover { background: #0e6f64; color: #fff; text-decoration: none; }
+.page-hero a.btn { text-decoration: none; }
+.page-hero a.btn.share-wa { color: #fff; }
+.page-hero a.btn.secondary { color: var(--ink); }
+.page-hero a.btn.btn-emerald,
+.page-hero button.btn.btn-emerald { color: #052016; }
+.btn.embed-cta { padding: 10px 16px; }
+.embed-panel {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.page-hero .embed-panel p { color: var(--muted); max-width: none; }
+.embed-code {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  word-break: break-word;
+}
+.embed-fallback-credit { display: none; }
+html.is-embed .embed-fallback-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  background: #071324;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: var(--text-sm);
+}
+html.is-embed .embed-fallback-credit a { color: #34d399; font-weight: 700; }
+html.is-embed header.site-nav { display: none; }
+html.is-embed .embed-drawer { display: none; }
+html.is-embed .page-hero {
+  margin: 0 0 20px;
+  padding: 8px 0 4px;
+  background: transparent;
+  color: var(--ink);
+}
+html.is-embed .page-hero h1 { color: var(--ink); font-size: clamp(1.45rem, 4vw, 2rem); }
+html.is-embed .page-hero p { color: var(--muted); }
+html.is-embed .page-hero .virality-label { color: var(--ink); }
+html.is-embed main.wrap { padding-top: 16px; }
+header.embed-top .bar { flex-wrap: wrap; }
+header.embed-top .embed-note {
+  color: #cbd5e1;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.not-found-panel { display: none; padding: 48px 0 24px; }
+html.is-not-found .not-found-panel { display: block; }
+html.is-not-found .embed-app,
+html.is-not-found header.top,
+html.is-not-found footer { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
@@ -853,6 +950,358 @@ CF_ANALYTICS_SNIPPET = (
     "<!-- End Cloudflare Web Analytics -->"
 )
 
+# Cloudflare Web Analytics stores the path only (query strings are stripped).
+# Share links therefore land on /r/<channel>.html, and embeds stamp the parent
+# hostname into /e/<host> via history.pushState, which the beacon's SPA
+# tracking records. utm_* and ref stay on the URL for any tool that keeps them.
+SHARE_TEXT_HE = (
+    "מחשבון פרישה חינמי וקוד פתוח: טופס 161ד, תיקון 190 ופנסיה חובה. "
+    "בלי פרטים מזהים, רץ אצלך בדפדפן."
+)
+SHARE_TEXT_EN = (
+    "Free open-source Israeli retirement calculator. "
+    "No personal data — it runs in your browser. Not personal advice."
+)
+SHARE_CHANNELS = ("whatsapp", "x", "linkedin", "telegram", "copy", "native")
+
+
+def channel_url(channel: str) -> str:
+    return (
+        f"{BASE_URL}/r/{channel}.html"
+        f"?utm_source={channel}&utm_medium=share&utm_campaign=optimize&ref={channel}"
+    )
+
+
+EMBED_PAGE_URL = f"{BASE_URL}/embed.html"
+EMBED_BACKLINK = f"{BASE_URL}/optimize.html?utm_source=embed&utm_medium=referral&ref=embed"
+
+
+def embed_snippet() -> str:
+    return (
+        f'<iframe src="{EMBED_PAGE_URL}" '
+        'title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" '
+        'width="100%" height="900" '
+        'style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" '
+        'loading="lazy" referrerpolicy="origin"></iframe>\n'
+        '<p style="font-size:13px;margin:8px 0 0">'
+        "מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: "
+        f'<a href="{EMBED_BACKLINK}" target="_blank" rel="noopener">פנסיה פתוחה</a>'
+        "</p>"
+    )
+
+
+def _share_href(channel: str, url: str, text: str) -> str:
+    if channel == "whatsapp":
+        return "https://wa.me/?text=" + quote(text + " " + url, safe="")
+    if channel == "x":
+        return "https://twitter.com/intent/tweet?text=" + quote(text, safe="") + "&url=" + quote(url, safe="")
+    if channel == "linkedin":
+        return "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(url, safe="")
+    if channel == "telegram":
+        return "https://t.me/share/url?url=" + quote(url, safe="") + "&text=" + quote(text, safe="")
+    return url
+
+
+def render_virality_bar(*, include_panel: bool) -> str:
+    text_he = escape(SHARE_TEXT_HE, quote=True)
+    text_en = escape(SHARE_TEXT_EN, quote=True)
+    buttons = []
+
+    def btn(channel: str, klass: str, he: str, en: str, *, hidden: bool = False) -> str:
+        url = channel_url(channel)
+        href = _share_href(channel, url, SHARE_TEXT_HE)
+        hidden_attr = " hidden" if hidden else ""
+        common = (
+            f'data-channel="{channel}" data-url="{escape(url, quote=True)}"'
+            f' data-he="{escape(he, quote=True)}" data-en="{escape(en, quote=True)}"'
+        )
+        if channel in ("copy", "native"):
+            tag = "button"
+            extra = f' type="button"{hidden_attr}'
+            href_attr = ""
+        else:
+            tag = "a"
+            extra = f' href="{escape(href, quote=True)}" target="_blank" rel="noopener"'
+            href_attr = ""
+        return (
+            f'<{tag} class="{klass}" {common}{extra}{href_attr}>{escape(he)}</{tag}>'
+        )
+
+    buttons.append(btn("whatsapp", "btn share-wa", "שתף בוואטסאפ", "Share on WhatsApp"))
+    if include_panel:
+        buttons.append(
+            '<button type="button" class="btn btn-emerald embed-cta" data-embed-open '
+            'aria-expanded="false" data-he="הטמע את המחשבון" data-en="Embed this calculator">'
+            "הטמע את המחשבון</button>"
+        )
+    buttons.append(btn("native", "btn secondary sm", "שיתוף", "Share", hidden=True))
+    buttons.append(btn("copy", "btn secondary sm", "העתקת קישור", "Copy link"))
+    buttons.append(btn("x", "btn secondary sm", "X", "X"))
+    buttons.append(btn("linkedin", "btn secondary sm", "לינקדאין", "LinkedIn"))
+    buttons.append(btn("telegram", "btn secondary sm", "טלגרם", "Telegram"))
+
+    panel = ""
+    if include_panel:
+        panel_he = "הדביקו את הקוד באתר, בבלוג או בפורטל. ההטמעה חינמית, בלי הרשמה ובלי איסוף פרטים. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי. קישור הקרדיט לאתר כבר כלול."
+        panel_en = "Paste this into a site, blog, or portal. Free, no signup, no personal data. Open-source information only, not personal pension or tax advice. The attribution link is included."
+        panel = f"""
+  <div class="embed-panel" data-embed-panel hidden>
+    <p class="small" style="margin-top:0" data-he="{escape(panel_he, quote=True)}" data-en="{escape(panel_en, quote=True)}">{escape(panel_he)}</p>
+    <pre class="letter-box embed-code" data-embed-code dir="ltr">{escape(embed_snippet())}</pre>
+    <button type="button" class="btn secondary sm" data-embed-copy data-he="העתקת קוד ההטמעה" data-en="Copy embed code">העתקת קוד ההטמעה</button>
+  </div>"""
+    return f"""
+<div class="virality no-print" data-share-root data-text-he="{text_he}" data-text-en="{text_en}">
+  <div class="share-actions">
+    <span class="virality-label" data-he="שתפו את המחשבון החינמי" data-en="Share this free calculator">שתפו את המחשבון החינמי</span>
+    {''.join(buttons)}
+  </div>{panel}
+</div>
+"""
+
+
+EMBED_BOOTSTRAP = r"""<script>
+(function () {
+  try {
+    var path = location.pathname;
+    var q = new URLSearchParams(location.search);
+    var embedFile = /(?:^|\/)embed\.html$/.test(path);
+    var host = "";
+    var marker = "/e/";
+    var idx = path.indexOf(marker);
+    if (idx >= 0) {
+      host = decodeURIComponent(path.slice(idx + marker.length).replace(/\/+$/, "").split("/")[0] || "");
+      host = host.toLowerCase().replace(/\.+$/, "");
+    }
+    var hostOk = false;
+    if (host && host.length <= 253 && host.indexOf("..") < 0 && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+      var labels = host.split(".");
+      var tld = labels[labels.length - 1];
+      hostOk = labels.length >= 2 && /^[a-z]{2,63}$/.test(tld) && labels.every(function (label) {
+        return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label);
+      });
+    }
+    if (host === "assafch.github.io" || host === "localhost" || /\.localhost$/.test(host) || /\.local$/.test(host)) {
+      hostOk = false;
+    }
+    if (q.get("embed") === "1" || embedFile || hostOk) document.documentElement.classList.add("is-embed");
+    var notFoundDoc = document.documentElement.getAttribute("data-not-found") === "1";
+    if (notFoundDoc && !hostOk) document.documentElement.classList.add("is-not-found");
+    if (notFoundDoc || hostOk) {
+      var onProject = path === "/lean-israel-pension" || path.indexOf("/lean-israel-pension/") === 0;
+      var base = document.createElement("base");
+      base.href = onProject ? "/lean-israel-pension/" : "/";
+      document.head.appendChild(base);
+    }
+  } catch (e) {}
+})();
+</script>
+"""
+
+SHARE_JS = r"""(function () {
+  function enc(s) { return encodeURIComponent(s); }
+
+  function currentText(root) {
+    var en = document.documentElement.lang === "en";
+    return (en ? root.getAttribute("data-text-en") : root.getAttribute("data-text-he")) || "";
+  }
+
+  function applyRoot(root) {
+    var text = currentText(root);
+    root.querySelectorAll("[data-channel]").forEach(function (el) {
+      var channel = el.getAttribute("data-channel");
+      var url = el.getAttribute("data-url");
+      if (!url || el.tagName !== "A") return;
+      if (channel === "whatsapp") el.href = "https://wa.me/?text=" + enc(text + " " + url);
+      else if (channel === "x") el.href = "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url);
+      else if (channel === "linkedin") el.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(url);
+      else if (channel === "telegram") el.href = "https://t.me/share/url?url=" + enc(url) + "&text=" + enc(text);
+    });
+  }
+
+  function applyAll() {
+    document.querySelectorAll("[data-share-root]").forEach(applyRoot);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.inset = "0 auto auto 0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("copy"));
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+      }
+    });
+  }
+
+  function flash(btn, message) {
+    var original = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", original);
+    btn.textContent = message;
+    setTimeout(function () { btn.textContent = original; }, 1600);
+  }
+
+  function targetEl(event) {
+    var el = event.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    return el;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    applyAll();
+    document.querySelectorAll("[data-channel='native']").forEach(function (btn) {
+      if (navigator.share) btn.hidden = false;
+    });
+    document.addEventListener("click", function (event) {
+      var el = targetEl(event);
+      if (!el || !el.closest) return;
+      var nativeBtn = el.closest("[data-channel='native']");
+      if (nativeBtn) {
+        event.preventDefault();
+        var root = nativeBtn.closest("[data-share-root]");
+        var url = nativeBtn.getAttribute("data-url") || "";
+        var text = root ? currentText(root) : "";
+        if (navigator.share) {
+          navigator.share({ title: "פנסיה פתוחה", text: text, url: url }).catch(function () {});
+        }
+        return;
+      }
+      var copyBtn = el.closest("[data-channel='copy']");
+      if (copyBtn) {
+        event.preventDefault();
+        var link = copyBtn.getAttribute("data-url") || "";
+        var done = document.documentElement.lang === "en" ? "Copied" : "הועתק";
+        copyText(link).then(function () { flash(copyBtn, done); }).catch(function () {
+          flash(copyBtn, document.documentElement.lang === "en" ? "Copy manually" : "העתיקו ידנית");
+        });
+        return;
+      }
+      var openBtn = el.closest("[data-embed-open]");
+      if (openBtn) {
+        var panelRoot = openBtn.closest("[data-share-root]") || openBtn.parentElement;
+        var panel = panelRoot && panelRoot.querySelector("[data-embed-panel]");
+        if (panel) {
+          panel.hidden = !panel.hidden;
+          openBtn.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+        }
+        return;
+      }
+      var embedCopy = el.closest("[data-embed-copy]");
+      if (embedCopy) {
+        var boxRoot = embedCopy.closest("[data-embed-panel]") || embedCopy.parentElement;
+        var box = boxRoot && boxRoot.querySelector("[data-embed-code]");
+        if (!box) return;
+        var copied = document.documentElement.lang === "en" ? "Copied" : "הועתק ✓";
+        copyText((box.textContent || "").trim()).then(function () { flash(embedCopy, copied); }).catch(function () {
+          flash(embedCopy, document.documentElement.lang === "en" ? "Copy manually" : "העתיקו ידנית");
+        });
+      }
+    });
+    var langBtn = document.getElementById("lang-toggle");
+    if (langBtn) langBtn.addEventListener("click", function () { applyAll(); });
+  });
+})();
+"""
+
+EMBED_HOST_JS = r"""/* Hostname-only embed attribution. No cookies, no storage, no path or query from the parent. */
+function sanitizeEmbedHost(referrer) {
+  if (!referrer || typeof referrer !== "string") return "";
+  var hostname;
+  try {
+    hostname = new URL(referrer).hostname;
+  } catch (e) {
+    return "";
+  }
+  if (!hostname) return "";
+  hostname = hostname.toLowerCase().replace(/\.$/, "");
+  if (!hostname || hostname.length > 253 || hostname.indexOf("..") !== -1) return "";
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(hostname)) return "";
+  if (hostname.indexOf(":") !== -1 || hostname.indexOf("[") !== -1) return "";
+  var labels = hostname.split(".");
+  if (labels.length < 2) return "";
+  var i;
+  for (i = 0; i < labels.length; i++) {
+    var label = labels[i];
+    if (!label || label.length > 63) return "";
+    if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) return "";
+  }
+  if (!/^[a-z]{2,63}$/.test(labels[labels.length - 1])) return "";
+  if (hostname === "assafch.github.io" || hostname === "localhost") return "";
+  if (hostname.endsWith(".localhost") || hostname.endsWith(".local")) return "";
+  return hostname;
+}
+
+function sitePrefix() {
+  var path = location.pathname;
+  if (path === "/lean-israel-pension" || path.indexOf("/lean-israel-pension/") === 0) {
+    return "/lean-israel-pension";
+  }
+  return "";
+}
+
+function hostFromPath(pathname) {
+  var marker = "/e/";
+  var idx = pathname.indexOf(marker);
+  if (idx < 0) return "";
+  var raw = pathname.slice(idx + marker.length).replace(/\/+$/, "").split("/")[0] || "";
+  try { raw = decodeURIComponent(raw); } catch (e) { return ""; }
+  return sanitizeEmbedHost("https://" + raw + "/");
+}
+
+function isEmbedDocument() {
+  if (document.documentElement.classList.contains("is-embed")) return true;
+  if (/(?:^|\/)embed\.html$/.test(location.pathname)) return true;
+  if (hostFromPath(location.pathname)) return true;
+  return false;
+}
+
+function stampEmbedHost() {
+  if (typeof document === "undefined" || !isEmbedDocument()) return;
+  var prefix = sitePrefix();
+  var params = new URLSearchParams(location.search);
+  var host = hostFromPath(location.pathname) || sanitizeEmbedHost(document.referrer);
+  if (!host) {
+    if (!params.get("ref")) {
+      params.set("ref", "embed");
+      params.set("utm_source", "embed");
+      params.set("utm_medium", "embed");
+      history.replaceState({ embed: 1 }, "", location.pathname + "?" + params.toString() + location.hash);
+    }
+    return;
+  }
+  params.set("ref", "embed");
+  params.set("utm_source", "embed");
+  params.set("utm_medium", "embed");
+  params.set("host", host);
+  var path = prefix + "/e/" + host;
+  var next = path + "?" + params.toString();
+  var here = location.pathname.replace(/\/+$/, "");
+  if (here === path) {
+    if ((location.search || "") !== "?" + params.toString()) {
+      history.replaceState({ embedHost: host }, "", next + location.hash);
+    }
+    return;
+  }
+  history.pushState({ embedHost: host }, "", next);
+}
+
+if (typeof document !== "undefined") stampEmbedHost();
+"""
+
 
 def layout(
     title_he: str,
@@ -866,6 +1315,14 @@ def layout(
     json_ld: dict | list | None = None,
     asset_prefix: str = "",
     og_image: str = "",
+    robots: str = "index, follow",
+    extra_head: str = "",
+    og_url: str = "",
+    embed: bool = False,
+    not_found: bool = False,
+    include_share: bool = False,
+    include_embed_host: bool = False,
+    embed_fallback: bool = False,
 ) -> str:
     def nav_item(href: str, key: str, he: str, en: str) -> str:
         cur = ' aria-current="page"' if active == key else ""
@@ -874,44 +1331,36 @@ def layout(
     full_title = seo_title or f"{title_he} | פנסיה פתוחה"
     meta_desc = description or "כלי קוד פתוח וחינמי לתכנון פרישה, קיבוע זכויות (טופס 161ד), תיקון 190, פריסת מס וייבוא מקומי מהמסלקה הפנסיונית בישראל."
     canonical = f"{BASE_URL}/{canonical_path}" if canonical_path else f"{BASE_URL}/"
+    social_url = og_url or canonical
     og_img = og_image or f"{BASE_URL}/assets/blog-161d.jpg"
     ld_tag = ""
     if json_ld is not None:
         ld_json = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
         ld_tag = f'  <script type="application/ld+json">{ld_json}</script>\n'
-
-    return f"""<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{full_title}</title>
-  <meta name="description" content="{meta_desc}">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b4f6c">
-  <link rel="canonical" href="{canonical}">
-  <link rel="icon" href="{asset_prefix}favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="{BASE_URL}/feed.xml">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="he_IL">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:site_name" content="פנסיה פתוחה">
-  <meta property="og:title" content="{full_title}">
-  <meta property="og:description" content="{meta_desc}">
-  <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{og_img}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{full_title}">
-  <meta name="twitter:description" content="{meta_desc}">
-  <meta name="twitter:image" content="{og_img}">
-{ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_prefix}style.css">
-  <script src="{asset_prefix}app.js" defer></script>
-</head>
-<body>
-<header class="top">
+    html_attr = "lang=\"he\" dir=\"rtl\""
+    if not_found:
+        html_attr += " data-not-found=\"1\""
+    elif embed:
+        html_attr += " class=\"is-embed\""
+    share_tag = f'  <script src="{asset_prefix}share.js" defer></script>\n' if include_share else ""
+    embed_host_tag = (
+        f'<script type="module" src="{asset_prefix}embed-host.js"></script>\n'
+        if include_embed_host else ""
+    )
+    if embed or not_found:
+        header_html = f"""<header class="top embed-top">
+  <div class="wrap bar">
+    <a class="brand" href="{EMBED_BACKLINK}">
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
+    </a>
+    <span class="embed-note" data-he="מחשבון חינמי בקוד פתוח · 100% בדפדפן · למידע וחישוב בלבד, לא ייעוץ פנסיוני או מיסויי אישי" data-en="Free open-source calculator · 100% in your browser · Information only, not personal pension or tax advice">מחשבון חינמי בקוד פתוח · 100% בדפדפן · למידע וחישוב בלבד, לא ייעוץ פנסיוני או מיסויי אישי</span>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>"""
+        fallback_credit = ""
+    elif embed_fallback:
+        header_html = f"""<header class="top site-nav">
   <div class="wrap bar">
     <a class="brand" href="{asset_prefix}index.html">
       <span class="brand-mark" aria-hidden="true">פ</span>
@@ -926,9 +1375,79 @@ def layout(
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
-</header>
-<main class="wrap">
-{body_html}
+</header>"""
+        fallback_credit = f"""<div class="embed-fallback-credit no-print">
+  <a class="brand" href="{EMBED_BACKLINK}">
+    <span class="brand-mark" aria-hidden="true">פ</span>
+    <span>פנסיה פתוחה</span>
+  </a>
+  <span data-he="מחשבון חינמי בקוד פתוח · למידע בלבד, לא ייעוץ אישי" data-en="Free open-source calculator · information only, not personal advice">מחשבון חינמי בקוד פתוח · למידע בלבד, לא ייעוץ אישי</span>
+</div>
+"""
+    else:
+        header_html = f"""<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{asset_prefix}index.html">
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      {nav_item("optimize.html", "optimize", "אופטימייזר פרישה", "Optimizer")}
+      {nav_item("blog.html", "blog", "בלוג ומדריכים", "Blog & Guides")}
+      {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
+      {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
+      {nav_item("findings.html", "findings", "הוכחות Lean 4", "Lean Proofs")}
+    </nav>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>"""
+        fallback_credit = ""
+    not_found_block = ""
+    if not_found:
+        not_found_block = f"""<section class="not-found-panel">
+  <div class="wrap">
+    <h1>העמוד לא נמצא</h1>
+    <p>הקישור אינו פעיל. המחשבון החינמי נשאר זמין, בלי פרטים מזהים ובלי ייעוץ אישי.</p>
+    <p><a class="btn" href="{BASE_URL}/optimize.html">למחשבון הפרישה</a></p>
+  </div>
+</section>
+"""
+    main_class = "wrap embed-app" if not_found else "wrap"
+
+    return f"""<!DOCTYPE html>
+<html {html_attr}>
+<head>
+{extra_head}  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{full_title}</title>
+  <meta name="description" content="{meta_desc}">
+  <meta name="robots" content="{robots}">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="canonical" href="{canonical}">
+  <link rel="icon" href="{asset_prefix}favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="{BASE_URL}/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="פנסיה פתוחה">
+  <meta property="og:title" content="{full_title}">
+  <meta property="og:description" content="{meta_desc}">
+  <meta property="og:url" content="{social_url}">
+  <meta property="og:image" content="{og_img}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{full_title}">
+  <meta name="twitter:description" content="{meta_desc}">
+  <meta name="twitter:image" content="{og_img}">
+{ld_tag}  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{asset_prefix}style.css">
+  <script src="{asset_prefix}app.js" defer></script>
+{share_tag}</head>
+<body>
+{not_found_block}{header_html}
+<main class="{main_class}">
+{fallback_credit}{body_html}
 </main>
 <footer>
   <div class="wrap footer-row">
@@ -947,7 +1466,7 @@ def layout(
 </footer>
 {extra_script}
 {CF_ANALYTICS_SNIPPET}
-</body>
+{embed_host_tag}</body>
 </html>
 """
 
@@ -1357,7 +1876,7 @@ document.addEventListener('DOMContentLoaded', () => {
     )
 
 
-def build_optimize() -> str:
+def build_optimize(*, embed: bool = False, channel: str | None = None, not_found: bool = False) -> str:
     body = """
 <section class="page-hero">
   <div class="page-hero-inner">
@@ -1366,6 +1885,7 @@ def build_optimize() -> str:
        data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
       ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
     </p>
+@@VIRALITY_TOP@@
   </div>
 </section>
 
@@ -1427,10 +1947,10 @@ def build_optimize() -> str:
 
 <section class="kpi-strip" id="opt-kpis"></section>
 
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 14px">
+@@VIRALITY_MID@@
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 14px">
   <h2 style="margin:0" data-he="תוכנית הפעולה שלך: מה עושים בפועל" data-en="Your Action Plan: What to Do Next">תוכנית הפעולה שלך: מה עושים בפועל</h2>
   <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
-    <a class="btn secondary sm" href="https://wa.me/?text=%D7%9B%D7%9C%D7%99+%D7%97%D7%99%D7%A0%D7%9E%D7%99+%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F+%D7%A4%D7%A8%D7%99%D7%A9%D7%94+%D7%95%D7%98%D7%95%D7%A4%D7%A1+161%D7%93+%D7%91%D7%9C%D7%99+%D7%A4%D7%A8%D7%98%D7%99%D7%9D+%D7%9E%D7%96%D7%94%D7%99%D7%9D%3A+https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Foptimize.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
     <button type="button" class="btn secondary sm" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
   </div>
 </div>
@@ -1635,24 +2155,23 @@ def build_optimize() -> str:
   </div>
 </details>
 
-<details class="drawer no-print" style="margin-top:14px">
+<details class="drawer no-print embed-drawer" style="margin-top:14px">
   <summary>
     <div>
-      <strong>הטמע את המחשבון באתר, בבלוג או בפורטל HR שלך (חינם, קוד פתוח)</strong>
-      <div class="small">רואי חשבון, בלוגרים ויועצים יכולים להטמיע את האופטימייזר ללא עלות וללא איסוף מידע אישי.</div>
+      <strong data-he="הטמע את המחשבון" data-en="Embed this calculator">הטמע את המחשבון</strong>
+      <div class="small" data-he="חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי." data-en="Free, no signup, no personal data. Information only, not personal advice.">חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי.</div>
     </div>
     <span class="chev">▾</span>
   </summary>
-  <div class="drawer-body">
-    <p class="small" style="margin-top:0">העתק את הקוד והדבק בכל עמוד HTML או WordPress:</p>
-    <pre class="letter-box" id="embed-code" dir="ltr" style="text-align:left;overflow-x:auto">&lt;iframe src="https://assafch.github.io/lean-israel-pension/optimize.html" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px" title="פנסיה פתוחה — מחשבון אופטימיזציית פרישה ו-161ד" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px"&gt;מחשבון קוד פתוח חינמי: &lt;a href="https://assafch.github.io/lean-israel-pension/" target="_blank" rel="noopener"&gt;פנסיה פתוחה — חוקי פנסיה ו-161ד מאומתים ב-Lean 4&lt;/a&gt;&lt;/p&gt;</pre>
-    <button class="btn secondary sm" type="button" onclick="navigator.clipboard.writeText(document.getElementById('embed-code').textContent);this.textContent='הועתק ✓';setTimeout(()=>this.textContent='העתק קוד הטמעה',1800)">העתק קוד הטמעה</button>
+  <div class="drawer-body" data-embed-panel>
+    <p class="small" style="margin-top:0" data-he="הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי." data-en="Paste this into a site, blog, or portal. The attribution link is included. Open-source information only, not personal pension or tax advice.">הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי.</p>
+    <pre class="letter-box embed-code" data-embed-code dir="ltr">@@EMBED_SNIPPET@@</pre>
+    <button type="button" class="btn secondary sm" data-embed-copy data-he="העתקת קוד ההטמעה" data-en="Copy embed code">העתקת קוד ההטמעה</button>
   </div>
 </details>
 """
     script = """
-<script src="mislaka.js"></script>
+<script src="@@ASSET@@mislaka.js"></script>
 <script>
 let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
 let COUPLE_MODE = false;
@@ -2568,7 +3087,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('mislaka-sample-btn').addEventListener('click', async () => {
     try {
-      const resp = await fetch('mislaka-sample.xml');
+      const resp = await fetch('@@ASSET@@mislaka-sample.xml');
       const text = await resp.text();
       const res = window.MislakaParser.parseMislakaXmls([{ name: 'mislaka-sample.xml', text }]);
       applyMislakaResult(res);
@@ -2629,6 +3148,18 @@ document.addEventListener('DOMContentLoaded', () => {
             ],
         },
     ]
+    asset_prefix = "../" if channel else ""
+    slim = embed or not_found
+    body = body.replace("@@VIRALITY_TOP@@", render_virality_bar(include_panel=not slim))
+    body = body.replace("@@VIRALITY_MID@@", render_virality_bar(include_panel=False))
+    body = body.replace("@@EMBED_SNIPPET@@", escape(embed_snippet()))
+    script = script.replace("@@ASSET@@", asset_prefix)
+    robots = "noindex, follow" if (slim or channel) else "index, follow"
+    og_url = ""
+    if channel:
+        og_url = channel_url(channel)
+    elif slim:
+        og_url = EMBED_PAGE_URL
     return layout(
         "אופטימייזר פרישה",
         "optimize",
@@ -2638,6 +3169,15 @@ document.addEventListener('DOMContentLoaded', () => {
         description="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.",
         canonical_path="optimize.html",
         json_ld=ld,
+        asset_prefix=asset_prefix,
+        robots=robots,
+        extra_head=EMBED_BOOTSTRAP,
+        og_url=og_url,
+        embed=slim,
+        not_found=not_found,
+        include_share=True,
+        include_embed_host=True,
+        embed_fallback=not slim,
     )
 
 
@@ -2690,10 +3230,20 @@ def main() -> None:
 
     (DOCS / "style.css").write_text(STYLE_CSS, encoding="utf-8")
     (DOCS / "app.js").write_text(APP_JS, encoding="utf-8")
+    (DOCS / "share.js").write_text(SHARE_JS, encoding="utf-8")
+    (DOCS / "embed-host.js").write_text(EMBED_HOST_JS, encoding="utf-8")
     (DOCS / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     posts = seo_pages.load_posts(ROOT / "content" / "posts")
     (DOCS / "index.html").write_text(build_index(posts), encoding="utf-8")
     (DOCS / "optimize.html").write_text(build_optimize(), encoding="utf-8")
+    (DOCS / "embed.html").write_text(build_optimize(embed=True), encoding="utf-8")
+    (DOCS / "404.html").write_text(build_optimize(embed=True, not_found=True), encoding="utf-8")
+    share_dir = DOCS / "r"
+    share_dir.mkdir(parents=True, exist_ok=True)
+    for channel in SHARE_CHANNELS:
+        (share_dir / f"{channel}.html").write_text(
+            build_optimize(channel=channel), encoding="utf-8"
+        )
     (DOCS / "laws.html").write_text(build_laws(), encoding="utf-8")
     (DOCS / "rules.html").write_text(build_rules(), encoding="utf-8")
     (DOCS / "findings.html").write_text(build_findings(), encoding="utf-8")

@@ -1,6 +1,42 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<script>
+(function () {
+  try {
+    var path = location.pathname;
+    var q = new URLSearchParams(location.search);
+    var embedFile = /(?:^|\/)embed\.html$/.test(path);
+    var host = "";
+    var marker = "/e/";
+    var idx = path.indexOf(marker);
+    if (idx >= 0) {
+      host = decodeURIComponent(path.slice(idx + marker.length).replace(/\/+$/, "").split("/")[0] || "");
+      host = host.toLowerCase().replace(/\.+$/, "");
+    }
+    var hostOk = false;
+    if (host && host.length <= 253 && host.indexOf("..") < 0 && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+      var labels = host.split(".");
+      var tld = labels[labels.length - 1];
+      hostOk = labels.length >= 2 && /^[a-z]{2,63}$/.test(tld) && labels.every(function (label) {
+        return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label);
+      });
+    }
+    if (host === "assafch.github.io" || host === "localhost" || /\.localhost$/.test(host) || /\.local$/.test(host)) {
+      hostOk = false;
+    }
+    if (q.get("embed") === "1" || embedFile || hostOk) document.documentElement.classList.add("is-embed");
+    var notFoundDoc = document.documentElement.getAttribute("data-not-found") === "1";
+    if (notFoundDoc && !hostOk) document.documentElement.classList.add("is-not-found");
+    if (notFoundDoc || hostOk) {
+      var onProject = path === "/lean-israel-pension" || path.indexOf("/lean-israel-pension/") === 0;
+      var base = document.createElement("base");
+      base.href = onProject ? "/lean-israel-pension/" : "/";
+      document.head.appendChild(base);
+    }
+  } catch (e) {}
+})();
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה</title>
@@ -28,9 +64,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="share.js" defer></script>
 </head>
 <body>
-<header class="top">
+<header class="top site-nav">
   <div class="wrap bar">
     <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">פ</span>
@@ -47,6 +84,13 @@
   </div>
 </header>
 <main class="wrap">
+<div class="embed-fallback-credit no-print">
+  <a class="brand" href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed">
+    <span class="brand-mark" aria-hidden="true">פ</span>
+    <span>פנסיה פתוחה</span>
+  </a>
+  <span data-he="מחשבון חינמי בקוד פתוח · למידע בלבד, לא ייעוץ אישי" data-en="Free open-source calculator · information only, not personal advice">מחשבון חינמי בקוד פתוח · למידע בלבד, לא ייעוץ אישי</span>
+</div>
 
 <section class="page-hero">
   <div class="page-hero-inner">
@@ -55,6 +99,20 @@
        data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
       ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
     </p>
+
+<div class="virality no-print" data-share-root data-text-he="מחשבון פרישה חינמי וקוד פתוח: טופס 161ד, תיקון 190 ופנסיה חובה. בלי פרטים מזהים, רץ אצלך בדפדפן." data-text-en="Free open-source Israeli retirement calculator. No personal data — it runs in your browser. Not personal advice.">
+  <div class="share-actions">
+    <span class="virality-label" data-he="שתפו את המחשבון החינמי" data-en="Share this free calculator">שתפו את המחשבון החינמי</span>
+    <a class="btn share-wa" data-channel="whatsapp" data-url="https://assafch.github.io/lean-israel-pension/r/whatsapp.html?utm_source=whatsapp&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=whatsapp" data-he="שתף בוואטסאפ" data-en="Share on WhatsApp" href="https://wa.me/?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.%20https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fwhatsapp.html%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dwhatsapp" target="_blank" rel="noopener">שתף בוואטסאפ</a><button type="button" class="btn btn-emerald embed-cta" data-embed-open aria-expanded="false" data-he="הטמע את המחשבון" data-en="Embed this calculator">הטמע את המחשבון</button><button class="btn secondary sm" data-channel="native" data-url="https://assafch.github.io/lean-israel-pension/r/native.html?utm_source=native&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=native" data-he="שיתוף" data-en="Share" type="button" hidden>שיתוף</button><button class="btn secondary sm" data-channel="copy" data-url="https://assafch.github.io/lean-israel-pension/r/copy.html?utm_source=copy&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=copy" data-he="העתקת קישור" data-en="Copy link" type="button">העתקת קישור</button><a class="btn secondary sm" data-channel="x" data-url="https://assafch.github.io/lean-israel-pension/r/x.html?utm_source=x&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=x" data-he="X" data-en="X" href="https://twitter.com/intent/tweet?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.&amp;url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fx.html%3Futm_source%3Dx%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dx" target="_blank" rel="noopener">X</a><a class="btn secondary sm" data-channel="linkedin" data-url="https://assafch.github.io/lean-israel-pension/r/linkedin.html?utm_source=linkedin&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=linkedin" data-he="לינקדאין" data-en="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Flinkedin.html%3Futm_source%3Dlinkedin%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dlinkedin" target="_blank" rel="noopener">לינקדאין</a><a class="btn secondary sm" data-channel="telegram" data-url="https://assafch.github.io/lean-israel-pension/r/telegram.html?utm_source=telegram&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=telegram" data-he="טלגרם" data-en="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Ftelegram.html%3Futm_source%3Dtelegram%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dtelegram&amp;text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F." target="_blank" rel="noopener">טלגרם</a>
+  </div>
+  <div class="embed-panel" data-embed-panel hidden>
+    <p class="small" style="margin-top:0" data-he="הדביקו את הקוד באתר, בבלוג או בפורטל. ההטמעה חינמית, בלי הרשמה ובלי איסוף פרטים. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי. קישור הקרדיט לאתר כבר כלול." data-en="Paste this into a site, blog, or portal. Free, no signup, no personal data. Open-source information only, not personal pension or tax advice. The attribution link is included.">הדביקו את הקוד באתר, בבלוג או בפורטל. ההטמעה חינמית, בלי הרשמה ובלי איסוף פרטים. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי. קישור הקרדיט לאתר כבר כלול.</p>
+    <pre class="letter-box embed-code" data-embed-code dir="ltr">&lt;iframe src=&quot;https://assafch.github.io/lean-israel-pension/embed.html&quot; title=&quot;פנסיה פתוחה — מחשבון פרישה וטופס 161ד&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:1px solid #d0d7de;border-radius:12px;max-width:100%&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;origin&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:8px 0 0&quot;&gt;מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: &lt;a href=&quot;https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&amp;utm_medium=referral&amp;ref=embed&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;פנסיה פתוחה&lt;/a&gt;&lt;/p&gt;</pre>
+    <button type="button" class="btn secondary sm" data-embed-copy data-he="העתקת קוד ההטמעה" data-en="Copy embed code">העתקת קוד ההטמעה</button>
+  </div>
+</div>
+
   </div>
 </section>
 
@@ -116,10 +174,17 @@
 
 <section class="kpi-strip" id="opt-kpis"></section>
 
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 14px">
+
+<div class="virality no-print" data-share-root data-text-he="מחשבון פרישה חינמי וקוד פתוח: טופס 161ד, תיקון 190 ופנסיה חובה. בלי פרטים מזהים, רץ אצלך בדפדפן." data-text-en="Free open-source Israeli retirement calculator. No personal data — it runs in your browser. Not personal advice.">
+  <div class="share-actions">
+    <span class="virality-label" data-he="שתפו את המחשבון החינמי" data-en="Share this free calculator">שתפו את המחשבון החינמי</span>
+    <a class="btn share-wa" data-channel="whatsapp" data-url="https://assafch.github.io/lean-israel-pension/r/whatsapp.html?utm_source=whatsapp&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=whatsapp" data-he="שתף בוואטסאפ" data-en="Share on WhatsApp" href="https://wa.me/?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.%20https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fwhatsapp.html%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dwhatsapp" target="_blank" rel="noopener">שתף בוואטסאפ</a><button class="btn secondary sm" data-channel="native" data-url="https://assafch.github.io/lean-israel-pension/r/native.html?utm_source=native&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=native" data-he="שיתוף" data-en="Share" type="button" hidden>שיתוף</button><button class="btn secondary sm" data-channel="copy" data-url="https://assafch.github.io/lean-israel-pension/r/copy.html?utm_source=copy&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=copy" data-he="העתקת קישור" data-en="Copy link" type="button">העתקת קישור</button><a class="btn secondary sm" data-channel="x" data-url="https://assafch.github.io/lean-israel-pension/r/x.html?utm_source=x&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=x" data-he="X" data-en="X" href="https://twitter.com/intent/tweet?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.&amp;url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fx.html%3Futm_source%3Dx%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dx" target="_blank" rel="noopener">X</a><a class="btn secondary sm" data-channel="linkedin" data-url="https://assafch.github.io/lean-israel-pension/r/linkedin.html?utm_source=linkedin&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=linkedin" data-he="לינקדאין" data-en="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Flinkedin.html%3Futm_source%3Dlinkedin%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dlinkedin" target="_blank" rel="noopener">לינקדאין</a><a class="btn secondary sm" data-channel="telegram" data-url="https://assafch.github.io/lean-israel-pension/r/telegram.html?utm_source=telegram&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=telegram" data-he="טלגרם" data-en="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Ftelegram.html%3Futm_source%3Dtelegram%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dtelegram&amp;text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F." target="_blank" rel="noopener">טלגרם</a>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 14px">
   <h2 style="margin:0" data-he="תוכנית הפעולה שלך: מה עושים בפועל" data-en="Your Action Plan: What to Do Next">תוכנית הפעולה שלך: מה עושים בפועל</h2>
   <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
-    <a class="btn secondary sm" href="https://wa.me/?text=%D7%9B%D7%9C%D7%99+%D7%97%D7%99%D7%A0%D7%9E%D7%99+%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F+%D7%A4%D7%A8%D7%99%D7%A9%D7%94+%D7%95%D7%98%D7%95%D7%A4%D7%A1+161%D7%93+%D7%91%D7%9C%D7%99+%D7%A4%D7%A8%D7%98%D7%99%D7%9D+%D7%9E%D7%96%D7%94%D7%99%D7%9D%3A+https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Foptimize.html" target="_blank" rel="noopener">שתף בוואטסאפ</a>
     <button type="button" class="btn secondary sm" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
   </div>
 </div>
@@ -324,19 +389,19 @@
   </div>
 </details>
 
-<details class="drawer no-print" style="margin-top:14px">
+<details class="drawer no-print embed-drawer" style="margin-top:14px">
   <summary>
     <div>
-      <strong>הטמע את המחשבון באתר, בבלוג או בפורטל HR שלך (חינם, קוד פתוח)</strong>
-      <div class="small">רואי חשבון, בלוגרים ויועצים יכולים להטמיע את האופטימייזר ללא עלות וללא איסוף מידע אישי.</div>
+      <strong data-he="הטמע את המחשבון" data-en="Embed this calculator">הטמע את המחשבון</strong>
+      <div class="small" data-he="חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי." data-en="Free, no signup, no personal data. Information only, not personal advice.">חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי.</div>
     </div>
     <span class="chev">▾</span>
   </summary>
-  <div class="drawer-body">
-    <p class="small" style="margin-top:0">העתק את הקוד והדבק בכל עמוד HTML או WordPress:</p>
-    <pre class="letter-box" id="embed-code" dir="ltr" style="text-align:left;overflow-x:auto">&lt;iframe src="https://assafch.github.io/lean-israel-pension/optimize.html" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px" title="פנסיה פתוחה — מחשבון אופטימיזציית פרישה ו-161ד" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p style="font-size:13px"&gt;מחשבון קוד פתוח חינמי: &lt;a href="https://assafch.github.io/lean-israel-pension/" target="_blank" rel="noopener"&gt;פנסיה פתוחה — חוקי פנסיה ו-161ד מאומתים ב-Lean 4&lt;/a&gt;&lt;/p&gt;</pre>
-    <button class="btn secondary sm" type="button" onclick="navigator.clipboard.writeText(document.getElementById('embed-code').textContent);this.textContent='הועתק ✓';setTimeout(()=>this.textContent='העתק קוד הטמעה',1800)">העתק קוד הטמעה</button>
+  <div class="drawer-body" data-embed-panel>
+    <p class="small" style="margin-top:0" data-he="הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי." data-en="Paste this into a site, blog, or portal. The attribution link is included. Open-source information only, not personal pension or tax advice.">הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי.</p>
+    <pre class="letter-box embed-code" data-embed-code dir="ltr">&lt;iframe src=&quot;https://assafch.github.io/lean-israel-pension/embed.html&quot; title=&quot;פנסיה פתוחה — מחשבון פרישה וטופס 161ד&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:1px solid #d0d7de;border-radius:12px;max-width:100%&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;origin&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:8px 0 0&quot;&gt;מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: &lt;a href=&quot;https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&amp;utm_medium=referral&amp;ref=embed&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;פנסיה פתוחה&lt;/a&gt;&lt;/p&gt;</pre>
+    <button type="button" class="btn secondary sm" data-embed-copy data-he="העתקת קוד ההטמעה" data-en="Copy embed code">העתקת קוד ההטמעה</button>
   </div>
 </details>
 
@@ -1286,5 +1351,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dd04ce94819943d6a9aff1bab0f6ae6a"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="module" src="embed-host.js"></script>
 </body>
 </html>

@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-not-found="1">
+<head>
+<script>
+(function () {
+  try {
+    var path = location.pathname;
+    var q = new URLSearchParams(location.search);
+    var embedFile = /(?:^|\/)embed\.html$/.test(path);
+    var host = "";
+    var marker = "/e/";
+    var idx = path.indexOf(marker);
+    if (idx >= 0) {
+      host = decodeURIComponent(path.slice(idx + marker.length).replace(/\/+$/, "").split("/")[0] || "");
+      host = host.toLowerCase().replace(/\.+$/, "");
+    }
+    var hostOk = false;
+    if (host && host.length <= 253 && host.indexOf("..") < 0 && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+      var labels = host.split(".");
+      var tld = labels[labels.length - 1];
+      hostOk = labels.length >= 2 && /^[a-z]{2,63}$/.test(tld) && labels.every(function (label) {
+        return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label);
+      });
+    }
+    if (host === "assafch.github.io" || host === "localhost" || /\.localhost$/.test(host) || /\.local$/.test(host)) {
+      hostOk = false;
+    }
+    if (q.get("embed") === "1" || embedFile || hostOk) document.documentElement.classList.add("is-embed");
+    var notFoundDoc = document.documentElement.getAttribute("data-not-found") === "1";
+    if (notFoundDoc && !hostOk) document.documentElement.classList.add("is-not-found");
+    if (notFoundDoc || hostOk) {
+      var onProject = path === "/lean-israel-pension" || path.indexOf("/lean-israel-pension/") === 0;
+      var base = document.createElement("base");
+      base.href = onProject ? "/lean-israel-pension/" : "/";
+      document.head.appendChild(base);
+    }
+  } catch (e) {}
+})();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה</title>
+  <meta name="description" content="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0b4f6c">
+  <link rel="canonical" href="https://assafch.github.io/lean-israel-pension/optimize.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="פנסיה פתוחה RSS" href="https://assafch.github.io/lean-israel-pension/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="פנסיה פתוחה">
+  <meta property="og:title" content="אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה">
+  <meta property="og:description" content="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.">
+  <meta property="og:url" content="https://assafch.github.io/lean-israel-pension/embed.html">
+  <meta property="og:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="אופטימייזר פרישה ומחשבון טופס 161ד, תיקון 190 ופריסת מס | פנסיה פתוחה">
+  <meta name="twitter:description" content="5 שאלות ללא פרטים מזהים לתכנון פרישה בישראל: טופס 161ד ומלכודת 1.35×, פריסת מס 8(ג), תיקון 190, קופת גמל להשקעה, זוגות, בעלי שליטה וייבוא ZIP מקומי מהמסלקה הפנסיונית.">
+  <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-161d.jpg">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"אופטימייזר פרישה ומקלטי מס בישראל","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://assafch.github.io/lean-israel-pension/optimize.html","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מהי מלכודת ה-1.35 בטופס 161ד (קיבוע זכויות)?","acceptedAnswer":{"@type":"Answer","text":"כל שקל של פיצויים פטורים ממס שנמשך ב-32 השנים שלפני הפרישה מקטין את סל הפטור על הקצבה (סעיף 9א) ב-1.35 שקל. בחירה ברצף קצבה משמרת את מלוא סל הפטור."}},{"@type":"Question","name":"איך מפיקים קובץ ZIP מהמסלקה הפנסיונית?","acceptedAnswer":{"@type":"Answer","text":"נכנסים לאתר swiftness.co.il, מזדהים עם תעודת זהות וכרטיס אשראי (כ-14 שקל), מזמינים בקשת מידע מלאה ומורידים את קובץ ה-ZIP לאחר קבלת הודעה. האופטימייזר מפענח את הקובץ מקומית בדפדפן."}},{"@type":"Question","name":"מתי תיקון 190 עדיף על מס רווחי הון רגיל?","acceptedAnswer":{"@type":"Answer","text":"במשיכה הונית בגיל 60 ומעלה (עם קצבה מזערית), 15% מס נומינלי בתיקון 190 עדיף על 25% מס ריאלי כאשר האינפלציה קטנה מ-40% מהתשואה הנומינלית. בהמרה לקצבה מוכרת המס הוא 0%."}},{"@type":"Question","name":"מהו מתווה העלאת הפטור בסעיף 9א עד 2028?","acceptedAnswer":{"@type":"Answer","text":"שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בסעיף 5 של טופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור."}}]}]</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="share.js" defer></script>
+</head>
+<body>
+<section class="not-found-panel">
+  <div class="wrap">
+    <h1>העמוד לא נמצא</h1>
+    <p>הקישור אינו פעיל. המחשבון החינמי נשאר זמין, בלי פרטים מזהים ובלי ייעוץ אישי.</p>
+    <p><a class="btn" href="https://assafch.github.io/lean-israel-pension/optimize.html">למחשבון הפרישה</a></p>
+  </div>
+</section>
+<header class="top embed-top">
+  <div class="wrap bar">
+    <a class="brand" href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed">
+      <span class="brand-mark" aria-hidden="true">פ</span>
+      <span data-he="פנסיה פתוחה" data-en="Open Pension IL">פנסיה פתוחה</span>
+    </a>
+    <span class="embed-note" data-he="מחשבון חינמי בקוד פתוח · 100% בדפדפן · למידע וחישוב בלבד, לא ייעוץ פנסיוני או מיסויי אישי" data-en="Free open-source calculator · 100% in your browser · Information only, not personal pension or tax advice">מחשבון חינמי בקוד פתוח · 100% בדפדפן · למידע וחישוב בלבד, לא ייעוץ פנסיוני או מיסויי אישי</span>
+    <button id="lang-toggle" class="lang-btn" type="button">English</button>
+  </div>
+</header>
+<main class="wrap embed-app">
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <h1 data-he="כמה מס מיותר אפשר לחסוך לפני הפרישה?" data-en="How Much Retirement Tax Can You Legally Save?">כמה מס מיותר אפשר לחסוך לפני הפרישה?</h1>
+    <p data-he="ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים."
+       data-en="Answer 5 anonymous questions (100% local in your browser) to get a ranked action plan with exact tax forms and ready-to-send letters.">
+      ענה על 5 שאלות כלליות (בלי שם, בלי טלפון, 100% על המחשב שלך) וקבל תוכנית פעולה מדורגת עם טפסים ונוסחי פניה מוכנים.
+    </p>
+
+<div class="virality no-print" data-share-root data-text-he="מחשבון פרישה חינמי וקוד פתוח: טופס 161ד, תיקון 190 ופנסיה חובה. בלי פרטים מזהים, רץ אצלך בדפדפן." data-text-en="Free open-source Israeli retirement calculator. No personal data — it runs in your browser. Not personal advice.">
+  <div class="share-actions">
+    <span class="virality-label" data-he="שתפו את המחשבון החינמי" data-en="Share this free calculator">שתפו את המחשבון החינמי</span>
+    <a class="btn share-wa" data-channel="whatsapp" data-url="https://assafch.github.io/lean-israel-pension/r/whatsapp.html?utm_source=whatsapp&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=whatsapp" data-he="שתף בוואטסאפ" data-en="Share on WhatsApp" href="https://wa.me/?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.%20https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fwhatsapp.html%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dwhatsapp" target="_blank" rel="noopener">שתף בוואטסאפ</a><button class="btn secondary sm" data-channel="native" data-url="https://assafch.github.io/lean-israel-pension/r/native.html?utm_source=native&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=native" data-he="שיתוף" data-en="Share" type="button" hidden>שיתוף</button><button class="btn secondary sm" data-channel="copy" data-url="https://assafch.github.io/lean-israel-pension/r/copy.html?utm_source=copy&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=copy" data-he="העתקת קישור" data-en="Copy link" type="button">העתקת קישור</button><a class="btn secondary sm" data-channel="x" data-url="https://assafch.github.io/lean-israel-pension/r/x.html?utm_source=x&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=x" data-he="X" data-en="X" href="https://twitter.com/intent/tweet?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.&amp;url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fx.html%3Futm_source%3Dx%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dx" target="_blank" rel="noopener">X</a><a class="btn secondary sm" data-channel="linkedin" data-url="https://assafch.github.io/lean-israel-pension/r/linkedin.html?utm_source=linkedin&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=linkedin" data-he="לינקדאין" data-en="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Flinkedin.html%3Futm_source%3Dlinkedin%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dlinkedin" target="_blank" rel="noopener">לינקדאין</a><a class="btn secondary sm" data-channel="telegram" data-url="https://assafch.github.io/lean-israel-pension/r/telegram.html?utm_source=telegram&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=telegram" data-he="טלגרם" data-en="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Ftelegram.html%3Futm_source%3Dtelegram%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dtelegram&amp;text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F." target="_blank" rel="noopener">טלגרם</a>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section class="surface" id="quick-wizard" style="margin-bottom:28px">
+  <div class="wiz-row">
+    <div class="wiz-label">
+      <span data-he="1. מה הגיל שלך?" data-en="1. What is your age?">1. מה הגיל שלך?</span>
+      <span class="age-readout" id="wiz-age-badge">62</span>
+    </div>
+    <input id="wiz-age" type="range" min="45" max="72" value="62" aria-label="גיל" style="width:100%;accent-color:var(--accent)">
+  </div>
+
+  <div class="wiz-row">
+    <div class="wiz-label"><span data-he="2. מצב משפחתי ומעמד" data-en="2. Household & work status">2. מצב משפחתי ומעמד</span></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="seg-group" role="group" aria-label="מצב משפחתי">
+        <button type="button" class="seg-btn active" id="mode-single" onclick="setCoupleMode(false)" data-he="יחיד" data-en="Single">יחיד</button>
+        <button type="button" class="seg-btn" id="mode-couple" onclick="setCoupleMode(true)" data-he="זוג נשוי" data-en="Married Couple">זוג נשוי</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="מעמד תעסוקתי">
+        <button type="button" class="seg-btn active" id="status-employee" onclick="setWorkStatus('employee')" data-he="שכיר" data-en="Employee">שכיר</button>
+        <button type="button" class="seg-btn" id="status-self" onclick="setWorkStatus('self')" data-he="עצמאי" data-en="Self-Employed">עצמאי</button>
+        <button type="button" class="seg-btn" id="status-owner" onclick="setWorkStatus('owner')" data-he="בעל שליטה (חברה בע״מ)" data-en="Controlling Shareholder">בעל שליטה (חברה בע״מ)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wiz-row">
+    <div class="wiz-label"><span data-he="3. טווח הכנסה חודשית ברוטו" data-en="3. Gross monthly income range">3. טווח הכנסה חודשית ברוטו</span></div>
+    <div class="seg-group" id="wiz-income-row" role="group" aria-label="טווח הכנסה">
+      <button type="button" class="seg-btn" data-inc="low" onclick="setWizIncome('low')">עד 12,000 ₪</button>
+      <button type="button" class="seg-btn" data-inc="mid" onclick="setWizIncome('mid')">12K עד 22K ₪</button>
+      <button type="button" class="seg-btn active" data-inc="high" onclick="setWizIncome('high')">22K עד 35K ₪</button>
+      <button type="button" class="seg-btn" data-inc="top" onclick="setWizIncome('top')">35,000+ ₪</button>
+    </div>
+  </div>
+
+  <div class="wiz-row">
+    <div class="wiz-label"><span data-he="4. סדר גודל פיצויים או מענקי פרישה צפויים" data-en="4. Expected severance / retirement grant">4. סדר גודל פיצויים או מענקי פרישה צפויים</span></div>
+    <div class="seg-group" id="wiz-sev-row" role="group" aria-label="פיצויים">
+      <button type="button" class="seg-btn" data-sev="none" onclick="setWizSev('none')">אין / מעט</button>
+      <button type="button" class="seg-btn active" data-sev="mid" onclick="setWizSev('mid')">100K עד 300K ₪</button>
+      <button type="button" class="seg-btn" data-sev="high" onclick="setWizSev('high')">300,000+ ₪</button>
+    </div>
+  </div>
+
+  <div class="wiz-row">
+    <div class="wiz-label"><span data-he="5. סמן מה קיים אצלך (בלי להקליד סכומים)" data-en="5. Check what applies to you">5. סמן מה קיים אצלך (בלי להקליד סכומים)</span></div>
+    <div class="toggle-grid" id="wiz-flags-row">
+      <label class="toggle-item active"><input type="checkbox" checked data-flag="hishtalmut" onchange="toggleWizFlag(this)"><span>קרן השתלמות</span></label>
+      <label class="toggle-item active"><input type="checkbox" checked data-flag="liquid" onchange="toggleWizFlag(this)"><span>הון פנוי 200K+ ₪</span></label>
+      <label class="toggle-item"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
+      <label class="toggle-item"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
+      <label class="toggle-item"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
+      <label class="toggle-item"><input type="checkbox" data-flag="niwork" onchange="toggleWizFlag(this)"><span>עבודה חלקית בגיל 67 עד 70</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="kpi-strip" id="opt-kpis"></section>
+
+
+<div class="virality no-print" data-share-root data-text-he="מחשבון פרישה חינמי וקוד פתוח: טופס 161ד, תיקון 190 ופנסיה חובה. בלי פרטים מזהים, רץ אצלך בדפדפן." data-text-en="Free open-source Israeli retirement calculator. No personal data — it runs in your browser. Not personal advice.">
+  <div class="share-actions">
+    <span class="virality-label" data-he="שתפו את המחשבון החינמי" data-en="Share this free calculator">שתפו את המחשבון החינמי</span>
+    <a class="btn share-wa" data-channel="whatsapp" data-url="https://assafch.github.io/lean-israel-pension/r/whatsapp.html?utm_source=whatsapp&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=whatsapp" data-he="שתף בוואטסאפ" data-en="Share on WhatsApp" href="https://wa.me/?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.%20https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fwhatsapp.html%3Futm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dwhatsapp" target="_blank" rel="noopener">שתף בוואטסאפ</a><button class="btn secondary sm" data-channel="native" data-url="https://assafch.github.io/lean-israel-pension/r/native.html?utm_source=native&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=native" data-he="שיתוף" data-en="Share" type="button" hidden>שיתוף</button><button class="btn secondary sm" data-channel="copy" data-url="https://assafch.github.io/lean-israel-pension/r/copy.html?utm_source=copy&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=copy" data-he="העתקת קישור" data-en="Copy link" type="button">העתקת קישור</button><a class="btn secondary sm" data-channel="x" data-url="https://assafch.github.io/lean-israel-pension/r/x.html?utm_source=x&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=x" data-he="X" data-en="X" href="https://twitter.com/intent/tweet?text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F.&amp;url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Fx.html%3Futm_source%3Dx%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dx" target="_blank" rel="noopener">X</a><a class="btn secondary sm" data-channel="linkedin" data-url="https://assafch.github.io/lean-israel-pension/r/linkedin.html?utm_source=linkedin&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=linkedin" data-he="לינקדאין" data-en="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Flinkedin.html%3Futm_source%3Dlinkedin%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dlinkedin" target="_blank" rel="noopener">לינקדאין</a><a class="btn secondary sm" data-channel="telegram" data-url="https://assafch.github.io/lean-israel-pension/r/telegram.html?utm_source=telegram&amp;utm_medium=share&amp;utm_campaign=optimize&amp;ref=telegram" data-he="טלגרם" data-en="Telegram" href="https://t.me/share/url?url=https%3A%2F%2Fassafch.github.io%2Flean-israel-pension%2Fr%2Ftelegram.html%3Futm_source%3Dtelegram%26utm_medium%3Dshare%26utm_campaign%3Doptimize%26ref%3Dtelegram&amp;text=%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%A4%D7%A8%D7%99%D7%A9%D7%94%20%D7%97%D7%99%D7%A0%D7%9E%D7%99%20%D7%95%D7%A7%D7%95%D7%93%20%D7%A4%D7%AA%D7%95%D7%97%3A%20%D7%98%D7%95%D7%A4%D7%A1%20161%D7%93%2C%20%D7%AA%D7%99%D7%A7%D7%95%D7%9F%20190%20%D7%95%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%97%D7%95%D7%91%D7%94.%20%D7%91%D7%9C%D7%99%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%9E%D7%96%D7%94%D7%99%D7%9D%2C%20%D7%A8%D7%A5%20%D7%90%D7%A6%D7%9C%D7%9A%20%D7%91%D7%93%D7%A4%D7%93%D7%A4%D7%9F." target="_blank" rel="noopener">טלגרם</a>
+  </div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 14px">
+  <h2 style="margin:0" data-he="תוכנית הפעולה שלך: מה עושים בפועל" data-en="Your Action Plan: What to Do Next">תוכנית הפעולה שלך: מה עושים בפועל</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+    <button type="button" class="btn secondary sm" onclick="window.print()" data-he="הדפס או שמור PDF" data-en="Print or Save PDF">הדפס או שמור PDF</button>
+  </div>
+</div>
+<p class="small" style="margin-bottom:16px" data-he="סמן V ליד כל פעולה שביצעת. פתח כל כרטיס כדי לראות למי פונים, איזה טופס מגישים, ונוסח הודעה מוכן להעתקה."
+   data-en="Check off completed steps. Open any item to see who to contact, the exact form number, and a copyable letter.">
+  סמן V ליד כל פעולה שביצעת. פתח כל כרטיס כדי לראות למי פונים, איזה טופס מגישים, ונוסח הודעה מוכן להעתקה.
+</p>
+<div id="opt-plan" style="margin-bottom:32px"></div>
+
+<h2 class="section-title" data-he="השוואה: ללא תכנון מול אסטרטגיה ממוטבת" data-en="Baseline vs. Optimized Strategy">השוואה: ללא תכנון מול אסטרטגיה ממוטבת</h2>
+<div style="overflow-x:auto;margin-bottom:32px">
+<table>
+  <thead>
+    <tr>
+      <th data-he="מדד" data-en="Metric">מדד</th>
+      <th data-he="ללא תכנון" data-en="Baseline">ללא תכנון</th>
+      <th data-he="אסטרטגיה ממוטבת" data-en="Optimized">אסטרטגיה ממוטבת</th>
+      <th data-he="שיפור נטו" data-en="Net Gain">שיפור נטו</th>
+    </tr>
+  </thead>
+  <tbody id="opt-compare"></tbody>
+</table>
+</div>
+
+<details class="drawer" id="mislaka-drawer">
+  <summary>
+    <span data-he="דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית (100% מקומי)" data-en="Exact Precision: Load Local Mislaka ZIP / XML">דיוק עד השקל: העלאת קובץ ZIP או XML מהמסלקה הפנסיונית (100% מקומי)</span>
+    <span class="small">פתח / סגור</span>
+  </summary>
+  <div class="drawer-body">
+    <p class="muted" style="margin-bottom:14px">הקובץ מפוענח 100% בדפדפן שלך. אפשר אפילו לנתק את האינטרנט לפני ההעלאה.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <label class="btn" style="cursor:pointer">
+        <span>בחר קובץ ZIP / XML</span>
+        <input id="mislaka-file" type="file" accept=".zip,.xml" multiple style="display:none">
+      </label>
+      <button type="button" class="btn secondary" id="mislaka-sample-btn">טען קובץ מסלקה לדוגמה</button>
+    </div>
+    <div id="mislaka-status" class="small" style="margin-bottom:12px"></div>
+    <details style="margin-bottom:14px">
+      <summary style="cursor:pointer;font-weight:600;color:var(--accent);font-size:var(--text-sm)">איך מפיקים קובץ מהמסלקה הפנסיונית ב-6 צעדים?</summary>
+      <ol style="margin:10px 0 8px;padding-inline-start:20px;font-size:var(--text-sm)">
+        <li>היכנס לאתר <a href="https://www.swiftness.co.il" target="_blank" rel="noopener"><strong>swiftness.co.il</strong></a>.</li>
+        <li>הזדהה עם תעודת זהות וכרטיס אשראי (תשלום חד-פעמי של כ-14 ₪).</li>
+        <li>הזמן <strong>"בקשת מידע מלאה על כל המוצרים הפנסיוניים"</strong>.</li>
+        <li>המתן להודעת SMS או מייל שהדוח מוכן (לרוב תוך שעות, עד 3 ימי עסקים).</li>
+        <li>הורד מהאזור האישי את קובץ ה-<strong>ZIP</strong> (אין צורך לחלץ אותו).</li>
+        <li>העלה אותו כאן כדי לזהות אוטומטית את כל הקופות, הפיצויים ודמי הניהול.</li>
+      </ol>
+      <p class="small" style="margin:0">אתר <a href="https://itur.mof.gov.il" target="_blank" rel="noopener">הר הכסף</a> חינמי אך מציג רק שמות חברות ללא סכומים ודמי ניהול.</p>
+    </details>
+    <div id="mislaka-holdings-wrap" style="display:none;overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>יצרן</th>
+            <th>מוצר ותכנית</th>
+            <th>תגמולים</th>
+            <th>פיצויים</th>
+            <th>דמי ניהול מצבירה</th>
+            <th>עודף דמי ניהול בשנה</th>
+          </tr>
+        </thead>
+        <tbody id="mislaka-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</details>
+
+<details class="drawer" id="advanced-drawer">
+  <summary>
+    <span data-he="מצב מתקדם: עריכת כל השדות המדויקים, זוגות, עצמאים, Drawdown, מתווה 161ד ו-10 תקנות הקצה" data-en="Advanced Mode: Fine-Tune All Exact Fields, Couples, Owner, Drawdown, 161d & 10 Edge Rules">מצב מתקדם: עריכת כל השדות המדויקים, זוגות, עצמאים, Drawdown, מתווה 161ד ו-10 תקנות הקצה</span>
+    <span class="small">פתח / סגור</span>
+  </summary>
+  <div class="drawer-body divider-list">
+    <div>
+      <h3>פרופילים מוכנים לבדיקה</h3>
+      <div class="seg-group">
+        <button type="button" class="seg-btn" onclick="applyPreset('salaried62')">שכיר בן 62 (פיצויים גבוהים)</button>
+        <button type="button" class="seg-btn" onclick="applyPreset('exec58')">מנהל בן 58 (הון פנוי)</button>
+        <button type="button" class="seg-btn" onclick="applyPreset('couple62')">זוג בני 62 ו-60 (800K ₪)</button>
+        <button type="button" class="seg-btn" onclick="applyPreset('owner60')">בעל שליטה בחברה בע״מ בן 60</button>
+      </div>
+    </div>
+
+    <div>
+      <h3>נתוני הפורש והצבירות</h3>
+      <div class="form-grid">
+        <label class="field"><span>גיל נוכחי</span><input id="o-age" type="number" min="40" max="75" value="62"></label>
+        <label class="field"><span>גיל פרישה מתוכנן</span><input id="o-retire" type="number" min="60" max="75" value="67"></label>
+        <label class="field"><span>שכר ברוטו חודשי (₪)</span><input id="o-salary" type="number" min="0" step="1000" value="26000"></label>
+        <label class="field"><span>רכיבי שכר לא מבוטחים בחודש (₪)</span><input id="o-uninsured" type="number" min="0" step="500" value="3000"></label>
+        <label class="field"><span>מס שולי נוכחי (%)</span><input id="o-curtax" type="number" min="0" max="50" step="1" value="35"></label>
+        <label class="field"><span>מס שולי צפוי בפרישה (%)</span><input id="o-posttax" type="number" min="0" max="50" step="1" value="20"></label>
+        <label class="field"><span>צבירה נוכחית בקרן הפנסיה (₪)</span><input id="o-pension" type="number" min="0" step="50000" value="1750000"></label>
+        <label class="field"><span>פיצויים פטורים ממס (§9(7א), ₪)</span><input id="o-sev-exempt" type="number" min="0" step="10000" value="180000"></label>
+        <label class="field"><span>פיצויים חייבים במס (₪)</span><input id="o-sev-taxable" type="number" min="0" step="10000" value="80000"></label>
+        <label class="field"><span>הון פנוי למקלטי מס (₪)</span><input id="o-liquid" type="number" min="0" step="25000" value="450000"></label>
+        <label class="field"><span>תשואה נומינלית שנתית (%)</span><input id="o-return" type="number" min="0" max="12" step="0.5" value="5.5"></label>
+        <label class="field"><span>אינפלציה שנתית (%)</span><input id="o-infl" type="number" min="0" max="8" step="0.5" value="2.5"></label>
+      </div>
+    </div>
+
+    <div id="spouse-b-card" style="display:none">
+      <h3>נתוני בן/בת הזוג (פיצול מקלטי מס)</h3>
+      <div class="form-grid">
+        <label class="field"><span>גיל בן/בת הזוג</span><input id="b-age" type="number" min="40" max="75" value="60"></label>
+        <label class="field"><span>גיל פרישה של בן/בת הזוג</span><input id="b-retire" type="number" min="60" max="75" value="65"></label>
+        <label class="field"><span>צבירה פנסיונית של בן/בת הזוג (₪)</span><input id="b-pension" type="number" min="0" step="50000" value="1100000"></label>
+        <label class="field"><span>מס שולי בפרישה של בן/בת הזוג (%)</span><input id="b-posttax" type="number" min="0" max="50" step="1" value="10"></label>
+        <label class="field"><span>פיצויים פטורים של בן/בת הזוג (₪)</span><input id="b-sev-exempt" type="number" min="0" step="10000" value="120000"></label>
+      </div>
+    </div>
+
+    <div id="owner-self-card" style="display:none">
+      <h3>עצמאי: 16.5% פנסיה וקרן השתלמות (§17(5א))</h3>
+      <div class="form-grid">
+        <label class="field"><span>רווח שנתי חייב במס (₪)</span><input id="s-profit" type="number" min="0" step="10000" value="290000"></label>
+      </div>
+      <div id="self-summary" class="small" style="margin-top:10px"></div>
+    </div>
+
+    <div id="owner-ltd-card" style="display:none">
+      <h3>בעל שליטה (חברה בע״מ): פנסיה מול דיבידנד ותקרת §32(9)</h3>
+      <div class="form-grid">
+        <label class="field"><span>רווח חברה לפני מס לניתוב שנתי (₪)</span><input id="w-profit" type="number" min="0" step="10000" value="60000"></label>
+        <label class="field"><span>פיצויים שנתיים מהחברה לבעל שליטה (תקרה 13,750 ₪)</span><input id="w-sev" type="number" min="0" step="1000" value="18000"></label>
+        <label class="toggle-item" style="align-self:end"><input id="w-surtax" type="checkbox"><span>חל מס יסף הוני (+5% על דיבידנד)</span></label>
+      </div>
+      <div id="owner-summary" class="small" style="margin-top:10px"></div>
+    </div>
+
+    <div>
+      <h3>קרן השתלמות וסדר משיכת נכסים בפרישה (Drawdown Order)</h3>
+      <div class="form-grid">
+        <label class="field"><span>יתרת קרן השתלמות (0% מס, ₪)</span><input id="d-hishtalmut" type="number" min="0" step="10000" value="310000"></label>
+        <label class="field"><span>תיק השקעות חייב במס (25% ריאלי, ₪)</span><input id="d-taxable" type="number" min="0" step="10000" value="300000"></label>
+        <label class="field"><span>פיקדונות ומזומן (15% נומינלי, ₪)</span><input id="d-cash" type="number" min="0" step="10000" value="150000"></label>
+        <label class="field"><span>משיכה חודשית מההון בפרישה (₪)</span><input id="d-monthly" type="number" min="0" step="500" value="4500"></label>
+        <label class="field"><span>אופק משיכה בפרישה (שנים)</span><input id="d-years" type="number" min="1" max="30" step="1" value="15"></label>
+      </div>
+      <div id="drawdown-summary" class="small" style="margin-top:12px"></div>
+    </div>
+
+    <div>
+      <h3>מתווה העלאת הפטור ב-161ד (2025 עד 2028) ושריון פעימות</h3>
+      <div class="form-grid" style="margin-bottom:12px">
+        <label class="field">
+          <span>שנת הגשת טופס 161ד</span>
+          <select id="s161-year">
+            <option value="2025">2025 (57.0%)</option>
+            <option value="2026" selected>2026 (57.5%)</option>
+            <option value="2027">2027 (62.5%)</option>
+            <option value="2028">2028+ (67.0%)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>ייעוד הפעימות העתידיות (סעיף 5 בטופס)</span>
+          <select id="s161-alloc">
+            <option value="auto">אוטומטי (לפי גובה הקצבה)</option>
+            <option value="pension">שריון להגדלת הקצבה החודשית</option>
+            <option value="lumpsum">שריון להיוון חד-פעמי פטור</option>
+          </select>
+        </label>
+      </div>
+      <table style="margin-bottom:10px">
+        <thead>
+          <tr><th>שנה</th><th>אחוז פטור</th><th>תקרה חודשית פטורה</th><th>סל מלא (לאדם)</th><th>תוספת עד 2028</th></tr>
+        </thead>
+        <tbody id="s161-rows"></tbody>
+      </table>
+      <div id="s161-rec" class="small"></div>
+    </div>
+
+    <div>
+      <h3>10 תקנות קצה ומוצרים מיוחדים</h3>
+      <div class="form-grid">
+        <label class="field"><span>כספים הוניים לפני 2008 (0% מס, ₪)</span><input id="e-pre2008" type="number" min="0" step="10000" value="0"></label>
+        <label class="field"><span>צבירת קצבה מוכרת / תשלומים פטורים (₪)</span><input id="e-recognized" type="number" min="0" step="10000" value="0"></label>
+        <label class="field"><span>ביטוח מנהלים עם מקדם מובטח: יתרה (₪)</span><input id="e-gf-bal" type="number" min="0" step="25000" value="0"></label>
+        <label class="field"><span>מקדם המרה מובטח בפוליסה</span><input id="e-gf-factor" type="number" min="100" max="260" step="1" value="155"></label>
+        <label class="field"><span>דמי ניהול מצבירה בפוליסה (%)</span><input id="e-gf-fee" type="number" min="0" max="3" step="0.05" value="1.05"></label>
+        <label class="field"><span>ותק בקרן פנסיה ותיקה (שנים)</span><input id="e-oldfund-years" type="number" min="0" max="50" step="1" value="0"></label>
+        <label class="field"><span>קופות קטנות / תקנה 38א (₪)</span><input id="e-small-fund" type="number" min="0" step="1000" value="0"></label>
+        <label class="field"><span>מס שולי ממוצע ב-6 השנים האחרונות (%)</span><input id="e-bwd-tax" type="number" min="0" max="50" step="1" value="35"></label>
+        <label class="field">
+          <span>מסלול פרישה בקרן הפנסיה</span>
+          <select id="e-track">
+            <option value="0.96" selected>60% לבן זוג + 60 חודשי הבטחה</option>
+            <option value="0.88">100% לבן זוג + 240 חודשי הבטחה</option>
+            <option value="1.08">רווק / ללא שאירים + 0 חודשי הבטחה</option>
+          </select>
+        </label>
+      </div>
+      <div class="toggle-grid" style="margin-top:12px">
+        <label class="toggle-item"><input id="e-sec9-5" type="checkbox"><span>פטור נכות רפואית §9(5)</span></label>
+        <label class="toggle-item"><input id="e-reg34" type="checkbox"><span>עמידה בתנאי תקנה 34 (0% קנס)</span></label>
+        <label class="toggle-item"><input id="e-ni-work" type="checkbox"><span>עבודה חלקית בגיל 67 עד 70 (§245(ב))</span></label>
+      </div>
+      <div id="edge-summary" class="small" style="margin-top:10px"></div>
+    </div>
+  </div>
+</details>
+
+<details class="drawer no-print embed-drawer" style="margin-top:14px">
+  <summary>
+    <div>
+      <strong data-he="הטמע את המחשבון" data-en="Embed this calculator">הטמע את המחשבון</strong>
+      <div class="small" data-he="חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי." data-en="Free, no signup, no personal data. Information only, not personal advice.">חינם, בלי הרשמה ובלי איסוף פרטים. למידע בלבד, לא ייעוץ אישי.</div>
+    </div>
+    <span class="chev">▾</span>
+  </summary>
+  <div class="drawer-body" data-embed-panel>
+    <p class="small" style="margin-top:0" data-he="הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי." data-en="Paste this into a site, blog, or portal. The attribution link is included. Open-source information only, not personal pension or tax advice.">הדביקו את הקוד באתר, בבלוג או בפורטל. קישור הקרדיט לאתר כבר כלול. הכלי הוא קוד פתוח למידע וחישוב בלבד ואינו ייעוץ פנסיוני או מיסויי אישי.</p>
+    <pre class="letter-box embed-code" data-embed-code dir="ltr">&lt;iframe src=&quot;https://assafch.github.io/lean-israel-pension/embed.html&quot; title=&quot;פנסיה פתוחה — מחשבון פרישה וטופס 161ד&quot; width=&quot;100%&quot; height=&quot;900&quot; style=&quot;border:1px solid #d0d7de;border-radius:12px;max-width:100%&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;origin&quot;&gt;&lt;/iframe&gt;
+&lt;p style=&quot;font-size:13px;margin:8px 0 0&quot;&gt;מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: &lt;a href=&quot;https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&amp;utm_medium=referral&amp;ref=embed&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;פנסיה פתוחה&lt;/a&gt;&lt;/p&gt;</pre>
+    <button type="button" class="btn secondary sm" data-embed-copy data-he="העתקת קוד ההטמעה" data-en="Copy embed code">העתקת קוד ההטמעה</button>
+  </div>
+</details>
+
+</main>
+<footer>
+  <div class="wrap footer-row">
+    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי."
+          data-en="Open Pension IL · Free & open-source · 100% local in your browser · Verified in Lean 4. Not personal financial advice.">
+      פנסיה פתוחה · קוד פתוח וחינמי לחלוטין · 100% על המחשב שלך · מאומת ב-Lean 4. אינו מהווה ייעוץ פנסיוני אישי.
+    </span>
+    <div class="footer-links">
+      <a href="optimize.html">אופטימייזר</a>
+      <a href="blog.html">בלוג</a>
+      <a href="feed.xml">RSS</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/assafch/lean-israel-pension" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="mislaka.js"></script>
+<script>
+let MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+let COUPLE_MODE = false;
+let WORK_STATUS = 'employee';
+let DONE_MAP = JSON.parse(localStorage.getItem('open_pension_done') || '{}');
+
+const PARAMS_2026 = {
+  qualifyingPensionCap: 9430,
+  minimalPensionThreshold: 5306,
+  amendment190LockedTier: 38412,
+  investmentProvidentAnnualCap: 81711,
+  conversionFactor: 200,
+  avgWage: 13769,
+  taxCap47: 9700,
+  oldAgeBaseMonthly: 2600,
+};
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('he-IL') + ' ₪';
+}
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function numVal(id, fallback) {
+  const el = document.getElementById(id);
+  if (!el || el.value === '' || el.value === null) return fallback;
+  const n = Number(el.value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function toggleActionDone(id, checked) {
+  DONE_MAP[id] = !!checked;
+  localStorage.setItem('open_pension_done', JSON.stringify(DONE_MAP));
+  const el = document.querySelector(`[data-action-id="${id}"]`);
+  if (el) el.classList.toggle('done', !!checked);
+}
+
+function copyLetter(btn, encodedText) {
+  const text = decodeURIComponent(encodedText);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'הועתק ללוח';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+  }
+}
+
+function setCoupleMode(enabled) {
+  COUPLE_MODE = !!enabled;
+  document.getElementById('mode-single').classList.toggle('active', !COUPLE_MODE);
+  document.getElementById('mode-couple').classList.toggle('active', COUPLE_MODE);
+  document.getElementById('spouse-b-card').style.display = COUPLE_MODE ? 'block' : 'none';
+  runOptimizer();
+}
+
+function setWorkStatus(st) {
+  WORK_STATUS = st;
+  ['employee', 'self', 'owner'].forEach(k => {
+    document.getElementById('status-' + k).classList.toggle('active', k === st);
+  });
+  document.getElementById('owner-self-card').style.display = st === 'self' ? 'block' : 'none';
+  document.getElementById('owner-ltd-card').style.display = st === 'owner' ? 'block' : 'none';
+  runOptimizer();
+}
+
+function setWizIncome(tier) {
+  document.querySelectorAll('#wiz-income-row .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.inc === tier));
+  const map = {
+    low:  { sal: 10000, unins: 0,    cur: 14, post: 10, pen: 850000,  sProf: 120000, wProf: 25000 },
+    mid:  { sal: 18000, unins: 1500, cur: 31, post: 14, pen: 1350000, sProf: 210000, wProf: 40000 },
+    high: { sal: 26000, unins: 3000, cur: 35, post: 20, pen: 1750000, sProf: 290000, wProf: 60000 },
+    top:  { sal: 40000, unins: 6000, cur: 47, post: 20, pen: 2450000, sProf: 450000, wProf: 90000 },
+  };
+  const m = map[tier];
+  if (!m) return;
+  document.getElementById('o-salary').value = m.sal;
+  document.getElementById('o-uninsured').value = m.unins;
+  document.getElementById('o-curtax').value = m.cur;
+  document.getElementById('o-posttax').value = m.post;
+  document.getElementById('o-pension').value = m.pen;
+  document.getElementById('s-profit').value = m.sProf;
+  document.getElementById('w-profit').value = m.wProf;
+  runOptimizer();
+}
+
+function setWizSev(tier) {
+  document.querySelectorAll('#wiz-sev-row .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.sev === tier));
+  const map = {
+    none: { ex: 0,      tax: 0 },
+    mid:  { ex: 180000, tax: 80000 },
+    high: { ex: 240000, tax: 200000 },
+  };
+  const m = map[tier];
+  if (!m) return;
+  document.getElementById('o-sev-exempt').value = m.ex;
+  document.getElementById('o-sev-taxable').value = m.tax;
+  runOptimizer();
+}
+
+function toggleWizFlag(cb) {
+  const on = cb.checked;
+  cb.closest('.toggle-item').classList.toggle('active', on);
+  const flag = cb.dataset.flag;
+  if (flag === 'hishtalmut') document.getElementById('d-hishtalmut').value = on ? 310000 : 0;
+  if (flag === 'liquid') {
+    document.getElementById('o-liquid').value = on ? 450000 : 0;
+    document.getElementById('d-taxable').value = on ? 300000 : 0;
+  }
+  if (flag === 'gf') document.getElementById('e-gf-bal').value = on ? 450000 : 0;
+  if (flag === 'pre2008') document.getElementById('e-pre2008').value = on ? 120000 : 0;
+  if (flag === 'sec95') document.getElementById('e-sec9-5').checked = on;
+  if (flag === 'niwork') document.getElementById('e-ni-work').checked = on;
+  runOptimizer();
+}
+
+function applyPreset(key) {
+  const presets = {
+    salaried62: { age: 62, retire: 67, salary: 24000, uninsured: 3000, curtax: 35, posttax: 20, pension: 1600000, sevEx: 200000, sevTax: 150000, liquid: 400000, ret: 5.5, infl: 2.5 },
+    exec58:     { age: 58, retire: 67, salary: 36000, uninsured: 6000, curtax: 47, posttax: 20, pension: 2300000, sevEx: 250000, sevTax: 300000, liquid: 850000, ret: 6.0, infl: 2.5 },
+    couple62:   { age: 62, retire: 67, salary: 28000, uninsured: 4000, curtax: 35, posttax: 20, pension: 1700000, sevEx: 200000, sevTax: 160000, liquid: 800000, ret: 5.5, infl: 2.5, couple: true, bAge: 60, bRetire: 65, bPension: 1150000, bPostTax: 10, bSevEx: 120000 },
+    owner60:    { age: 60, retire: 67, salary: 32000, uninsured: 0, curtax: 47, posttax: 20, pension: 2100000, sevEx: 150000, sevTax: 120000, liquid: 700000, ret: 5.5, infl: 2.5, status: 'owner', wProfit: 60000, wSev: 20000 },
+  };
+  const p = presets[key];
+  if (!p) return;
+  MISLAKA_STATE = { excessAnnualFee: 0, hishtalmutBalance: 0, holdingsCount: 0 };
+  document.getElementById('mislaka-status').innerHTML = '';
+  document.getElementById('mislaka-holdings-wrap').style.display = 'none';
+  if (p.couple) {
+    document.getElementById('b-age').value = p.bAge;
+    document.getElementById('b-retire').value = p.bRetire;
+    document.getElementById('b-pension').value = p.bPension;
+    document.getElementById('b-posttax').value = p.bPostTax;
+    document.getElementById('b-sev-exempt').value = p.bSevEx;
+    setCoupleMode(true);
+  } else {
+    setCoupleMode(false);
+  }
+  if (p.status === 'owner') {
+    document.getElementById('w-profit').value = p.wProfit;
+    document.getElementById('w-sev').value = p.wSev;
+    setWorkStatus('owner');
+  } else {
+    setWorkStatus('employee');
+  }
+  document.getElementById('o-age').value = p.age;
+  document.getElementById('wiz-age').value = p.age;
+  document.getElementById('wiz-age-badge').textContent = p.age;
+  document.getElementById('o-retire').value = p.retire;
+  document.getElementById('o-salary').value = p.salary;
+  document.getElementById('o-uninsured').value = p.uninsured;
+  document.getElementById('o-curtax').value = p.curtax;
+  document.getElementById('o-posttax').value = p.posttax;
+  document.getElementById('o-pension').value = p.pension;
+  document.getElementById('o-sev-exempt').value = p.sevEx;
+  document.getElementById('o-sev-taxable').value = p.sevTax;
+  document.getElementById('o-liquid').value = p.liquid;
+  document.getElementById('o-return').value = p.ret;
+  document.getElementById('o-infl').value = p.infl;
+  runOptimizer();
+}
+
+function runOptimizer() {
+  const age = Math.max(40, numVal('o-age', 62));
+  const retireAge = Math.max(age, numVal('o-retire', 67));
+  const yearsToRetire = Math.max(0, retireAge - age);
+  const depositYears = Math.max(1, yearsToRetire);
+  const salary = Math.max(0, numVal('o-salary', 0));
+  const uninsured = Math.max(0, numVal('o-uninsured', 0));
+  const curTax = Math.min(50, Math.max(0, numVal('o-curtax', 0))) / 100;
+  const postTax = Math.min(50, Math.max(0, numVal('o-posttax', 0))) / 100;
+  const pensionBal = Math.max(0, numVal('o-pension', 0));
+  const sevExempt = Math.max(0, numVal('o-sev-exempt', 0));
+  const sevTaxable = Math.max(0, numVal('o-sev-taxable', 0));
+  const liquid = Math.max(0, numVal('o-liquid', 0));
+  const nomRet = Math.max(0, numVal('o-return', 5.5)) / 100;
+  const infl = Math.max(0, numVal('o-infl', 2.5)) / 100;
+
+  const annualMandatory = Math.min(salary, PARAMS_2026.avgWage) * 0.185 * 12;
+  let projPension = pensionBal;
+  for (let y = 0; y < yearsToRetire; y++) {
+    projPension = projPension * (1 + nomRet) + annualMandatory;
+  }
+  const baseMonthlyPension = projPension / PARAMS_2026.conversionFactor;
+
+  const actions = [];
+  const s161Year = numVal('s161-year', 2026);
+  const schedule = [
+    { y: 2025, pct: 57.0 },
+    { y: 2026, pct: 57.5 },
+    { y: 2027, pct: 62.5 },
+    { y: 2028, pct: 67.0 },
+  ];
+  const curRow = schedule.find(r => r.y === s161Year) || schedule[1];
+  const fullBasket = (180 * curRow.pct * PARAMS_2026.qualifyingPensionCap) / 100;
+  const clawbackBurn = Math.min(fullBasket, 1.35 * sevExempt);
+  const remainingNaive = Math.max(0, fullBasket - clawbackBurn);
+  const basketTaxValue = clawbackBurn * postTax;
+  const monthly161dBoost = (clawbackBurn / 180) * postTax;
+
+  // 1. Form 161d + Continuum
+  if (sevExempt > 0) {
+    actions.push({
+      id: '161d',
+      law: 'סעיף 9א (טופס 161ד) ורצף קצבה',
+      leanProof: 'IlPension.RetirementOpt.severanceClawbackExceedsNominal',
+      title: 'השאר את הפיצויים הפטורים ברצף קצבה כדי לא לשרוף את סל הפטור',
+      impactNis: basketTaxValue,
+      monthlyBoost: monthly161dBoost + (sevExempt / PARAMS_2026.conversionFactor),
+      severity: 'high',
+      detail: `משיכת ${fmt(sevExempt)} פיצויים פטורים מקטינה את סל הפטור ב-${fmt(clawbackBurn)} (נוסחת 1.35×). שמירת הסל חוסכת ${fmt(basketTaxValue)} במס על הקצבה.`,
+      who: 'מחלקת שכר אצל המעסיק + פקיד שומה (אזור אישי gov.il)',
+      form: 'טופס 161 חדש (חלק ב׳: סימון רצף קצבה) + טופס 161ד בפרישה',
+      letter: `שלום רב,\nלקראת סיום ההעסקה, אבקש לסמן בחלק ב׳ של טופס 161 בחירה ב"רצף קצבה" עבור מלוא כספי הפיצויים (${fmt(sevExempt)}) ולא למשוך פיצויים פטורים במזומן, על מנת לשמר את מלוא סל הפטור לפי סעיף 9א (טופס 161ד).\nאודה לאישורכם ולשליחת טופס 161 חתום.`,
+    });
+  }
+
+  // 2. §8(c) Spreading
+  const spreadSavings = sevTaxable > 0 && curTax > postTax ? sevTaxable * (curTax - postTax) : 0;
+  if (spreadSavings > 0) {
+    actions.push({
+      id: 'spread8c',
+      law: 'סעיף 8(ג) לפקודת מס הכנסה (פריסת מס קדימה)',
+      leanProof: 'IlPension.RetirementOpt.spreadingSavesWhenPostRateLower',
+      title: 'פרוס את המס על הפיצויים החייבים קדימה לשנות הפרישה',
+      impactNis: spreadSavings,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `במקום לשלם ${Math.round(curTax*100)}% מס היום על ${fmt(sevTaxable)}, פריסה למדרגת הפרישה (${Math.round(postTax*100)}%) חוסכת ${fmt(spreadSavings)} נטו במזומן.`,
+      who: 'רשות המסים (מערכת פניות לציבור באזור האישי gov.il)',
+      form: 'טופס 116ג (בקשה לפריסת מענק פרישה) + טופס 161',
+      letter: `לכבוד פקיד השומה,\nמצורף טופס 116ג בצירוף טופס 161 לבקשת פריסת מס קדימה לפי סעיף 8(ג) לפקודת מס הכנסה על חלק הפיצויים החייב במס בסך ${fmt(sevTaxable)}.\nאודה להפקת אישור ניכוי מס במקור לקופה ולמעסיק.`,
+    });
+  }
+
+  // 3. Investment Provident Fund
+  const gmlMultiplier = COUPLE_MODE ? 2 : 1;
+  const gmlCapTotal = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * gmlMultiplier * depositYears);
+  const gmlCapSingle = Math.min(liquid, PARAMS_2026.investmentProvidentAnnualCap * depositYears);
+  const gmlExtraFromCouple = Math.max(0, gmlCapTotal - gmlCapSingle);
+  const horizon = Math.max(depositYears, 5);
+  const gmlFinal = gmlCapTotal * Math.pow(1 + nomRet, horizon);
+  const gmlNomGain = Math.max(0, gmlFinal - gmlCapTotal);
+  const gmlInflPart = gmlCapTotal * (Math.pow(1 + infl, horizon) - 1);
+  const gmlRealGain = Math.max(0, gmlNomGain - gmlInflPart);
+  const gmlTaxSaved = gmlRealGain * 0.25;
+  const gmlMonthlyAnnuity = gmlFinal / PARAMS_2026.conversionFactor;
+  if (gmlCapTotal > 0) {
+    actions.push({
+      id: 'gml21',
+      law: COUPLE_MODE ? 'תיקון 21: קופת גמל להשקעה לזוג (163,422 ₪ בשנה)' : 'תיקון 21: קופת גמל להשקעה (81,711 ₪ בשנה)',
+      leanProof: COUPLE_MODE ? 'IlPension.CouplesOpt.coupleDoublesGmlCap' : 'IlPension.RetirementOpt.recognizedAnnuityZeroTax',
+      title: COUPLE_MODE ? `פתח קופת גמל להשקעה לשני בני הזוג (${fmt(gmlCapTotal)})` : `הפקד לקופת גמל להשקעה (${fmt(gmlCapTotal)}) והמר לקצבה פטורה מגיל 60`,
+      impactNis: gmlTaxSaved,
+      monthlyBoost: gmlMonthlyAnnuity,
+      severity: 'medium',
+      detail: `הפקדה של ${fmt(gmlCapTotal)}${COUPLE_MODE && gmlExtraFromCouple > 0 ? ' (כולל ' + fmt(gmlExtraFromCouple) + ' בתקרה הכפולה)' : ''} ומשיכה כקצבה מגיל 60 פטורות ממס רווחי הון (חיסכון משוער ${fmt(gmlTaxSaved)}).`,
+      who: 'בית השקעות לבחירתך (פתיחה דיגיטלית ב-5 דקות)',
+      form: 'טופס הצטרפות לקופת גמל להשקעה (בגיל 60+: בקשת ניוד לקרן פנסיה כקצבה מוכרת)',
+      letter: `שלום רב,\nאבקש לפתוח קופת גמל להשקעה במסלול מחקה מדד/כללי בדמי ניהול מצבירה של עד 0.60%${COUPLE_MODE ? ' (חשבון נפרד לכל אחד מבני הזוג לניצול תקרה שנתית של 81,711 ₪ לכל אחד)' : ' לניצול התקרה השנתית של 81,711 ₪'}.`,
+    });
+  }
+
+  // 3b. Couple-specific levers
+  let spouseBClawbackBurn = 0;
+  if (COUPLE_MODE) {
+    const bAge = Math.max(40, numVal('b-age', 60));
+    const bRetire = Math.max(bAge, numVal('b-retire', 65));
+    const bYears = Math.max(0, bRetire - bAge);
+    const bPensionBal = Math.max(0, numVal('b-pension', 0));
+    const bPostTax = Math.min(50, Math.max(0, numVal('b-posttax', 10))) / 100;
+    const bSevEx = Math.max(0, numVal('b-sev-exempt', 0));
+    const bMonthlyPension = (bPensionBal * Math.pow(1 + nomRet, bYears)) / PARAMS_2026.conversionFactor;
+
+    spouseBClawbackBurn = Math.min(fullBasket, 1.35 * bSevEx);
+    const bBasketTaxSaved = spouseBClawbackBurn * bPostTax;
+    if (bSevEx > 0) {
+      actions.push({
+        id: 'couple-161d',
+        law: 'סעיף 9א לזוג: סל פטור כפול',
+        leanProof: 'IlPension.CouplesOpt.coupleDoubles161dBasket',
+        title: `שמור גם את סל הפטור של בן/בת הזוג (סל משפחתי מלא: ${fmt(2 * fullBasket)})`,
+        impactNis: bBasketTaxSaved,
+        monthlyBoost: (spouseBClawbackBurn / 180) * bPostTax + (bSevEx / PARAMS_2026.conversionFactor),
+        severity: 'high',
+        detail: `הימנעות ממשיכת ${fmt(bSevEx)} פיצויים פטורים אצל בן/בת הזוג מונעת שריפת ${fmt(spouseBClawbackBurn)} מהסל השני.`,
+        who: 'מחלקת שכר של בן/בת הזוג + פקיד שומה',
+        form: 'טופס 161 (רצף קצבה) + טופס 161ד נפרד לבן/בת הזוג',
+        letter: `שלום רב,\nאבקש לסמן בחלק ב׳ של טופס 161 רצף קצבה על הפיצויים הפטורים (${fmt(bSevEx)}) לשמירת סל הפטור האישי המלא לפי סעיף 9א.`,
+      });
+    }
+    const rateDiff = Math.abs(postTax - bPostTax);
+    if (rateDiff > 0.01) {
+      const lowerName = bPostTax < postTax ? 'בן/בת הזוג (ב׳)' : 'בן הזוג הראשי (א׳)';
+      const lowRate = Math.min(postTax, bPostTax);
+      const highRate = Math.max(postTax, bPostTax);
+      const arbSavings15y = Math.max(24000, Math.min(liquid, 300000) * nomRet) * rateDiff * 15;
+      actions.push({
+        id: 'couple-arbitrage',
+        law: 'פיצול מקלטי מס בין בני זוג',
+        leanProof: 'IlPension.CouplesOpt.splittingToLowerTaxSpouseSaves',
+        title: `נתב הפקדות והכנסות חייבות ל${lowerName} (מדרגת ${Math.round(lowRate*100)}% במקום ${Math.round(highRate*100)}%)`,
+        impactNis: arbSavings15y,
+        monthlyBoost: arbSavings15y / 180,
+        severity: 'high',
+        detail: `פער של ${Math.round(rateDiff*100)}% במדרגת המס בפרישה חוסך כ-${fmt(arbSavings15y)} על פני 15 שנה.${bRetire >= 60 && bMonthlyPension >= PARAMS_2026.minimalPensionThreshold ? ' בן/בת הזוג עומד/ת גם בתנאי תיקון 190.' : ''}`,
+        who: 'בתי ההשקעות / הבנק (פתיחת חשבון על שם בן הזוג במדרגה הנמוכה)',
+        form: 'הפקדות גמל להשקעה / תיקון 190 על שם בן הזוג בעל שיעור המס הנמוך',
+        letter: `הנחיה לביצוע: בעת פתיחת קופת גמל להשקעה או הפקדה לתיקון 190, יש לרשום את החשבון על שם ${lowerName} כדי ליהנות ממדרגת מס של ${Math.round(lowRate*100)}% בפרישה.`,
+      });
+    }
+  }
+
+  // 4. Amendment 190
+  const remLiquid = Math.max(0, liquid - gmlCapTotal);
+  const eligible190 = retireAge >= 60 && baseMonthlyPension >= PARAMS_2026.minimalPensionThreshold;
+  if (remLiquid > PARAMS_2026.amendment190LockedTier) {
+    const amFinal = remLiquid * Math.pow(1 + nomRet, horizon);
+    const amNomGain = Math.max(0, amFinal - remLiquid);
+    const amInflPart = remLiquid * (Math.pow(1 + infl, horizon) - 1);
+    const amRealGain = Math.max(0, amNomGain - amInflPart);
+    const tax190Lump = amNomGain * 0.15;
+    const taxStdReal = amRealGain * 0.25;
+    const lowInflBeats = 3 * amNomGain < 5 * amRealGain;
+    actions.push({
+      id: 'am190',
+      law: 'תיקון 190 (סעיפים 9א ו-125ג(ג))',
+      leanProof: 'IlPension.RetirementOpt.amendment190BeatsRealTaxWhenLowInflation',
+      title: eligible190 ? `הפקד ${fmt(remLiquid)} לתיקון 190 (${lowInflBeats ? '15% נומינלי או 0% כקצבה' : '0% מס כקצבה מוכרת'})` : `תיקון 190 (נדרשת קצבה מזערית של ${fmt(PARAMS_2026.minimalPensionThreshold)})`,
+      impactNis: eligible190 ? taxStdReal : 0,
+      monthlyBoost: eligible190 ? (amFinal / PARAMS_2026.conversionFactor) : 0,
+      severity: eligible190 ? 'high' : 'warn',
+      detail: eligible190
+        ? `במשיכה הונית: 15% נומינלי = ${fmt(tax190Lump)} מול 25% ריאלי = ${fmt(taxStdReal)}. בהמרה לקצבה מוכרת: 0% מס לכל החיים. זכור: ${fmt(PARAMS_2026.amendment190LockedTier)} ראשונים נעולים לקצבה.`
+        : `הקצבה הצפויה (${fmt(baseMonthlyPension)}) נמוכה מהקצבה המזערית (${fmt(PARAMS_2026.minimalPensionThreshold)}).`,
+      who: 'בית השקעות (פתיחת קופת גמל במעמד עצמאי לפי תיקון 190)',
+      form: 'טופס הצטרפות לקופת גמל + אישור קבלת קצבה מזערית (3 תלושי קצבה אחרונים בעת משיכה)',
+      letter: `שלום רב,\nאבקש לפתוח קופת גמל להפקדה חד-פעמית לפי תיקון 190 בסך ${fmt(remLiquid)} בדמי ניהול מצבירה של עד 0.60%.\nאודה לקבלת טפסי ההצטרפות והאישור כי הכספים יסווגו כ"תשלומים פטורים" לקצבה מוכרת.`,
+    });
+  }
+
+  // 5. §45a / §47 Uninsured salary
+  const annualUninsured = Math.min(uninsured, PARAMS_2026.taxCap47) * 12;
+  const maxSelfDeposit = annualUninsured * 0.16;
+  const annualTaxSave47 = (annualUninsured * 0.05 * 0.35) + (annualUninsured * 0.11 * curTax);
+  const totalTaxSave47 = annualTaxSave47 * depositYears;
+  if (uninsured > 0 && curTax > 0) {
+    actions.push({
+      id: 'sec47',
+      law: 'סעיפים 45א ו-47 (עמית מוטב על שכר לא מבוטח)',
+      leanProof: 'IlPension.TaxBenefits.section45aCreditUpperBound',
+      title: `בצע הפקדה עצמאית של ${fmt(maxSelfDeposit)} לפני 31 בדצמבר`,
+      impactNis: totalTaxSave47,
+      monthlyBoost: (maxSelfDeposit * depositYears) / PARAMS_2026.conversionFactor,
+      severity: 'medium',
+      detail: `ניצול זיכוי 35% וניכוי במדרגת ${Math.round(curTax*100)}% על שכר לא מבוטח חוסך ${fmt(annualTaxSave47)} בכל שנה.`,
+      who: 'קרן הפנסיה שלך + רשות המסים (דוח שנתי או תיאום מס)',
+      form: 'אישור שנתי (טופס 867 / אישור הפקדה לפי §47) + דוח להחזר מס (טופס 135)',
+      letter: `שלום רב,\nאבקש לבצע הפקדה עצמאית במעמד עמית מוטב בסך ${fmt(maxSelfDeposit)} לפני סוף שנת המס עבור רכיבי שכר לא מבוטחים, ולקבל אישור מס לפי סעיפים 45א ו-47 להגשה למס הכנסה.`,
+    });
+  }
+
+  // 6. Mislaka Fee Optimization
+  if (MISLAKA_STATE.excessAnnualFee > 0) {
+    const feeSavingsToRetire = MISLAKA_STATE.excessAnnualFee * depositYears;
+    actions.push({
+      id: 'mislaka-fees',
+      law: 'הוזלת דמי ניהול מהמסלקה (בנצ׳מרק ברירת מחדל)',
+      leanProof: 'IlPension.Mislaka.lowerFeeReducesDrag',
+      title: `הוזל דמי ניהול בקופות היקרות וחסוך ${fmt(MISLAKA_STATE.excessAnnualFee)} בכל שנה`,
+      impactNis: feeSavingsToRetire,
+      monthlyBoost: feeSavingsToRetire / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `בקובץ המסלקה זוהו קופות מעל הבנצ׳מרק (0.22% בפנסיה, 0.50% במנהלים, 0.60% בהשתלמות).`,
+      who: 'מחלקת שימור לקוחות של קרן הפנסיה / בית ההשקעות',
+      form: 'בקשת עדכון דמי ניהול בכתב (או בקשת ניוד לקרן ברירת מחדל)',
+      letter: `שלום רב,\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול מצבירה בקופה שלי גבוהים משמעותית מקרנות ברירת המחדל (0.22% בפנסיה / 0.60% בהשתלמות).\nאבקש לעדכן את דמי הניהול בהתאם לבנצ׳מרק בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
+    });
+  }
+
+  // 6b. Drawdown Order Simulator
+  function simulateDrawdown(order, initCash, initTaxable, initHish, annualNeed, years, rNom, rInfl) {
+    let cash = initCash, taxBal = initTaxable, taxBasis = initTaxable, hish = initHish;
+    const cashRate = Math.max(0.015, rInfl + 0.005);
+    let totalTaxPaid = 0;
+    for (let y = 0; y < years; y++) {
+      const cashGain = cash * cashRate;
+      const cashTax = cashGain * 0.15;
+      cash += cashGain - cashTax;
+      totalTaxPaid += cashTax;
+      taxBal = taxBal * (1 + rNom);
+      taxBasis = taxBasis * (1 + rInfl);
+      hish = hish * (1 + rNom);
+      let need = annualNeed;
+      for (const b of order) {
+        if (need <= 0) break;
+        if (b === 'cash' && cash > 0) {
+          const take = Math.min(cash, need); cash -= take; need -= take;
+        } else if (b === 'taxable' && taxBal > 0) {
+          const realGainRatio = Math.max(0, (taxBal - taxBasis) / taxBal);
+          const effTaxRate = 0.25 * realGainRatio;
+          const grossTake = Math.min(taxBal, need / Math.max(0.5, 1 - effTaxRate));
+          const taxHere = grossTake * effTaxRate;
+          taxBasis = taxBasis * ((taxBal - grossTake) / taxBal);
+          taxBal -= grossTake; totalTaxPaid += taxHere; need -= (grossTake - taxHere);
+        } else if (b === 'hishtalmut' && hish > 0) {
+          const take = Math.min(hish, need); hish -= take; need -= take;
+        }
+      }
+    }
+    return { endingWealth: cash + taxBal + hish, totalTaxPaid };
+  }
+
+  const dHish = Math.max(0, numVal('d-hishtalmut', 0));
+  const dTaxable = Math.max(0, numVal('d-taxable', 0));
+  const dCash = Math.max(0, numVal('d-cash', 0));
+  const dAnnualNeed = Math.max(0, numVal('d-monthly', 0) * 12);
+  const dYears = Math.max(1, numVal('d-years', 15));
+  const simOpt = simulateDrawdown(['cash', 'taxable', 'hishtalmut'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
+  const simNaive = simulateDrawdown(['hishtalmut', 'cash', 'taxable'], dCash, dTaxable, dHish, dAnnualNeed, dYears, nomRet, infl);
+  const drawdownNetGain = Math.max(0, simOpt.endingWealth - simNaive.endingWealth);
+  const drawdownTaxSaved = Math.max(0, simNaive.totalTaxPaid - simOpt.totalTaxPaid);
+
+  document.getElementById('drawdown-summary').innerHTML =
+    `סדר ממוטב: הון נותר <strong>${fmt(simOpt.endingWealth)}</strong> · משיכת השתלמות קודם: <strong>${fmt(simNaive.endingWealth)}</strong> · <span class="status-ok">רווח נטו: +${fmt(drawdownNetGain)}</span> (חיסכון מס: ${fmt(drawdownTaxSaved)}).`;
+
+  if (dHish > 0 && drawdownNetGain > 0) {
+    actions.push({
+      id: 'drawdown-order',
+      law: 'סעיף 9(16א): סדר משיכת נכסים בפרישה',
+      leanProof: 'IlPension.DrawdownOrder.drawTaxableBeforeHishtalmutDominates',
+      title: `משוך פיקדונות ותיק חייב במס קודם, ושמור את קרן ההשתלמות (${fmt(dHish)}) אחרונה`,
+      impactNis: drawdownNetGain,
+      monthlyBoost: drawdownNetGain / (dYears * 12),
+      severity: 'high',
+      detail: `לאורך ${dYears} שנות משיכה, השארת קרן ההשתלמות לצבירה פטורה מוסיפה ${fmt(drawdownNetGain)} להון הנותר וחוסכת ${fmt(drawdownTaxSaved)} במס.`,
+      who: 'הוראה עצמית בניהול החשבון שלך',
+      form: 'אין צורך בטופס. משוך לפי הסדר: 1. פיקדונות, 2. תיק השקעות חייב במס, 3. קרן השתלמות בסוף.',
+      letter: `כלל עבודה לפרישה:\n1. שלב ראשון: משיכה מפיקדונות ומזומן (${fmt(dCash)}).\n2. שלב שני: מימוש הדרגתי מתיק ההשקעות החייב במס (${fmt(dTaxable)}).\n3. שלב אחרון בלבד: משיכה מקרן ההשתלמות הפטורה ממס רווחי הון (${fmt(dHish)}).`,
+    });
+  }
+
+  // 6c. Self-Employed & Owner
+  if (WORK_STATUS === 'self') {
+    const sProfit = Math.max(0, numVal('s-profit', 0));
+    const halfAvg = 165228 / 2;
+    const mandatory = Math.min(sProfit, halfAvg) * 0.0445 + Math.max(0, Math.min(sProfit, 165228) - halfAvg) * 0.1255;
+    const eligPen = Math.min(sProfit, 232800);
+    const optDeposit = eligPen * 0.165;
+    const annualPenTaxSave = eligPen * (0.055 * 0.35 + 0.11 * curTax);
+    const hishDeduct = Math.min(sProfit, 293397) * 0.045;
+    const annualHishTaxSave = hishDeduct * curTax;
+    const totalSelfTaxSave = (annualPenTaxSave + annualHishTaxSave) * depositYears;
+    document.getElementById('self-summary').innerHTML = `חובת הפקדה: ${fmt(mandatory)} · אופטימלי 16.5%: ${fmt(optDeposit)} · חיסכון מס שנתי: <span class="status-ok">${fmt(annualPenTaxSave + annualHishTaxSave)}</span>`;
+    actions.push({
+      id: 'self-opt',
+      law: 'עצמאי: סעיפים 45א, 47 ו-17(5א)',
+      leanProof: 'IlPension.OwnerOpt.selfEmployedTaxBenefitPositive',
+      title: `הפקד ${fmt(optDeposit)} לפנסיה ו-20,566 ₪ לקרן השתלמות לפני סוף שנה`,
+      impactNis: totalSelfTaxSave,
+      monthlyBoost: (optDeposit * depositYears) / PARAMS_2026.conversionFactor,
+      severity: 'high',
+      detail: `ניצול 16.5% פנסיה ו-4.5% הוצאה מוכרת בקרן השתלמות חוסך ${fmt(annualPenTaxSave + annualHishTaxSave)} במס בכל שנה.`,
+      who: 'רואה החשבון שלך + קרן הפנסיה וקרן ההשתלמות',
+      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301)',
+      letter: `שלום לרואה החשבון,\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}.`,
+    });
+  }
+
+  if (WORK_STATUS === 'owner') {
+    const wProfit = Math.max(0, numVal('w-profit', 0));
+    const wSev = Math.max(0, numVal('w-sev', 0));
+    const surtax = document.getElementById('w-surtax').checked;
+    const divNetRate = surtax ? 0.5005 : 0.5390;
+    const divEffTax = Math.round((1 - divNetRate) * 10000) / 100;
+    const netDiv = wProfit * divNetRate;
+    const netPen = wProfit * (1 - postTax);
+    const annualAdv = Math.max(0, netPen - netDiv);
+    const totalAdv = annualAdv * depositYears;
+    const excessSev = Math.max(0, wSev - 13750);
+    const excessSevPenalty = excessSev * 0.23;
+    document.getElementById('owner-summary').innerHTML = `דיבידנד (${divEffTax}% מס): ${fmt(netDiv)} מול פנסיה מוכרת: <span class="status-ok">${fmt(netPen)}</span> · חריגת פיצויים §32(9): ${excessSev > 0 ? '<span class="status-warn">' + fmt(excessSev) + '</span>' : '<span class="status-ok">אין</span>'}`;
+    if (annualAdv > 0) {
+      actions.push({
+        id: 'owner-pension-vs-div',
+        law: 'בעל שליטה: פנסיה מוכרת מול דיבידנד',
+        leanProof: 'IlPension.OwnerOpt.companyPensionBeatsDividend',
+        title: `נתב ${fmt(wProfit)} בשנה מהחברה לפנסיה מוכרת במקום דיבידנד`,
+        impactNis: totalAdv,
+        monthlyBoost: (wProfit * depositYears) / PARAMS_2026.conversionFactor,
+        severity: 'high',
+        detail: `דיבידנד עולה ${divEffTax}% מס אפקטיבי. הפקדה מוכרת מהחברה חוסכת ${fmt(annualAdv)} נטו בכל שנה.`,
+        who: 'רואה החשבון של החברה + חשב שכר',
+        form: 'החלטת דירקטוריון / עדכון תלוש בעל שליטה להפקדת תגמולי מעסיק (עד 7.5%) וקרן השתלמות (4.5%)',
+        letter: `שלום לרואה החשבון,\nאבקש לעדכן את הפקדות החברה עבורי כבעל שליטה לתקרת תגמולי המעסיק המוכרים וקרן ההשתלמות (4.5% מעסיק + 1.5% עובד), ולהגביל את הפקדת הפיצויים ל-13,750 ₪ בשנה לפי סעיף 32(9).`,
+      });
+    }
+    if (excessSev > 0) {
+      actions.push({
+        id: 'owner-sev-cap',
+        law: 'סעיף 32(9): תקרת פיצויים לבעל שליטה (13,750 ₪ בשנה)',
+        leanProof: 'IlPension.OwnerOpt.ownerSeveranceWithinCapZeroExcess',
+        title: `הגבל את הפקדת הפיצויים מהחברה ל-13,750 ₪ בשנה`,
+        impactNis: excessSevPenalty * depositYears,
+        monthlyBoost: 0,
+        severity: 'warn',
+        detail: `חריגה של ${fmt(excessSev)} מייצרת הוצאה עודפת ומס חברות מיותר של ${fmt(excessSevPenalty)} בכל שנה.`,
+        who: 'חשב שכר / רואה חשבון של החברה',
+        form: 'התאמת שיעור הפקדת פיצויים בתלוש בעל השליטה',
+        letter: `שלום לחשב השכר,\nאבקש להגביל את הפקדת הפיצויים השנתית מהחברה עבורי לתקרה המוכרת של 13,750 ₪ בשנה לפי סעיף 32(9) ולהעביר את היתרה לתגמולי מעסיק מוכרים.`,
+      });
+    }
+  }
+
+  // 6d. Form 161d 2025-2028 Schedule
+  const s161AllocPref = document.getElementById('s161-alloc').value || 'auto';
+  const cap9a = PARAMS_2026.qualifyingPensionCap;
+  const basket2028 = 180 * 0.67 * cap9a;
+  const curMonthlyExemptCap = (curRow.pct / 100) * cap9a;
+  const futureTrancheSingle = Math.max(0, basket2028 - fullBasket);
+  const futureTrancheTotal = futureTrancheSingle * (COUPLE_MODE ? 2 : 1);
+  const futureMonthlyBoost = futureTrancheSingle / 180;
+  const chosenAlloc = s161AllocPref === 'auto' ? (baseMonthlyPension > curMonthlyExemptCap ? 'pension' : 'lumpsum') : s161AllocPref;
+
+  document.getElementById('s161-rows').innerHTML = schedule.map(r => {
+    const mCap = (r.pct / 100) * cap9a;
+    const bsk = 180 * mCap;
+    const fut = Math.max(0, basket2028 - bsk);
+    const active = r.y === s161Year ? ' style="background:var(--accent-soft);font-weight:700"' : '';
+    return `<tr${active}><td>${r.y}${r.y === 2028 ? '+' : ''}</td><td class="num">${r.pct.toFixed(1)}%</td><td class="num">${fmt(mCap)}</td><td class="num">${fmt(bsk)}</td><td class="num ${fut > 0 ? 'delta-pos' : ''}">${fut > 0 ? '+' + fmt(fut) : 'שיא'}</td></tr>`;
+  }).join('');
+
+  document.getElementById('s161-rec').innerHTML = futureTrancheSingle > 0
+    ? `תוספת פעימות ${s161Year} עד 2028: <strong class="delta-pos">+${fmt(futureTrancheTotal)}</strong>. מומלץ לשריין ${chosenAlloc === 'pension' ? 'להגדלת הקצבה החודשית' : 'להיוון חד-פעמי פטור'}.`
+    : `משנת 2028 הפטור עומד על שיא המתווה (67.0%, סל מלא של ${fmt(basket2028)}).`;
+
+  if (futureTrancheTotal > 0) {
+    actions.push({
+      id: 'form161d-tranches',
+      law: `סעיף 9א (טופס 161ד): שריון פעימות ${s161Year} עד 2028`,
+      leanProof: 'IlPension.Form161dSchedule.futureTrancheFrom2026Exact',
+      title: chosenAlloc === 'pension'
+        ? `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להגדלת הקצבה`
+        : `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להיוון חד-פעמי פטור`,
+      impactNis: futureTrancheTotal * postTax,
+      monthlyBoost: chosenAlloc === 'pension' ? (futureMonthlyBoost * postTax) : 0,
+      severity: 'medium',
+      detail: `אחוז הפטור עולה ל-67% ב-2028. שריון נכון בטופס 161ד חוסך כ-${fmt(futureTrancheTotal * postTax)} במס ללא צורך בהגשה מחדש.`,
+      who: 'פקיד שומה (אזור אישי רשות המסים gov.il)',
+      form: 'טופס 161ד (סעיף 5: בקשה להגדלת פטור עתידית)',
+      letter: `הנחיה למילוי טופס 161ד (סעיף 5):\nיש לסמן כי תוספות הפטור העתידיות (פעימות 2027 ו-2028 בסך ${fmt(futureTrancheSingle)} לאדם) ייועדו לטובת ${chosenAlloc === 'pension' ? 'הגדלת שיעור הפטור על הקצבה החודשית המזכה' : 'היוון קצבה פטור ממס'}.`,
+    });
+  }
+
+  // 6e. All 10 Edge-Case Releases
+  const ePre2008 = Math.max(0, numVal('e-pre2008', 0));
+  const eRecognized = Math.max(0, numVal('e-recognized', 0));
+  const eGfBal = Math.max(0, numVal('e-gf-bal', 0));
+  const eGfFactor = Math.max(100, numVal('e-gf-factor', 155));
+  const eGfFee = Math.max(0, numVal('e-gf-fee', 1.05)) / 100;
+  const eOldFundYears = Math.max(0, numVal('e-oldfund-years', 0));
+  const eSmallFund = Math.max(0, numVal('e-small-fund', 0));
+  const eBwdTax = Math.min(50, Math.max(0, numVal('e-bwd-tax', 35))) / 100;
+  const eTrackFactor = Number(document.getElementById('e-track').value || 0.96);
+  const eSec9_5 = document.getElementById('e-sec9-5').checked;
+  const eReg34 = document.getElementById('e-reg34').checked;
+  const eNiWork = document.getElementById('e-ni-work').checked;
+  const edgeNotes = [];
+
+  if (ePre2008 > 0) {
+    edgeNotes.push(`כספים לפני 2008: ${fmt(ePre2008)} פטורים ממס מלא מחוץ ל-161ד.`);
+    actions.push({
+      id: 'edge-pre2008',
+      law: 'תיקון 3: כספים הוניים לפני 1.1.2008',
+      leanProof: 'IlPension.EdgeReleases.pre2008ExemptAt60',
+      title: `שחרר ${fmt(ePre2008)} כספים הוניים (לפני 2008) ב-0% מס מחוץ ל-161ד`,
+      impactNis: ePre2008 * postTax,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: 'תגמולים שהופקדו לפני 2008 פטורים ממס מגיל 60 ואינם פוגעים בסל הפטור של 161ד.',
+      who: 'הגוף המנהל של קופת הגמל / ביטוח המנהלים',
+      form: 'טופס בקשת משיכת כספים הוניים (תגמולים עד 31.12.2007)',
+      letter: `שלום רב,\nאבקש למשוך את כספי התגמולים ההוניים שהופקדו בקופתי לפני 1.1.2008 (${fmt(ePre2008)}) בפטור מלא ממס בהתאם לגיל 60+, ללא המרה לקצבה.`,
+    });
+  }
+  if (eRecognized > 0) {
+    const monthlyRec = eRecognized / PARAMS_2026.conversionFactor;
+    const saved15y = monthlyRec * postTax * 180;
+    edgeNotes.push(`קצבה מוכרת: ${fmt(monthlyRec)} בחודש פטורה ממס מחוץ ל-161ד.`);
+    actions.push({
+      id: 'edge-recognized',
+      law: 'סעיף 9א: קצבה מוכרת (מניעת מס כפול)',
+      leanProof: 'IlPension.EdgeReleases.filingExemptPaymentsSavesTax',
+      title: `הגש "הודעה על תשלומים פטורים" על ${fmt(eRecognized)}`,
+      impactNis: saved15y,
+      monthlyBoost: monthlyRec * postTax,
+      severity: 'high',
+      detail: `מונע מס כפול על כספים שכבר מוסו בהפקדה וחוסך ${fmt(saved15y)} על פני 15 שנה.`,
+      who: 'קרן הפנסיה המשלמת את הקצבה',
+      form: 'טופס הודעה על תשלומים פטורים + טופסי 106 מהשנים הרלוונטיות',
+      letter: `שלום רב,\nמצורפת בקשה להכרה ב"תשלומים פטורים" בסך ${fmt(eRecognized)} כקצבה מוכרת פטורה ממס בהתאם לסעיף 9א לפקודת מס הכנסה.`,
+    });
+  }
+  if (eGfBal > 0) {
+    const keepMonthly = (eGfBal * Math.pow(1 + Math.max(0, nomRet - eGfFee), yearsToRetire)) / eGfFactor;
+    const portMonthly = (eGfBal * Math.pow(1 + Math.max(0, nomRet - 0.0022), yearsToRetire)) / PARAMS_2026.conversionFactor;
+    const keepWins = keepMonthly >= portMonthly;
+    const diff15y = Math.abs(keepMonthly - portMonthly) * 180;
+    edgeNotes.push(keepWins ? `ביטוח מנהלים (מקדם ${eGfFactor}): השאר בפוליסה (+${fmt(keepMonthly - portMonthly)} בחודש).` : `ביטוח מנהלים: דמי הניהול שוחקים את המקדם.`);
+    actions.push({
+      id: 'edge-gf',
+      law: 'ביטוח מנהלים ותיק: מקדם מובטח מול דמי ניהול',
+      leanProof: 'IlPension.EdgeReleases.lowerFactorGivesHigherPension',
+      title: keepWins ? `אל תנייד את ביטוח המנהלים! המקדם (${eGfFactor}) שווה +${fmt(keepMonthly - portMonthly)} בחודש` : `בדוק ניוד של ביטוח המנהלים עקב דמי ניהול גבוהים`,
+      impactNis: diff15y,
+      monthlyBoost: Math.abs(keepMonthly - portMonthly),
+      severity: keepWins ? 'high' : 'warn',
+      detail: `הישארות בפוליסה: ~${fmt(keepMonthly)} בחודש מול ~${fmt(portMonthly)} בחודש בקרן פנסיה (פער של ${fmt(diff15y)} ל-15 שנה).`,
+      who: 'חברת הביטוח המנהלת את הפוליסה',
+      form: 'בקשת אישור כתוב על גובה מקדם ההמרה המובטח וטבלת תוחלת החיים בפוליסה',
+      letter: `שלום רב,\nאבקש לקבל בכתב אישור מעודכן על מקדם ההמרה המובטח בפוליסת ביטוח המנהלים שלי, כולל תנאי ההצמדה ומסלולי הפרישה, לפני קבלת החלטה על המשך החיסכון.`,
+    });
+  }
+  if (eOldFundYears > 35) {
+    const excessYrs = eOldFundYears - 35;
+    edgeNotes.push(`קרן פנסיה ותיקה: ${excessYrs} שנים מעל תקרת 70%.`);
+    actions.push({
+      id: 'edge-oldfund',
+      law: 'קרן פנסיה ותיקה: תקרת 70% (35 שנות ותק)',
+      leanProof: 'IlPension.EdgeReleases.oldFundCappedAt70Pct',
+      title: `בדוק מענק שנים עודפות והפניית הפקדות שוטפות לקופה חדשה (${excessYrs} שנים עודפות)`,
+      impactNis: salary * 0.185 * 12 * excessYrs * 0.25,
+      monthlyBoost: 0,
+      severity: 'warn',
+      detail: 'מעבר ל-35 שנות ותק אחוז הזכויות נעצר ב-70%. בדוק זכאות למענק שנים עודפות.',
+      who: 'קרן הפנסיה הוותיקה (עמיתים) + מחלקת שכר',
+      form: 'בקשת סימולציית מענק שנים עודפות + טופס בחירת קופה חדשה להפקדות שוטפות',
+      letter: `שלום רב,\nמאחר שצברתי מעל 35 שנות ותק (70% זכויות), אבקש לקבל חישוב מדויק של מענק השנים העודפות ולוודא כי הפקדות שוטפות מעבר לתקרה מופנות לקופת גמל/פנסיה חדשה.`,
+    });
+  }
+  if (eSmallFund > 0 && (eSmallFund <= 8000 || (retireAge >= 60 && eSmallFund <= 108000))) {
+    const saved35 = eSmallFund * 0.35;
+    edgeNotes.push(`תקנה 38א: קופה קטנה (${fmt(eSmallFund)}) פטורה ממס.`);
+    actions.push({
+      id: 'edge-reg38a',
+      law: 'תקנה 38א: משיכת קופות קטנות בפטור מלא',
+      leanProof: 'IlPension.EdgeReleases.eligibleReg38aSmallTotal',
+      title: `משוך את הקופה הקטנה (${fmt(eSmallFund)}) ב-0% מס ללא 161ד`,
+      impactNis: saved35,
+      monthlyBoost: 0,
+      severity: 'medium',
+      detail: `חוסך קנס משיכה של 35% (${fmt(saved35)}) בלי לפגוע בסל 161ד.`,
+      who: 'הגוף המנהל של הקופה הקטנה',
+      form: 'טופס בקשת משיכה לפי תקנה 38א (הוראת משיכת חשבונות קטנים)',
+      letter: `שלום רב,\nאבקש למשוך את יתרת החשבון (${fmt(eSmallFund)}) בפטור מלא ממס בהתאם לתקנה 38א / הוראת משיכת חשבונות קטנים.`,
+    });
+  }
+  if (eSec9_5) {
+    const taxVal = fullBasket * Math.max(postTax, 0.25);
+    edgeNotes.push(`פטור נכות §9(5): הפנה 100% מסל 161ד להיוון פטור.`);
+    actions.push({
+      id: 'edge-sec9-5',
+      law: 'סעיף 9(5) וטופס 161ד',
+      leanProof: 'IlPension.EdgeReleases.sec9_5UnlocksFullCommutation',
+      title: `הפנה 100% מסל הפטור של 161ד (${fmt(fullBasket)}) להיוון חד-פעמי פטור`,
+      impactNis: taxVal,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: 'הקצבה החודשית פטורה תחת §9(5), ולכן כדאי לנצל את כל סל 161ד למשיכה הונית פטורה.',
+      who: 'פקיד שומה (אזור אישי gov.il)',
+      form: 'אישור פטור נכות §9(5) + טופס 161ד (ייעוד 100% להיוון קצבה)',
+      letter: `לכבוד פקיד השומה,\nמצורף אישור פטור לפי סעיף 9(5) וטופס 161ד. מאחר שקצבת הפנסיה פטורה במסגרת סעיף 9(5), אבקש להקצות את מלוא יתרת ההון הפטורה להיוון קצבה פטור ממס.`,
+    });
+  }
+  if (eReg34) {
+    edgeNotes.push('תקנה 34: פטור מקנס 35% במשיכת תגמולים.');
+    actions.push({
+      id: 'edge-reg34',
+      law: 'תקנה 34 לתקנות קופות גמל',
+      leanProof: 'IlPension.EdgeReleases.reg34Saves35PctPenalty',
+      title: 'נצל פטור תקנה 34 למשיכת תגמולים ללא קנס 35%',
+      impactNis: Math.min(pensionBal, 100000) * 0.35,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: 'בנכות 75%, הוצאות רפואיות חריגות או הכנסה נמוכה ניתן למשוך תגמולים ב-0% מס.',
+      who: 'פקיד שומה (אישור פטור) + הגוף המנהל',
+      form: 'טופס 159 (בקשה למשיכת תגמולים בפטור לפי תקנה 34)',
+      letter: `לכבוד פקיד השומה,\nמצורף טופס 159 והאסמכתאות הרלוונטיות לקבלת אישור משיכת תגמולים בפטור ממס לפי תקנה 34.`,
+    });
+  }
+  if (sevTaxable > 0 && eBwdTax < Math.min(curTax, postTax)) {
+    const extraBwdSave = sevTaxable * (Math.min(curTax, postTax) - eBwdTax);
+    edgeNotes.push(`פריסה אחורה (§8(ג)) חוסכת עוד ${fmt(extraBwdSave)}.`);
+    actions.push({
+      id: 'edge-bwd-spread',
+      law: 'סעיף 8(ג): פריסת מס אחורה (עד 6 שנים)',
+      leanProof: 'IlPension.EdgeReleases.bestSpreadNeverWorse',
+      title: `בצע פריסה אחורה (${Math.round(eBwdTax*100)}%) במקום קדימה (${Math.round(postTax*100)}%)`,
+      impactNis: extraBwdSave,
+      monthlyBoost: 0,
+      severity: 'high',
+      detail: `מדרגת המס ב-6 השנים האחרונות נמוכה ממדרגת הפרישה וחוסכת עוד ${fmt(extraBwdSave)}.`,
+      who: 'פקיד שומה',
+      form: 'טופס 116ג (סימון פריסה אחורה)',
+      letter: `לכבוד פקיד השומה,\nמצורף טופס 116ג לבקשת פריסת מס אחורה לפי סעיף 8(ג) על הפיצויים החייבים במס בסך ${fmt(sevTaxable)}.`,
+    });
+  }
+  if (eTrackFactor > 0.96) {
+    const trackDiffMonthly = baseMonthlyPension * (eTrackFactor - 0.96);
+    const trackDiff15y = trackDiffMonthly * 180;
+    edgeNotes.push(`מסלול ללא שאירים: +${fmt(trackDiffMonthly)} בחודש.`);
+    actions.push({
+      id: 'edge-track',
+      law: 'תקנון קרן הפנסיה: בחירת מסלול פרישה',
+      leanProof: 'IlPension.EdgeReleases.higherTrackFactorIncreasesPayout',
+      title: `בחר מסלול ללא שאירים והגדל קצבה ב-+${fmt(trackDiffMonthly)} בחודש`,
+      impactNis: trackDiff15y,
+      monthlyBoost: trackDiffMonthly,
+      severity: 'high',
+      detail: `לרווק, אלמן או כשהכיסוי מיותר, ויתור על שאירים משפר את הקצבה ב-${fmt(trackDiff15y)} ל-15 שנה.`,
+      who: 'קרן הפנסיה שלך',
+      form: 'טופס הצהרת ויתור על כיסוי שאירים (יש לחדש כל שנתיים לפני פרישה) + בחירת מסלול בפרישה',
+      letter: `שלום רב,\nאבקש לעדכן את הפוליסה למסלול ללא כיסוי שאירים (ללא בן/בת זוג תלויים) ולשלוח אישור על שיפור צפי הקצבה.`,
+    });
+  }
+  if (eNiWork) {
+    const defer3yMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.15;
+    const defer3y15y = defer3yMonthly * 180;
+    edgeNotes.push(`ביטוח לאומי בגיל 67 עד 70: דחייה ל-70 מוסיפה +${fmt(defer3yMonthly)} בחודש.`);
+    actions.push({
+      id: 'edge-ni-work',
+      law: 'סעיף 245(ב) ו-§249 לחוק הביטוח הלאומי',
+      leanProof: 'IlPension.EdgeReleases.niDeferralCappedAt25Pct',
+      title: `דחה קצבת אזרח ותיק לגיל 70 בזמן עבודה חלקית (+15% לכל החיים)`,
+      impactNis: defer3y15y,
+      monthlyBoost: defer3yMonthly,
+      severity: 'medium',
+      detail: `קצבת פנסיה אינה פוגעת במבחן ההכנסות (§245(ב)), אבל שכר עבודה כן. דחייה ל-70 מוסיפה ${fmt(defer3yMonthly)} בחודש לכל החיים.`,
+      who: 'המוסד לביטוח לאומי (אזור אישי)',
+      form: 'תביעה לקצבת אזרח ותיק (טופס בל/480) עם בקשת דחייה לשנות העבודה',
+      letter: `הנחיה: אם שכר העבודה בגיל 67 עד 70 חורג מתקרת מבחן ההכנסות, המתן עם הגשת התביעה לקצבת אזרח ותיק עד גיל 70 לצבירת תוספת דחייה של 5% לכל שנה.`,
+    });
+  }
+  document.getElementById('edge-summary').innerHTML = edgeNotes.join(' · ') || 'הזן נתונים או סמן מתגים לבדיקת 10 תקנות הקצה.';
+
+  // 7. Deferral (+1 year)
+  const deferMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.05 + baseMonthlyPension * 0.03;
+  actions.push({
+    id: 'defer',
+    law: 'סעיף 249 לחוק הביטוח הלאומי ומקדם המרה',
+    leanProof: 'IlPension.MandatoryPension.insuredSalaryMono',
+    title: 'שקול דחיית פרישה בשנה אחת (תוספת 5% בביטוח לאומי ושיפור מקדם)',
+    impactNis: deferMonthly * 180,
+    monthlyBoost: deferMonthly,
+    severity: 'info',
+    detail: `דחיית פרישה בשנה מוסיפה כ-${fmt(deferMonthly)} בחודש לכל החיים (~${fmt(deferMonthly * 180)} ל-15 שנה).`,
+    who: 'קרן הפנסיה + ביטוח לאומי',
+    form: 'בקשת דחיית קבלת קצבה עד למועד הפרישה בפועל',
+    letter: 'אין צורך בפעולה מיידית. לפני גיל הפרישה בקש מקרן הפנסיה סימולציה של דחיית קצבה ב-12 חודשים והשווה מול המשך עבודה.',
+  });
+
+  actions.sort((a, b) => b.impactNis - a.impactNis);
+
+  const totalTaxSaved = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.impactNis, 0);
+  const totalMonthlyBoost = actions.filter(a => a.id !== 'defer').reduce((s, a) => s + a.monthlyBoost, 0);
+  const actionableCount = actions.filter(a => a.impactNis > 0).length;
+  const displayedBasket = COUPLE_MODE ? 2 * fullBasket : fullBasket;
+  const displayedNaiveBasket = COUPLE_MODE ? (remainingNaive + Math.max(0, fullBasket - spouseBClawbackBurn)) : remainingNaive;
+
+  document.getElementById('opt-kpis').innerHTML = `
+    <div class="kpi-cell"><div class="kpi-num positive">${fmt(totalTaxSaved)}</div><div class="kpi-label">פוטנציאל חיסכון מס נטו</div></div>
+    <div class="kpi-cell"><div class="kpi-num">+${fmt(totalMonthlyBoost)}</div><div class="kpi-label">תוספת משוערת בחודש נטו</div></div>
+    <div class="kpi-cell"><div class="kpi-num">${fmt(displayedBasket)}</div><div class="kpi-label">${COUPLE_MODE ? 'סל פטור זוגי (161ד)' : 'סל פטור שמור (161ד)'}</div></div>
+    <div class="kpi-cell"><div class="kpi-num">${actionableCount}</div><div class="kpi-label">פעולות מומלצות לביצוע</div></div>
+  `;
+
+  document.getElementById('opt-plan').innerHTML = actions.map((a, idx) => {
+    const isDone = !!DONE_MAP[a.id];
+    const encoded = encodeURIComponent(a.letter || '');
+    return `
+      <article class="action-item ${isDone ? 'done' : ''}" data-action-id="${a.id}">
+        <div class="action-head">
+          <div class="action-check-wrap">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleActionDone('${a.id}', this.checked)" aria-label="סמן כבוצע">
+            <div>
+              <h3>${idx + 1}. ${escapeHtml(a.title)}</h3>
+              <div class="action-meta">${escapeHtml(a.law)} · ${escapeHtml(a.leanProof)}</div>
+              <p class="muted" style="margin:0">${escapeHtml(a.detail)}</p>
+            </div>
+          </div>
+          <div class="action-impact ${a.severity === 'warn' ? 'warn' : ''}">
+            ${a.impactNis > 0 ? '+' + fmt(a.impactNis) : 'בדיקת זכאות'}
+          </div>
+        </div>
+        <details class="exec-box">
+          <summary>מה עושים בפועל? (למי פונים, איזה טופס ונוסח מוכן להעתקה)</summary>
+          <div class="exec-grid">
+            <div><strong>למי פונים:</strong><br>${escapeHtml(a.who)}</div>
+            <div><strong>טופס נדרש:</strong><br>${escapeHtml(a.form)}</div>
+          </div>
+          <div class="letter-box">${escapeHtml(a.letter)}</div>
+          <button type="button" class="btn secondary sm no-print" onclick="copyLetter(this, '${encoded}')">העתק נוסח פניה</button>
+        </details>
+      </article>
+    `;
+  }).join('');
+
+  const naiveNetPension = baseMonthlyPension * (1 - postTax) + (remainingNaive / 180) * postTax;
+  const extraMonthlyExcluding161d = actions
+    .filter(a => a.id !== 'defer' && a.id !== '161d' && a.id !== 'drawdown-order')
+    .reduce((s, a) => s + a.monthlyBoost, 0);
+  const optNetPension = baseMonthlyPension * (1 - postTax) + (fullBasket / 180) * postTax +
+    (sevExempt > 0 ? sevExempt / PARAMS_2026.conversionFactor : 0) + extraMonthlyExcluding161d;
+  const naiveSevTax = sevTaxable * curTax;
+  const optSevTax = sevTaxable * Math.min(curTax, postTax);
+
+  document.getElementById('opt-compare').innerHTML = `
+    <tr>
+      <td><strong>${COUPLE_MODE ? 'סל פטור זוגי בטופס 161ד' : 'סל פטור בטופס 161ד'}</strong></td>
+      <td class="num">${fmt(displayedNaiveBasket)}</td>
+      <td class="num">${fmt(displayedBasket)}</td>
+      <td class="num delta-pos">+${fmt(displayedBasket - displayedNaiveBasket)}</td>
+    </tr>
+    <tr>
+      <td><strong>מס על פיצויים חייבים (§8(ג))</strong></td>
+      <td class="num">${fmt(naiveSevTax)}</td>
+      <td class="num">${fmt(optSevTax)}</td>
+      <td class="num delta-pos">חיסכון ${fmt(naiveSevTax - optSevTax)}</td>
+    </tr>
+    <tr>
+      <td><strong>קצבה חודשית נטו משוערת</strong></td>
+      <td class="num">${fmt(naiveNetPension)}</td>
+      <td class="num">${fmt(optNetPension)}</td>
+      <td class="num delta-pos">+${fmt(Math.max(0, optNetPension - naiveNetPension))} בחודש</td>
+    </tr>
+    <tr>
+      <td><strong>פוטנציאל חיסכון מס כולל</strong></td>
+      <td class="num">0 ₪</td>
+      <td class="num">${fmt(totalTaxSaved)}</td>
+      <td class="num delta-pos">+${fmt(totalTaxSaved)}</td>
+    </tr>
+  `;
+}
+
+function applyMislakaResult(res) {
+  MISLAKA_STATE = {
+    excessAnnualFee: res.totals.excessAnnualFee,
+    hishtalmutBalance: res.totals.hishtalmut,
+    holdingsCount: res.holdings.length,
+  };
+  if (res.detectedAge) {
+    document.getElementById('o-age').value = res.detectedAge;
+    document.getElementById('wiz-age').value = res.detectedAge;
+    document.getElementById('wiz-age-badge').textContent = res.detectedAge;
+  }
+  if (res.detectedSalary > 0) document.getElementById('o-salary').value = res.detectedSalary;
+  if (res.totals.pensionSavings > 0) document.getElementById('o-pension').value = res.totals.pensionSavings;
+  document.getElementById('o-sev-exempt').value = res.totals.exemptSeverance;
+  document.getElementById('o-sev-taxable').value = res.totals.taxableSeverance;
+  if (res.totals.hishtalmut > 0) document.getElementById('d-hishtalmut').value = res.totals.hishtalmut;
+
+  document.getElementById('mislaka-status').innerHTML =
+    `<span class="status-ok">נטענו ${res.holdings.length} קופות מ-${res.filesParsed} קובצי XML</span>` +
+    (res.totals.hishtalmut > 0 ? ` · קרן השתלמות: ${fmt(res.totals.hishtalmut)}` : '') +
+    (res.totals.excessAnnualFee > 0 ? ` · <span class="status-warn">עודף דמי ניהול: ${fmt(res.totals.excessAnnualFee)} בשנה</span>` : '');
+
+  document.getElementById('mislaka-rows').innerHTML = res.holdings.map(h => `
+    <tr>
+      <td><strong>${escapeHtml(h.provider)}</strong></td>
+      <td>${escapeHtml(h.kindLabelHe)}: ${escapeHtml(h.planName)} (${escapeHtml(h.policyId)})</td>
+      <td class="num">${fmt(h.savingsBalance)}</td>
+      <td class="num">${fmt(h.severanceBalance)}</td>
+      <td class="num">${h.accumFeePct.toFixed(2)}% ${h.accumFeePct > h.benchmarkFeePct ? '<span class="status-warn">גבוה</span>' : '<span class="status-ok">תקין</span>'}</td>
+      <td class="num ${h.excessAnnualFee > 0 ? 'status-warn' : 'status-ok'}">${h.excessAnnualFee > 0 ? fmt(h.excessAnnualFee) : '0 ₪'}</td>
+    </tr>
+  `).join('');
+  document.getElementById('mislaka-holdings-wrap').style.display = res.holdings.length > 0 ? 'block' : 'none';
+  runOptimizer();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const wizAge = document.getElementById('wiz-age');
+  wizAge.addEventListener('input', () => {
+    const a = Number(wizAge.value);
+    document.getElementById('wiz-age-badge').textContent = a;
+    document.getElementById('o-age').value = a;
+    if (Number(document.getElementById('o-retire').value) < a) {
+      document.getElementById('o-retire').value = Math.max(67, a);
+    }
+    runOptimizer();
+  });
+  document.querySelectorAll('input, select').forEach(el => {
+    if (el.id !== 'mislaka-file' && el.id !== 'wiz-age' && !el.dataset.flag) {
+      el.addEventListener('input', runOptimizer);
+      el.addEventListener('change', runOptimizer);
+    }
+  });
+  document.getElementById('mislaka-file').addEventListener('change', async (e) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    try {
+      const res = await window.MislakaParser.parseMislakaFiles(e.target.files);
+      applyMislakaResult(res);
+    } catch (err) {
+      document.getElementById('mislaka-status').innerHTML = `<span class="status-warn">שגיאה: ${escapeHtml(err.message)}</span>`;
+    }
+  });
+  document.getElementById('mislaka-sample-btn').addEventListener('click', async () => {
+    try {
+      const resp = await fetch('mislaka-sample.xml');
+      const text = await resp.text();
+      const res = window.MislakaParser.parseMislakaXmls([{ name: 'mislaka-sample.xml', text }]);
+      applyMislakaResult(res);
+    } catch (err) {
+      document.getElementById('mislaka-status').innerHTML = `<span class="status-warn">שגיאה בטעינת הדוגמה: ${escapeHtml(err.message)}</span>`;
+    }
+  });
+  runOptimizer();
+});
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dd04ce94819943d6a9aff1bab0f6ae6a"}'></script><!-- End Cloudflare Web Analytics -->
+<script type="module" src="embed-host.js"></script>
+</body>
+</html>
