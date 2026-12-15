@@ -370,6 +370,12 @@ THEOREMS = [
     {"name": "survivorsOffsetReducesPrivateLifeInsurance", "file": "IlPension/FireBridge.lean", "method": "omega", "titleHe": "חפיפת ביטוח ופנסיה (תקנון תקני §33): קיזוז קצבת שארים מונע כפל בביטוח חיים פרטי", "titleEn": "CMA Bylaws §33: accounting for pension survivors cover strictly reduces private life insurance gap", "descHe": "מוכיח כי שקלול קצבת שארים של 60% לכל החיים מקטין ישירות את סכום ביטוח הריסק הפרטי הנדרש.", "descEn": "Proves offsetting 60% spouse survivors pension reduces redundant private term life cover."},
     {"name": "swr400Exceeds300By100x", "file": "IlPension/FireBridge.lean", "method": "omega", "titleHe": "השוואת כלל 3% (400×) מול כלל 4% (300×): פער מדויק של 100 חודשי מחייה", "titleEn": "3% SWR (400x) vs 4% SWR (300x): exact difference of 100 months of expenses", "descHe": "הוכחת הפער המתמטי המדויק בין יעד פרישה שמרני (3%) ליעד קלאסי (4%).", "descEn": "Exact difference between conservative 3% and standard 4% withdrawal targets."},
     {"name": "fireAndInsurance2026Check", "file": "IlPension/FireBridge.lean", "method": "decide +kernel", "titleHe": "אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ\"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים", "titleEn": "Kernel check (NIS 15k salary): NIS 11,250 disability, NIS 45k 90-day cushion, NIS 2.7M survivors value", "descHe": "אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה.", "descEn": "Exact kernel verification of the 300x rule and CMA standard bylaws insurance benefits."},
+    {"name": "switchBeatsHoldWhenHorizonLongEnough", "file": "IlPension/AdvancedTax.lean", "method": "omega", "titleHe": "מלכודת מס בהחלפת קרן יקרה: מכירה ותשלום 25% מס עדיפים כשהחיסכון בדמי ניהול עולה על המס", "titleEn": "Fund switch break-even: paying 25% tax today beats holding when cumulative fee savings exceed tax", "descHe": "מוכיח את תנאי האיזון המדויק להחלפת קרן מחקה שהעלתה דמי ניהול.", "descEn": "Proves the exact break-even condition for switching out of an expensive fund."},
+    {"name": "switchBreakEvenExample", "file": "IlPension/AdvancedTax.lean", "method": "decide +kernel", "titleHe": "דוגמת קרנל (300K ₪, רווח 60K ₪, חיסכון 0.70%): החלפת קרן משתלמת תוך 8 שנים", "titleEn": "Kernel check (NIS 300k, NIS 60k gain, 0.70% fee cut): switching breaks even in 8 years", "descHe": "אימות מדויק: 15,000 ₪ מס רווחי הון מוחזרים ע\"י 2,100 ₪/שנה חיסכון דמי ניהול (16,800 ₪ ב-8 שנים).", "descEn": "Exact kernel check of 8-year switch break-even."},
+    {"name": "exitTaxBoundedByQuarterOfGain", "file": "IlPension/AdvancedTax.lean", "method": "omega", "titleHe": "מס יציאה בניתוק תושבות (§100א): חסם עליון של 25% מהרווח הריאלי (לפני מס יסף)", "titleEn": "Exit tax §100a on residency severance: bounded above by 25% of accumulated real gain", "descHe": "מוכיח את חסם חבות המס הרעיונית בעת ניתוק תושבות מישראל לפי סעיף 100א.", "descEn": "Proves the upper bound on §100a deemed-disposition exit tax."},
+    {"name": "sec125dSavesPositiveTax", "file": "IlPension/AdvancedTax.lean", "method": "omega", "titleHe": "סעיף 125ד (ילידי 1948 ומטה): פטור שנתי ממס רווחי הון חוסך מס ודאי בכל רווח ריאלי", "titleEn": "Section 125d (born <= 1948): annual capital gains exemption strictly saves tax", "descHe": "מוכיח חיסכון מס חיובי מוחלט בפוליסות חיסכון ופיקדונות לילידי 1948 ומטה.", "descEn": "Proves strictly positive annual tax savings under §125d."},
+    {"name": "frozenCapLosesRealValue", "file": "IlPension/AdvancedTax.lean", "method": "Nat.mul_lt_mul", "titleHe": "שחיקת תקרות קפואות (Bracket Creep): כל אינפלציה חיובית שוחקת ריאלית תקרה מוקפאת", "titleEn": "Frozen statutory caps strictly lose real purchasing power under any positive inflation", "descHe": "הוכחה אוניברסלית לשחיקה הריאלית של תקרות שאינן מוצמדות למדד (כגון תקרת קה\"ש שכיר 18,854 ₪).", "descEn": "Universal proof that non-indexed tax caps erode in real terms."},
+    {"name": "bracketCreepAndCrash2026Check", "file": "IlPension/AdvancedTax.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: תקרת קה\"ש (18,854 ₪) נשחקה ל-12,653 ₪ ריאלי; מפולת 50% ב-54% מניות = -270K ₪", "titleEn": "2026 kernel check: frozen Hishtalmut cap eroded to NIS 12,653 real; 50% crash at 54% equity = -27% drawdown", "descHe": "אימות מדויק של שחיקת 49% בתקרת קה\"ש ומבחן לחץ מפולת 50% על תיק של מיליון ₪.", "descEn": "Kernel check of 49% cap erosion and 50% equity crash stress test."},
     {"name": "insuredSalaryBoundedByCap", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק", "titleEn": "Insured salary under the statutory floor never exceeds the average wage", "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.", "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary."},
     {"name": "fullSection14DominatesFloor", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד", "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor", "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.", "descEn": "Universal proof across all wages, tenures, and ages."},
     {"name": "existingPensionAdvantage", "file": "IlPension/MandatoryPension.lean", "method": "decide +kernel", "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית", "titleEn": "Existing pension gives shorter waiting period and retroactive coverage", "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).", "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive."},
@@ -2551,6 +2557,19 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     </div>
 
     <div>
+      <h3>מבחן לחץ (מפולת 50%), החלפת קרן יקרה, מס יציאה (§100א) וסעיף 125ד</h3>
+      <div class="form-grid">
+        <label class="field"><span>חשיפה מנייתית בפנסיה ובתיק למבחן לחץ (%)</span><input id="s4-crash-eq" type="number" min="0" max="100" step="5" value="54"></label>
+        <label class="field"><span>יתרת קרן מחקה שהעלתה דמי ניהול (₪)</span><input id="s4-fund-bal" type="number" min="0" step="25000" value="0"></label>
+        <label class="field"><span>רווח ריאלי צבור בקרן היקרה (₪)</span><input id="s4-fund-gain" type="number" min="0" step="10000" value="0"></label>
+        <label class="field"><span>פער דמי ניהול שנתי שניתן לחסוך (%)</span><input id="s4-fee-diff" type="number" min="0" max="2" step="0.1" value="0.7"></label>
+        <label class="field"><span>רווח ריאלי בתיק נזיל לתכנון רילוקיישן (§100א, ₪)</span><input id="s4-exit-gain" type="number" min="0" step="25000" value="0"></label>
+        <label class="toggle-item" style="align-self:end"><input id="s4-born1948" type="checkbox"><span>יליד/ת 1948 ומטה (זכאות לפטור §125ד)</span></label>
+      </div>
+      <div id="s4-summary" class="small" style="margin-top:10px"></div>
+    </div>
+
+    <div>
       <h3>מתווה העלאת הפטור ב-161ד (2025 עד 2028) ושריון פעימות</h3>
       <div class="form-grid" style="margin-bottom:12px">
         <label class="field">
@@ -3257,6 +3276,80 @@ function runOptimizer() {
       });
     }
   }
+
+  // 6b4. Sprint 4: 50% Crash Stress Test, Switch Break-Even, Exit Tax §100a & §125d
+  const s4CrashEq = Math.min(100, Math.max(0, numVal('s4-crash-eq', 54)));
+  const s4FundBal = Math.max(0, numVal('s4-fund-bal', 0));
+  const s4FundGain = Math.max(0, numVal('s4-fund-gain', 0));
+  const s4FeeDiff = Math.max(0, numVal('s4-fee-diff', 0.7)) / 100;
+  const s4ExitGain = Math.max(0, numVal('s4-exit-gain', 0));
+  const s4Born1948 = document.getElementById('s4-born1948') && document.getElementById('s4-born1948').checked;
+  const crashDropNis = Math.round((totalNetWorth * s4CrashEq) / 200);
+  const crashDropPct = Math.round((s4CrashEq / 2) * 10) / 10;
+  const s4Notes = [
+    `מבחן לחץ (מפולת 50% במניות בחשיפה ${s4CrashEq}%): ירידה צפויה של <strong class="status-warn">-${fmt(crashDropNis)} (-${crashDropPct}%)</strong> מהשווי הכולל.`,
+    `שחיקת תקרה קפואה: תקרת קה״ש שכיר (18,854 ₪ מוקפאת מ-2004) שווה כיום ~12,653 ₪ ריאלית (-49%).`
+  ];
+  if (s4FundBal > 0 && s4FeeDiff > 0) {
+    const swTaxCost = Math.round(s4FundGain * 0.25);
+    const swAnnualSave = Math.round(s4FundBal * s4FeeDiff);
+    const swBreakEvenYrs = swAnnualSave > 0 ? Math.ceil(swTaxCost / swAnnualSave) : 99;
+    const swHorizon = Math.max(10, depositYears);
+    const swNetGain = swAnnualSave * swHorizon - swTaxCost;
+    s4Notes.push(`החלפת קרן יקרה: מס מכירה ${fmt(swTaxCost)} מול חיסכון ${fmt(swAnnualSave)}/שנה → נקודת איזון: <strong>${swBreakEvenYrs} שנים</strong>.`);
+    if (swNetGain > 0) {
+      actions.push({
+        id: 's4-switch-fund',
+        law: 'נקודת איזון להחלפת קרן יקרה (§91 מול דמי ניהול)',
+        leanProof: 'IlPension.AdvancedTax.switchBeatsHoldWhenHorizonLongEnough',
+        title: `החלף את הקרן שהעלתה דמי ניהול — החזר מס המכירה תוך ${swBreakEvenYrs} שנים (+${fmt(swNetGain)})`,
+        impactNis: swNetGain,
+        monthlyBoost: swAnnualSave / 12,
+        severity: 'medium',
+        detail: `תשלום ${fmt(swTaxCost)} מס רווחי הון היום נמחק ע״י חיסכון של ${fmt(swAnnualSave)}/שנה בדמי ניהול תוך ${swBreakEvenYrs} שנים, ומניב רווח נטו של ${fmt(swNetGain)} ל-${swHorizon} שנה.`,
+        who: 'חשבון המסחר / הבנק שלך',
+        form: 'מכירת הקרן היקרה ורכישת קרן מחקה זולה (מומלץ לקזז מול הפסדי הון קיימים באותה שנה)',
+        letter: `הנחיית ביצוע: מכירת ${fmt(s4FundBal)} מהקרן היקרה (מס משוער ${fmt(swTaxCost)}) וניוד לקרן מחקה מדד זולה יותר ב-${(s4FeeDiff*100).toFixed(2)}% לשנה.`,
+      });
+    }
+  }
+  if (s4ExitGain > 0) {
+    const exitTaxEst = Math.round(s4ExitGain * 0.25);
+    s4Notes.push(`מס יציאה (§100א): אומדן חבות מכר רעיוני = <strong class="status-warn">${fmt(exitTaxEst)}</strong> (ניתן לבחור דחייה למועד המכירה בפועל).`);
+    actions.push({
+      id: 's4-exit-tax',
+      law: 'סעיף 100א לפקודת מס הכנסה (מס יציאה בניתוק תושבות)',
+      leanProof: 'IlPension.AdvancedTax.exitTaxBoundedByQuarterOfGain',
+      title: `תכנון רילוקיישן (§100א): היערך לחבות מס יציאה של ~${fmt(exitTaxEst)} או דחייה למימוש`,
+      impactNis: exitTaxEst,
+      monthlyBoost: 0,
+      severity: 'warn',
+      detail: `בעת ניתוק תושבות מישראל חל "מכר רעיוני" על התיק הנזיל (${fmt(s4ExitGain)} רווח ריאלי → ~${fmt(exitTaxEst)} מס). ניתן לבחור בדחיית תשלום המס למועד המכירה בפועל בכפוף לדיווח.`,
+      who: 'רואה חשבון / מומחה מיסוי בינלאומי + רשות המסים',
+      form: 'טופס 1348 (הצהרת תושבות) + בחירת מסלול תשלום/דחייה לפי §100א',
+      letter: `שלום לרואה החשבון,\\nלקראת ניתוק תושבות מס, אבקש לבחון את אופן הדיווח והבחירה בדחיית תשלום מס היציאה לפי סעיף 100א על רווח ריאלי צבור של ~${fmt(s4ExitGain)}.`,
+    });
+  }
+  if (s4Born1948) {
+    const cap125d = COUPLE_MODE ? 18360 : 15000;
+    const annual125dSave = Math.round(cap125d * 0.25);
+    s4Notes.push(`פטור §125ד (ילידי 1948 ומטה): פטור שנתי על רווח של ${fmt(cap125d)} = חיסכון של <span class="status-ok">${fmt(annual125dSave)}/שנה</span>.`);
+    actions.push({
+      id: 's4-sec125d',
+      law: 'סעיף 125ד לפקודת מס הכנסה (פטור רווחי הון לילידי 1948 ומטה)',
+      leanProof: 'IlPension.AdvancedTax.sec125dSavesPositiveTax',
+      title: `בצע "מכירה רעיונית" שנתית בפוליסת חיסכון/פיקדון וחסוך ${fmt(annual125dSave)} במס (§125ד)`,
+      impactNis: annual125dSave * 10,
+      monthlyBoost: annual125dSave / 12,
+      severity: 'high',
+      detail: `ילידי 1948 ומטה זכאים לפטור שנתי ממס רווחי הון עד ${fmt(cap125d)} (${COUPLE_MODE ? 'זוג' : 'יחיד'}) ללא תלות בקצבה. נדרש מימוש/אישור שנתי והגשת דוח (טופס 135 — ניתן גם עד 6 שנים אחורה בתוספת 4% ריבית פטורה).`,
+      who: 'חברת הביטוח / הבנק + רשות המסים',
+      form: 'אישור 867 + טופס 135 להחזר מס (עד 6 שנים אחורה)',
+      letter: `שלום רב,\\nבהיותי זכאי/ת להטבת סעיף 125ד (יליד/ת 1948 ומטה), אבקש לבצע מימוש רעיוני שנתי לצורך ניצול תקרת הפטור השנתית (${fmt(cap125d)}) ולהנפיק אישור 867 מתאים.`,
+    });
+  }
+  const s4SummaryEl = document.getElementById('s4-summary');
+  if (s4SummaryEl) s4SummaryEl.innerHTML = s4Notes.join(' · ');
 
   // 6c. Self-Employed & Owner (with Lean-verified Year-End Equivalent Market Return & NI savings)
   if (WORK_STATUS === 'self') {

@@ -15,4 +15,5 @@ import IlPension.YearEndRoi
 import IlPension.FeeCompounding
 import IlPension.AssetLocation
 import IlPension.FireBridge
+import IlPension.AdvancedTax
 import Gen.Instruments

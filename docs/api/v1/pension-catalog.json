@@ -610,6 +610,60 @@
       "descEn": "Exact kernel verification of the 300x rule and CMA standard bylaws insurance benefits."
     },
     {
+      "name": "switchBeatsHoldWhenHorizonLongEnough",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "omega",
+      "titleHe": "מלכודת מס בהחלפת קרן יקרה: מכירה ותשלום 25% מס עדיפים כשהחיסכון בדמי ניהול עולה על המס",
+      "titleEn": "Fund switch break-even: paying 25% tax today beats holding when cumulative fee savings exceed tax",
+      "descHe": "מוכיח את תנאי האיזון המדויק להחלפת קרן מחקה שהעלתה דמי ניהול.",
+      "descEn": "Proves the exact break-even condition for switching out of an expensive fund."
+    },
+    {
+      "name": "switchBreakEvenExample",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "decide +kernel",
+      "titleHe": "דוגמת קרנל (300K ₪, רווח 60K ₪, חיסכון 0.70%): החלפת קרן משתלמת תוך 8 שנים",
+      "titleEn": "Kernel check (NIS 300k, NIS 60k gain, 0.70% fee cut): switching breaks even in 8 years",
+      "descHe": "אימות מדויק: 15,000 ₪ מס רווחי הון מוחזרים ע\"י 2,100 ₪/שנה חיסכון דמי ניהול (16,800 ₪ ב-8 שנים).",
+      "descEn": "Exact kernel check of 8-year switch break-even."
+    },
+    {
+      "name": "exitTaxBoundedByQuarterOfGain",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "omega",
+      "titleHe": "מס יציאה בניתוק תושבות (§100א): חסם עליון של 25% מהרווח הריאלי (לפני מס יסף)",
+      "titleEn": "Exit tax §100a on residency severance: bounded above by 25% of accumulated real gain",
+      "descHe": "מוכיח את חסם חבות המס הרעיונית בעת ניתוק תושבות מישראל לפי סעיף 100א.",
+      "descEn": "Proves the upper bound on §100a deemed-disposition exit tax."
+    },
+    {
+      "name": "sec125dSavesPositiveTax",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "omega",
+      "titleHe": "סעיף 125ד (ילידי 1948 ומטה): פטור שנתי ממס רווחי הון חוסך מס ודאי בכל רווח ריאלי",
+      "titleEn": "Section 125d (born <= 1948): annual capital gains exemption strictly saves tax",
+      "descHe": "מוכיח חיסכון מס חיובי מוחלט בפוליסות חיסכון ופיקדונות לילידי 1948 ומטה.",
+      "descEn": "Proves strictly positive annual tax savings under §125d."
+    },
+    {
+      "name": "frozenCapLosesRealValue",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "Nat.mul_lt_mul",
+      "titleHe": "שחיקת תקרות קפואות (Bracket Creep): כל אינפלציה חיובית שוחקת ריאלית תקרה מוקפאת",
+      "titleEn": "Frozen statutory caps strictly lose real purchasing power under any positive inflation",
+      "descHe": "הוכחה אוניברסלית לשחיקה הריאלית של תקרות שאינן מוצמדות למדד (כגון תקרת קה\"ש שכיר 18,854 ₪).",
+      "descEn": "Universal proof that non-indexed tax caps erode in real terms."
+    },
+    {
+      "name": "bracketCreepAndCrash2026Check",
+      "file": "IlPension/AdvancedTax.lean",
+      "method": "decide +kernel",
+      "titleHe": "אימות קרנל 2026: תקרת קה\"ש (18,854 ₪) נשחקה ל-12,653 ₪ ריאלי; מפולת 50% ב-54% מניות = -270K ₪",
+      "titleEn": "2026 kernel check: frozen Hishtalmut cap eroded to NIS 12,653 real; 50% crash at 54% equity = -27% drawdown",
+      "descHe": "אימות מדויק של שחיקת 49% בתקרת קה\"ש ומבחן לחץ מפולת 50% על תיק של מיליון ₪.",
+      "descEn": "Kernel check of 49% cap erosion and 50% equity crash stress test."
+    },
+    {
       "name": "insuredSalaryBoundedByCap",
       "file": "IlPension/MandatoryPension.lean",
       "method": "omega",

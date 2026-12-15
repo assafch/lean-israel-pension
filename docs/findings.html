@@ -51,9 +51,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
-    <p data-he="כל 45 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-       data-en="All 45 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
-      כל 45 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
+    <p data-he="כל 51 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+       data-en="All 51 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+      כל 51 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
     </p>
   </div>
 </section>
@@ -171,6 +171,42 @@
           <div class="small">IlPension/FireBridge.lean :: fireAndInsurance2026Check · <span class="status-ok">decide +kernel</span></div>
           <h3 style="margin:6px 0" data-he="אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים" data-en="Kernel check (NIS 15k salary): NIS 11,250 disability, NIS 45k 90-day cushion, NIS 2.7M survivors value">אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים</h3>
           <p class="muted" style="margin:0" data-he="אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה." data-en="Exact kernel verification of the 300x rule and CMA standard bylaws insurance benefits.">אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: switchBeatsHoldWhenHorizonLongEnough · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="מלכודת מס בהחלפת קרן יקרה: מכירה ותשלום 25% מס עדיפים כשהחיסכון בדמי ניהול עולה על המס" data-en="Fund switch break-even: paying 25% tax today beats holding when cumulative fee savings exceed tax">מלכודת מס בהחלפת קרן יקרה: מכירה ותשלום 25% מס עדיפים כשהחיסכון בדמי ניהול עולה על המס</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח את תנאי האיזון המדויק להחלפת קרן מחקה שהעלתה דמי ניהול." data-en="Proves the exact break-even condition for switching out of an expensive fund.">מוכיח את תנאי האיזון המדויק להחלפת קרן מחקה שהעלתה דמי ניהול.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: switchBreakEvenExample · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="דוגמת קרנל (300K ₪, רווח 60K ₪, חיסכון 0.70%): החלפת קרן משתלמת תוך 8 שנים" data-en="Kernel check (NIS 300k, NIS 60k gain, 0.70% fee cut): switching breaks even in 8 years">דוגמת קרנל (300K ₪, רווח 60K ₪, חיסכון 0.70%): החלפת קרן משתלמת תוך 8 שנים</h3>
+          <p class="muted" style="margin:0" data-he="אימות מדויק: 15,000 ₪ מס רווחי הון מוחזרים ע"י 2,100 ₪/שנה חיסכון דמי ניהול (16,800 ₪ ב-8 שנים)." data-en="Exact kernel check of 8-year switch break-even.">אימות מדויק: 15,000 ₪ מס רווחי הון מוחזרים ע"י 2,100 ₪/שנה חיסכון דמי ניהול (16,800 ₪ ב-8 שנים).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: exitTaxBoundedByQuarterOfGain · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="מס יציאה בניתוק תושבות (§100א): חסם עליון של 25% מהרווח הריאלי (לפני מס יסף)" data-en="Exit tax §100a on residency severance: bounded above by 25% of accumulated real gain">מס יציאה בניתוק תושבות (§100א): חסם עליון של 25% מהרווח הריאלי (לפני מס יסף)</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח את חסם חבות המס הרעיונית בעת ניתוק תושבות מישראל לפי סעיף 100א." data-en="Proves the upper bound on §100a deemed-disposition exit tax.">מוכיח את חסם חבות המס הרעיונית בעת ניתוק תושבות מישראל לפי סעיף 100א.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: sec125dSavesPositiveTax · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="סעיף 125ד (ילידי 1948 ומטה): פטור שנתי ממס רווחי הון חוסך מס ודאי בכל רווח ריאלי" data-en="Section 125d (born <= 1948): annual capital gains exemption strictly saves tax">סעיף 125ד (ילידי 1948 ומטה): פטור שנתי ממס רווחי הון חוסך מס ודאי בכל רווח ריאלי</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח חיסכון מס חיובי מוחלט בפוליסות חיסכון ופיקדונות לילידי 1948 ומטה." data-en="Proves strictly positive annual tax savings under §125d.">מוכיח חיסכון מס חיובי מוחלט בפוליסות חיסכון ופיקדונות לילידי 1948 ומטה.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: frozenCapLosesRealValue · <span class="status-ok">Nat.mul_lt_mul</span></div>
+          <h3 style="margin:6px 0" data-he="שחיקת תקרות קפואות (Bracket Creep): כל אינפלציה חיובית שוחקת ריאלית תקרה מוקפאת" data-en="Frozen statutory caps strictly lose real purchasing power under any positive inflation">שחיקת תקרות קפואות (Bracket Creep): כל אינפלציה חיובית שוחקת ריאלית תקרה מוקפאת</h3>
+          <p class="muted" style="margin:0" data-he="הוכחה אוניברסלית לשחיקה הריאלית של תקרות שאינן מוצמדות למדד (כגון תקרת קה"ש שכיר 18,854 ₪)." data-en="Universal proof that non-indexed tax caps erode in real terms.">הוכחה אוניברסלית לשחיקה הריאלית של תקרות שאינן מוצמדות למדד (כגון תקרת קה"ש שכיר 18,854 ₪).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/AdvancedTax.lean :: bracketCreepAndCrash2026Check · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="אימות קרנל 2026: תקרת קה"ש (18,854 ₪) נשחקה ל-12,653 ₪ ריאלי; מפולת 50% ב-54% מניות = -270K ₪" data-en="2026 kernel check: frozen Hishtalmut cap eroded to NIS 12,653 real; 50% crash at 54% equity = -27% drawdown">אימות קרנל 2026: תקרת קה"ש (18,854 ₪) נשחקה ל-12,653 ₪ ריאלי; מפולת 50% ב-54% מניות = -270K ₪</h3>
+          <p class="muted" style="margin:0" data-he="אימות מדויק של שחיקת 49% בתקרת קה"ש ומבחן לחץ מפולת 50% על תיק של מיליון ₪." data-en="Kernel check of 49% cap erosion and 50% equity crash stress test.">אימות מדויק של שחיקת 49% בתקרת קה"ש ומבחן לחץ מפולת 50% על תיק של מיליון ₪.</p>
         </article>
         
         <article>
