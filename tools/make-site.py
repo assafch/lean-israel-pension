@@ -522,6 +522,24 @@ body {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+:target, [id] { scroll-margin-top: 84px; }
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: -60px;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  z-index: 100;
+}
+.skip-link:focus, .skip-link:hover { top: 12px; text-decoration: none; color: #FFFFFF; }
+button, a, input, select, summary { touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);
@@ -1939,8 +1957,9 @@ def layout(
   <script src="{asset_prefix}app.js" defer></script>
 {share_tag}</head>
 <body>
+<a class="skip-link" href="#main-content">דלג לתוכן הראשי</a>
 {not_found_block}{header_html}
-<main class="{main_class}">
+<main id="main-content" class="{main_class}">
 {fallback_credit}{body_html}
 </main>
 <footer>
