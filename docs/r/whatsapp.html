@@ -346,6 +346,17 @@
     </div>
 
     <div>
+      <h3>גשר FIRE דו-שלבי (עד גיל 60), שווי נקי נזיל וחפיפת ביטוחי פנסיה</h3>
+      <div class="form-grid">
+        <label class="field"><span>הוצאה חודשית צפויה בפרישה (₪)</span><input id="fb-expenses" type="number" min="2000" step="500" value="12000"></label>
+        <label class="field"><span>גיל פרישה מוקדמת / חלקית מתוכנן</span><input id="fb-fire-age" type="number" min="30" max="60" step="1" value="50"></label>
+        <label class="field"><span>הכנסה חודשית מעבודה חלקית בגשר (Barista FIRE, ₪)</span><input id="fb-parttime" type="number" min="0" step="500" value="4000"></label>
+        <label class="field"><span>ביטוח חיים פרטי קיים (ריסק, ₪)</span><input id="fb-private-life" type="number" min="0" step="100000" value="1500000"></label>
+      </div>
+      <div id="fb-summary" class="small" style="margin-top:10px"></div>
+    </div>
+
+    <div>
       <h3>מתווה העלאת הפטור ב-161ד (2025 עד 2028) ושריון פעימות</h3>
       <div class="form-grid" style="margin-bottom:12px">
         <label class="field">
@@ -1005,6 +1016,67 @@ function runOptimizer() {
         who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
         form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
         letter: `שלום רב,\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+      });
+    }
+  }
+
+  // 6b3. Two-Stage FIRE Bridge, Liquid Net Worth & Pension Insurance Overlap (CMA Bylaws §23/§33)
+  const fbExpenses = Math.max(1000, numVal('fb-expenses', 12000));
+  const fbFireAge = Math.min(60, Math.max(age, numVal('fb-fire-age', 50)));
+  const fbPartTime = Math.max(0, numVal('fb-parttime', 4000));
+  const fbPrivateLife = Math.max(0, numVal('fb-private-life', 1500000));
+  const liquidNetWorth = dHish + dTaxable + dCash;
+  const totalNetWorth = liquidNetWorth + pensionBal;
+  const liquidMonths = Math.round((liquidNetWorth / fbExpenses) * 10) / 10;
+  const totalMonths = Math.round((totalNetWorth / fbExpenses) * 10) / 10;
+  const bridgeYears = Math.max(0, 60 - fbFireAge);
+  const bridgeMonthlyGap = Math.max(0, fbExpenses - fbPartTime);
+  const bridgeNeeded = bridgeMonthlyGap * bridgeYears * 12;
+  const bridgeSavedByBarista = Math.min(fbExpenses, fbPartTime) * bridgeYears * 12;
+  const insuredSalEst = Math.min(salary, PARAMS_2026.avgWage * 2);
+  const disabilityCover = Math.round(insuredSalEst * 0.75);
+  const cushion90d = Math.round(salary * 3);
+  const survivorsCapVal = Math.round(insuredSalEst * 0.60 * 300);
+  const replacementRatioPct = salary > 0 ? Math.round((baseMonthlyPension / salary) * 100) : 0;
+
+  const fbSummaryEl = document.getElementById('fb-summary');
+  if (fbSummaryEl) {
+    fbSummaryEl.innerHTML =
+      `שווי נקי כולל: <strong>${fmt(totalNetWorth)}</strong> (${totalMonths} חודשי מחייה) · <strong>שווי נקי נזיל: ${fmt(liquidNetWorth)} (${liquidMonths} חודשי מחייה)</strong> · ` +
+      (bridgeYears > 0 ? `גשר נזיל לגיל 60 (${bridgeYears} שנים): ${fmt(bridgeNeeded)} (עבודה חלקית חוסכת ${fmt(bridgeSavedByBarista)}). ` : '') +
+      `ביטוח בפנסיה: אכ״ע ${fmt(disabilityCover)}/חודש (כרית 90 יום נדרשת: ${fmt(cushion90d)}), ערך שארים מהוון: ${fmt(survivorsCapVal)}, שיעור תחלופה צפוי: <strong>${replacementRatioPct}%</strong>.`;
+  }
+  if (isAccumulator && bridgeYears > 0 && bridgeSavedByBarista > 0) {
+    actions.push({
+      id: 'fire-bridge',
+      law: 'פרישה דו-שלבית (FIRE Bridge) וכלל 300×',
+      leanProof: 'IlPension.FireBridge.baristaIncomeReducesBridgeNeed',
+      title: `גשר נזיל לגיל 60: נדרשים ${fmt(bridgeNeeded)} (הון נזיל נוכחי: ${liquidMonths} חודשי מחייה)`,
+      impactNis: bridgeSavedByBarista,
+      monthlyBoost: fbPartTime,
+      severity: 'medium',
+      detail: `שלב א׳ (גיל ${fbFireAge} עד 60) ממומן מהון נזיל בלבד (${fmt(liquidNetWorth)}); שלב ב׳ (60+) ממומן מהפנסיה וביטוח לאומי. הכנסה חלקית של ${fmt(fbPartTime)}/חודש מקטינה את הון הגשר ב-${fmt(bridgeSavedByBarista)}. זכור: כל 1,000 ₪ קיצוץ בהוצאה חוסך 300,000 ₪ ביעד ה-FIRE.`,
+      who: 'תכנון תזרים אישי (הפרדת תיק נזיל מהפנסיה)',
+      form: 'אין צורך בטופס — בניית כרית נזילה (קה״ש + תיק חייב) לצד מסלול מנייתי בפנסיה',
+      letter: `תוכנית פרישה דו-שלבית:\n- שווי נקי נזיל נוכחי: ${fmt(liquidNetWorth)} (${liquidMonths} חודשי מחייה).\n- יעד גשר עד גיל 60: ${fmt(bridgeNeeded)} (עם הכנסה חלקית של ${fmt(fbPartTime)}/חודש).\n- כרית חירום ל-90 ימי המתנה באכ״ע: ${fmt(cushion90d)}.`,
+    });
+  }
+  if (COUPLE_MODE && fbPrivateLife > 0 && survivorsCapVal > 0 && (survivorsCapVal + fbPrivateLife) > fbExpenses * 300) {
+    const redundantCover = Math.min(fbPrivateLife, Math.max(0, (survivorsCapVal + fbPrivateLife) - fbExpenses * 300));
+    const estAnnualPremiumSaved = Math.round((redundantCover / 100000) * 180);
+    if (redundantCover >= 200000) {
+      actions.push({
+        id: 'insurance-overlap',
+        law: 'תקנון תקני לקרן פנסיה (§23 נכות, §33 שארים)',
+        leanProof: 'IlPension.FireBridge.survivorsOffsetReducesPrivateLifeInsurance',
+        title: `בדוק כפל ביטוח חיים: קצבת השארים בפנסיה שווה ~${fmt(survivorsCapVal)} (עודף של ~${fmt(redundantCover)})`,
+        impactNis: estAnnualPremiumSaved * Math.min(15, depositYears),
+        monthlyBoost: estAnnualPremiumSaved / 12,
+        severity: 'medium',
+        detail: `קרן הפנסיה כבר כוללת קצבת שארים של 60% לאלמן/ה לכל החיים (+40% לילדים עד 21), בשווי מהוון של ~${fmt(survivorsCapVal)}. קיזוז הכיסוי הקיים מול ביטוח הריסק הפרטי (${fmt(fbPrivateLife)}) מונע ביטוח יתר ופרמיה מיותרת של ~${fmt(estAnnualPremiumSaved)}/שנה.`,
+        who: 'חברת הביטוח שבה מנוהל ביטוח החיים הפרטי (ריסק)',
+        form: 'בדיקת דוח הר הביטוח + בקשת התאמת סכום ביטוח חיים פרטי',
+        letter: `שלום רב,\nלאחר שקלול קצבת השארים הקיימת בקרן הפנסיה שלי (שווי מהוון ~${fmt(survivorsCapVal)}), אבקש לבחון הקטנת סכום ביטוח החיים הפרטי (ריסק) בהתאם לפער הכיסוי האמיתי בלבד.`,
       });
     }
   }

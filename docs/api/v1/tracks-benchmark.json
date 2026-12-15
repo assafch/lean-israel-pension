@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "legalRefs": [
+    "חוזר רשות שוק ההון — בחירת קרנות פנסיה נבחרות (ברירת מחדל), 2024–2029",
+    "חוזר רשות שוק ההון — מסלולי השקעה בקופות גמל (מודל חכ\"ם ורפורמת המסלולים 2024)",
+    "תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (הוצאות ישירות), התשס\"ח-2008"
+  ],
+  "selectedDefaultPensionFunds2024_2029": [
+    {
+      "provider": "אינפיניטי",
+      "depositFeePct": 1.0,
+      "accumFeePct": 0.22,
+      "retireeAccumFeePct": 0.3
+    },
+    {
+      "provider": "אלטשולר שחם",
+      "depositFeePct": 1.0,
+      "accumFeePct": 0.22,
+      "retireeAccumFeePct": 0.3
+    },
+    {
+      "provider": "מור",
+      "depositFeePct": 1.0,
+      "accumFeePct": 0.22,
+      "retireeAccumFeePct": 0.3
+    },
+    {
+      "provider": "מיטב",
+      "depositFeePct": 1.0,
+      "accumFeePct": 0.22,
+      "retireeAccumFeePct": 0.3
+    }
+  ],
+  "trackTransparencyWarnings": [
+    {
+      "trackName": "עוקב מדדים גמיש (רפורמת 2024)",
+      "warningHe": "שם זהה לחלוטין בין גופים אך מדיניות שונה דרמטית (100% מדדי ישראל מול 100% S&P 500) — חובה לבדוק הרכב נכסים רבעוני לפני בחירה.",
+      "observedReturnSpreadPct": 40
+    },
+    {
+      "trackName": "בני 50 ומטה (מודל חכ\"ם)",
+      "warningHe": "אין סטנדרטיזציה מחייבת בשיעור המניות בין הגופים (נע בין ~45% ל-75%+). חוסך צעיר המעוניין ב-100% מניות צריך לבחור מסלול מחקה מדד מניות ייעודי."
+    },
+    {
+      "trackName": "מחקה מדד S&P 500",
+      "warningHe": "ריכוזיות לשוק האמריקאי בלבד וחשיפה לא מגודרת למט\"ח (דולר/שקל) ברוב המסלולים — לשקול פיזור עולמי וסיכון מטבעי לקראת פרישה."
+    }
+  ],
+  "feeBenchmarks": {
+    "passiveHishtalmutTargetAccumPct": 0.5,
+    "unionHishtalmutTypicalAccumPct": 0.2,
+    "iraTypicalAccumPct": 0.35,
+    "directExpensesStatutoryCapPct": 0.25,
+    "dormantPensionStatutoryMaxAccumPct": 0.5,
+    "activePensionStatutoryMaxDepositPct": 6.0
+  }
+}

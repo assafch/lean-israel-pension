@@ -14,4 +14,5 @@ import IlPension.Mislaka
 import IlPension.YearEndRoi
 import IlPension.FeeCompounding
 import IlPension.AssetLocation
+import IlPension.FireBridge
 import Gen.Instruments

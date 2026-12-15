@@ -365,6 +365,11 @@ THEOREMS = [
     {"name": "equityInExemptDominates", "file": "IlPension/AssetLocation.lean", "method": "omega +calc", "titleHe": "מיקום נכסים בישראל (תיק אחד): מניות במעטפה פטורה ואג\"ח בחייב שולטים על הסידור ההפוך", "titleEn": "Israeli Asset Location: equities in exempt wrapper + bonds in taxable strictly dominates", "descHe": "מוכיח אוניברסלית לכל תיק חיובי שבו 5×תשואת מניות > 3×תשואת אג\"ח כי הצבת מניות בקה\"ש/פנסיה מניבה נטו גבוה יותר.", "descEn": "Proves universally for any positive sleeve with 5*rEq > 3*rBond that placing equities in exempt accounts strictly dominates."},
     {"name": "equityInExemptWhenEqBeatsBond", "file": "IlPension/AssetLocation.lean", "method": "corollary", "titleHe": "מסקנת תיק אחד: בכל תשואת מניות גבוהה או שווה לאג\"ח — המניות שייכות לקה\"ש ולפנסיה", "titleEn": "Corollary: whenever equity return >= bond return, equities belong in exempt wrappers", "descHe": "מסקנה ישירה ממיסוי ישראלי (25% ריאלי על מניות מול 15% נומינלי על אג\"ח — הפוך מארה\"ב).", "descEn": "Direct corollary of Israeli tax rates (25% real equity vs 15% nominal bond — opposite of the US)."},
     {"name": "haSolidit300kExample", "file": "IlPension/AssetLocation.lean", "method": "decide +kernel", "titleHe": "דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה", "titleEn": "Kernel example (NIS 300k 50/50): optimal Asset Location saves NIS 2,175 in year 1 alone", "descHe": "אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג\"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה.", "descEn": "Exact check on NIS 150k equity at 7% + NIS 150k bond at 2% before 20-year compounding."},
+    {"name": "expenseCutSaves300xCapital", "file": "IlPension/FireBridge.lean", "method": "Nat.add_mul", "titleHe": "כלל ה-300× (FIRE 4%): כל קיצוץ של 1,000 ₪ בהוצאה חודשית חוסך 300,000 ₪ בצבירה", "titleEn": "300x FIRE rule: every NIS 1,000/mo expense cut saves NIS 300,000 in target capital", "descHe": "הוכחה אוניברסלית לכל הוצאה חודשית וקיצוץ במסגרת כלל המשיכה של 4%.", "descEn": "Universal proof of the 300x capital reduction under the 4% safe withdrawal rule."},
+    {"name": "baristaIncomeReducesBridgeNeed", "file": "IlPension/FireBridge.lean", "method": "omega +mul", "titleHe": "פרישה חלקית (Barista FIRE): הכנסה חלקית מקטינה ממשית את הון הגשר עד גיל 60", "titleEn": "Partial / Barista FIRE: part-time income strictly lowers the pre-60 liquid bridge", "descHe": "מוכיח כי במודל פרישה דו-שלבי, כל הכנסה אקטיבית חלקית מקטינה ישירות את ההון הנזיל הנדרש עד כניסת הפנסיה.", "descEn": "Proves part-time income strictly lowers required liquid bridge capital until age 60."},
+    {"name": "survivorsOffsetReducesPrivateLifeInsurance", "file": "IlPension/FireBridge.lean", "method": "omega", "titleHe": "חפיפת ביטוח ופנסיה (תקנון תקני §33): קיזוז קצבת שארים מונע כפל בביטוח חיים פרטי", "titleEn": "CMA Bylaws §33: accounting for pension survivors cover strictly reduces private life insurance gap", "descHe": "מוכיח כי שקלול קצבת שארים של 60% לכל החיים מקטין ישירות את סכום ביטוח הריסק הפרטי הנדרש.", "descEn": "Proves offsetting 60% spouse survivors pension reduces redundant private term life cover."},
+    {"name": "swr400Exceeds300By100x", "file": "IlPension/FireBridge.lean", "method": "omega", "titleHe": "השוואת כלל 3% (400×) מול כלל 4% (300×): פער מדויק של 100 חודשי מחייה", "titleEn": "3% SWR (400x) vs 4% SWR (300x): exact difference of 100 months of expenses", "descHe": "הוכחת הפער המתמטי המדויק בין יעד פרישה שמרני (3%) ליעד קלאסי (4%).", "descEn": "Exact difference between conservative 3% and standard 4% withdrawal targets."},
+    {"name": "fireAndInsurance2026Check", "file": "IlPension/FireBridge.lean", "method": "decide +kernel", "titleHe": "אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ\"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים", "titleEn": "Kernel check (NIS 15k salary): NIS 11,250 disability, NIS 45k 90-day cushion, NIS 2.7M survivors value", "descHe": "אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה.", "descEn": "Exact kernel verification of the 300x rule and CMA standard bylaws insurance benefits."},
     {"name": "insuredSalaryBoundedByCap", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "השכר המבוטח לפי רצפת החוק אינו עולה על השכר הממוצע במשק", "titleEn": "Insured salary under the statutory floor never exceeds the average wage", "descHe": "לכל שכר ברוטו ולכל פרמטר שכר ממוצע, סעיף 6(ג) חוסם את השכר המבוטח בתקרה.", "descEn": "For every gross salary and average wage parameter, §6(c) caps insured salary."},
     {"name": "fullSection14DominatesFloor", "file": "IlPension/MandatoryPension.lean", "method": "omega", "titleHe": "הסדר סעיף 14 מלא (8.33%) עדיף חלש על רצפת 6% לכל עובד", "titleEn": "Full §14 severance (8.33%) weakly dominates the 6% statutory floor", "descHe": "הוכחה אוניברסלית לכל שכר, ותק וגיל שההפקדה החודשית הכוללת אינה קטנה תחת 8.33%.", "descEn": "Universal proof across all wages, tenures, and ages."},
     {"name": "existingPensionAdvantage", "file": "IlPension/MandatoryPension.lean", "method": "decide +kernel", "titleHe": "עובד עם פנסיה קיימת נהנה מתקופת המתנה קצרה יותר והפקדה רטרואקטיבית", "titleEn": "Existing pension gives shorter waiting period and retroactive coverage", "descHe": "3 חודשים רטרואקטיבית מיום 1 לעומת 6 חודשים ללא רטרואקטיביות (סעיף 6(ה) ו-(ו)).", "descEn": "3 months retroactive from day 1 vs. 6 months non-retroactive."},
@@ -2535,6 +2540,17 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     </div>
 
     <div>
+      <h3>גשר FIRE דו-שלבי (עד גיל 60), שווי נקי נזיל וחפיפת ביטוחי פנסיה</h3>
+      <div class="form-grid">
+        <label class="field"><span>הוצאה חודשית צפויה בפרישה (₪)</span><input id="fb-expenses" type="number" min="2000" step="500" value="12000"></label>
+        <label class="field"><span>גיל פרישה מוקדמת / חלקית מתוכנן</span><input id="fb-fire-age" type="number" min="30" max="60" step="1" value="50"></label>
+        <label class="field"><span>הכנסה חודשית מעבודה חלקית בגשר (Barista FIRE, ₪)</span><input id="fb-parttime" type="number" min="0" step="500" value="4000"></label>
+        <label class="field"><span>ביטוח חיים פרטי קיים (ריסק, ₪)</span><input id="fb-private-life" type="number" min="0" step="100000" value="1500000"></label>
+      </div>
+      <div id="fb-summary" class="small" style="margin-top:10px"></div>
+    </div>
+
+    <div>
       <h3>מתווה העלאת הפטור ב-161ד (2025 עד 2028) ושריון פעימות</h3>
       <div class="form-grid" style="margin-bottom:12px">
         <label class="field">
@@ -3177,6 +3193,67 @@ function runOptimizer() {
         who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
         form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
         letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+      });
+    }
+  }
+
+  // 6b3. Two-Stage FIRE Bridge, Liquid Net Worth & Pension Insurance Overlap (CMA Bylaws §23/§33)
+  const fbExpenses = Math.max(1000, numVal('fb-expenses', 12000));
+  const fbFireAge = Math.min(60, Math.max(age, numVal('fb-fire-age', 50)));
+  const fbPartTime = Math.max(0, numVal('fb-parttime', 4000));
+  const fbPrivateLife = Math.max(0, numVal('fb-private-life', 1500000));
+  const liquidNetWorth = dHish + dTaxable + dCash;
+  const totalNetWorth = liquidNetWorth + pensionBal;
+  const liquidMonths = Math.round((liquidNetWorth / fbExpenses) * 10) / 10;
+  const totalMonths = Math.round((totalNetWorth / fbExpenses) * 10) / 10;
+  const bridgeYears = Math.max(0, 60 - fbFireAge);
+  const bridgeMonthlyGap = Math.max(0, fbExpenses - fbPartTime);
+  const bridgeNeeded = bridgeMonthlyGap * bridgeYears * 12;
+  const bridgeSavedByBarista = Math.min(fbExpenses, fbPartTime) * bridgeYears * 12;
+  const insuredSalEst = Math.min(salary, PARAMS_2026.avgWage * 2);
+  const disabilityCover = Math.round(insuredSalEst * 0.75);
+  const cushion90d = Math.round(salary * 3);
+  const survivorsCapVal = Math.round(insuredSalEst * 0.60 * 300);
+  const replacementRatioPct = salary > 0 ? Math.round((baseMonthlyPension / salary) * 100) : 0;
+
+  const fbSummaryEl = document.getElementById('fb-summary');
+  if (fbSummaryEl) {
+    fbSummaryEl.innerHTML =
+      `שווי נקי כולל: <strong>${fmt(totalNetWorth)}</strong> (${totalMonths} חודשי מחייה) · <strong>שווי נקי נזיל: ${fmt(liquidNetWorth)} (${liquidMonths} חודשי מחייה)</strong> · ` +
+      (bridgeYears > 0 ? `גשר נזיל לגיל 60 (${bridgeYears} שנים): ${fmt(bridgeNeeded)} (עבודה חלקית חוסכת ${fmt(bridgeSavedByBarista)}). ` : '') +
+      `ביטוח בפנסיה: אכ״ע ${fmt(disabilityCover)}/חודש (כרית 90 יום נדרשת: ${fmt(cushion90d)}), ערך שארים מהוון: ${fmt(survivorsCapVal)}, שיעור תחלופה צפוי: <strong>${replacementRatioPct}%</strong>.`;
+  }
+  if (isAccumulator && bridgeYears > 0 && bridgeSavedByBarista > 0) {
+    actions.push({
+      id: 'fire-bridge',
+      law: 'פרישה דו-שלבית (FIRE Bridge) וכלל 300×',
+      leanProof: 'IlPension.FireBridge.baristaIncomeReducesBridgeNeed',
+      title: `גשר נזיל לגיל 60: נדרשים ${fmt(bridgeNeeded)} (הון נזיל נוכחי: ${liquidMonths} חודשי מחייה)`,
+      impactNis: bridgeSavedByBarista,
+      monthlyBoost: fbPartTime,
+      severity: 'medium',
+      detail: `שלב א׳ (גיל ${fbFireAge} עד 60) ממומן מהון נזיל בלבד (${fmt(liquidNetWorth)}); שלב ב׳ (60+) ממומן מהפנסיה וביטוח לאומי. הכנסה חלקית של ${fmt(fbPartTime)}/חודש מקטינה את הון הגשר ב-${fmt(bridgeSavedByBarista)}. זכור: כל 1,000 ₪ קיצוץ בהוצאה חוסך 300,000 ₪ ביעד ה-FIRE.`,
+      who: 'תכנון תזרים אישי (הפרדת תיק נזיל מהפנסיה)',
+      form: 'אין צורך בטופס — בניית כרית נזילה (קה״ש + תיק חייב) לצד מסלול מנייתי בפנסיה',
+      letter: `תוכנית פרישה דו-שלבית:\\n- שווי נקי נזיל נוכחי: ${fmt(liquidNetWorth)} (${liquidMonths} חודשי מחייה).\\n- יעד גשר עד גיל 60: ${fmt(bridgeNeeded)} (עם הכנסה חלקית של ${fmt(fbPartTime)}/חודש).\\n- כרית חירום ל-90 ימי המתנה באכ״ע: ${fmt(cushion90d)}.`,
+    });
+  }
+  if (COUPLE_MODE && fbPrivateLife > 0 && survivorsCapVal > 0 && (survivorsCapVal + fbPrivateLife) > fbExpenses * 300) {
+    const redundantCover = Math.min(fbPrivateLife, Math.max(0, (survivorsCapVal + fbPrivateLife) - fbExpenses * 300));
+    const estAnnualPremiumSaved = Math.round((redundantCover / 100000) * 180);
+    if (redundantCover >= 200000) {
+      actions.push({
+        id: 'insurance-overlap',
+        law: 'תקנון תקני לקרן פנסיה (§23 נכות, §33 שארים)',
+        leanProof: 'IlPension.FireBridge.survivorsOffsetReducesPrivateLifeInsurance',
+        title: `בדוק כפל ביטוח חיים: קצבת השארים בפנסיה שווה ~${fmt(survivorsCapVal)} (עודף של ~${fmt(redundantCover)})`,
+        impactNis: estAnnualPremiumSaved * Math.min(15, depositYears),
+        monthlyBoost: estAnnualPremiumSaved / 12,
+        severity: 'medium',
+        detail: `קרן הפנסיה כבר כוללת קצבת שארים של 60% לאלמן/ה לכל החיים (+40% לילדים עד 21), בשווי מהוון של ~${fmt(survivorsCapVal)}. קיזוז הכיסוי הקיים מול ביטוח הריסק הפרטי (${fmt(fbPrivateLife)}) מונע ביטוח יתר ופרמיה מיותרת של ~${fmt(estAnnualPremiumSaved)}/שנה.`,
+        who: 'חברת הביטוח שבה מנוהל ביטוח החיים הפרטי (ריסק)',
+        form: 'בדיקת דוח הר הביטוח + בקשת התאמת סכום ביטוח חיים פרטי',
+        letter: `שלום רב,\\nלאחר שקלול קצבת השארים הקיימת בקרן הפנסיה שלי (שווי מהוון ~${fmt(survivorsCapVal)}), אבקש לבחון הקטנת סכום ביטוח החיים הפרטי (ריסק) בהתאם לפער הכיסוי האמיתי בלבד.`,
       });
     }
   }
@@ -4003,7 +4080,48 @@ def main() -> None:
     (API_DIR / "asset-location-matrix.json").write_text(
         json.dumps(asset_location_matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Built site in {DOCS} ({len(INSTRUMENTS)} instruments, {len(THEOREMS)} theorems, 4 JSON API datasets).")
+
+    tracks_benchmark = {
+        "schemaVersion": "1.0",
+        "legalRefs": [
+            "חוזר רשות שוק ההון — בחירת קרנות פנסיה נבחרות (ברירת מחדל), 2024–2029",
+            "חוזר רשות שוק ההון — מסלולי השקעה בקופות גמל (מודל חכ\"ם ורפורמת המסלולים 2024)",
+            "תקנות הפיקוח על שירותים פיננסיים (קופות גמל) (הוצאות ישירות), התשס\"ח-2008",
+        ],
+        "selectedDefaultPensionFunds2024_2029": [
+            {"provider": "אינפיניטי", "depositFeePct": 1.00, "accumFeePct": 0.22, "retireeAccumFeePct": 0.30},
+            {"provider": "אלטשולר שחם", "depositFeePct": 1.00, "accumFeePct": 0.22, "retireeAccumFeePct": 0.30},
+            {"provider": "מור", "depositFeePct": 1.00, "accumFeePct": 0.22, "retireeAccumFeePct": 0.30},
+            {"provider": "מיטב", "depositFeePct": 1.00, "accumFeePct": 0.22, "retireeAccumFeePct": 0.30},
+        ],
+        "trackTransparencyWarnings": [
+            {
+                "trackName": "עוקב מדדים גמיש (רפורמת 2024)",
+                "warningHe": "שם זהה לחלוטין בין גופים אך מדיניות שונה דרמטית (100% מדדי ישראל מול 100% S&P 500) — חובה לבדוק הרכב נכסים רבעוני לפני בחירה.",
+                "observedReturnSpreadPct": 40,
+            },
+            {
+                "trackName": "בני 50 ומטה (מודל חכ\"ם)",
+                "warningHe": "אין סטנדרטיזציה מחייבת בשיעור המניות בין הגופים (נע בין ~45% ל-75%+). חוסך צעיר המעוניין ב-100% מניות צריך לבחור מסלול מחקה מדד מניות ייעודי.",
+            },
+            {
+                "trackName": "מחקה מדד S&P 500",
+                "warningHe": "ריכוזיות לשוק האמריקאי בלבד וחשיפה לא מגודרת למט\"ח (דולר/שקל) ברוב המסלולים — לשקול פיזור עולמי וסיכון מטבעי לקראת פרישה.",
+            },
+        ],
+        "feeBenchmarks": {
+            "passiveHishtalmutTargetAccumPct": 0.50,
+            "unionHishtalmutTypicalAccumPct": 0.20,
+            "iraTypicalAccumPct": 0.35,
+            "directExpensesStatutoryCapPct": 0.25,
+            "dormantPensionStatutoryMaxAccumPct": 0.50,
+            "activePensionStatutoryMaxDepositPct": 6.00,
+        },
+    }
+    (API_DIR / "tracks-benchmark.json").write_text(
+        json.dumps(tracks_benchmark, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Built site in {DOCS} ({len(INSTRUMENTS)} instruments, {len(THEOREMS)} theorems, 5 JSON API datasets).")
 
 
 if __name__ == "__main__":

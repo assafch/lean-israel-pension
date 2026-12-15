@@ -51,9 +51,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <h1 data-he="הוכחות מאומתות ב-Lean 4" data-en="Lean 4 Verified Theorems">הוכחות מאומתות ב-Lean 4</h1>
-    <p data-he="כל 40 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
-       data-en="All 40 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
-      כל 40 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
+    <p data-he="כל 45 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות."
+       data-en="All 45 theorems are verified by the Lean 4 kernel via lake build with zero external dependencies.">
+      כל 45 המשפטים נבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות.
     </p>
   </div>
 </section>
@@ -141,6 +141,36 @@
           <div class="small">IlPension/AssetLocation.lean :: haSolidit300kExample · <span class="status-ok">decide +kernel</span></div>
           <h3 style="margin:6px 0" data-he="דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה" data-en="Kernel example (NIS 300k 50/50): optimal Asset Location saves NIS 2,175 in year 1 alone">דוגמת קרנל (300,000 ₪, 50/50): מיקום נכסים אופטימלי חוסך 2,175 ₪ כבר בשנה הראשונה</h3>
           <p class="muted" style="margin:0" data-he="אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה." data-en="Exact check on NIS 150k equity at 7% + NIS 150k bond at 2% before 20-year compounding.">אימות מדויק של 150K ₪ מניות ב-7% ו-150K ₪ אג"ח ב-2% — פער שמצטבר לכ-13% לאורך 20 שנה.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FireBridge.lean :: expenseCutSaves300xCapital · <span class="status-ok">Nat.add_mul</span></div>
+          <h3 style="margin:6px 0" data-he="כלל ה-300× (FIRE 4%): כל קיצוץ של 1,000 ₪ בהוצאה חודשית חוסך 300,000 ₪ בצבירה" data-en="300x FIRE rule: every NIS 1,000/mo expense cut saves NIS 300,000 in target capital">כלל ה-300× (FIRE 4%): כל קיצוץ של 1,000 ₪ בהוצאה חודשית חוסך 300,000 ₪ בצבירה</h3>
+          <p class="muted" style="margin:0" data-he="הוכחה אוניברסלית לכל הוצאה חודשית וקיצוץ במסגרת כלל המשיכה של 4%." data-en="Universal proof of the 300x capital reduction under the 4% safe withdrawal rule.">הוכחה אוניברסלית לכל הוצאה חודשית וקיצוץ במסגרת כלל המשיכה של 4%.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FireBridge.lean :: baristaIncomeReducesBridgeNeed · <span class="status-ok">omega +mul</span></div>
+          <h3 style="margin:6px 0" data-he="פרישה חלקית (Barista FIRE): הכנסה חלקית מקטינה ממשית את הון הגשר עד גיל 60" data-en="Partial / Barista FIRE: part-time income strictly lowers the pre-60 liquid bridge">פרישה חלקית (Barista FIRE): הכנסה חלקית מקטינה ממשית את הון הגשר עד גיל 60</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי במודל פרישה דו-שלבי, כל הכנסה אקטיבית חלקית מקטינה ישירות את ההון הנזיל הנדרש עד כניסת הפנסיה." data-en="Proves part-time income strictly lowers required liquid bridge capital until age 60.">מוכיח כי במודל פרישה דו-שלבי, כל הכנסה אקטיבית חלקית מקטינה ישירות את ההון הנזיל הנדרש עד כניסת הפנסיה.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FireBridge.lean :: survivorsOffsetReducesPrivateLifeInsurance · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="חפיפת ביטוח ופנסיה (תקנון תקני §33): קיזוז קצבת שארים מונע כפל בביטוח חיים פרטי" data-en="CMA Bylaws §33: accounting for pension survivors cover strictly reduces private life insurance gap">חפיפת ביטוח ופנסיה (תקנון תקני §33): קיזוז קצבת שארים מונע כפל בביטוח חיים פרטי</h3>
+          <p class="muted" style="margin:0" data-he="מוכיח כי שקלול קצבת שארים של 60% לכל החיים מקטין ישירות את סכום ביטוח הריסק הפרטי הנדרש." data-en="Proves offsetting 60% spouse survivors pension reduces redundant private term life cover.">מוכיח כי שקלול קצבת שארים של 60% לכל החיים מקטין ישירות את סכום ביטוח הריסק הפרטי הנדרש.</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FireBridge.lean :: swr400Exceeds300By100x · <span class="status-ok">omega</span></div>
+          <h3 style="margin:6px 0" data-he="השוואת כלל 3% (400×) מול כלל 4% (300×): פער מדויק של 100 חודשי מחייה" data-en="3% SWR (400x) vs 4% SWR (300x): exact difference of 100 months of expenses">השוואת כלל 3% (400×) מול כלל 4% (300×): פער מדויק של 100 חודשי מחייה</h3>
+          <p class="muted" style="margin:0" data-he="הוכחת הפער המתמטי המדויק בין יעד פרישה שמרני (3%) ליעד קלאסי (4%)." data-en="Exact difference between conservative 3% and standard 4% withdrawal targets.">הוכחת הפער המתמטי המדויק בין יעד פרישה שמרני (3%) ליעד קלאסי (4%).</p>
+        </article>
+        
+        <article>
+          <div class="small">IlPension/FireBridge.lean :: fireAndInsurance2026Check · <span class="status-ok">decide +kernel</span></div>
+          <h3 style="margin:6px 0" data-he="אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים" data-en="Kernel check (NIS 15k salary): NIS 11,250 disability, NIS 45k 90-day cushion, NIS 2.7M survivors value">אימות קרנל (שכר 15,000 ₪): 11,250 ₪ אכ"ע, 45,000 ₪ כרית 90 יום ו-2.7M ₪ ערך שארים</h3>
+          <p class="muted" style="margin:0" data-he="אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה." data-en="Exact kernel verification of the 300x rule and CMA standard bylaws insurance benefits.">אימות מדויק של כלל 300× ושלושת רכיבי הביטוח בתקנון התקני של קרן הפנסיה.</p>
         </article>
         
         <article>
