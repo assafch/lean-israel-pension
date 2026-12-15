@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=c67696fa">
+  <link rel="stylesheet" href="../style.css?v=b5ffdf3e">
   <script src="../app.js" defer></script>
   <script src="../share.js" defer></script>
 </head>
@@ -1397,25 +1397,25 @@ function runOptimizer() {
       <td><strong>${COUPLE_MODE ? 'סל פטור זוגי בטופס 161ד' : 'סל פטור בטופס 161ד'}</strong></td>
       <td class="num">${fmt(displayedNaiveBasket)}</td>
       <td class="num">${fmt(displayedBasket)}</td>
-      <td class="num delta-pos">+${fmt(displayedBasket - displayedNaiveBasket)}</td>
+      <td class="num delta-pos"><bdi>+${fmt(displayedBasket - displayedNaiveBasket)}</bdi></td>
     </tr>
     <tr>
       <td><strong>מס על פיצויים חייבים (§8(ג))</strong></td>
       <td class="num">${fmt(naiveSevTax)}</td>
       <td class="num">${fmt(optSevTax)}</td>
-      <td class="num delta-pos">חיסכון ${fmt(naiveSevTax - optSevTax)}</td>
+      <td class="num delta-pos">חיסכון <bdi>${fmt(naiveSevTax - optSevTax)}</bdi></td>
     </tr>
     <tr>
       <td><strong>קצבה חודשית נטו משוערת</strong></td>
       <td class="num">${fmt(naiveNetPension)}</td>
       <td class="num">${fmt(optNetPension)}</td>
-      <td class="num delta-pos">+${fmt(netMonthlyGain)} בחודש</td>
+      <td class="num delta-pos"><bdi>+${fmt(netMonthlyGain)}</bdi> בחודש</td>
     </tr>
     <tr>
       <td><strong>פוטנציאל חיסכון מס כולל</strong></td>
       <td class="num">0 ₪</td>
       <td class="num">${fmt(totalTaxSaved)}</td>
-      <td class="num delta-pos">+${fmt(totalTaxSaved)}</td>
+      <td class="num delta-pos"><bdi>+${fmt(totalTaxSaved)}</bdi></td>
     </tr>
   `;
 }
