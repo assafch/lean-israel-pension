@@ -20,9 +20,10 @@
 ### בוצע
 - [x] Google Search Console אומת ו-`sitemap.xml` הוגש — 15.12.2026, אסף.
 - [x] Bing Webmaster Tools (מזין גם ChatGPT Search ו-AI Performance) אומת ו-`sitemap.xml` הוגש (18 URLs זוהו, 0 שגיאות, 0 אזהרות) — 15.12.2026, אסף.
+- [x] Cloudflare Web Analytics (ללא עוגיות) הוקם עבור `assafch.github.io` והוטמע ב-`tools/make-site.py` בכל 18 העמודים — 15.12.2026, אסף.
 
-### חסם לאסף (2 דקות)
-- [ ] **אסף:** ליצור אתר ב-Cloudflare Web Analytics (או GoatCounter) ולמסור לדן את ה-token של ה-beacon. עד אז `metrics.csv` מבוסס על נתוני GSC + Bing בלבד.
+### חסם לאסף
+- אין חסמים טכניים פתוחים (GSC + Bing + Cloudflare Web Analytics פעילים). טיוטות ההשקה של נועה ממתינות לאישור ב-`growth/distribution-log.md`.
 
 ### אורי (SEO / GEO / תוכן)
 - [ ] **ביקורת sitemap (עד יום ג׳ 16.12):** לוודא ש-`https://assafch.github.io/lean-israel-pension/sitemap.xml` מכיל את כל העמודים החיים (כיום 18 כתובות: דף הבית, 13 עמודי כלים — optimize, blog, rules, laws, findings, 161d, tikun-190, prisa-pitzuim, mislaka, baal-shlita, keren-hishtalmut-prisha, bituach-menahalim-mekadem, pensia-le-zugot — ו-4 מאמרי `blog/`) ושכל ה-URL מחזירים 200. תוצר: שורה ביומן עם התוצאה.
@@ -38,7 +39,7 @@
 
 ### דן (אנליטיקה / CRO)
 - [x] **Bing + sitemap:** בוצע 15.12.2026 (18 כתובות זוהו, 0 שגיאות). דן מתעד ב-`metrics.csv`.
-- [ ] **Cloudflare Web Analytics (עד 17.12, אחרי קבלת token):** להוסיף את שורת ה-`<script>` ב-`tools/make-site.py`. לפני push: `python3 -W error tools/make-site.py`, `node --check`, ובדיקת מובייל 390px (`scrollWidth <= innerWidth`). הקומיט הזה ראשון על `make-site.py` — אורי/דן לא עורכים אותו במקביל.
+- [x] **Cloudflare Web Analytics:** הוטמע ב-`tools/make-site.py` ונבנה לכל 18 העמודים (15.12.2026, hostname `assafch.github.io`). דן מתעד מבקרים יומיים ב-`metrics.csv`.
 - [ ] **אינדוקס (עד 16.12):** ב-GSC URL Inspection → "Request indexing" לחמשת העמודים המובילים: `optimize.html`, `161d.html`, `mislaka.html`, `tikun-190.html`, `prisa-pitzuim.html`. תיעוד ב-`metrics.csv` (notes).
 - [ ] **מדידה יומית 20:00:** שורה ב-`growth/metrics.csv` (יוניקים, צפיות, חשיפות, קליקים, CTR, מקור ועמוד מובילים). עד חיבור Cloudflare: נתוני GSC בלבד, ולציין זאת.
 
@@ -52,3 +53,4 @@
 - **2026-12-15 (Launch):** הוקמו 18 עמודים, בוט יומי עם Nano Banana 3 רץ בהצלחה ב-GitHub Actions, פלייבוק 4 בוטים ולוח משימות באוויר.
 - **2026-12-15:** GSC מאומת + sitemap הוגש; טוקן כתיבה לריפו אושר; תוכנית שבוע 1 הופעלה.
 - **2026-12-15:** Bing Webmaster Tools אומת + `sitemap.xml` הוגש (18 URLs זוהו, 0 שגיאות, 0 אזהרות). חסם פתוח יחיד לאסף: token לאנליטיקס (Cloudflare Web Analytics / GoatCounter).
+- **2026-12-15:** Cloudflare Web Analytics (ללא עוגיות) הוקם עבור `assafch.github.io` והוטמע בכל 18 העמודים. כל תשתית המדידה והאינדוקס פעילה.

@@ -846,6 +846,14 @@ APP_JS = """\
 """
 
 
+CF_ANALYTICS_SNIPPET = (
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"dd04ce94819943d6a9aff1bab0f6ae6a\"}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
+
+
 def layout(
     title_he: str,
     active: str,
@@ -938,6 +946,7 @@ def layout(
   </div>
 </footer>
 {extra_script}
+{CF_ANALYTICS_SNIPPET}
 </body>
 </html>
 """
