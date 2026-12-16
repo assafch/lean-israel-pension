@@ -354,6 +354,13 @@ SEO_LANDING_PAGES = [
 ]
 
 
+DISCLAIMER_HE = "פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח. התוכן הוא מידע כללי בלבד ואינו ייעוץ פנסיוני או מיסויי אישי."
+
+
+def render_disclaimer() -> str:
+    return f'<p class="small muted" style="margin-top:20px" role="note">{html.escape(DISCLAIMER_HE)}</p>'
+
+
 def render_flowchart_html(steps: list[dict]) -> str:
     items = []
     for idx, s in enumerate(steps):
@@ -473,7 +480,19 @@ def load_posts(posts_dir: Path) -> list[dict]:
     return posts
 
 
+BLOG_INDEX_FAQ = [
+    {"q": "מאיפה מגיעים המספרים במדריכים?", "a": "המדריכים נכתבים לפי טבלת הנתונים של האתר לשנת 2026. חלק מהנוסחאות מוכחות במשפטי Lean 4 בקוד הפתוח, וחלק מהתקרות נבדקו מול לוח העזר של רשות המסים לשנת 2026. סכום שמובא להמחשה מסומן כ\"לדוגמה\". מצאתם טעות? אפשר לפתוח Issue בריפו ב-GitHub."},
+    {"q": "האם המדריכים הם ייעוץ פנסיוני או ייעוץ מס?", "a": "לא. פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח. המדריכים הם מידע כללי ואינם ייעוץ פנסיוני או מיסויי אישי."},
+    {"q": "צריך להירשם או למסור פרטים כדי להשתמש במחשבונים?", "a": "לא. אין הרשמה, והחישובים רצים בדפדפן שלכם בלי לשלוח פרטים מזהים."},
+    {"q": "איך אפשר לעקוב אחרי מדריכים חדשים?", "a": "המדריכים מתעדכנים באופן שוטף, ואפשר לעקוב אחריהם דרך עדכון ה-RSS של האתר (feed.xml)."},
+]
+
+
 def build_blog_index(posts: list[dict], layout_fn, base_url: str) -> str:
+    faq_html = "".join(
+        f'<div><h3>{html.escape(f["q"])}</h3><p class="muted" style="margin:0">{html.escape(f["a"])}</p></div>'
+        for f in BLOG_INDEX_FAQ
+    )
     cards = []
     for post in posts:
         cards.append(f"""
@@ -497,15 +516,34 @@ def build_blog_index(posts: list[dict], layout_fn, base_url: str) -> str:
   </div>
 </section>
 <div class="blog-grid">{"".join(cards)}</div>
+<section class="surface" style="margin-top:28px">
+  <h2>שאלות נפוצות על המדריכים</h2>
+  <div class="divider-list">{faq_html}</div>
+</section>
+{render_disclaimer()}
 {render_cluster_links("")}
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "בלוג פנסיה פתוחה",
-        "url": f"{base_url}/blog.html",
-        "inLanguage": "he",
-    }
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "בלוג פנסיה פתוחה",
+            "url": f"{base_url}/blog.html",
+            "inLanguage": "he",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": f["q"],
+                    "acceptedAnswer": {"@type": "Answer", "text": f["a"]},
+                }
+                for f in BLOG_INDEX_FAQ
+            ],
+        },
+    ]
     return layout_fn(
         "בלוג ומדריכי פרישה",
         "blog",
@@ -519,6 +557,19 @@ def build_blog_index(posts: list[dict], layout_fn, base_url: str) -> str:
 
 def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
     url = f"{base_url}/blog/{post['slug']}.html"
+    cta = post.get("cta") or {}
+    links = post.get("internalLinks") or []
+    links_html = ""
+    if links:
+        items = "".join(
+            f'<li><a href="../{html.escape(l["href"])}">{html.escape(l["text"])}</a></li>'
+            for l in links
+        )
+        links_html = f'''
+<section class="surface" style="margin-top:28px">
+  <h2>קריאה נוספת באתר</h2>
+  <ul style="margin:0;padding-inline-start:20px">{items}</ul>
+</section>'''
     img_url = f"{base_url}/{post['image']}"
     sections_html = "".join(
         f'<section style="margin-top:24px"><h2>{html.escape(s["heading"])}</h2><p>{html.escape(s["body"])}</p></section>'
@@ -547,7 +598,7 @@ def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
 {render_flowchart_html(post.get('flowchart', []))}
 
 <div style="margin:24px 0">
-  <a class="btn" href="../optimize.html">בדוק את המספרים שלך באופטימייזר החינמי</a>
+  <a class="btn" href="../{html.escape(cta.get('href', 'optimize.html'))}">{html.escape(cta.get('text', 'בדוק את המספרים שלך באופטימייזר החינמי'))}</a>
 </div>
 
 {sections_html}
@@ -557,7 +608,8 @@ def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
   <div class="divider-list">{faq_html}</div>
   <p class="small" style="margin-top:14px"><a href="../findings.html">בדיקת הנוסחה לפי סעיפי החוק ←</a></p>
 </section>
-
+{links_html}
+{render_disclaimer()}
 {render_share_bar(post['title'], url)}
 {render_cluster_links(post.get('relatedPage', ''), prefix='../')}
 """
@@ -568,7 +620,7 @@ def build_blog_post(post: dict, layout_fn, base_url: str) -> str:
             "headline": post["title"],
             "description": post["description"],
             "datePublished": post["date"],
-            "dateModified": post["date"],
+            "dateModified": post.get("dateModified", post["date"]),
             "image": img_url,
             "inLanguage": "he",
             "author": {"@type": "Organization", "name": "פנסיה פתוחה (Open Pension IL)"},
@@ -635,6 +687,7 @@ def build_llms_txt(posts: list[dict], base_url: str) -> tuple[str, str]:
         "> Free, open-source, 100% client-side Israeli retirement & pension tax optimization web app verified with 28 Lean 4 mathematical proofs (no Mathlib, zero PII, zero ad spend).",
         "",
         "## Core Tools",
+        f"- [Home: פנסיה פתוחה, free retirement & pension tax calculators]({base_url}/)",
         f"- [Pre-Retirement Optimizer (5 anonymous questions + Mislaka ZIP importer)]({base_url}/optimize.html)",
         f"- [Mandatory Pension & Tax Calculator (§45a, §3(h3), Reform Simulator)]({base_url}/rules.html)",
         f"- [Israeli Pension Legislation & Citation Checker]({base_url}/laws.html)",
@@ -670,4 +723,20 @@ def build_llms_txt(posts: list[dict], base_url: str) -> tuple[str, str]:
         "- Pre-2008 lump-sum funds (Amendment 3): 0% tax at age 60+ with zero Form 161d clawback",
         "- Reg. 38a small balance exemption: total balance <= 108,000 NIS at age 60+ or inactive account <= 8,000 NIS",
     ]
+    full_lines += ["", "## FAQ by Page (Hebrew, same text as on the site)"]
+    for p in SEO_LANDING_PAGES:
+        full_lines.append("")
+        full_lines.append(f"### {p['h1']} ({base_url}/{p['slug']})")
+        for f in p.get("faq", []):
+            full_lines.append(f"- Q: {f['q']}")
+            full_lines.append(f"  A: {f['a']}")
+    for post in posts:
+        if not post.get("faq"):
+            continue
+        full_lines.append("")
+        full_lines.append(f"### {post['title']} ({base_url}/blog/{post['slug']}.html)")
+        for f in post["faq"]:
+            full_lines.append(f"- Q: {f['q']}")
+            full_lines.append(f"  A: {f['a']}")
+    full_lines += ["", "## Disclaimer", "- " + DISCLAIMER_HE]
     return "\n".join(short_lines) + "\n", "\n".join(full_lines) + "\n"
