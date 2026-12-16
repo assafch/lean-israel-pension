@@ -82,6 +82,8 @@ header.top {
   justify-content: space-between;
   gap: 20px;
   min-height: 72px;
+  min-width: 0;
+  max-width: 100%;
 }
 .brand {
   font-weight: 700;
@@ -105,7 +107,7 @@ header.top {
   font-weight: 700;
   font-size: 1.15rem;
 }
-nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
+nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; min-width: 0; max-width: 100%; }
 nav a {
   padding: 10px 14px;
   border-radius: 8px;
@@ -822,7 +824,7 @@ footer a { color: var(--accent); }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
-  .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
+  .bar nav { order: 3; width: 100%; min-width: 0; max-width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
   .surface { padding: 18px; }
   #opt-plan, .blog-grid { padding: 0 16px; }
@@ -941,4 +943,91 @@ html.is-not-found footer { display: none !important; }
   header.top, #quick-wizard, details.drawer, .no-print, footer { display: none !important; }
   body { background: #fff; }
   .action-item { break-inside: avoid; border: 1px solid #999; }
+}
+
+.atzmai-calc { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.atzmai-calc h1 { font-size: clamp(1.55rem, 7vw, 2.35rem); overflow-wrap: anywhere; }
+.atzmai-calc p { max-width: none; }
+.atzmai-disclaimer {
+  background: var(--warn-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+.atzmai-disclaimer p { margin: 0; }
+.atzmai-fields { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.atzmai-calc label.field input {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1.05rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.atzmai-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  width: 100%;
+  font-weight: 600;
+}
+.atzmai-check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; }
+.atzmai-chips { display: flex; flex-direction: column; gap: 8px; }
+.atzmai-chips button {
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+  justify-content: flex-start;
+}
+.atzmai-error { color: var(--warn); font-weight: 600; margin: 4px 0 0; }
+.atzmai-error:empty { display: none; }
+.atzmai-banner {
+  background: var(--warn-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 0 0 12px;
+}
+.atzmai-banner p { margin: 0 0 8px; }
+.atzmai-banner p:last-child { margin: 0; }
+.atzmai-cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.atzmai-stat { margin: 0 0 12px; }
+.atzmai-stat-label { color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.atzmai-stat-value, .atzmai-big {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.atzmai-stat-value { font-size: 1.35rem; }
+.atzmai-big { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.15; }
+.atzmai-share .share-actions .btn { flex: 1 1 100%; max-width: 100%; }
+.atzmai-calc pre, .atzmai-calc .embed-code, .atzmai-calc .embed-panel {
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.atzmai-links { display: flex; flex-direction: column; gap: 10px; }
+.atzmai-links a { overflow-wrap: anywhere; }
+.self-employed-card .btn { max-width: 100%; white-space: normal; }
+html.atzmai-embed header.top,
+html.atzmai-embed footer,
+html.atzmai-embed .atzmai-share,
+html.atzmai-embed .skip-link { display: none !important; }
+html.atzmai-embed main { padding-top: 8px; padding-bottom: 24px; }
+@media (min-width: 800px) {
+  .atzmai-cards { grid-template-columns: 1fr 1fr; }
+  .atzmai-chips { flex-direction: row; flex-wrap: wrap; }
+  .atzmai-chips button { width: auto; }
+  .atzmai-share .share-actions .btn { flex: 1 1 auto; }
 }
