@@ -59,6 +59,13 @@
 | 17.12.2026 (מתוכנן; נכתב 15.12.2026) | X | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 4 |
 | 17.12.2026 (מתוכנן; נכתב 15.12.2026) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 5 |
 | 17.12.2026 (מתוכנן; נכתב 15.12.2026) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 6 |
+| 16.12.2026 | X | — (חשבון הפרויקט, יוגדר) | פוסט — מאמר עצמאים 35% | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/self-employed-5-5-percent-credit-35-2026.html?utm_source=x&utm_medium=social&utm_campaign=blog_1612 | READY_TO_POST סעיף 0.1 |
+| 16.12.2026 | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט עומק + דוגמה מספרית | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/self-employed-5-5-percent-credit-35-2026.html?utm_source=linkedin&utm_medium=social&utm_campaign=blog_1612 | READY_TO_POST סעיף 0.1 |
+| 16.12.2026 | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט קצר | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/self-employed-5-5-percent-credit-35-2026.html?utm_source=telegram&utm_medium=social&utm_campaign=blog_1612 | READY_TO_POST סעיף 0.1 |
+| 16.12.2026 | X | https://x.com/BiggestWolf123/status/2133108152451145971 | שאלה שנמצאה (מיסוי בפטירה) | לא נכתבה תגובה — מחוץ לטבלת האמת | — | ממתין לאימות של אורי |
+| 16.12.2026 | Email | עצמאי שכיר — office@atzmai.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://www.atzmai.blog/contact | READY_TO_POST סעיף 0.3א |
+| 16.12.2026 | Email | טל יבלון — talyablon@gmail.com | פניית הטמעה | מוכן להדבקה — לא נשלח | https://talyablon.co.il/ | READY_TO_POST סעיף 0.3ב |
+| 16.12.2026 | Telegram | חתול פיננסי — https://t.me/hatulfinancy | פניית הטמעה | מוכן להדבקה — לא נשלח | https://t.me/hatulfinancy | READY_TO_POST סעיף 0.3ג |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
