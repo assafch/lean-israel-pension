@@ -1,0 +1,76 @@
+name: Sitemap check
+
+# Confirms docs/sitemap.xml matches indexable HTML in docs/ and that every
+# sitemap URL returns HTTP 200. Pull requests and pushes to main check this
+# offline, by serving docs/ locally, before GitHub Pages deploys. A live
+# pass runs after Pages finishes deploying main, and again once a day.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sitemap-${{ github.workflow }}-${{ github.event.workflow_run.head_sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sitemap matches docs and local HTTP 200
+        run: python3 tools/check_sitemap.py
+
+      - name: Rebuild site (warnings are errors)
+        run: python3 -W error tools/make-site.py
+
+      - name: Generator keeps sitemap.xml in sync
+        run: |
+          git diff --exit-code -- docs/sitemap.xml
+          python3 tools/check_sitemap.py --skip-http
+
+  live:
+    if: >-
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout deployed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Wait for GitHub Pages to finish publishing
+        if: github.event_name == 'workflow_run'
+        run: sleep 20
+
+      - name: Live sitemap URLs return HTTP 200
+        run: python3 tools/check_sitemap.py --live
