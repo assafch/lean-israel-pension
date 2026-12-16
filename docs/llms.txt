@@ -1,13 +1,13 @@
 # פנסיה פתוחה (Lean Israel Pension)
 
-> Free, open-source, 100% client-side Israeli retirement & pension tax optimization web app verified with 28 Lean 4 mathematical proofs (no Mathlib, zero PII, zero ad spend).
+> Free, open-source, 100% client-side Israeli retirement & pension tax optimization web app verified with 51 Lean 4 mathematical proofs (no Mathlib, zero PII, zero ad spend).
 
 ## Core Tools
 - [Home: פנסיה פתוחה, free retirement & pension tax calculators](https://assafch.github.io/lean-israel-pension/)
 - [Pre-Retirement Optimizer (5 anonymous questions + Mislaka ZIP importer)](https://assafch.github.io/lean-israel-pension/optimize.html)
 - [Mandatory Pension & Tax Calculator (§45a, §3(h3), Reform Simulator)](https://assafch.github.io/lean-israel-pension/rules.html)
 - [Israeli Pension Legislation & Citation Checker](https://assafch.github.io/lean-israel-pension/laws.html)
-- [28 Lean 4 Verified Mathematical Proofs](https://assafch.github.io/lean-israel-pension/findings.html)
+- [51 Lean 4 Verified Mathematical Proofs](https://assafch.github.io/lean-israel-pension/findings.html)
 - [Daily Retirement Blog & Flowcharts](https://assafch.github.io/lean-israel-pension/blog.html)
 
 ## Topic Guides (Hebrew, 2026 Verified Parameters)
