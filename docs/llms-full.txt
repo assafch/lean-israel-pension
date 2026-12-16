@@ -5,6 +5,7 @@
 ## Core Tools
 - [Home: פנסיה פתוחה, free retirement & pension tax calculators](https://assafch.github.io/lean-israel-pension/)
 - [Pre-Retirement Optimizer (5 anonymous questions + Mislaka ZIP importer)](https://assafch.github.io/lean-israel-pension/optimize.html)
+- [מחשבון הפקדה לעצמאים – סוף שנה 2026](https://assafch.github.io/lean-israel-pension/mahshevon-atzmaim-sof-shana.html): מחשבון בדפדפן להפקדת סוף שנה לעצמאי. פנסיה עד 16.5% מההכנסה, תקרת הכנסה 232,800 ₪ (נגזר מ-9,700 ₪ לחודש, אינו מספר שנתי רשמי). קרן השתלמות: 4.5% הוצאה מוכרת עד תקרת הכנסה קובעת 293,397 ₪. תקרת הפקדה מוטבת (סעיף 9(16א)/(16ב)): 20,566 ₪ לשנה, ואינה ניכוי. בדרך כלל עד סוף השנה, ודאו מול הקופה. כלי חינמי לחישוב ולמידע בלבד, אינו ייעוץ אישי.
 - [Mandatory Pension & Tax Calculator (§45a, §3(h3), Reform Simulator)](https://assafch.github.io/lean-israel-pension/rules.html)
 - [Israeli Pension Legislation & Citation Checker](https://assafch.github.io/lean-israel-pension/laws.html)
 - [51 Lean 4 Verified Mathematical Proofs](https://assafch.github.io/lean-israel-pension/findings.html)
