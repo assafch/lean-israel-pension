@@ -121,6 +121,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://assafch.github.io/lean-israel-pension/blog/baal-shlita-dividend-vs-pension.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://assafch.github.io/lean-israel-pension/blog/self-employed-year-end-deposit-2026.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
