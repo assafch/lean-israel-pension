@@ -53,12 +53,12 @@
 ## יומן הפצה
 | תאריך | ערוץ | קהילה / URL | סוג | סטטוס | קישור | הערות |
 |---|---|---|---|---|---|---|
-| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | X | — (חשבון הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 1 |
-| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 2 |
-| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 3 |
-| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | X | — (חשבון הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 4 |
-| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 5 |
-| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | טיוטה — ממתין לאישור אסף | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 6 |
+| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | X | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 1 |
+| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 2 |
+| 16.12.2026 (מתוכנן; נכתב 15.12.2026) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/mislaka.html | הטקסט המלא בנספח א׳, טיוטה 3 |
+| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | X | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 4 |
+| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 5 |
+| 17.12.2026 (מתוכנן; נכתב 15.12.2026) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/161d.html | הטקסט המלא בנספח א׳, טיוטה 6 |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
@@ -136,4 +136,121 @@ https://assafch.github.io/lean-israel-pension/161d.html?utm_source=linkedin&utm_
 מחשבון חינמי בקוד פתוח לבדיקה.
 כלי חישוב/מידע קוד פתוח וחינמי, לא תחליף לייעוץ פנסיוני או מס אישי. לא נאסף מידע אישי.
 https://assafch.github.io/lean-israel-pension/161d.html?utm_source=telegram&utm_medium=social&utm_campaign=launch_161d
+```
+
+## נספח ב׳ — רשימת פניות לבלוגרים, רואי חשבון, יועצי מס וערוצי טלגרם (הצעת הטמעת iframe חינמית)
+**נכתב:** 16.12.2026, נועה. **סטטוס:** רשימה וטקסטים מוכנים בלבד. **לא נשלחה אף פנייה.** כל שליחה היא החלטה של איתן/אסף.
+**שיטת אימות:** כל פרט קשר נקרא מעמוד ציבורי ב-16.12.2026 (curl לעמוד או לתצוגה הציבורית של t.me). נרשמו רק פרטים שהאדם/הערוץ פרסם ליצירת קשר. עמודת "מקור" היא העמוד שבו הפרט נמצא.
+**ווידג'ט ההטמעה:** קיים ב-optimize.html (נוסף ב-40d8ee0, שופר ב-04828a6). עמוד ההטמעה https://assafch.github.io/lean-israel-pension/embed.html מחזיר 200 (נבדק 16.12.2026), והקוד למטה הועתק כלשונו מהאתר החי.
+
+| # | שם | סוג | פרט קשר ציבורי | מקור (URL) | נוסח מוצע | סטטוס |
+|---|---|---|---|---|---|---|
+| 1 | בלוג הפיננסים של גיא | בלוגר פיננסי (מיסים, פנסיה, ביטוח) | עמוד צור קשר (טופס; 'רוצים לפרסם כתבה אצלינו?'): https://www.guyp.co.il/contact/ | https://www.guyp.co.il/contact/ | נוסח א׳ | מוכן — לא נשלח |
+| 2 | האופטימית — אורה אריאל | בלוגרית פיננסית | מייל: haoptimit@gmail.com | https://haoptimit.com/ | נוסח א׳ | מוכן — לא נשלח |
+| 3 | טל יבלון — מתכנן פיננסי ותכנון פרישה | בלוגר / מתכנן פרישה | מייל: talyablon@gmail.com | https://talyablon.co.il/ | נוסח א׳ | מוכן — לא נשלח |
+| 4 | אלירן צורי — סוכן ביטוח פנסיוני | בלוג פנסיה ופרישה | מייל: eliran@elirantsori.co.il | https://elirantsori.co.il/ | נוסח א׳ | מוכן — לא נשלח |
+| 5 | פרישה במחשבה תחילה — רפאל זיני | בלוג תכנון פרישה | מייל: refael@prishabt.co.il | https://www.prishabt.co.il/ | נוסח א׳ | מוכן — לא נשלח |
+| 6 | איריס פדר — יועצת פנסיונית | בלוג פנסיה | מייל: info@feder.co.il | https://ifeder.co.il/ | נוסח א׳ | מוכן — לא נשלח |
+| 7 | עופר וולף — תכנון פרישה מתקדם | מתכנן פרישה | מייל: oferwlf@gmail.com | https://www.ow-prisha.co.il/contact | נוסח א׳ | מוכן — לא נשלח |
+| 8 | אביעד ממן — פודקאסט 'מדברים כסף' | פודקאסט / סוכן פנסיוני | מייל: aviad@maman-fin.co.il | https://www.maman-fin.co.il/ | נוסח א׳ | מוכן — לא נשלח |
+| 9 | נינג'ה פיננסית — נתי אהרונוביץ' | קהילת פיננסים / אתר | מייל: support@financialninja.co.il (מוצג בעמוד, מוגן Cloudflare email obfuscation) | https://financialninja.co.il/about/ | נוסח א׳ | מוכן — לא נשלח |
+| 10 | MyPensionFees — מחשבון דמי ניהול פנסיה | אתר/בלוג פנסיה | מייל: contact@mypensionfees.com ('להצעות שיפור והצעות עסקיות') | https://mypensionfees.com/ | נוסח א׳ | מוכן — לא נשלח |
+| 11 | עצמאי שכיר — בלוג | שירות ובלוג לעצמאים ופרילנסרים | מייל: office@atzmai.co.il | https://www.atzmai.blog/contact | נוסח ב׳ | מוכן — לא נשלח |
+| 12 | שמוליק גרונברג רו״ח | רואה חשבון לעסקים ועצמאים, בלוג מס | מייל: 770sgsg@gmail.com | https://grunberg-cpa.co.il/ | נוסח ב׳ | מוכן — לא נשלח |
+| 13 | אופיר אריה רו״ח | רואה חשבון, בלוג מיסוי וייעוץ פרישה | מייל: ofir@dfb.co.il (בנתוני schema.org של העמוד) | https://myaccountant.co.il/BlogPage | נוסח ב׳ | מוכן — לא נשלח |
+| 14 | איליה פרל — רואה חשבון | רואה חשבון, בלוג | מייל: office@pearl-cpa.co.il | https://www.pearl-cpa.co.il/ | נוסח ב׳ | מוכן — לא נשלח |
+| 15 | נטליה יותם — משרד רואה חשבון | רואת חשבון, בלוג | מייל: natalia@top-cpa.co.il | https://www.natalia-cpa.co.il/ | נוסח ב׳ | מוכן — לא נשלח |
+| 16 | עמית אלחדד — רואה חשבון | רואה חשבון (דוחות שנתיים לעצמאים), בלוג | מייל: amit@amitcpa.co.il | https://amitcpa.co.il/ | נוסח ב׳ | מוכן — לא נשלח |
+| 17 | נועה דבוש ינאי — רואת חשבון | רואת חשבון לעוסקים ועצמאים, בלוג | מייל: noa@ndy-cpa.com | https://www.ndy-cpa.com/ | נוסח ב׳ | מוכן — לא נשלח |
+| 18 | דנית ששון — יועצת מס | יועצת מס לעצמאים | מייל: danit@danits.com | https://danits.com/ | נוסח ב׳ | מוכן — לא נשלח |
+| 19 | ליאור גל — ייעוץ מס | יועץ מס | מייל: lior@gal-tax.com | https://gal-tax.com/contact.html | נוסח ב׳ | מוכן — לא נשלח |
+| 20 | האובייקטיבי — פנסיה והשקעות בצד שלך (@mypensia) | ערוץ טלגרם (דוד שוהם, יועץ פנסיוני) | קישור ערוץ ציבורי: https://t.me/mypensia (527 מנויים; לא פורסם איש קשר נוסף בתיאור) | https://t.me/mypensia | נוסח ג׳ | מוכן — לא נשלח |
+| 21 | חתול פיננסי (@hatulfinancy) | ערוץ טלגרם | קישור ערוץ ציבורי: https://t.me/hatulfinancy (2,851 מנויים) | https://t.me/hatulfinancy | נוסח ג׳ | מוכן — לא נשלח |
+| 22 | בונים הון (@SuperInvestorIL) | ערוץ/קהילת טלגרם | קישור ערוץ: https://t.me/SuperInvestorIL ; בתיאור: 'לשאלות בפרטי ממנהל הקבוצה: @Amitay_H' (19,864 מנויים) | https://t.me/SuperInvestorIL | נוסח ג׳ | מוכן — לא נשלח |
+| 23 | ידע שווה כסף (@yeda_shave_kesef) | ערוץ טלגרם + אתר | קישור ערוץ: https://t.me/yeda_shave_kesef ; אתר: https://yeda-kesef.co.il (6,413 מנויים) | https://t.me/yeda_shave_kesef | נוסח ג׳ | מוכן — לא נשלח |
+| 24 | saif tax (@saiftax100) | ערוץ טלגרם — יועץ מס | מייל בתיאור הערוץ: saif@saif.co.il ; ערוץ: https://t.me/saiftax100 (182 מנויים) | https://t.me/saiftax100 | נוסח ג׳ | מוכן — לא נשלח |
+
+**נבדקו ולא נכללו:**
+- TaxPlan IL (israeli-tax.com): הכתובת info@ שנמצאה היא placeholder של טופס ניוזלטר, לא פרט קשר.
+- @IsraelTax (Alfie): קבוצת דיון עם איסור מפורש על פרסום, שיווק וקישורים. לא מתאים.
+- @dekelleprisha (2 מנויים), @AlexanderYanos (3 מנויים): ערוצים כמעט ריקים.
+- @ask_shmulik_mioni: מיועד לאנשי מקצוע; לא נמצא פרט קשר בתיאור.
+- בלוג הפיננסים של גיא נכלל רק עם עמוד צור הקשר (אין מייל ציבורי).
+
+### קוד ההטמעה (כלשונו מ-optimize.html)
+~~~html
+<iframe src="https://assafch.github.io/lean-israel-pension/embed.html" title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" loading="lazy" referrerpolicy="origin"></iframe>
+<p style="font-size:13px;margin:8px 0 0">מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: <a href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed" target="_blank" rel="noopener">פנסיה פתוחה</a></p>
+~~~
+
+### נוסח א׳ — בלוגרים פיננסיים, אתרי פנסיה ופרישה
+```
+נושא: הצעה חינמית — מחשבון פרישה וטופס 161ד להטמעה באתר שלכם
+
+שלום [שם],
+
+אני כותב/ת מטעם "פנסיה פתוחה", פרויקט קוד פתוח שמציע מחשבוני פנסיה ופרישה בעברית (בהם מחשבון טופס 161ד וסל הפטור על הקצבה, ופענוח קובץ המסלקה הפנסיונית בדפדפן).
+
+ראיתי את התוכן שאתם מפרסמים על פנסיה, פרישה וכסף, וחשבתי שהקוראים שלכם עשויים להפיק תועלת ממחשבון שאפשר להטמיע ישירות באתר או בבלוג. ההטמעה חינמית לחלוטין, בלי הרשמה ובלי איסוף פרטים, וקישור הקרדיט לאתר כבר כלול בקוד.
+
+קוד ההטמעה (להדבקה באתר):
+~~~html
+<iframe src="https://assafch.github.io/lean-israel-pension/embed.html" title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" loading="lazy" referrerpolicy="origin"></iframe>
+<p style="font-size:13px;margin:8px 0 0">מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: <a href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed" target="_blank" rel="noopener">פנסיה פתוחה</a></p>
+~~~
+עמוד ההטמעה: https://assafch.github.io/lean-israel-pension/embed.html
+הקוד פתוח ואפשר לבדוק אותו: https://github.com/assafch/lean-israel-pension
+
+אם משהו בחישוב לא נראה לכם מדויק, נשמח לשמוע — זו בדיוק הביקורת שאנחנו מחפשים.
+
+תודה,
+צוות "פנסיה פתוחה"
+
+כלי חישוב/מידע קוד פתוח וחינמי, לא תחליף לייעוץ פנסיוני או מס אישי. לא נאסף מידע אישי.
+```
+
+### נוסח ב׳ — רואי חשבון ויועצי מס לעצמאים
+```
+נושא: כלי חינמי בקוד פתוח ללקוחות עצמאים — הטמעה באתר שלכם
+
+שלום [שם],
+
+אני כותב/ת מטעם "פנסיה פתוחה", פרויקט קוד פתוח של מחשבוני פנסיה ומס בעברית, ובהם עמוד על הפקדות סוף שנה לעצמאים (https://assafch.github.io/lean-israel-pension/atzmai-sof-shana-2026.html), מחשבון טופס 161ד ופענוח קובץ המסלקה הפנסיונית בדפדפן.
+
+עצמאים שואלים הרבה על הפקדות לפנסיה ולקרן השתלמות לקראת סוף השנה. אנחנו מציעים להטמיע את המחשבון שלנו באתר או בבלוג שלכם, כשירות לקוראים וללקוחות. ההטמעה חינמית, בלי הרשמה ובלי איסוף פרטים, וקישור הקרדיט לאתר כבר כלול בקוד.
+
+קוד ההטמעה (מחשבון פרישה וטופס 161ד):
+~~~html
+<iframe src="https://assafch.github.io/lean-israel-pension/embed.html" title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" loading="lazy" referrerpolicy="origin"></iframe>
+<p style="font-size:13px;margin:8px 0 0">מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: <a href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed" target="_blank" rel="noopener">פנסיה פתוחה</a></p>
+~~~
+עמוד ההטמעה: https://assafch.github.io/lean-israel-pension/embed.html
+הקוד פתוח ואפשר לבדוק אותו: https://github.com/assafch/lean-israel-pension
+
+נשמח לכל הערה מקצועית על החישובים.
+
+תודה,
+צוות "פנסיה פתוחה"
+
+כלי חישוב/מידע קוד פתוח וחינמי, לא תחליף לייעוץ פנסיוני או מס אישי. לא נאסף מידע אישי.
+```
+
+### נוסח ג׳ — ערוצי טלגרם
+```
+שלום [שם],
+
+כאן צוות "פנסיה פתוחה" — פרויקט קוד פתוח של מחשבוני פנסיה ופרישה בעברית (מחשבון טופס 161ד וסל הפטור על הקצבה, ופענוח קובץ המסלקה הפנסיונית בדפדפן).
+
+אם יש לכם אתר או בלוג, אפשר להטמיע בו את המחשבון בחינם, בלי הרשמה ובלי איסוף פרטים:
+~~~html
+<iframe src="https://assafch.github.io/lean-israel-pension/embed.html" title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" width="100%" height="900" style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" loading="lazy" referrerpolicy="origin"></iframe>
+<p style="font-size:13px;margin:8px 0 0">מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: <a href="https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=embed&utm_medium=referral&ref=embed" target="_blank" rel="noopener">פנסיה פתוחה</a></p>
+~~~
+ואם מתאים לכם, נשמח שתשתפו את המחשבון עם העוקבים בערוץ:
+https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=telegram&utm_medium=social&utm_campaign=embed_outreach
+
+הקוד פתוח: https://github.com/assafch/lean-israel-pension
+נשמח לחוות דעת על החישובים.
+
+כלי חישוב/מידע קוד פתוח וחינמי, לא תחליף לייעוץ פנסיוני או מס אישי. לא נאסף מידע אישי.
 ```
