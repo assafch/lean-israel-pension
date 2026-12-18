@@ -78,6 +78,14 @@
 | 17.12.2026 | Email | אלירן צורי — eliran@elirantsori.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://elirantsori.co.il/ | READY_TO_POST סעיף 3א |
 | 17.12.2026 | Email | האופטימית — haoptimit@gmail.com | פניית הטמעה | מוכן להדבקה — לא נשלח | https://haoptimit.com/contact/ | READY_TO_POST סעיף 3ב |
 | 17.12.2026 | Telegram | האובייקטיבי — https://t.me/mypensia | פניית הטמעה | מוכן להדבקה — לא נשלח (אין פרט קשר בתיאור) | https://t.me/mypensia | READY_TO_POST סעיף 3ג |
+| 18.12.2026 | X | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/ptor-kitzba-2027-5893-january-payslip.html?utm_source=x&utm_medium=social&utm_campaign=ptor2027_1812 | READY_TO_POST 18.12 סעיף 0 (מאמר הפטור 2027; אין מאמר חדש מהיום) |
+| 18.12.2026 | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/ptor-kitzba-2027-5893-january-payslip.html?utm_source=linkedin&utm_medium=social&utm_campaign=ptor2027_1812 | READY_TO_POST 18.12 סעיף 0 |
+| 18.12.2026 | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/ptor-kitzba-2027-5893-january-payslip.html?utm_source=telegram&utm_medium=social&utm_campaign=ptor2027_1812 | READY_TO_POST 18.12 סעיף 0 |
+| 18.12.2026 | פורומים (הסולידית, We Invest) | נבדקו: פנסיה/מיסים/מה חדש ב-hasolidit.com, פיד weinvest.co.il/community | שרשורים חיים | 0 שרשורים מתאימים מהיום — לא הוכנה תגובה | — | READY_TO_POST 18.12 סעיף 1 |
+| 18.12.2026 | X | https://x.com/BiggestWolf123/status/2133108152451145971 | שאלה שנמצאה (מיסוי בפטירה, קופת גמל להשקעה) | לא נכתבה תגובה — מחוץ לטבלת האמת | — | READY_TO_POST 18.12 סעיף 2 |
+| 18.12.2026 | Email | טל יבלון — talyablon@gmail.com | פניית הטמעה | מוכן להדבקה — לא נשלח | https://talyablon.co.il/ | READY_TO_POST 18.12 סעיף 3א |
+| 18.12.2026 | Telegram | ידע שווה כסף — https://t.me/yeda_shave_kesef | פניית הטמעה | מוכן להדבקה — לא נשלח (אין פרט קשר בתיאור) | https://t.me/yeda_shave_kesef | READY_TO_POST 18.12 סעיף 3ב |
+| 18.12.2026 | Telegram | חתול פיננסי — https://t.me/hatulfinancy | פניית הטמעה | מוכן להדבקה — לא נשלח (אין פרט קשר בתיאור) | https://t.me/hatulfinancy | READY_TO_POST 18.12 סעיף 3ג |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
