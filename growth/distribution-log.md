@@ -86,6 +86,12 @@
 | 18.12.2026 | Email | טל יבלון — talyablon@gmail.com | פניית הטמעה | מוכן להדבקה — לא נשלח | https://talyablon.co.il/ | READY_TO_POST 18.12 סעיף 3א |
 | 18.12.2026 | Telegram | ידע שווה כסף — https://t.me/yeda_shave_kesef | פניית הטמעה | מוכן להדבקה — לא נשלח (אין פרט קשר בתיאור) | https://t.me/yeda_shave_kesef | READY_TO_POST 18.12 סעיף 3ב |
 | 18.12.2026 | Telegram | חתול פיננסי — https://t.me/hatulfinancy | פניית הטמעה | מוכן להדבקה — לא נשלח (אין פרט קשר בתיאור) | https://t.me/hatulfinancy | READY_TO_POST 18.12 סעיף 3ג |
+| 19.12.2026 | X | — (חשבון הפרויקט, יוגדר) | פוסט — מאמר תיקון 190 (עמוד קיים; אין מאמר חדש היום) | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html?utm_source=x&utm_medium=social&utm_campaign=tikun190_1912 | READY_TO_POST 19.12 סעיף 0 |
+| 19.12.2026 | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט עומק + דוגמה מספרית (60,000/20,000 ₪, חישוב) | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html?utm_source=linkedin&utm_medium=social&utm_campaign=tikun190_1912 | READY_TO_POST 19.12 סעיף 0 |
+| 19.12.2026 | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט קצר | מוכן להדבקה | https://assafch.github.io/lean-israel-pension/blog/tikun-190-breakeven-2026.html?utm_source=telegram&utm_medium=social&utm_campaign=tikun190_1912 | READY_TO_POST 19.12 סעיף 0 |
+| 19.12.2026 | פורום | הסולידית (מה חדש + פנסיה/גמל), Reddit, X | חיפוש שרשורים/שאלות | 0 נמצאו — לא נכתבו תגובות | — | אין שאלה אמיתית מהיום בתחום הכלי |
+| 19.12.2026 | Email | רוזה אבידור — roza@roza-ins.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://roza-avidor.co.il/contact.html | READY_TO_POST 19.12 סעיף 3א |
+| 19.12.2026 | Email | אילנית גנימה, יועצת מס — ilanit@ig-tax.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://prisha-misuy.co.il/ | READY_TO_POST 19.12 סעיף 3ב |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
