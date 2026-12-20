@@ -429,7 +429,7 @@ THEOREMS = [
     {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות", "titleEn": "All external cross-references across all 20 instruments resolve against the index", "descHe": "אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.", "descEn": "Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars."},
     {"name": "allFourLayersCovered", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל", "titleEn": "All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered", "descHe": "מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.", "descEn": "Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars."},
     {"name": "equivGrossExceedsTaxSaved", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס", "titleEn": "Self-employed year-end deposit: equivalent pre-tax market gain strictly exceeds nominal tax saved", "descHe": "מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק).", "descEn": "Proves 25% capital gains tax implies net tax savings equal 4/3 gross market gain."},
-    {"name": "selfEmployed2026TopBracketCheck", "file": "IlPension/YearEndRoi.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה", "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return", "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.", "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."},
+    {"name": "selfEmployed2026TopBracketCheck", "file": "IlPension/YearEndRoi.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה", "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% equivalent gross return", "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.", "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."},
     {"name": "niSavingsStrictlyAdds", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי", "titleEn": "National Insurance §345 deduction strictly increases self-employed year-end savings", "descHe": "מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה.", "descEn": "Proves the 11% deductible portion adds strictly positive NI savings."},
     {"name": "upgrade6To7SavesTax", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)", "titleEn": "Upgrading employee pension deposit from 6% to 7% yields a strictly positive §45a credit", "descHe": "מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי.", "descEn": "Proves upgrading employee savings from 6% to 7% strictly saves tax."},
     {"name": "form159aZeroPenaltyBeats35Pct", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%", "titleEn": "Reg. 34(b)(2) (Form 159a): low-income withdrawal strictly beats the 35% penalty", "descHe": "מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת.", "descEn": "Proves Form 159a saves 35% penalty whenever household income is below the statutory threshold."},
@@ -2063,9 +2063,9 @@ def layout(
 </main>
 <footer>
   <div class="wrap footer-row">
-    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי."
+    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני או מיסויי אישי."
           data-en="Open Pension IL · Free & open-source · Information and calculations only, not personal advice.">
-      פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי.
+      פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני או מיסויי אישי.
     </span>
     <div class="footer-links">
       <a href="{asset_prefix}optimize.html">אופטימייזר</a>
@@ -2082,6 +2082,34 @@ def layout(
 {embed_host_tag}</body>
 </html>
 """
+
+
+def build_faq_section(items: list[tuple[str, str]]) -> str:
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{escape(q)}</h3><p class="muted" style="margin:0">{escape(a)}</p></div>'
+        for q, a in items
+    )
+    return f"""
+<section class="surface" style="margin-top:28px">
+  <h2>שאלות נפוצות</h2>
+  <div class="divider-list">{faq_html}</div>
+</section>
+"""
+
+
+def build_faq_ld(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in items
+        ],
+    }
 
 
 def build_index(posts: list[dict]) -> str:
@@ -2183,6 +2211,25 @@ def build_index(posts: list[dict]) -> str:
   </div>
 </section>
 """
+    index_faq = [
+        (
+            "האם השימוש בפנסיה פתוחה עולה כסף או דורש השארת פרטים מזהים?",
+            "לא. פנסיה פתוחה היא כלי קוד פתוח וחינמי לחלוטין (0 ₪), ללא פרסומות, ללא שם, ללא טלפון וללא נציגי מכירות. החישובים מתבצעים בדפדפן שלך.",
+        ),
+        (
+            "מהי מלכודת ה-1.35× בטופס 161ד שמוצגת בדף הבית?",
+            "משיכה לא נכונה של פיצויים פטורים לפני פרישה שורפת סל פטור בקיבוע זכויות (טופס 161ד) במכפיל 1.35×. תכנון נכון בטופס 161ד מאפשר להימנע ממס מיותר בפרישה.",
+        ),
+        (
+            "על מה מבוססים החישובים באתר?",
+            f"החישובים מבוססים על {n_theorems} נוסחאות מאומתות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים בישראל, ומפיקים שמות טפסים מדויקים (כגון 161ד ו-116ג) ונוסחים מוכנים להעתקה.",
+        ),
+        (
+            "האם האתר מחליף ייעוץ פנסיוני או מיסויי אישי?",
+            "לא. פנסיה פתוחה מיועדת למידע וחישוב בלבד ואינה ייעוץ פנסיוני או מיסויי אישי. לפני קבלת החלטה או הגשת טפסים מומלץ להתייעץ עם בעל רישיון מתאים.",
+        ),
+    ]
+    body += build_faq_section(index_faq)
     hero_script = """
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -2220,6 +2267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
             "url": f"{BASE_URL}/optimize.html",
         },
+        build_faq_ld(index_faq),
     ]
     return layout(
         "דף הבית",
@@ -2262,6 +2310,21 @@ def build_laws() -> str:
 </div>
 <div id="law-list" class="law-grid"></div>
 """
+    laws_faq = [
+        (
+            "אילו שכבות חקיקה כלולות במאגר החקיקה הפנסיונית?",
+            f"המאגר כולל {n_instr} מקורות מ-4 שכבות רגולטוריות: חוקים ופקודות (חוק ראשי), תקנות, צווי הרחבה ואישור כללי (כגון סעיף 14), וחוזרי רשות שוק ההון.",
+        ),
+        (
+            "כמה הפניות מאומתות יש במאגר ואיך הן נבדקות?",
+            f"במאגר מתועדות {n_refs} הפניות פנימיות וחיצוניות בין החוקים, התקנות, הצווים והחוזרים, וכל מקור מקושר ישירות לנוסח הרשמי ומאומת במודל Lean 4.",
+        ),
+        (
+            "איך ניתן לחפש חוק או סעיף ספציפי במאגר?",
+            "אפשר להקליד בתיבת החיפוש שם חוק, מספר סעיף או מילת מפתח, ולסנן לפי שכבת החקיקה (חוק/פקודה, תקנות, צו הרחבה או חוזר רשות שוק ההון).",
+        ),
+    ]
+    body += build_faq_section(laws_faq)
     script = f"""
 <script>
 const INSTRUMENTS = {data_json};
@@ -2298,14 +2361,17 @@ document.addEventListener('DOMContentLoaded', () => {{
 }});
 </script>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "מאגר החקיקה הפנסיונית", "item": f"{BASE_URL}/laws.html"},
-        ],
-    }
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "מאגר החקיקה הפנסיונית", "item": f"{BASE_URL}/laws.html"},
+            ],
+        },
+        build_faq_ld(laws_faq),
+    ]
     return layout(
         "מאגר החקיקה",
         "laws",
@@ -2393,6 +2459,25 @@ def build_rules() -> str:
   </table>
 </div>
 """
+    rules_faq = [
+        (
+            "מהם שיעורי ההפקדה החודשיים בפנסיה חובה לפי החוק הקיים?",
+            "רצפת הפנסיה החובה היא 6% חלק העובד, 6.5% תגמולי מעסיק ו-6% פיצויי מעסיק (ובמסגרת סעיף 14 מלא — 8.33% לפיצויים), עד תקרת השכר הממוצע במשק לפי סעיף 6(ג).",
+        ),
+        (
+            "ממתי עובד זכאי להפקדות לפנסיה חובה (סעיפים 4 ו-6)?",
+            "הזכאות מתחילה מגיל 21 לגבר ומגיל 20 לאישה. לעובד עם חיסכון פנסיוני קיים תקופת ההמתנה היא 3 חודשים (רטרואקטיבית מיום 1), ולעובד ללא חיסכון קיים — 6 חודשים ללא רטרואקטיביות.",
+        ),
+        (
+            "איך מחושב זיכוי המס לפי סעיף 45א ומהי זקיפת הכנסה לפי סעיף 3(ה3)?",
+            "סעיף 45א מעניק זיכוי מס בשיעור 35% על הפקדת העובד (עד 7% מהכנסה מזכה לפי תקרת סעיף 47). סעיף 3(ה3) מחייב בזקיפת הכנסה חייבת במס כאשר הפקדות המעסיק חורגות מתקרת הפטור החודשית (2.5× השכר הממוצע ותקרת הפיצויים).",
+        ),
+        (
+            "מה מאפשרת לשונית השוואת הרפורמות במחשבון?",
+            "לשונית השוואת הרפורמות משווה את החוק הקיים (רצפת 2026) מול העלאת תקרת השכר ל-1.5×, העלאת פיצויים ל-8.33% (סעיף 14), ביטול תקופת ההמתנה (יום 1) ורפורמה משולבת.",
+        ),
+    ]
+    body += build_faq_section(rules_faq)
     script = """
 <script>
 function fmtNis(val10k) {
@@ -2495,14 +2580,17 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "מחשבון פנסיה חובה ומס", "item": f"{BASE_URL}/rules.html"},
-        ],
-    }
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "מחשבון פנסיה חובה ומס", "item": f"{BASE_URL}/rules.html"},
+            ],
+        },
+        build_faq_ld(rules_faq),
+    ]
     return layout(
         "מחשבון הפקדה ומס",
         "rules",
@@ -2795,7 +2883,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
           </select>
         </label>
         <label class="field">
-          <span>ייעוד הפעימות העתידיות (סעיף 5 בטופס)</span>
+          <span>ייעוד הפעימות העתידיות (בטופס 161ד)</span>
           <select id="s161-alloc">
             <option value="auto">אוטומטי (לפי גובה הקצבה)</option>
             <option value="pension">שריון להגדלת הקצבה החודשית</option>
@@ -3700,15 +3788,15 @@ function runOptimizer() {
       law: `סעיף 9א (טופס 161ד): שריון פעימות ${s161Year} עד 2028`,
       leanProof: 'IlPension.Form161dSchedule.futureTrancheFrom2026Exact',
       title: chosenAlloc === 'pension'
-        ? `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להגדלת הקצבה`
-        : `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להיוון חד-פעמי פטור`,
+        ? `סמן בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להגדלת הקצבה`
+        : `סמן בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להיוון חד-פעמי פטור`,
       impactNis: futureTrancheTotal * postTax,
       monthlyBoost: chosenAlloc === 'pension' ? (futureMonthlyBoost * postTax) : 0,
       severity: 'medium',
       detail: `אחוז הפטור עולה ל-67% ב-2028. שריון נכון בטופס 161ד חוסך כ-${fmt(futureTrancheTotal * postTax)} במס ללא צורך בהגשה מחדש.`,
       who: 'פקיד שומה (אזור אישי רשות המסים gov.il)',
-      form: 'טופס 161ד (סעיף 5: בקשה להגדלת פטור עתידית)',
-      letter: `הנחיה למילוי טופס 161ד (סעיף 5):\\nיש לסמן כי תוספות הפטור העתידיות (פעימות 2027 ו-2028 בסך ${fmt(futureTrancheSingle)} לאדם) ייועדו לטובת ${chosenAlloc === 'pension' ? 'הגדלת שיעור הפטור על הקצבה החודשית המזכה' : 'היוון קצבה פטור ממס'}.`,
+      form: 'טופס 161ד (בקשה להגדלת פטור עתידית)',
+      letter: `הנחיה למילוי טופס 161ד:\\nיש לסמן כי תוספות הפטור העתידיות (פעימות 2027 ו-2028 בסך ${fmt(futureTrancheSingle)} לאדם) ייועדו לטובת ${chosenAlloc === 'pension' ? 'הגדלת שיעור הפטור על הקצבה החודשית המזכה' : 'היוון קצבה פטור ממס'}.`,
     });
   }
 
@@ -4139,7 +4227,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     "name": "מהו מתווה העלאת הפטור בסעיף 9א עד 2028?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בסעיף 5 של טופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור.",
+                        "text": "שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בטופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור.",
                     },
                 },
             ],
@@ -4205,14 +4293,32 @@ def build_findings() -> str:
   {''.join(rows)}
 </div>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "הוכחות Lean 4", "item": f"{BASE_URL}/findings.html"},
-        ],
-    }
+    findings_faq = [
+        (
+            "מהם המשפטים המאומתים ב-Lean 4 שמוצגים בעמוד זה?",
+            f"בעמוד מוצגים {len(THEOREMS)} משפטים פורמליים שנבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות, ומאמתים תכונות מתמטיות של חוקי הפנסיה ומיסוי הפרישה בישראל.",
+        ),
+        (
+            "באילו תחומים עוסקות ההוכחות הפורמליות?",
+            "ההוכחות מכסות את חוקי הביטוח הפנסיוני, טופס 161ד (קיבוע זכויות), תיקון 190, סדר משיכת נכסים, הפקדות סוף שנה ומיסוי בעלי שליטה בישראל.",
+        ),
+        (
+            "למה משמש אימות בקרנל של Lean 4 בפרויקט פנסיה פתוחה?",
+            "הקרנל של Lean 4 בודק באופן מכני שהטענות המתמטיות והחוקיות במודל מתקיימות בכל הקלטים הרלוונטיים, ולא רק על דוגמאות בדיקה בודדות.",
+        ),
+    ]
+    body += build_faq_section(findings_faq)
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "הוכחות Lean 4", "item": f"{BASE_URL}/findings.html"},
+            ],
+        },
+        build_faq_ld(findings_faq),
+    ]
     return layout(
         "הוכחות Lean 4",
         "findings",

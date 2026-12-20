@@ -479,7 +479,7 @@
       "file": "IlPension/YearEndRoi.lean",
       "method": "decide +kernel",
       "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה",
-      "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return",
+      "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% equivalent gross return",
       "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.",
       "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."
     },
