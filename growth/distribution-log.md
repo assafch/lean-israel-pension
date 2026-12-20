@@ -92,6 +92,9 @@
 | 19.12.2026 | פורום | הסולידית (מה חדש + פנסיה/גמל), Reddit, X | חיפוש שרשורים/שאלות | 0 נמצאו — לא נכתבו תגובות | — | אין שאלה אמיתית מהיום בתחום הכלי |
 | 19.12.2026 | Email | רוזה אבידור — roza@roza-ins.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://roza-avidor.co.il/contact.html | READY_TO_POST 19.12 סעיף 3א |
 | 19.12.2026 | Email | אילנית גנימה, יועצת מס — ilanit@ig-tax.co.il | פניית הטמעה | מוכן להדבקה — לא נשלח | https://prisha-misuy.co.il/ | READY_TO_POST 19.12 סעיף 3ב |
+| 20.12.2026 | אינדקס (GitHub) | saviorand/awesome-lean-programming — https://github.com/saviorand/awesome-lean-programming | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://github.com/assafch/lean-israel-pension | נספח ג׳, ג׳1 |
+| 20.12.2026 | אינדקס (GitHub) | tanko-r/awesome-legal-tech — https://github.com/tanko-r/awesome-legal-tech | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://github.com/assafch/lean-israel-pension | נספח ג׳, ג׳2 |
+| 20.12.2026 | אינדקס (GitHub) | a-dev/awesome-calculators — https://github.com/a-dev/awesome-calculators | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://assafch.github.io/lean-israel-pension/ | נספח ג׳, ג׳3 |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
@@ -287,3 +290,195 @@ https://assafch.github.io/lean-israel-pension/optimize.html?utm_source=telegram&
 
 כלי חישוב/מידע קוד פתוח וחינמי, לא תחליף לייעוץ פנסיוני או מס אישי. לא נאסף מידע אישי.
 ```
+
+## נספח ג׳ — 3 רשימות Awesome / אינדקסים נוספים ב-GitHub (טיוטות PR מוכנות, 20.12.2026)
+
+**משימה:** סנכרון 20.12 (לוח, 48b44d4) — לאתר 3 רשימות Awesome או אינדקסים נוספים ב-GitHub, מעבר ל-4 שה-PR שלהם נפתח ב-15.12, ולהכין טקסט PR מוכן. **לא נפתח שום PR, issue, fork או תגובה.** פתיחת ה-PR נעשית ע״י איתן.
+**כבר נפתחו ב-15.12 (לא חוזרים עליהם):** [34j/best-of-lean4#321](https://github.com/34j/best-of-lean4/pull/321), [ashishb/personal-finance-awesome#158](https://github.com/ashishb/personal-finance-awesome/pull/158), [lirantal/awesome-opensource-israel#316](https://github.com/lirantal/awesome-opensource-israel/pull/316), [lexifina/awesome-formal-law#3](https://github.com/lexifina/awesome-formal-law/pull/3) — כולם עדיין פתוחים ב-20.12.
+**שיטת אימות (20.12.2026, GitHub REST API):** לכל מועמד נבדקו archived, pushed_at, כוכבים, היסטוריית PR (מיזוגים אחרונים), קובץ היעד, CONTRIBUTING.md ותבנית ה-PR, וחיפוש PR/issue שמזכיר lean-israel-pension או pensia בריפו (0 בכל שלושת הנבחרים). הריפו שלנו: MIT, נוצר 14.12.2026, Core Lean 4 בלבד (lake-manifest.json בלי חבילות, כלומר בלי Mathlib), האתר והריפו מחזירים 200, ובאתר יש מתג שפה "English".
+**עובדות שמשמשות בטקסטים:** רישיון MIT; כללי הפנסיה ומיסוי הפרישה בישראל מנוסחים ומוכחים ב-Lean 4; מחשבונים סטטיים שרצים בדפדפן; בלי הרשמה ובלי פרטים מזהים; כלי מידע, לא ייעוץ אישי. בלי מספרים.
+
+| # | ריפו | כוכבים | push אחרון (שעון ישראל) | קובץ וסעיף יעד | סטטוס |
+|---|---|---|---|---|---|
+| 1 | [saviorand/awesome-lean-programming](https://github.com/saviorand/awesome-lean-programming) | 37 | 17.12.2026 22:40 | readme.md → ## Applications & Showcases → **Apps & Services** | מוכן לפתיחת PR ע״י איתן — לא נפתח |
+| 2 | [tanko-r/awesome-legal-tech](https://github.com/tanko-r/awesome-legal-tech) | 42 | 15.12.2026 08:24 | README.md → ## Legal Research (טבלה) | מוכן לפתיחת PR ע״י איתן — לא נפתח |
+| 3 | [a-dev/awesome-calculators](https://github.com/a-dev/awesome-calculators) | 4 | 15.12.2026 17:26 | emerging.md → ## Specialized Calculators → ### Collections and Other | מוכן לפתיחת PR ע״י איתן — לא נפתח |
+
+---
+
+### ג׳1 — saviorand/awesome-lean-programming
+
+- **ריפו:** [saviorand/awesome-lean-programming](https://github.com/saviorand/awesome-lean-programming) · 37 כוכבים · לא בארכיון · push אחרון 17.12.2026 22:40 (שעון ישראל) · רישיון הרשימה CC0-1.0.
+- **פעילות:** PR #14 ו-#15 מוזגו ב-17.12.2026; לפניהם #12 ו-#13 (17.12), #8 (01.12), #5 (16.11). מתחזק פעיל שממזג הצעות חיצוניות.
+- **קובץ וסעיף:** readme.md, תחת ## Applications & Showcases, בתת-הכותרת **Apps & Services**.
+- **בדיקת קריטריונים (contributing.md):** בהיקף — "Libraries, tools, program verification and software written in Lean are in scope"; פורמט - [Name](link) - Description; תיאור קצר, עובדתי, בלי שיווק; הסעיף הספציפי ביותר; קישור לריפו; עדיפות ל-Lean 4 ולא בארכיון. **התאמה:** הפרויקט כתוב ב-Lean 4 (v4.23.0), MIT, פעיל. תקדים באותו סעיף: lean-ritsuryo — "Japanese statutory period and tax computations, with proofs about the shipped functions and a CLI".
+- **כפילות:** לא מופיע ברשימה, ואין PR או issue שמזכיר אותו.
+- **מיקום:** מיד אחרי השורה של lean-ritsuryo (פרויקט דומה של חישובי חקיקה ומס).
+
+**PR Title:**
+~~~
+Add lean-israel-pension to Applications & Showcases
+~~~
+
+**השורה להוספה (diff):**
+~~~diff
+ - [lean-ritsuryo](https://github.com/conao3/lean-ritsuryo) - Japanese statutory period and tax computations, with proofs about the shipped functions and a CLI.
++- [lean-israel-pension](https://github.com/assafch/lean-israel-pension) - Israeli pension and retirement-tax rules specified and proved in Lean 4 (Core Lean 4 only), with static calculators that run in the browser.
+ - [lean-acme-widgets](https://github.com/pb64-lean/lean-acme-widgets) - CRUD service combining gRPC, refinement-typed protobuf validation, PostgreSQL and TLS.
+~~~
+
+**PR Body:**
+~~~
+Adds lean-israel-pension (https://github.com/assafch/lean-israel-pension) under Applications & Showcases → Apps & Services, next to lean-ritsuryo, which is a similar statutory/tax computation project.
+
+lean-israel-pension specifies Israeli pension and retirement-tax rules in Lean 4 (Core Lean 4 only, no Mathlib) and proves properties of them. On top of that it publishes free static calculators (https://assafch.github.io/lean-israel-pension/) that run entirely in the browser, with no sign-up and no personally identifiable information. The calculators are an informational tool, not personal pension, tax or legal advice.
+
+License: MIT. Built with Lean 4 (leanprover/lean4:v4.23.0). Actively maintained.
+
+Disclosure: submitted on behalf of the project's team.
+~~~
+- **סטטוס:** מוכן לפתיחת PR ע״י איתן — לא נפתח.
+
+---
+
+### ג׳2 — tanko-r/awesome-legal-tech ("Awesome Legal Apps")
+
+- **ריפו:** [tanko-r/awesome-legal-tech](https://github.com/tanko-r/awesome-legal-tech) · 42 כוכבים · לא בארכיון · push אחרון 15.12.2026 08:24 (שעון ישראל).
+- **פעילות:** 22 מתוך 27 ה-PR הסגורים האחרונים מוזגו; מיזוגים אחרונים ב-30.11.2026 (למשל #41, #39, #30).
+- **קובץ וסעיף:** README.md, ## Legal Research (טבלה). שם כבר מופיעים פרויקטים של חקיקה ב-Lean 4: lean-us-law ("US federal and state law in force, formalized in Lean 4…") ו-nomystria-polskie-prawo-lean.
+- **בדיקת קריטריונים (contributing.md):** (1) מתוחזק — כן; (2) נגיש ופעיל — כן (האתר והריפו מחזירים 200); (3) מיקוד משפטי — **סיכון**: הקריטריון אומר שהקהל העיקרי הוא אנשי משפט, סטודנטים למשפטים או משפטנים-טכנולוגים, והכלי שלנו פונה בעיקר לציבור. הטיעון בעד: פורמליזציה של דיני פנסיה ומס בישראל, כמו פרויקטי ה-Lean האחרים בסעיף; (4) FOSS — כן, MIT; (5) תיעוד — README דו-לשוני; (6) תיאור לא שיווקי; (7) חובת גילוי זיקה — כלולה בגוף ה-PR. חובה להשתמש בתבנית ה-PR של הריפו (.github/PULL_REQUEST_TEMPLATE.md).
+- **כפילות:** לא מופיע ברשימה, ואין PR או issue שמזכיר אותו.
+- **מיקום:** מיד אחרי השורה של nomystria-polskie-prawo-lean (אחרי שלושת פרויקטי החקיקה בראש הטבלה). בעמודת "Date Added" לרשום את תאריך פתיחת ה-PR בפועל (כאן: 2026-12-20).
+
+**PR Title:**
+~~~
+Add lean-israel-pension to Legal Research
+~~~
+
+**השורה להוספה (diff):**
+~~~diff
+ | <img src="https://flagcdn.com/w20/pl.png" width="20" height="15" alt="PL"> **[nomystria-polskie-prawo-lean](https://github.com/michalasobczak/nomystria-polskie-prawo-lean)** | Polish Constitution and 1,176 statutes in force as Markdown from ISAP, with their structure modeled in Lean 4. | Lean | MIT | 2026-12-15 |
++| <img src="https://flagcdn.com/w20/il.png" width="20" height="15" alt="IL"> **[lean-israel-pension](https://github.com/assafch/lean-israel-pension)** | Israeli pension and retirement-tax rules formalized in Lean 4, with free browser calculators built on those rules, for legal-tech researchers and people checking pension and tax rules. | Lean | MIT | 2026-12-20 |
+ | <img src="https://flagcdn.com/w20/gb.png" width="20" height="15" alt="UK"> **[Find Case Law — Custom API Client](https://github.com/nationalarchives/ds-caselaw-custom-api-client)** | Python client for the MarkLogic API behind the UK National Archives Find Case Law service, for developers working with its judgment data. | Python | MIT | 2026-12-15 |
+~~~
+
+**PR Body (לפי תבנית הריפו):**
+~~~
+## Description
+
+Adds lean-israel-pension (https://github.com/assafch/lean-israel-pension) to the Legal Research section, alongside the other Lean 4 law formalizations already listed there (lean-us-law, nomystria-polskie-prawo-lean). It formalizes Israeli pension and retirement-tax rules in Lean 4 (Core Lean 4 only) and publishes free static calculators built on those rules, which run in the browser.
+
+## Type of Contribution
+
+- [x] Adding new tool(s) to the list
+- [ ] Updating existing entry description
+- [ ] Fixing formatting or broken links
+- [ ] Updating contributing guidelines
+- [ ] Other (please describe)
+
+## Inclusion Criteria Checklist
+
+- [x] **Legal-domain-specific**: Designed for or significantly used by legal professionals, law firms, legal technologists, legal researchers, or access-to-justice practitioners
+- [x] **Actively maintained**: Updated within the past 12 months (verify via repository, website, or release notes)
+- [x] **Publicly available**: Accessible to legal professionals without unreasonable barriers
+- [x] **Legal-adjacent category**: Includes legal research, practice management, document automation, legal education, etc.
+- [x] **Entry format verified**: Follows the exact format with dash-space-bracket-name-bracket-url-space-dash-space-description-period
+- [x] **No duplicates**: Tool is not already listed elsewhere in the document
+- [ ] **Tested with awesome-lint**: Ran npx awesome-lint locally with zero errors
+
+## Conflict of Interest Disclosure
+
+- [ ] No conflict of interest
+- [x] Yes, conflict of interest exists (please disclose below)
+
+**Conflict of Interest Disclosure:** Submitted on behalf of the team that maintains lean-israel-pension.
+
+## Additional Notes
+
+- Have you tested the tool URL(s) and confirmed they are active (no 404s)? Yes: the repository and https://assafch.github.io/lean-israel-pension/ both returned HTTP 200 on 2026-12-20.
+- Is the tool description original (not copied from marketing materials)? Yes.
+- For open-source or free tools, did you add the appropriate marker? License column: MIT (SPDX, from the repository's LICENSE file). Tech Stack: Lean.
+- Privacy: no sign-up and no personally identifiable information. The site is an informational tool, not personal legal, pension or tax advice.
+- Note for the opener: run npx awesome-lint on the fork before opening, and tick the awesome-lint box only if it passes.
+
+## Contributing Guidelines
+
+By submitting this PR, I confirm I have read and understood the [Contributing Guidelines](../contributing.md).
+~~~
+- **סטטוס:** מוכן לפתיחת PR ע״י איתן — לא נפתח.
+
+---
+
+### ג׳3 — a-dev/awesome-calculators
+
+- **ריפו:** [a-dev/awesome-calculators](https://github.com/a-dev/awesome-calculators) · 4 כוכבים · לא בארכיון · push אחרון 15.12.2026 17:26 (שעון ישראל) · רישיון הרשימה CC0-1.0.
+- **פעילות:** 24 מתוך 100 ה-PR הסגורים האחרונים מוזגו; מיזוגים אחרונים ב-15.12.2026 (#95, #100, #102, #105, #108, #111 — רובם ל-Emerging). יש גם הרבה דחיות של מחשבונים דלי ערך, כך שהסיכוי בינוני.
+- **קובץ וסעיף:** emerging.md, ## Specialized Calculators → ### Collections and Other. זו רשימת "Emerging" למחשבונים שימושיים שעדיין אין עליהם ביקורת חיצונית; לפי contributing.md, הרשימה הראשית דורשת ביקורת או הערכה עצמאית.
+- **בדיקת קריטריונים (contributing.md):** מקבל קלט ומחשב תוצאה — כן; ערך עצמאי בלי מכירה — כן (חינמי, בלי פרסומות); ממשק באנגלית — יש מתג "English" באתר (אחרת מחשבון ספציפי למדינה לא חייב אנגלית); מחשבוני מס ומשפט תלויי-מדינה חייבים לצטט מקורות רשמיים — באתר יש קישורים ל-gov.il ול-nevo.co.il, וכדאי לציין זאת בגוף ה-PR; דגל מדינה לפני השם (:israel:); פורמט עם Web, Price, License, Source; סדר אלפביתי; חובה למלא את תבנית ה-PR ולהריץ npm test.
+- **כפילות:** לא מופיע ב-README, ב-emerging.md או ב-unmaintained.md, ואין PR או issue שמזכיר אותו.
+- **מיקום:** בסדר אלפביתי, בין Lawn Mowing Cost Calculator לבין :us: [PaycheckGauge].
+
+**PR Title:**
+~~~
+Add Lean Israel Pension to Emerging: Collections and Other
+~~~
+
+**השורה להוספה (diff ב-emerging.md):**
+~~~diff
+ - [Lawn Mowing Cost Calculator](https://lawnmowingcalculator.com/) - Estimates lawn mowing job cost from area, rate, and extras. `Web` · **Price:** Free · **License:** Proprietary.
++- :israel: [Lean Israel Pension](https://assafch.github.io/lean-israel-pension/) - Collects Hebrew and English calculators for Israeli pensions, retirement tax, and self-employed year-end deposits, based on rules specified in Lean 4 and linked to official sources. `Web` · **Price:** Free · **License:** MIT · **Source:** [GitHub](https://github.com/assafch/lean-israel-pension).
+ - :us: [PaycheckGauge](https://paycheckgauge.com/) - Calculates U.S. take-home pay with 2026 federal withholding from IRS Publication 15-T and state income tax for all 50 states and D.C., plus tax refund, W-4, bonus, overtime, minimum-wage and sales-tax calculators that cite their official sources. `Web` · **Price:** Free · **License:** Proprietary.
+~~~
+
+**PR Body (לפי תבנית הריפו):**
+~~~
+## Application
+
+- Name: Lean Israel Pension (פנסיה פתוחה)
+- Official URL: https://assafch.github.io/lean-israel-pension/
+- Category: Specialized Calculators → Collections and Other
+- List: Emerging
+- Platforms: Web
+- Price and official pricing URL: Free — https://assafch.github.io/lean-israel-pension/
+- License and official license URL: MIT — https://github.com/assafch/lean-israel-pension/blob/main/LICENSE
+- Source repository, if open source: https://github.com/assafch/lean-israel-pension
+- Region, if applicable: Israel
+- Your affiliation with the application, if any: Submitted on behalf of the project's team.
+
+## Project background
+
+- Main idea: A free, open-source set of calculators and guides for Israeli pensions, tax shelters and retirement planning (for example Form 161d, pension management fees from an imported pension-clearing file, and self-employed year-end deposits). The underlying rules are specified and checked in Lean 4, and the site links to official sources (gov.il, nevo.co.il). All calculations run client-side in the browser, with no sign-up and no personally identifiable information. It is an informational tool, not personal pension, tax or legal advice. The interface is in Hebrew with an English language toggle.
+- First public release: December 2026 (the repository was created on 2026-12-14).
+- Reviews or examples of use, if available: None yet.
+
+Worked example (English): the maintainers can open https://assafch.github.io/lean-israel-pension/optimize.html, switch to English, and follow the five-question retirement optimizer; the underlying theorems are listed at https://assafch.github.io/lean-israel-pension/findings.html.
+
+## Checklist
+
+- [x] I explained the project's main idea and how it helps users, and gave its first release date as accurately as I could, or marked it as unknown.
+- [x] The application loads, works, and has an English interface.
+- [x] It performs calculations itself. It is not a library, API, article, tutorial, or thin SEO page.
+- [x] I checked the platforms, current price, license, and source against the application's official pages and included pricing and license links above.
+- [x] I added one application, placed it alphabetically, and followed the existing entry format.
+- [x] The entry links only the application name and optional source. Prices and licenses are plain text.
+- [x] I checked all lists for duplicates and updated the category's Emerging link if needed.
+- [x] The description is brief and factual, starts with a capital letter, and ends with a period.
+- [x] I stated any affiliation above.
+- [ ] I ran npm test.
+
+Note for the opener: run npm install && npm test on the fork and tick the last box only if it passes.
+~~~
+- **סטטוס:** מוכן לפתיחת PR ע״י איתן — לא נפתח.
+
+---
+
+### מועמדים שנבדקו ולא נבחרו
+| ריפו | סיבה |
+|---|---|
+| [awelist/awesome-finance](https://github.com/awelist/awesome-finance) (62★) ו-[awelist/awesome-civic-tech](https://github.com/awelist/awesome-civic-tech) (15★) | פעילים, אבל שיעור דחייה גבוה (ב-finance 70 מתוך 100 ה-PR האחרונים נסגרו בלי מיזוג), דרישת "maturity and independent validation" שמקשה על פרויקט בן שבוע; civic-tech פחות מתאים לנושא |
+| [xxczaki/awesome-calculators](https://github.com/xxczaki/awesome-calculators) (278★) | המיזוג האחרון ב-2020; הרבה PR פתוחים ונדחים |
+| [hohieuai/awesome-formal-verification](https://github.com/hohieuai/awesome-formal-verification) (36★) | ההיקף הוא כלי אימות ומערכות מאומתות (ליבות, מהדרים, קריפטוגרפיה), והכללים מוציאים "self-promotion" |
+| [ElNiak/awesome-formal-verification](https://github.com/ElNiak/awesome-formal-verification) (223★) | ממוקד באימות תוכנה וחומרה; אין סעיף מתאים |
+| [finwiki/awesome-personal-finance](https://github.com/finwiki/awesome-personal-finance) (17★) | המיזוג האחרון בינואר 2024 |
+| [ofershap/awesome-hebrew-dev](https://github.com/ofershap/awesome-hebrew-dev) (1★) | רשימת משאבים למפתחים דוברי עברית, לא פרויקטים; כוכב אחד |
+| [moov-io/awesome-fintech](https://github.com/moov-io/awesome-fintech) (420★) | ספריות פיתוח לתשלומים ובנקאות; לא מתאים |
