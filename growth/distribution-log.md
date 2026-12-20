@@ -95,6 +95,11 @@
 | 20.12.2026 | אינדקס (GitHub) | saviorand/awesome-lean-programming — https://github.com/saviorand/awesome-lean-programming | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://github.com/assafch/lean-israel-pension | נספח ג׳, ג׳1 |
 | 20.12.2026 | אינדקס (GitHub) | tanko-r/awesome-legal-tech — https://github.com/tanko-r/awesome-legal-tech | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://github.com/assafch/lean-israel-pension | נספח ג׳, ג׳2 |
 | 20.12.2026 | אינדקס (GitHub) | a-dev/awesome-calculators — https://github.com/a-dev/awesome-calculators | Backlink (PR) | טיוטת PR מוכנה — לא נפתח | https://assafch.github.io/lean-israel-pension/ | נספח ג׳, ג׳3 |
+| 20.12.2026 (בוקר) | X | — (חשבון הפרויקט, יוגדר) | פוסט — 161d.html (עמוד קיים; אין מאמר חדש ב-docs/blog היום) | טיוטה/לא פורסם | https://assafch.github.io/lean-israel-pension/161d.html?utm_source=x&utm_medium=social&utm_campaign=161d_2012 | הטקסט המלא בנספח ד׳, ד׳1 (277/280 לפי ספירת X) |
+| 20.12.2026 (בוקר) | LinkedIn | — (חשבון הפרויקט, יוגדר) | פוסט עומק + דוגמה מספרית (20,000 ₪ → 27,000 ₪, חישוב) | טיוטה/לא פורסם | https://assafch.github.io/lean-israel-pension/161d.html?utm_source=linkedin&utm_medium=social&utm_campaign=161d_2012 | הטקסט המלא בנספח ד׳, ד׳2 |
+| 20.12.2026 (בוקר) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט קצר | טיוטה/לא פורסם | https://assafch.github.io/lean-israel-pension/161d.html?utm_source=telegram&utm_medium=social&utm_campaign=161d_2012 | הטקסט המלא בנספח ד׳, ד׳3 |
+| 20.12.2026 (בוקר) | X / פורומים / Reddit | נבדקו: X (חיפוש ציבורי), הסולידית (פנסיה/גמל, מיסים, פרישה מוקדמת, מה חדש), We Invest (ייעוץ פנסיוני) | האזנה חברתית — שאלות על 161ד / תיקון 190 / פריסת פיצויים / מסלקה / בעל שליטה מ-7 הימים האחרונים | 0 נמצאו — לא הוכנו תגובות | — | Reddit החזיר 403 לקריאה אוטומטית; לא נמצאה שאלה אמיתית בנושאים האלה |
+| 20.12.2026 (בוקר) | — | growth/READY_TO_POST.md (חבילת 10 דקות) | בדיקת קישורים | תקין — כל 22 הקישורים HTTP 200, השרשורים חיים; הקובץ לא שונה | — | בדיקה 20.12 בבוקר |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
@@ -482,3 +487,47 @@ Note for the opener: run npm install && npm test on the fork and tick the last b
 | [finwiki/awesome-personal-finance](https://github.com/finwiki/awesome-personal-finance) (17★) | המיזוג האחרון בינואר 2024 |
 | [ofershap/awesome-hebrew-dev](https://github.com/ofershap/awesome-hebrew-dev) (1★) | רשימת משאבים למפתחים דוברי עברית, לא פרויקטים; כוכב אחד |
 | [moov-io/awesome-fintech](https://github.com/moov-io/awesome-fintech) (420★) | ספריות פיתוח לתשלומים ובנקאות; לא מתאים |
+
+---
+
+## נספח ד׳ — טיוטות בוקר 20.12.2026 (161d.html; לא פורסם)
+אין מאמר חדש ב-docs/blog היום (האחרון: pre-2008-lump-sum-exemption, 19.12 20:12 שעון ישראל). נבחר עמוד קיים וחזק: 161d.html. כל המספרים מטבלת האמת (סעיף 1 בפלייבוק). לא נעשה שימוש ב-161,253 ₪ או 0.22% שמופיעים בעמודים.
+
+### ד׳1 — X
+~~~
+מקבלים טופס 161 בעזיבת עבודה?
+• כל 1 ₪ פיצויים פטורים שנמשך ב-32 השנים שלפני הפרישה שורף 1.35 ₪ מסל הפטור
+• סל הפטור ב-2026: 976,005 ₪ לאדם
+• רצף קצבה משאיר את הפיצויים ולא שורף מהסל
+https://assafch.github.io/lean-israel-pension/161d.html?utm_source=x&utm_medium=social&utm_campaign=161d_2012
+קוד פתוח חינמי, לחישוב ומידע בלבד, לא תחליף לייעוץ פנסיוני או מס אישי.
+~~~
+
+### ד׳2 — LinkedIn
+~~~
+עוזבים עבודה באמצע הקריירה? ההחלטה על הפיצויים בטופס 161 יכולה להשפיע על המס שתשלמו על הקצבה בפרישה.
+
+בטופס 161ד, בפרישה, נקבע כמה מסל הפטור על הקצבה המזכה (סעיף 9א) עומד לרשותכם. ב-2026 הסל המלא הוא 976,005 ₪ לאדם (57.5%), ולזוג נשוי כפול: 1,952,010 ₪. ב-2028 הוא עולה ל-1,137,258 ₪ (67%).
+
+המלכודת: כל 1 ₪ של פיצויים פטורים שנמשך ב-32 השנים שלפני הפרישה מקטין את הסל ב-1.35 ₪.
+
+דוגמה (חישוב פשוט מהנוסחה): מי שמשך 20,000 ₪ פיצויים פטורים בעזיבת עבודה מקטין את סל הפטור שלו ב-20,000 × 1.35 = 27,000 ₪. כלומר, מתוך סל של 976,005 ₪ נשארים 949,005 ₪.
+
+מה אפשר לבדוק כבר עכשיו:
+1. לאסוף את טפסי 161 מהמעסיקים הקודמים ולבדוק אם נמשכו פיצויים פטורים.
+2. לשקול, לפני החתימה על טופס 161, את האפשרות של רצף קצבה, שמשאיר את הפיצויים בקופה.
+3. לחשב את הסל שנשאר לפני הפרישה.
+
+בנינו מחשבון פתוח וחינמי שמחשב את זה בדפדפן, בלי להשאיר פרטים:
+https://assafch.github.io/lean-israel-pension/161d.html?utm_source=linkedin&utm_medium=social&utm_campaign=161d_2012
+
+נשמח לחוות דעת על החישובים ועל ההסבר.
+כלי קוד פתוח חינמי לחישוב ולמידע בלבד, לא תחליף לייעוץ פנסיוני או מס אישי.
+~~~
+
+### ד׳3 — Telegram
+~~~
+פיצויים פטורים שמשכתם בעבר? כל 1 ₪ כזה, שנמשך ב-32 השנים שלפני הפרישה, שורף 1.35 ₪ מסל הפטור על הקצבה (976,005 ₪ ב-2026).
+בדקו כמה נשאר לכם: https://assafch.github.io/lean-israel-pension/161d.html?utm_source=telegram&utm_medium=social&utm_campaign=161d_2012
+כלי קוד פתוח חינמי לחישוב ולמידע בלבד, לא תחליף לייעוץ פנסיוני או מס אישי.
+~~~
