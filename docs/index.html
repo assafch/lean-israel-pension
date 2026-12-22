@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=b05b2b6a">
+  <link rel="stylesheet" href="style.css?v=28a0fff9">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -93,7 +93,7 @@
           <div class="teaser-lbl">סל פטור שיישרף במשיכה לא נכונה (1.35×)</div>
         </div>
         <div class="teaser-stat">
-          <div class="teaser-num emerald" id="hero-save">+59,400 ₪</div>
+          <div class="teaser-num emerald" id="hero-save">&lrm;+59,400 ₪</div>
           <div class="teaser-lbl">מס מיותר שאפשר לחסוך ב-161ד</div>
         </div>
       </div>
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const save = Math.round(burn * 0.20);
     document.getElementById('hero-sev-val').textContent = v.toLocaleString('he-IL') + ' ₪';
     document.getElementById('hero-burn').textContent = burn.toLocaleString('he-IL') + ' ₪';
-    document.getElementById('hero-save').textContent = '+' + save.toLocaleString('he-IL') + ' ₪';
+    document.getElementById('hero-save').textContent = '\u200e+' + save.toLocaleString('he-IL') + ' ₪';
   };
   sl.addEventListener('input', upd);
   upd();

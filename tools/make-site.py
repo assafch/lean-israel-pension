@@ -7,6 +7,7 @@ optimization app in `docs/` from the Lean 4 formalisation metadata.
 from __future__ import annotations
 import hashlib
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -564,7 +565,6 @@ header.top {
   gap: 20px;
   min-height: 72px;
   min-width: 0;
-  max-width: 100%;
 }
 .brand {
   font-weight: 700;
@@ -630,11 +630,12 @@ nav a[aria-current="page"] {
   color: var(--ink);
   border-bottom: 1px solid var(--border);
   margin: -40px calc(50% - 50vw) 36px;
-  padding: 52px 28px 36px;
+  padding: 52px 0 36px;
 }
 .page-hero-inner {
   max-width: 1120px;
   margin: 0 auto;
+  padding: 0 28px;
 }
 .page-hero h1 {
   font-family: var(--font-serif);
@@ -654,7 +655,8 @@ nav a[aria-current="page"] {
 .page-hero a { color: var(--accent); }
 
 /* Main typography */
-main { padding: 40px 0 72px; }
+/* main.wrap, not main: .wrap sets `padding` and would reset these to 0. */
+main.wrap { padding-top: 40px; padding-bottom: 72px; }
 h1 {
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 4.4vw, 3.1rem);
@@ -1304,12 +1306,13 @@ footer a { color: var(--accent); }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
+  .bar { flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
   .bar nav { order: 3; width: 100%; min-width: 0; max-width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
-  main { padding-top: 24px; }
+  main.wrap { padding-top: 24px; padding-bottom: 48px; }
   .surface { padding: 18px; }
   #opt-plan, .blog-grid { padding: 0 16px; }
-  .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 28px 16px 30px; }
+  .hero-band, .page-hero { margin: -24px calc(50% - 50vw) 28px; padding: 28px 0 30px; }
+  .hero-inner, .page-hero-inner { padding: 0 16px; }
   .teaser-box { padding: 18px; }
   .teaser-grid { grid-template-columns: 1fr; gap: 12px; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1394,22 +1397,26 @@ html.is-embed header.site-nav { display: none; }
 html.is-embed .embed-drawer { display: none; }
 html.is-embed .page-hero {
   margin: 0 0 20px;
-  padding: 8px 0 4px;
+  padding: 8px 0 16px;
   background: transparent;
   color: var(--ink);
 }
+html.is-embed .page-hero-inner { padding: 0; }
 html.is-embed .page-hero h1 { color: var(--ink); font-size: clamp(1.45rem, 4vw, 2rem); }
 html.is-embed .page-hero p { color: var(--muted); }
 html.is-embed .page-hero .virality-label { color: var(--ink); }
 html.is-embed main.wrap { padding-top: 16px; }
 header.embed-top .bar { flex-wrap: wrap; }
 header.embed-top .embed-note {
-  color: #cbd5e1;
+  color: var(--muted);
   font-size: 0.8125rem;
   line-height: 1.35;
   flex: 1 1 200px;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  header.embed-top .embed-note { order: 3; flex-basis: 100%; }
 }
 .not-found-panel { display: none; padding: 48px 0 24px; }
 html.is-not-found .not-found-panel { display: block; }
@@ -1946,6 +1953,8 @@ def layout(
     if json_ld is not None:
         ld_json = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
         ld_tag = f'  <script type="application/ld+json">{ld_json}</script>\n'
+    # Leading LRM keeps a plus sign on the left of its digits inside RTL text.
+    body_html = re.sub(r'(?<=[\s(>"])\+(?=\d)', "&lrm;+", body_html)
     html_attr = "lang=\"he\" dir=\"rtl\""
     if not_found:
         html_attr += " data-not-found=\"1\""
@@ -2241,7 +2250,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const save = Math.round(burn * 0.20);
     document.getElementById('hero-sev-val').textContent = v.toLocaleString('he-IL') + ' ₪';
     document.getElementById('hero-burn').textContent = burn.toLocaleString('he-IL') + ' ₪';
-    document.getElementById('hero-save').textContent = '+' + save.toLocaleString('he-IL') + ' ₪';
+    document.getElementById('hero-save').textContent = '\\u200e+' + save.toLocaleString('he-IL') + ' ₪';
   };
   sl.addEventListener('input', upd);
   upd();
@@ -2557,7 +2566,7 @@ function computeAll() {
       <td>${r.el ? 'כן' : 'לא'}</td>
       <td class="num">${r.ins.toLocaleString('he-IL')} ₪</td>
       <td class="num">${fmtNis(r.tot)}</td>
-      <td class="num ${delta > 0 ? 'delta-pos' : ''}">${idx === 0 ? '0 ₪' : (delta > 0 ? '+' : '') + fmtNis(delta)}</td>
+      <td class="num ${delta > 0 ? 'delta-pos' : ''}">${idx === 0 ? '0 ₪' : (delta > 0 ? '\\u200e+' : '') + fmtNis(delta)}</td>
     </tr>`;
   }).join('');
 }
@@ -2654,7 +2663,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
       <button type="button" class="seg-btn" data-inc="low" onclick="setWizIncome('low')">עד 12,000 ₪</button>
       <button type="button" class="seg-btn" data-inc="mid" onclick="setWizIncome('mid')">12K עד 22K ₪</button>
       <button type="button" class="seg-btn active" data-inc="high" onclick="setWizIncome('high')">22K עד 35K ₪</button>
-      <button type="button" class="seg-btn" data-inc="top" onclick="setWizIncome('top')">35,000+ ₪</button>
+      <button type="button" class="seg-btn" data-inc="top" onclick="setWizIncome('top')">מעל 35,000 ₪</button>
     </div>
   </div>
 
@@ -2663,7 +2672,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     <div class="seg-group" id="wiz-sev-row" role="group" aria-label="פיצויים">
       <button type="button" class="seg-btn" data-sev="none" onclick="setWizSev('none')">אין / מעט</button>
       <button type="button" class="seg-btn active" data-sev="mid" onclick="setWizSev('mid')">100K עד 300K ₪</button>
-      <button type="button" class="seg-btn" data-sev="high" onclick="setWizSev('high')">300,000+ ₪</button>
+      <button type="button" class="seg-btn" data-sev="high" onclick="setWizSev('high')">מעל 300,000 ₪</button>
     </div>
   </div>
 
@@ -2671,7 +2680,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
     <div class="wiz-label"><span data-he="5. סמן מה קיים אצלך (בלי להקליד סכומים)" data-en="5. Check what applies to you">5. סמן מה קיים אצלך (בלי להקליד סכומים)</span></div>
     <div class="toggle-grid" id="wiz-flags-row">
       <label class="toggle-item active"><input type="checkbox" checked data-flag="hishtalmut" onchange="toggleWizFlag(this)"><span>קרן השתלמות</span></label>
-      <label class="toggle-item active"><input type="checkbox" checked data-flag="liquid" onchange="toggleWizFlag(this)"><span>הון פנוי 200K+ ₪</span></label>
+      <label class="toggle-item active"><input type="checkbox" checked data-flag="liquid" onchange="toggleWizFlag(this)"><span>הון פנוי מעל 200K ₪</span></label>
       <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="gf" onchange="toggleWizFlag(this)"><span>ביטוח מנהלים לפני 2013</span></label>
       <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="pre2008" onchange="toggleWizFlag(this)"><span>כספים לפני 2008</span></label>
       <label class="toggle-item pre-only-flag"><input type="checkbox" data-flag="sec95" onchange="toggleWizFlag(this)"><span>פטור נכות רפואית §9(5)</span></label>
@@ -2993,6 +3002,11 @@ function syncAutoMarginalTax() {
 
 function fmt(n) {
   return Math.round(n).toLocaleString('he-IL') + ' ₪';
+}
+
+// The leading LRM keeps the plus on the left of the digits inside RTL text.
+function fmtGain(n) {
+  return Math.round(n) < 0 ? fmt(n) : '\\u200e+' + fmt(n);
 }
 
 function escapeHtml(s) {
@@ -3479,7 +3493,7 @@ function runOptimizer() {
   const drawdownTaxSaved = Math.max(0, simNaive.totalTaxPaid - simOpt.totalTaxPaid);
 
   document.getElementById('drawdown-summary').innerHTML =
-    `סדר ממוטב: הון נותר <strong>${fmt(simOpt.endingWealth)}</strong> · משיכת השתלמות קודם: <strong>${fmt(simNaive.endingWealth)}</strong> · <span class="status-ok">רווח נטו: +${fmt(drawdownNetGain)}</span> (חיסכון מס: ${fmt(drawdownTaxSaved)}).`;
+    `סדר ממוטב: הון נותר <strong>${fmt(simOpt.endingWealth)}</strong> · משיכת השתלמות קודם: <strong>${fmt(simNaive.endingWealth)}</strong> · <span class="status-ok">רווח נטו: ${fmtGain(drawdownNetGain)}</span> (חיסכון מס: ${fmt(drawdownTaxSaved)}).`;
 
   if (dHish > 0 && drawdownNetGain > 0) {
     actions.push({
@@ -3525,7 +3539,7 @@ function runOptimizer() {
     const alSummaryEl = document.getElementById('al-summary');
     if (alSummaryEl) {
       alSummaryEl.innerHTML = alMisplaced > 5000
-        ? `זוהתה הטיה ("טעות בתיה"): כ-${fmt(alMisplaced)} של אג״ח/סולידי יושבים במעטפה הפטורה במקום מניות. העברת המניות לקה״ש (${optExemptEqPct}% מניות) ואג״ח לתיק החייב מוסיפה <span class="status-ok">+${fmt(alNetAdvantage)} נטו</span> ל-${alHorizon} שנה. <em>(אזהרה: לעולם לא להחזיק קרן נאמנות חייבת בתוך חשבון פטור; ב-IRA להעדיף קרן אירית צוברת על ETF אמריקני מחלק.)</em>`
+        ? `זוהתה הטיה ("טעות בתיה"): כ-${fmt(alMisplaced)} של אג״ח/סולידי יושבים במעטפה הפטורה במקום מניות. העברת המניות לקה״ש (${optExemptEqPct}% מניות) ואג״ח לתיק החייב מוסיפה <span class="status-ok">${fmtGain(alNetAdvantage)} נטו</span> ל-${alHorizon} שנה. <em>(אזהרה: לעולם לא להחזיק קרן נאמנות חייבת בתוך חשבון פטור; ב-IRA להעדיף קרן אירית צוברת על ETF אמריקני מחלק.)</em>`
         : `<span class="status-ok">מיקום הנכסים שלך מיטבי:</span> המניות מרוכזות במעטפה הפטורה (0% מס) והאג״ח בתיק החייב (15% נומינלי).`;
     }
     if (alMisplaced > 5000 && alNetAdvantage > 1000) {
@@ -3533,7 +3547,7 @@ function runOptimizer() {
         id: 'asset-location',
         law: 'עיקרון "תיק השקעות אחד" (§9(16א) מול §91 ו-§125ג)',
         leanProof: 'IlPension.AssetLocation.equityInExemptDominates',
-        title: `העבר את קרן ההשתלמות למסלול מנייתי (${optExemptEqPct}%) ורכז אג״ח בתיק החייב (+${fmt(alNetAdvantage)})`,
+        title: `העבר את קרן ההשתלמות למסלול מנייתי (${optExemptEqPct}%) ורכז אג״ח בתיק החייב (${fmtGain(alNetAdvantage)})`,
         impactNis: alNetAdvantage,
         monthlyBoost: alNetAdvantage / (alHorizon * 12),
         severity: 'high',
@@ -3598,7 +3612,7 @@ function runOptimizer() {
         impactNis: estAnnualPremiumSaved * Math.min(15, depositYears),
         monthlyBoost: estAnnualPremiumSaved / 12,
         severity: 'medium',
-        detail: `קרן הפנסיה כבר כוללת קצבת שארים של 60% לאלמן/ה לכל החיים (+40% לילדים עד 21), בשווי מהוון של ~${fmt(survivorsCapVal)}. קיזוז הכיסוי הקיים מול ביטוח הריסק הפרטי (${fmt(fbPrivateLife)}) מונע ביטוח יתר ופרמיה מיותרת של ~${fmt(estAnnualPremiumSaved)}/שנה.`,
+        detail: `קרן הפנסיה כבר כוללת קצבת שארים של 60% לאלמן/ה לכל החיים (\\u200e+40% לילדים עד 21), בשווי מהוון של ~${fmt(survivorsCapVal)}. קיזוז הכיסוי הקיים מול ביטוח הריסק הפרטי (${fmt(fbPrivateLife)}) מונע ביטוח יתר ופרמיה מיותרת של ~${fmt(estAnnualPremiumSaved)}/שנה.`,
         who: 'חברת הביטוח שבה מנוהל ביטוח החיים הפרטי (ריסק)',
         form: 'בדיקת דוח הר הביטוח + בקשת התאמת סכום ביטוח חיים פרטי',
         letter: `שלום רב,\\nלאחר שקלול קצבת השארים הקיימת בקרן הפנסיה שלי (שווי מהוון ~${fmt(survivorsCapVal)}), אבקש לבחון הקטנת סכום ביטוח החיים הפרטי (ריסק) בהתאם לפער הכיסוי האמיתי בלבד.`,
@@ -3616,8 +3630,8 @@ function runOptimizer() {
   const crashDropNis = Math.round((totalNetWorth * s4CrashEq) / 200);
   const crashDropPct = Math.round((s4CrashEq / 2) * 10) / 10;
   const s4Notes = [
-    `מבחן לחץ (מפולת 50% במניות בחשיפה ${s4CrashEq}%): ירידה צפויה של <strong class="status-warn">-${fmt(crashDropNis)} (-${crashDropPct}%)</strong> מהשווי הכולל.`,
-    `שחיקת תקרה קפואה: תקרת קה״ש שכיר (18,854 ₪ מוקפאת מ-2004) שווה כיום ~12,653 ₪ ריאלית (-49%).`
+    `מבחן לחץ (מפולת 50% במניות בחשיפה ${s4CrashEq}%): ירידה צפויה של <strong class="status-warn">\\u200e-${fmt(crashDropNis)} (\\u200e-${crashDropPct}%)</strong> מהשווי הכולל.`,
+    `שחיקת תקרה קפואה: תקרת קה״ש שכיר (18,854 ₪ מוקפאת מ-2004) שווה כיום ~12,653 ₪ ריאלית (\\u200e-49%).`
   ];
   if (s4FundBal > 0 && s4FeeDiff > 0) {
     const swTaxCost = Math.round(s4FundGain * 0.25);
@@ -3631,7 +3645,7 @@ function runOptimizer() {
         id: 's4-switch-fund',
         law: 'נקודת איזון להחלפת קרן יקרה (§91 מול דמי ניהול)',
         leanProof: 'IlPension.AdvancedTax.switchBeatsHoldWhenHorizonLongEnough',
-        title: `החלף את הקרן שהעלתה דמי ניהול — החזר מס המכירה תוך ${swBreakEvenYrs} שנים (+${fmt(swNetGain)})`,
+        title: `החלף את הקרן שהעלתה דמי ניהול — החזר מס המכירה תוך ${swBreakEvenYrs} שנים (${fmtGain(swNetGain)})`,
         impactNis: swNetGain,
         monthlyBoost: swAnnualSave / 12,
         severity: 'medium',
@@ -3775,11 +3789,11 @@ function runOptimizer() {
     const bsk = 180 * mCap;
     const fut = Math.max(0, basket2028 - bsk);
     const active = r.y === s161Year ? ' style="background:var(--accent-soft);font-weight:700"' : '';
-    return `<tr${active}><td>${r.y}${r.y === 2028 ? '+' : ''}</td><td class="num">${r.pct.toFixed(1)}%</td><td class="num">${fmt(mCap)}</td><td class="num">${fmt(bsk)}</td><td class="num ${fut > 0 ? 'delta-pos' : ''}">${fut > 0 ? '+' + fmt(fut) : 'שיא'}</td></tr>`;
+    return `<tr${active}><td>${r.y}${r.y === 2028 ? '+' : ''}</td><td class="num">${r.pct.toFixed(1)}%</td><td class="num">${fmt(mCap)}</td><td class="num">${fmt(bsk)}</td><td class="num ${fut > 0 ? 'delta-pos' : ''}">${fut > 0 ? fmtGain(fut) : 'שיא'}</td></tr>`;
   }).join('');
 
   document.getElementById('s161-rec').innerHTML = futureTrancheSingle > 0
-    ? `תוספת פעימות ${s161Year} עד 2028: <strong class="delta-pos">+${fmt(futureTrancheTotal)}</strong>. מומלץ לשריין ${chosenAlloc === 'pension' ? 'להגדלת הקצבה החודשית' : 'להיוון חד-פעמי פטור'}.`
+    ? `תוספת פעימות ${s161Year} עד 2028: <strong class="delta-pos">${fmtGain(futureTrancheTotal)}</strong>. מומלץ לשריין ${chosenAlloc === 'pension' ? 'להגדלת הקצבה החודשית' : 'להיוון חד-פעמי פטור'}.`
     : `משנת 2028 הפטור עומד על שיא המתווה (67.0%, סל מלא של ${fmt(basket2028)}).`;
 
   if (!isAccumulator && futureTrancheTotal > 0) {
@@ -3854,12 +3868,12 @@ function runOptimizer() {
     const portMonthly = (eGfBal * Math.pow(1 + Math.max(0, nomRet - 0.0022), yearsToRetire)) / PARAMS_2026.conversionFactor;
     const keepWins = keepMonthly >= portMonthly;
     const diff15y = Math.abs(keepMonthly - portMonthly) * 180;
-    edgeNotes.push(keepWins ? `ביטוח מנהלים (מקדם ${eGfFactor}): השאר בפוליסה (+${fmt(keepMonthly - portMonthly)} בחודש).` : `ביטוח מנהלים: דמי הניהול שוחקים את המקדם.`);
+    edgeNotes.push(keepWins ? `ביטוח מנהלים (מקדם ${eGfFactor}): השאר בפוליסה (${fmtGain(keepMonthly - portMonthly)} בחודש).` : `ביטוח מנהלים: דמי הניהול שוחקים את המקדם.`);
     actions.push({
       id: 'edge-gf',
       law: 'ביטוח מנהלים ותיק: מקדם מובטח מול דמי ניהול',
       leanProof: 'IlPension.EdgeReleases.lowerFactorGivesHigherPension',
-      title: keepWins ? `אל תנייד את ביטוח המנהלים! המקדם (${eGfFactor}) שווה +${fmt(keepMonthly - portMonthly)} בחודש` : `בדוק ניוד של ביטוח המנהלים עקב דמי ניהול גבוהים`,
+      title: keepWins ? `אל תנייד את ביטוח המנהלים! המקדם (${eGfFactor}) שווה ${fmtGain(keepMonthly - portMonthly)} בחודש` : `בדוק ניוד של ביטוח המנהלים עקב דמי ניהול גבוהים`,
       impactNis: diff15y,
       monthlyBoost: Math.abs(keepMonthly - portMonthly),
       severity: keepWins ? 'high' : 'warn',
@@ -3956,12 +3970,12 @@ function runOptimizer() {
   if (eTrackFactor > 0.96) {
     const trackDiffMonthly = baseMonthlyPension * (eTrackFactor - 0.96);
     const trackDiff15y = trackDiffMonthly * 180;
-    edgeNotes.push(`מסלול ללא שאירים: +${fmt(trackDiffMonthly)} בחודש.`);
+    edgeNotes.push(`מסלול ללא שאירים: ${fmtGain(trackDiffMonthly)} בחודש.`);
     actions.push({
       id: 'edge-track',
       law: 'תקנון קרן הפנסיה: בחירת מסלול פרישה',
       leanProof: 'IlPension.EdgeReleases.higherTrackFactorIncreasesPayout',
-      title: `בחר מסלול ללא שאירים והגדל קצבה ב-+${fmt(trackDiffMonthly)} בחודש`,
+      title: `בחר מסלול ללא שאירים והגדל קצבה ב-${fmtGain(trackDiffMonthly)} בחודש`,
       impactNis: trackDiff15y,
       monthlyBoost: trackDiffMonthly,
       severity: 'high',
@@ -3974,12 +3988,12 @@ function runOptimizer() {
   if (eNiWork) {
     const defer3yMonthly = PARAMS_2026.oldAgeBaseMonthly * 0.15;
     const defer3y15y = defer3yMonthly * 180;
-    edgeNotes.push(`ביטוח לאומי בגיל 67 עד 70: דחייה ל-70 מוסיפה +${fmt(defer3yMonthly)} בחודש.`);
+    edgeNotes.push(`ביטוח לאומי בגיל 67 עד 70: דחייה ל-70 מוסיפה ${fmtGain(defer3yMonthly)} בחודש.`);
     actions.push({
       id: 'edge-ni-work',
       law: 'סעיף 245(ב) ו-§249 לחוק הביטוח הלאומי',
       leanProof: 'IlPension.EdgeReleases.niDeferralCappedAt25Pct',
-      title: `דחה קצבת אזרח ותיק לגיל 70 בזמן עבודה חלקית (+15% לכל החיים)`,
+      title: `דחה קצבת אזרח ותיק לגיל 70 בזמן עבודה חלקית (\\u200e+15% לכל החיים)`,
       impactNis: defer3y15y,
       monthlyBoost: defer3yMonthly,
       severity: 'medium',
@@ -4024,7 +4038,7 @@ function runOptimizer() {
 
   document.getElementById('opt-kpis').innerHTML = `
     <div class="kpi-cell"><div class="kpi-num positive">${fmt(totalTaxSaved)}</div><div class="kpi-label">פוטנציאל חיסכון מס נטו</div></div>
-    <div class="kpi-cell"><div class="kpi-num positive">+${fmt(netMonthlyGain)}</div><div class="kpi-label">תוספת משוערת בחודש נטו</div></div>
+    <div class="kpi-cell"><div class="kpi-num positive">${fmtGain(netMonthlyGain)}</div><div class="kpi-label">תוספת משוערת בחודש נטו</div></div>
     <div class="kpi-cell"><div class="kpi-num">${fmt(displayedBasket)}</div><div class="kpi-label">${COUPLE_MODE ? 'סל פטור זוגי (161ד)' : 'סל פטור שמור (161ד)'}</div></div>
     <div class="kpi-cell"><div class="kpi-num">${actionableCount}</div><div class="kpi-label">פעולות מומלצות לביצוע</div></div>
   `;
@@ -4044,7 +4058,7 @@ function runOptimizer() {
             </div>
           </div>
           <div class="action-impact ${a.severity === 'warn' ? 'warn' : ''}">
-            ${a.impactNis > 0 ? '+' + fmt(a.impactNis) : 'בדיקת זכאות'}
+            ${a.impactNis > 0 ? fmtGain(a.impactNis) : 'בדיקת זכאות'}
           </div>
         </div>
         <details class="exec-box">
@@ -4068,25 +4082,25 @@ function runOptimizer() {
       <td><strong>${COUPLE_MODE ? 'סל פטור זוגי בטופס 161ד' : 'סל פטור בטופס 161ד'}</strong></td>
       <td class="num">${fmt(displayedNaiveBasket)}</td>
       <td class="num">${fmt(displayedBasket)}</td>
-      <td class="num delta-pos"><bdi>+${fmt(displayedBasket - displayedNaiveBasket)}</bdi></td>
+      <td class="num delta-pos">${fmtGain(displayedBasket - displayedNaiveBasket)}</td>
     </tr>
     <tr>
       <td><strong>מס על פיצויים חייבים (§8(ג))</strong></td>
       <td class="num">${fmt(naiveSevTax)}</td>
       <td class="num">${fmt(optSevTax)}</td>
-      <td class="num delta-pos">חיסכון <bdi>${fmt(naiveSevTax - optSevTax)}</bdi></td>
+      <td class="num delta-pos">חיסכון ${fmt(naiveSevTax - optSevTax)}</td>
     </tr>
     <tr>
       <td><strong>קצבה חודשית נטו משוערת</strong></td>
       <td class="num">${fmt(naiveNetPension)}</td>
       <td class="num">${fmt(optNetPension)}</td>
-      <td class="num delta-pos"><bdi>+${fmt(netMonthlyGain)}</bdi> בחודש</td>
+      <td class="num delta-pos">${fmtGain(netMonthlyGain)} בחודש</td>
     </tr>
     <tr>
       <td><strong>פוטנציאל חיסכון מס כולל</strong></td>
       <td class="num">0 ₪</td>
       <td class="num">${fmt(totalTaxSaved)}</td>
-      <td class="num delta-pos"><bdi>+${fmt(totalTaxSaved)}</bdi></td>
+      <td class="num delta-pos">${fmtGain(totalTaxSaved)}</td>
     </tr>
   `;
 }
