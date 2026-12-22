@@ -176,6 +176,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://assafch.github.io/lean-israel-pension/blog/national-insurance-67-70-deferral.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://assafch.github.io/lean-israel-pension/blog/form-161g-retzef-kitzba-withdrawal-trap.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
