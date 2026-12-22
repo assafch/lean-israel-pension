@@ -372,8 +372,8 @@
       "externalRefs": 2,
       "faults": 0,
       "leanModule": "Gen.Instruments.defaultPensionFundsCircular",
-      "summaryHe": "תקרות דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי — עד 0.22% צבירה / 1% הפקדה) והבנצ'מרק הרשמי לביקורת המסלקה.",
-      "summaryEn": "Selected default pension fund fee ceilings (up to 0.22% accumulation / 1% deposit) — official benchmark for Mislaka fee audits."
+      "summaryHe": "תקרת דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי): 0.22% מהצבירה ו-1% מההפקדה.",
+      "summaryEn": "Selected pension-fund fee cap (Meitav, Altshuler Shaham, More, Infinity): 0.22% of accumulation and 1% of deposits."
     },
     {
       "id": "cma-standard-bylaws-2018",
@@ -479,7 +479,7 @@
       "file": "IlPension/YearEndRoi.lean",
       "method": "decide +kernel",
       "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה",
-      "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return",
+      "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% equivalent gross return",
       "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.",
       "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."
     },
@@ -778,7 +778,7 @@
       "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)",
       "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)",
       "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.",
-      "descEn": "Kernel-checked calculation of annual excess management fee above default-fund benchmark."
+      "descEn": "Kernel-checked calculation of annual excess management fee above the selected-funds fee cap."
     },
     {
       "name": "coupleDoubles161dBasket",

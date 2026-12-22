@@ -1,7 +1,63 @@
 [
   {
+    "slug": "form-161g-retzef-kitzba-withdrawal-trap",
+    "title": "טופס 161ג וחזרה מרצף קצבה: לפני שמושכים פיצויים — למה כל 1 ₪ פטור שורף 1.35 ₪ מסל הפטור בפרישה (976,005 ₪)",
+    "keyword": "טופס 161ג חזרה מרצף קצבה",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.RetirementOpt.continuumPreservesFullBasket",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, muted amber #b45309. A calm navy stone arch bridge with a single small amber keystone block being pulled out from the lower base, causing a visibly larger shadow gap above in the main emerald-lit vault of the arch, crisp morning light, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "keren-hishtalmut-where-invested-1-in-5",
+    "title": "1 מכל 5 ישראלים לא יודע איפה מושקעת קרן ההשתלמות שלו: בדיקה של 10 דקות בקובץ המסלקה (כ-14 ₪) שחושפת מסלול, דמי ניהול וקופות נשכחות",
+    "keyword": "איך לבדוק באיזה מסלול מושקעת קרן ההשתלמות",
+    "relatedPage": "mislaka.html",
+    "leanTheorem": "IlPension.Mislaka.sampleExcessFeeCheck",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A calm navy stone corridor of identical closed doors, one teal door standing half open with soft emerald light spilling across the floor, revealing neatly stacked blocks inside, gentle morning light, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "hachzar-mas-2020-closes-31-12-45a",
+    "title": "החלון להחזר מס על 2020 נסגר ב-31.12.2026: הפקדתם לפנסיה באופן פרטי ולא קיבלתם זיכוי 35% (סעיף 45א)? 3 בדיקות לפני שהכסף נמחק",
+    "keyword": "החזר מס 2020 טופס 135 זיכוי פנסיה 45א",
+    "relatedPage": "zikui-mas-pensia-45a.html",
+    "leanTheorem": "IlPension.TaxBenefits.section45aCreditUpperBound",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A tall navy stone archway with a heavy teal gate slowly swinging closed, a small emerald envelope-shaped block resting on the threshold just inside the closing gap, long late-afternoon shadows, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "global-pension-index-2026-adequacy-18-5",
+    "title": "מדד הפנסיה העולמי 2026: ישראל בצמרת, אבל הקצבה בפיגור — מה 18.5% מהשכר הממוצע (13,769 ₪) באמת בונים לכם",
+    "keyword": "מדד הפנסיה העולמי 2026 ישראל גובה הקצבה",
+    "relatedPage": "shachar-memutza-2026.html",
+    "leanTheorem": "IlPension.MandatoryPension.fullSection14DominatesFloor",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A tall, solid navy stone column standing firm on a wide plinth, beside it a slimmer emerald column still under construction with a teal scaffold and one fresh block being lifted into place, soft morning light, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "ptor-kitzba-2027-5893-january-payslip",
+    "title": "הפטור על הקצבה עולה בינואר 2027: מ-5,422 ל-כ-5,893 ₪ בחודש — איך בודקים שזה באמת הגיע לתלוש",
+    "keyword": "פטור על קצבה 2027 62.5% קצבה פטורה ממס",
+    "relatedPage": "ptor-kitzba-2027.html",
+    "leanTheorem": "IlPension.Form161dSchedule.futureTranchePositiveBefore2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A wide stone stairway of three calm steps rising left to right, the middle step newly lit in emerald as morning light reaches it, a slim teal arch framing the next higher step, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "self-employed-5-5-percent-credit-35-2026",
+    "title": "עצמאים בסוף 2026: זיכוי של 35% על חלק מההפקדה לפנסיה, מה בודקים לפני שמפקידים",
+    "keyword": "זיכוי ממס הפקדה לפנסיה עצמאי 35% 2026",
+    "relatedPage": "atzmai-sof-shana-2026.html",
+    "leanTheorem": "IlPension.OwnerOpt.selfEmployedTaxBenefitPositive",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A tall geometric column split into a thin emerald slice and a wider teal section, a small emerald arc returning from the thin slice back toward a calm ledger-like plinth, soft daylight, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "161d-monthly-exempt-pension-5422-2026",
+    "title": "פורשים ב-2026? עד 5,422 ₪ מהקצבה החודשית יכולים להיות פטורים ממס — רק אם מגישים טופס 161ד",
+    "keyword": "קצבה פטורה ממס 2026 טופס 161ד כמה פטור",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.RetirementOpt.basket2026Exact",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A calm stone fountain filling a basin, a clearly defined emerald portion of the water flowing through an open arch while the rest passes a narrow teal gate, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
     "slug": "self-employed-year-end-deposit-2026",
-    "title": "הפקדת סוף שנה לעצמאים: 16.5% לפנסיה ו-20,566 ₪ להשתלמות — אבל כסף שנקלט ב-1 בינואר לא יחזיר שקל על 2026",
+    "title": "הפקדת סוף שנה לעצמאים: 16.5% לפנסיה ו-20,566 ₪ להשתלמות — בדרך כלל עד סוף השנה, ודאו מול הקופה",
     "keyword": "הפקדת סוף שנה לעצמאים 2026 פנסיה קרן השתלמות",
     "relatedPage": "optimize.html",
     "leanTheorem": "IlPension.OwnerOpt.selfEmployedTaxBenefitPositive",
@@ -48,14 +104,6 @@
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two symmetrical twin architectural arches framing a bright shared courtyard. Zero text, zero numbers."
   },
   {
-    "slug": "pre-2008-lump-sum-exemption",
-    "title": "כספים הוניים לפני 2008: המשיכה הפטורה ממס שלא שורפת שקל מ-161ד",
-    "keyword": "משיכת כספים לפני 2008 קופת גמל פטור ממס",
-    "relatedPage": "optimize.html",
-    "leanTheorem": "IlPension.EdgeReleases.pre2008ExemptAt60",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. An open minimalist geometric safe door revealing clean golden-green light beams. Zero text, zero numbers."
-  },
-  {
     "slug": "recognized-annuity-avoid-double-tax",
     "title": "קצבה מוכרת ותשלומים פטורים: הטופס שמונע מס כפול בפרישה",
     "keyword": "קצבה מוכרת הודעה על תשלומים פטורים",
@@ -89,7 +137,7 @@
   },
   {
     "slug": "form-161d-2026-to-2028-tranches",
-    "title": "שריון פעימות 161ד (57.5% ל-67%): הסימון בסעיף 5 שמוסיף 161,253 ₪ פטורים בלי הגשה חוזרת",
+    "title": "שריון פעימות 161ד (57.5% ל-67%): שריון הפעימות העתידיות שמוסיף 161,253 ₪ פטורים",
     "keyword": "שריון פעימות טופס 161ד 2026 2028",
     "relatedPage": "161d.html",
     "leanTheorem": "IlPension.Form161dSchedule.futureTrancheFrom2026Exact",

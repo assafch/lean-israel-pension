@@ -9,6 +9,10 @@
 (function (global) {
   'use strict';
 
+  // Excess-fee comparison rates. Numbers are unchanged.
+  // pensionFund 0.22 = תקרת דמי הניהול בקרנות הנבחרות.
+  // managersInsurance 0.50, hishtalmut 0.60, providentFund 0.60, investmentProvident 0.65
+  // = ערכי השוואה של הכלי, בלי מקור רשמי.
   const BENCHMARK_FEE_PCT = {
     pensionFund: 0.22,
     managersInsurance: 0.50,
@@ -17,6 +21,7 @@
     investmentProvident: 0.65,
   };
 
+  // pensionFund 1.00 = תקרת דמי הניהול מההפקדה בקרנות הנבחרות. Other products: no deposit-fee comparison.
   const BENCHMARK_DEPOSIT_FEE_PCT = {
     pensionFund: 1.00,
     managersInsurance: 0.00,
@@ -24,6 +29,8 @@
     providentFund: 0.00,
     investmentProvident: 0.00,
   };
+
+  const FEE_COMPARE_NOTE_HE = '0.22% = תקרת דמי הניהול בקרנות הנבחרות. 0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי.';
 
   const KIND_LABEL_HE = {
     pensionFund: 'קרן פנסיה',
@@ -312,5 +319,6 @@
     parseMislakaXmls,
     extractXmlsFromZip,
     BENCHMARK_FEE_PCT,
+    FEE_COMPARE_NOTE_HE,
   };
 })(window);

@@ -297,8 +297,8 @@ INSTRUMENTS = [
         "externalRefs": 2,
         "faults": 0,
         "leanModule": "Gen.Instruments.defaultPensionFundsCircular",
-        "summaryHe": "תקרות דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי — עד 0.22% צבירה / 1% הפקדה) והבנצ'מרק הרשמי לביקורת המסלקה.",
-        "summaryEn": "Selected default pension fund fee ceilings (up to 0.22% accumulation / 1% deposit) — official benchmark for Mislaka fee audits.",
+        "summaryHe": "תקרת דמי הניהול בקרנות הנבחרות (מיטב, אלטשולר שחם, מור, אינפיניטי): 0.22% מהצבירה ו-1% מההפקדה.",
+        "summaryEn": "Selected pension-fund fee cap (Meitav, Altshuler Shaham, More, Infinity): 0.22% of accumulation and 1% of deposits.",
     },
     {
         "id": "cma-standard-bylaws-2018",
@@ -429,7 +429,7 @@ THEOREMS = [
     {"name": "allExternalRefsValid", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כל ההפניות החיצוניות בין 20 חוקים, תקנות, צווים וחוזרים תקינות", "titleEn": "All external cross-references across all 20 instruments resolve against the index", "descHe": "אימות מלא של 41 הפניות בין חוקים ראשיים, תקנות דמי ניהול ו-IRA, צווי הרחבה וחוזרי רשות שוק ההון.", "descEn": "Verifies all 41 cross-instrument references across statutes, regulations, extension orders, and CMA circulars."},
     {"name": "allFourLayersCovered", "file": "Gen/Instruments.lean", "method": "decide +kernel", "titleHe": "כיסוי מלא של כל 4 השכבות הרגולטוריות בפנסיה בישראל", "titleEn": "All 4 regulatory layers (statute, regulation, extension order, CMA circular) are covered", "descHe": "מוכיח כי קטלוג החקיקה מכסה חוקים ראשיים, תקנות, צווי הרחבה ואישור כללי, וחוזרי רשות שוק ההון.", "descEn": "Proves the catalog includes primary statutes, secondary regulations, extension orders, and CMA circulars."},
     {"name": "equivGrossExceedsTaxSaved", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הפקדת סוף שנה לעצמאים: התשואה המקבילה בבורסה גבוהה תמיד מהחיסכון הנומינלי במס", "titleEn": "Self-employed year-end deposit: equivalent pre-tax market gain strictly exceeds nominal tax saved", "descHe": "מוכיח כי בשל מס רווחי הון 25%, כל חיסכון מס נטו שקול לרווח בורסה ברוטו של פי 4/3 (ללא סיכון שוק).", "descEn": "Proves 25% capital gains tax implies net tax savings equal 4/3 gross market gain."},
-    {"name": "selfEmployed2026TopBracketCheck", "file": "IlPension/YearEndRoi.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה", "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% risk-free gross return", "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.", "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."},
+    {"name": "selfEmployed2026TopBracketCheck", "file": "IlPension/YearEndRoi.lean", "method": "decide +kernel", "titleHe": "אימות קרנל 2026: הפקדת 45,060 ₪ במדרגת 47% שקולה ל-48.87% תשואה ברוטו בבורסה", "titleEn": "2026 kernel check: NIS 45,060 self-employed deposit at 47% bracket equals 48.87% equivalent gross return", "descHe": "מאמת כי חיסכון של 16,517 ₪ במס הכנסה שקול לרווח ברוטו של 22,022 ₪ (4,887 נקודות בסיס) לפני חיסכון בט\"ל.", "descEn": "Kernel-checked equivalent gross return of 4,887 bps before National Insurance savings."},
     {"name": "niSavingsStrictlyAdds", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "חיסכון ביטוח לאומי (§345) מגדיל ממשית את החזר הפקדת סוף השנה לעצמאי", "titleEn": "National Insurance §345 deduction strictly increases self-employed year-end savings", "descHe": "מוכיח כי ניכוי 11% מההכנסה החייבת בדמי ביטוח לאומי מוסיף חיסכון חיובי מעבר למס ההכנסה.", "descEn": "Proves the 11% deductible portion adds strictly positive NI savings."},
     {"name": "upgrade6To7SavesTax", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "הגדלת הפקדת שכיר מ-6% ל-7% מזכה אוטומטית בזיכוי מס 35% (§45א)", "titleEn": "Upgrading employee pension deposit from 6% to 7% yields a strictly positive §45a credit", "descHe": "מוכיח לכל שכר מבוטח מעל 1,000 ₪ כי תוספת 1% הפקדה מניבה זיכוי מס שנתי חיובי.", "descEn": "Proves upgrading employee savings from 6% to 7% strictly saves tax."},
     {"name": "form159aZeroPenaltyBeats35Pct", "file": "IlPension/YearEndRoi.lean", "method": "omega", "titleHe": "תקנה 34(ב)(2) (טופס 159א): משיכת מיעוט הכנסות חוסכת קנס של 35%", "titleEn": "Reg. 34(b)(2) (Form 159a): low-income withdrawal strictly beats the 35% penalty", "descHe": "מוכיח כי כאשר הכנסת משק הבית נמוכה מתקרת שכר המינימום, טופס 159א חוסך את קנס המשיכה המוקדמת.", "descEn": "Proves Form 159a saves 35% penalty whenever household income is below the statutory threshold."},
@@ -462,7 +462,7 @@ THEOREMS = [
     {"name": "spreadingSavesWhenPostRateLower", "file": "IlPension/RetirementOpt.lean", "method": "omega", "titleHe": "פריסת מס על פיצויים (§8(ג)) חוסכת מס בכל ירידה במדרגת המס בפרישה", "titleEn": "§8(c) severance tax spreading strictly saves tax when post-retirement rate is lower", "descHe": "מוכיח חיסכון מס חיובי מוחלט כאשר מדרגת המס בשנות הפרישה נמוכה מהמדרגה הנוכחית.", "descEn": "Proves strictly positive tax savings whenever post-retirement tax rate is lower."},
     {"name": "amendment190BeatsRealTaxWhenLowInflation", "file": "IlPension/RetirementOpt.lean", "method": "omega", "titleHe": "נקודת האיזון של תיקון 190: 15% נומינלי עדיף על 25% ריאלי כשהאינפלציה מתחת ל-40% מהתשואה", "titleEn": "Amendment 190 break-even: 15% nominal beats 25% real when inflation is below 40% of gain", "descHe": "מוכיח את התנאי המדויק 3×nominalGain < 5×realGain שבגינו תיקון 190 זול ממס רווחי הון רגיל.", "descEn": "Proves 3*nominalGain < 5*realGain makes Amendment 190 strictly cheaper than 25% real tax."},
     {"name": "lowerFeeReducesDrag", "file": "IlPension/Mislaka.lean", "method": "Nat.mul_le_mul_left", "titleHe": "הוזלת דמי ניהול מצבירה בקופה מהמסלקה מקטינה ישירות את השחיקה השנתית", "titleEn": "Lowering accumulation fee on any Mislaka holding reduces annual fee drag", "descHe": "מוכיח לכל קופה מהמסלקה כי הפחתת שיעור דמי הניהול מצבירה מקטינה את עלות דמי הניהול השנתית.", "descEn": "Proves reducing accumulation fee never increases annual fee cost."},
-    {"name": "sampleExcessFeeCheck", "file": "IlPension/Mislaka.lean", "method": "decide +kernel", "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)", "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)", "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.", "descEn": "Kernel-checked calculation of annual excess management fee above default-fund benchmark."},
+    {"name": "sampleExcessFeeCheck", "file": "IlPension/Mislaka.lean", "method": "decide +kernel", "titleHe": "אימות חישוב עודף דמי ניהול (0.50% מול 0.22% על מיליון ₪ = 2,800 ₪ בשנה)", "titleEn": "Verified excess fee check (0.50% vs 0.22% on NIS 1M = NIS 2,800/yr)", "descHe": "בדיקת קרנל מדויקת של נוסחת חישוב עודף דמי הניהול השנתיים מעל תקרת קרן ברירת מחדל.", "descEn": "Kernel-checked calculation of annual excess management fee above the selected-funds fee cap."},
     {"name": "coupleDoubles161dBasket", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "לזוג נשוי סל פטור כפול ב-161ד (1,935,036 ₪ ב-2025, לכל בן זוג בנפרד)", "titleEn": "Married couples have double the §9a Form 161d exemption basket", "descHe": "מוכיח כי תקרת הפטור בסעיף 9א אישית לכל בן זוג ומכפילה את סל הפטור המשפחתי.", "descEn": "Proves that the §9a exemption basket applies individually to each spouse."},
     {"name": "coupleDoublesGmlCap", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "פיצול קופת גמל להשקעה בין בני זוג מכפיל את התקרה השנתית ל-163,422 ₪", "titleEn": "Splitting Investment Provident Fund across both spouses doubles annual cap to NIS 163,422", "descHe": "מוכיח שלכל אופק הפקדה חיובי, ניצול שתי תקרות אישיות מגדיל ממשית את המקלט הפטור ממס.", "descEn": "Proves using both spouses' annual caps strictly increases tax-free shelter capacity."},
     {"name": "splittingToLowerTaxSpouseSaves", "file": "IlPension/CouplesOpt.lean", "method": "omega", "titleHe": "ניתוב הכנסה חייבת לבן הזוג במדרגת המס הנמוכה יותר חוסך מס מובטח", "titleEn": "Routing taxable income to the lower-bracket spouse guarantees tax savings", "descHe": "מוכיח חיסכון מס חיובי מוחלט בכל פער מדרגות מס בין בני הזוג בפרישה.", "descEn": "Proves strictly positive household tax savings whenever brackets differ."},
@@ -563,6 +563,8 @@ header.top {
   justify-content: space-between;
   gap: 20px;
   min-height: 72px;
+  min-width: 0;
+  max-width: 100%;
 }
 .brand {
   font-weight: 700;
@@ -586,7 +588,7 @@ header.top {
   font-weight: 700;
   font-size: 1.15rem;
 }
-nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
+nav { display: flex; gap: 4px; align-items: center; overflow-x: auto; min-width: 0; max-width: 100%; }
 nav a {
   padding: 10px 14px;
   border-radius: 8px;
@@ -1303,7 +1305,7 @@ footer a { color: var(--accent); }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   .bar { flex-wrap: wrap; padding: 10px 0; gap: 8px; }
-  .bar nav { order: 3; width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
+  .bar nav { order: 3; width: 100%; min-width: 0; max-width: 100%; border-top: 1px solid var(--border); padding-top: 8px; justify-content: flex-start; }
   main { padding-top: 24px; }
   .surface { padding: 18px; }
   #opt-plan, .blog-grid { padding: 0 16px; }
@@ -1423,6 +1425,93 @@ html.is-not-found footer { display: none !important; }
   body { background: #fff; }
   .action-item { break-inside: avoid; border: 1px solid #999; }
 }
+
+.atzmai-calc { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.atzmai-calc h1 { font-size: clamp(1.55rem, 7vw, 2.35rem); overflow-wrap: anywhere; }
+.atzmai-calc p { max-width: none; }
+.atzmai-disclaimer {
+  background: var(--warn-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+.atzmai-disclaimer p { margin: 0; }
+.atzmai-fields { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.atzmai-calc label.field input {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1.05rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.atzmai-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  width: 100%;
+  font-weight: 600;
+}
+.atzmai-check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; }
+.atzmai-chips { display: flex; flex-direction: column; gap: 8px; }
+.atzmai-chips button {
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+  justify-content: flex-start;
+}
+.atzmai-error { color: var(--warn); font-weight: 600; margin: 4px 0 0; }
+.atzmai-error:empty { display: none; }
+.atzmai-banner {
+  background: var(--warn-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 0 0 12px;
+}
+.atzmai-banner p { margin: 0 0 8px; }
+.atzmai-banner p:last-child { margin: 0; }
+.atzmai-cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.atzmai-stat { margin: 0 0 12px; }
+.atzmai-stat-label { color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.atzmai-stat-value, .atzmai-big {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.atzmai-stat-value { font-size: 1.35rem; }
+.atzmai-big { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.15; }
+.atzmai-share .share-actions .btn { flex: 1 1 100%; max-width: 100%; }
+.atzmai-calc pre, .atzmai-calc .embed-code, .atzmai-calc .embed-panel {
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.atzmai-links { display: flex; flex-direction: column; gap: 10px; }
+.atzmai-links a { overflow-wrap: anywhere; }
+.self-employed-card .btn { max-width: 100%; white-space: normal; }
+html.atzmai-embed header.top,
+html.atzmai-embed footer,
+html.atzmai-embed .atzmai-share,
+html.atzmai-embed .skip-link { display: none !important; }
+html.atzmai-embed main { padding-top: 8px; padding-bottom: 24px; }
+@media (min-width: 800px) {
+  .atzmai-cards { grid-template-columns: 1fr 1fr; }
+  .atzmai-chips { flex-direction: row; flex-wrap: wrap; }
+  .atzmai-chips button { width: auto; }
+  .atzmai-share .share-actions .btn { flex: 1 1 auto; }
+}
 """
 
 APP_JS = """\
@@ -1488,16 +1577,24 @@ EMBED_PAGE_URL = f"{BASE_URL}/embed.html"
 EMBED_BACKLINK = f"{BASE_URL}/optimize.html?utm_source=embed&utm_medium=referral&ref=embed"
 
 
-def embed_snippet() -> str:
+def embed_snippet(
+    page_url: str | None = None,
+    title: str = "פנסיה פתוחה — מחשבון פרישה וטופס 161ד",
+    backlink: str | None = None,
+    credit: str = "מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי",
+    height: str = "900",
+) -> str:
+    src = page_url or EMBED_PAGE_URL
+    link = backlink or EMBED_BACKLINK
     return (
-        f'<iframe src="{EMBED_PAGE_URL}" '
-        'title="פנסיה פתוחה — מחשבון פרישה וטופס 161ד" '
-        'width="100%" height="900" '
+        f'<iframe src="{src}" '
+        f'title="{title}" '
+        f'width="100%" height="{height}" '
         'style="border:1px solid #d0d7de;border-radius:12px;max-width:100%" '
         'loading="lazy" referrerpolicy="origin"></iframe>\n'
         '<p style="font-size:13px;margin:8px 0 0">'
-        "מחשבון קוד פתוח וחינמי למידע בלבד, לא ייעוץ פנסיוני אישי: "
-        f'<a href="{EMBED_BACKLINK}" target="_blank" rel="noopener">פנסיה פתוחה</a>'
+        f"{credit}: "
+        f'<a href="{link}" target="_blank" rel="noopener">פנסיה פתוחה</a>'
         "</p>"
     )
 
@@ -1884,6 +1981,7 @@ def layout(
       {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
       {nav_item("findings.html", "findings", "איך זה נבדק", "How It's Verified")}
+      {nav_item("mahshevon-atzmaim-sof-shana.html", "atzmai", "מחשבון עצמאים", "Self-employed")}
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
@@ -1909,6 +2007,7 @@ def layout(
       {nav_item("rules.html", "rules", "מחשבון הפקדה ומס", "Calculators")}
       {nav_item("laws.html", "laws", "מאגר החקיקה", "Laws")}
       {nav_item("findings.html", "findings", "איך זה נבדק", "How It's Verified")}
+      {nav_item("mahshevon-atzmaim-sof-shana.html", "atzmai", "מחשבון עצמאים", "Self-employed")}
     </nav>
     <button id="lang-toggle" class="lang-btn" type="button">English</button>
   </div>
@@ -1964,12 +2063,13 @@ def layout(
 </main>
 <footer>
   <div class="wrap footer-row">
-    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי."
+    <span data-he="פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני או מיסויי אישי."
           data-en="Open Pension IL · Free & open-source · Information and calculations only, not personal advice.">
-      פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני אישי.
+      פנסיה פתוחה · קוד פתוח וחינמי · מידע וחישוב בלבד, אינו ייעוץ פנסיוני או מיסויי אישי.
     </span>
     <div class="footer-links">
       <a href="{asset_prefix}optimize.html">אופטימייזר</a>
+      <a href="{asset_prefix}mahshevon-atzmaim-sof-shana.html">מחשבון עצמאים</a>
       <a href="{asset_prefix}blog.html">בלוג</a>
       <a href="{asset_prefix}findings.html">איך זה נבדק</a>
       <a href="{asset_prefix}feed.xml">RSS</a>
@@ -1982,6 +2082,34 @@ def layout(
 {embed_host_tag}</body>
 </html>
 """
+
+
+def build_faq_section(items: list[tuple[str, str]]) -> str:
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{escape(q)}</h3><p class="muted" style="margin:0">{escape(a)}</p></div>'
+        for q, a in items
+    )
+    return f"""
+<section class="surface" style="margin-top:28px">
+  <h2>שאלות נפוצות</h2>
+  <div class="divider-list">{faq_html}</div>
+</section>
+"""
+
+
+def build_faq_ld(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in items
+        ],
+    }
 
 
 def build_index(posts: list[dict]) -> str:
@@ -2083,6 +2211,25 @@ def build_index(posts: list[dict]) -> str:
   </div>
 </section>
 """
+    index_faq = [
+        (
+            "האם השימוש בפנסיה פתוחה עולה כסף או דורש השארת פרטים מזהים?",
+            "לא. פנסיה פתוחה היא כלי קוד פתוח וחינמי לחלוטין (0 ₪), ללא פרסומות, ללא שם, ללא טלפון וללא נציגי מכירות. החישובים מתבצעים בדפדפן שלך.",
+        ),
+        (
+            "מהי מלכודת ה-1.35× בטופס 161ד שמוצגת בדף הבית?",
+            "משיכה לא נכונה של פיצויים פטורים לפני פרישה שורפת סל פטור בקיבוע זכויות (טופס 161ד) במכפיל 1.35×. תכנון נכון בטופס 161ד מאפשר להימנע ממס מיותר בפרישה.",
+        ),
+        (
+            "על מה מבוססים החישובים באתר?",
+            f"החישובים מבוססים על {n_theorems} נוסחאות מאומתות ו-{n_refs} הפניות ב-{n_instr} חוקים וצווים בישראל, ומפיקים שמות טפסים מדויקים (כגון 161ד ו-116ג) ונוסחים מוכנים להעתקה.",
+        ),
+        (
+            "האם האתר מחליף ייעוץ פנסיוני או מיסויי אישי?",
+            "לא. פנסיה פתוחה מיועדת למידע וחישוב בלבד ואינה ייעוץ פנסיוני או מיסויי אישי. לפני קבלת החלטה או הגשת טפסים מומלץ להתייעץ עם בעל רישיון מתאים.",
+        ),
+    ]
+    body += build_faq_section(index_faq)
     hero_script = """
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -2120,6 +2267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
             "url": f"{BASE_URL}/optimize.html",
         },
+        build_faq_ld(index_faq),
     ]
     return layout(
         "דף הבית",
@@ -2162,6 +2310,21 @@ def build_laws() -> str:
 </div>
 <div id="law-list" class="law-grid"></div>
 """
+    laws_faq = [
+        (
+            "אילו שכבות חקיקה כלולות במאגר החקיקה הפנסיונית?",
+            f"המאגר כולל {n_instr} מקורות מ-4 שכבות רגולטוריות: חוקים ופקודות (חוק ראשי), תקנות, צווי הרחבה ואישור כללי (כגון סעיף 14), וחוזרי רשות שוק ההון.",
+        ),
+        (
+            "כמה הפניות מאומתות יש במאגר ואיך הן נבדקות?",
+            f"במאגר מתועדות {n_refs} הפניות פנימיות וחיצוניות בין החוקים, התקנות, הצווים והחוזרים, וכל מקור מקושר ישירות לנוסח הרשמי ומאומת במודל Lean 4.",
+        ),
+        (
+            "איך ניתן לחפש חוק או סעיף ספציפי במאגר?",
+            "אפשר להקליד בתיבת החיפוש שם חוק, מספר סעיף או מילת מפתח, ולסנן לפי שכבת החקיקה (חוק/פקודה, תקנות, צו הרחבה או חוזר רשות שוק ההון).",
+        ),
+    ]
+    body += build_faq_section(laws_faq)
     script = f"""
 <script>
 const INSTRUMENTS = {data_json};
@@ -2198,14 +2361,17 @@ document.addEventListener('DOMContentLoaded', () => {{
 }});
 </script>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "מאגר החקיקה הפנסיונית", "item": f"{BASE_URL}/laws.html"},
-        ],
-    }
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "מאגר החקיקה הפנסיונית", "item": f"{BASE_URL}/laws.html"},
+            ],
+        },
+        build_faq_ld(laws_faq),
+    ]
     return layout(
         "מאגר החקיקה",
         "laws",
@@ -2293,6 +2459,25 @@ def build_rules() -> str:
   </table>
 </div>
 """
+    rules_faq = [
+        (
+            "מהם שיעורי ההפקדה החודשיים בפנסיה חובה לפי החוק הקיים?",
+            "רצפת הפנסיה החובה היא 6% חלק העובד, 6.5% תגמולי מעסיק ו-6% פיצויי מעסיק (ובמסגרת סעיף 14 מלא — 8.33% לפיצויים), עד תקרת השכר הממוצע במשק לפי סעיף 6(ג).",
+        ),
+        (
+            "ממתי עובד זכאי להפקדות לפנסיה חובה (סעיפים 4 ו-6)?",
+            "הזכאות מתחילה מגיל 21 לגבר ומגיל 20 לאישה. לעובד עם חיסכון פנסיוני קיים תקופת ההמתנה היא 3 חודשים (רטרואקטיבית מיום 1), ולעובד ללא חיסכון קיים — 6 חודשים ללא רטרואקטיביות.",
+        ),
+        (
+            "איך מחושב זיכוי המס לפי סעיף 45א ומהי זקיפת הכנסה לפי סעיף 3(ה3)?",
+            "סעיף 45א מעניק זיכוי מס בשיעור 35% על הפקדת העובד (עד 7% מהכנסה מזכה לפי תקרת סעיף 47). סעיף 3(ה3) מחייב בזקיפת הכנסה חייבת במס כאשר הפקדות המעסיק חורגות מתקרת הפטור החודשית (2.5× השכר הממוצע ותקרת הפיצויים).",
+        ),
+        (
+            "מה מאפשרת לשונית השוואת הרפורמות במחשבון?",
+            "לשונית השוואת הרפורמות משווה את החוק הקיים (רצפת 2026) מול העלאת תקרת השכר ל-1.5×, העלאת פיצויים ל-8.33% (סעיף 14), ביטול תקופת ההמתנה (יום 1) ורפורמה משולבת.",
+        ),
+    ]
+    body += build_faq_section(rules_faq)
     script = """
 <script>
 function fmtNis(val10k) {
@@ -2395,14 +2580,17 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "מחשבון פנסיה חובה ומס", "item": f"{BASE_URL}/rules.html"},
-        ],
-    }
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "מחשבון פנסיה חובה ומס", "item": f"{BASE_URL}/rules.html"},
+            ],
+        },
+        build_faq_ld(rules_faq),
+    ]
     return layout(
         "מחשבון הפקדה ומס",
         "rules",
@@ -2492,6 +2680,12 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
   </div>
 </section>
 
+<section class="surface self-employed-card" id="self-employed-year-end" style="margin-bottom:28px">
+  <h2>עצמאי</h2>
+  <p>הפקדת סוף שנה לפנסיה (עד 16.5%) ולקרן השתלמות: כמה להפקיד, כמה הטבת מס מוערכת, וכמה עוד חסר. בדרך כלל עד סוף השנה, ודאו מול הקופה.</p>
+  <p><a class="btn btn-emerald" href="@@ASSET@@mahshevon-atzmaim-sof-shana.html">מחשבון הפקדה לעצמאים לפני סוף השנה</a></p>
+</section>
+
 <section class="kpi-strip" id="opt-kpis"></section>
 
 @@VIRALITY_MID@@
@@ -2528,6 +2722,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
   </summary>
   <div class="drawer-body">
     <p class="muted" style="margin-bottom:14px">הקובץ מפוענח 100% בדפדפן שלך. אפשר אפילו לנתק את האינטרנט לפני ההעלאה.</p>
+    <p class="small" style="margin:0 0 14px">0.22% = תקרת דמי הניהול בקרנות הנבחרות. 0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <label class="btn" style="cursor:pointer">
         <span>בחר קובץ ZIP / XML</span>
@@ -2616,6 +2811,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
         <label class="field"><span>רווח שנתי חייב במס (₪)</span><input id="s-profit" type="number" min="0" step="10000" value="290000"></label>
       </div>
       <div id="self-summary" class="small" style="margin-top:10px"></div>
+      <p class="small" style="margin-top:8px"><a href="@@ASSET@@mahshevon-atzmaim-sof-shana.html">מחשבון הפקדה לעצמאים לפני סוף השנה</a></p>
     </div>
 
     <div id="owner-ltd-card" style="display:none">
@@ -2687,7 +2883,7 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
           </select>
         </label>
         <label class="field">
-          <span>ייעוד הפעימות העתידיות (סעיף 5 בטופס)</span>
+          <span>ייעוד הפעימות העתידיות (בטופס 161ד)</span>
           <select id="s161-alloc">
             <option value="auto">אוטומטי (לפי גובה הקצבה)</option>
             <option value="pension">שריון להגדלת הקצבה החודשית</option>
@@ -3078,7 +3274,7 @@ function runOptimizer() {
       detail: `הפקדה של ${fmt(gmlCapTotal)}${COUPLE_MODE && gmlExtraFromCouple > 0 ? ' (כולל ' + fmt(gmlExtraFromCouple) + ' בתקרה הכפולה)' : ''} ומשיכה כקצבה מגיל 60 פטורות ממס רווחי הון (חיסכון משוער ${fmt(gmlTaxSaved)}).`,
       who: 'בית השקעות לבחירתך (פתיחה דיגיטלית ב-5 דקות)',
       form: 'טופס הצטרפות לקופת גמל להשקעה (בגיל 60+: בקשת ניוד לקרן פנסיה כקצבה מוכרת)',
-      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להשקעה במסלול מחקה מדד/כללי בדמי ניהול מצבירה של עד 0.60%${COUPLE_MODE ? ' (חשבון נפרד לכל אחד מבני הזוג לניצול תקרה שנתית של 81,711 ₪ לכל אחד)' : ' לניצול התקרה השנתית של 81,711 ₪'}.`,
+      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להשקעה במסלול מחקה מדד/כללי בדמי ניהול מצבירה של עד 0.60% (ערך השוואה של הכלי, בלי מקור רשמי)${COUPLE_MODE ? ' (חשבון נפרד לכל אחד מבני הזוג לניצול תקרה שנתית של 81,711 ₪ לכל אחד)' : ' לניצול התקרה השנתית של 81,711 ₪'}.`,
     });
   }
 
@@ -3156,7 +3352,7 @@ function runOptimizer() {
         : `הקצבה הצפויה (${fmt(baseMonthlyPension)}) נמוכה מהקצבה המזערית (${fmt(PARAMS_2026.minimalPensionThreshold)}).`,
       who: 'בית השקעות (פתיחת קופת גמל במעמד עצמאי לפי תיקון 190)',
       form: 'טופס הצטרפות לקופת גמל + אישור קבלת קצבה מזערית (3 תלושי קצבה אחרונים בעת משיכה)',
-      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להפקדה חד-פעמית לפי תיקון 190 בסך ${fmt(remLiquid)} בדמי ניהול מצבירה של עד 0.60%.\\nאודה לקבלת טפסי ההצטרפות והאישור כי הכספים יסווגו כ"תשלומים פטורים" לקצבה מוכרת.`,
+      letter: `שלום רב,\\nאבקש לפתוח קופת גמל להפקדה חד-פעמית לפי תיקון 190 בסך ${fmt(remLiquid)} בדמי ניהול מצבירה של עד 0.60% (ערך השוואה של הכלי, בלי מקור רשמי).\\nאודה לקבלת טפסי ההצטרפות והאישור כי הכספים יסווגו כ"תשלומים פטורים" לקצבה מוכרת.`,
     });
   }
 
@@ -3170,14 +3366,14 @@ function runOptimizer() {
       id: 'sec47',
       law: 'סעיפים 45א ו-47 (עמית מוטב על שכר לא מבוטח)',
       leanProof: 'IlPension.TaxBenefits.section45aCreditUpperBound',
-      title: `בצע הפקדה עצמאית של ${fmt(maxSelfDeposit)} לפני 31 בדצמבר`,
+      title: `בצע הפקדה עצמאית של ${fmt(maxSelfDeposit)} בדרך כלל עד סוף השנה, ודאו מול הקופה`,
       impactNis: totalTaxSave47,
       monthlyBoost: (maxSelfDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'medium',
       detail: `ניצול זיכוי 35% וניכוי במדרגת ${Math.round(curTax*100)}% על שכר לא מבוטח חוסך ${fmt(annualTaxSave47)} בכל שנה.`,
       who: 'קרן הפנסיה שלך + רשות המסים (דוח שנתי או תיאום מס)',
       form: 'אישור שנתי (טופס 867 / אישור הפקדה לפי §47) + דוח להחזר מס (טופס 135)',
-      letter: `שלום רב,\\nאבקש לבצע הפקדה עצמאית במעמד עמית מוטב בסך ${fmt(maxSelfDeposit)} לפני סוף שנת המס עבור רכיבי שכר לא מבוטחים, ולקבל אישור מס לפי סעיפים 45א ו-47 להגשה למס הכנסה.`,
+      letter: `שלום רב,\\nאבקש לבצע הפקדה עצמאית במעמד עמית מוטב בסך ${fmt(maxSelfDeposit)} (בדרך כלל עד סוף השנה, ודאו מול הקופה) עבור רכיבי שכר לא מבוטחים, ולקבל אישור מס לפי סעיפים 45א ו-47 להגשה למס הכנסה.`,
     });
   }
 
@@ -3232,10 +3428,10 @@ function runOptimizer() {
       impactNis: feeSavingsHorizon,
       monthlyBoost: feeSavingsHorizon / PARAMS_2026.conversionFactor,
       severity: 'high',
-      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. בנצ׳מרק: 0.22% צבירה / 1% הפקדה בפנסיה, 0.60% בהשתלמות.`,
+      detail: `חשבונית דמי הניהול השנתית שלך: ${fmt(MISLAKA_STATE.annualFeeInvoice || MISLAKA_STATE.excessAnnualFee)}. שחיקה מצטברת ל-25 שנה (בריבית דריבית 5.5%): ${fmt(MISLAKA_STATE.compoundDrag25y || feeSavingsHorizon)}. 0.22% = תקרת דמי הניהול בקרנות הנבחרות (1% מההפקדה). 0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי.`,
       who: 'מחלקת שימור לקוחות של קרן הפנסיה / בית ההשקעות',
       form: 'בקשת עדכון דמי ניהול בכתב + טופס איחוד קופות לא פעילות (תקנות העברת כספים 2008)',
-      letter: `שלום רב,\\nמבדיקת דוח המסלקה הפנסיונית עולה כי דמי הניהול בקופותיי (צבירה ו/או הפקדה) גבוהים מתקרות הקרנות הנבחרות (0.22% צבירה / 1% הפקדה).\\nאבקש לעדכן את דמי הניהול ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
+      letter: `שלום רב,\\nאבקש לעדכן את דמי הניהול בקרן הפנסיה לתקרת דמי הניהול בקרנות הנבחרות: 0.22% מהצבירה ו-1% מההפקדה.\\n0.50% ו-0.60% הם ערכי השוואה של הכלי, בלי מקור רשמי. אבקש הצעה בכתב גם בשאר הקופות, ולאחד קופות לא פעילות בתוך 5 ימי עסקים, אחרת אעביר בקשת ניוד.`,
     });
   }
 
@@ -3344,7 +3540,7 @@ function runOptimizer() {
         detail: `בישראל מניות ממוסות ב-25% ריאלי ואג״ח ב-15% נומינלי. הצבת ${fmt(alMisplaced)} מניות במעטפה פטורה במקום בתיק חייב מוסיפה ${fmt(alNetAdvantage)} נטו על פני ${alHorizon} שנה (מבלי לשנות את רמת הסיכון הכוללת של התיק!).`,
         who: 'האזור האישי של קרן ההשתלמות (שינוי מסלול ללא אירוע מס)',
         form: 'בקשת מעבר מסלול למסלול מחקה מדד מניות (ללא אירוע מס וללא פגיעה בוותק)',
-        letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50%, ללא אירוע מס ותוך שמירת הוותק הקיים.`,
+        letter: `שלום רב,\\nאבקש להעביר את מלוא היתרה וההפקדות העתידיות בקרן ההשתלמות שלי למסלול מחקה מדד מניות עולמי / S&P 500 בדמי ניהול של עד 0.50% (ערך השוואה של הכלי, בלי מקור רשמי), ללא אירוע מס ותוך שמירת הוותק הקיים.`,
       });
     }
   }
@@ -3508,14 +3704,14 @@ function runOptimizer() {
       id: 'self-opt',
       law: 'עצמאי: סעיפים 45א, 47, 17(5א) וביטוח לאומי §345',
       leanProof: 'IlPension.YearEndRoi.equivGrossExceedsTaxSaved',
-      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש עד 31.12`,
+      title: `הפקד ${fmt(optDeposit)} לפנסיה (שקול ל-${equivReturnPct}% תשואה ברוטו בבורסה!) + 20,566 ₪ לקה״ש בדרך כלל עד סוף השנה, ודאו מול הקופה`,
       impactNis: totalSelfTaxSave,
       monthlyBoost: (optDeposit * depositYears) / PARAMS_2026.conversionFactor,
       severity: 'high',
       detail: `חיסכון מיידי של ${fmt(annualPenIncomeTaxSave)} במס הכנסה + ${fmt(annualNiSave)} בביטוח לאומי + ${fmt(annualHishTaxSave)} בקה״ש = ${fmt(annualTotalAll)} בשנה. כדי להשיג סכום נטו זהה בבורסה אחרי 25% מס רווחי הון נדרש רווח ברוטו של ${fmt(equivGrossGain)} (${equivReturnPct}% ללא סיכון שוק).`,
       who: 'רואה החשבון שלך + קרן הפנסיה וקרן ההשתלמות',
-      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — חובה להיקלט לפני 31 בדצמבר',
-      letter: `שלום לרואה החשבון,\\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) ולקרן השתלמות (20,566 ₪) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345).`,
+      form: 'אישורי הפקדה שנתיים לדוח השנתי (טופס 1301) — בדרך כלל עד סוף השנה, ודאו מול הקופה',
+      letter: `שלום לרואה החשבון,\\nלקראת סוף שנת המס אבקש לאשר סופית את סכום ההפקדה האופטימלי לפנסיה (${fmt(optDeposit)}) לפי הרווח הצפוי של ${fmt(sProfit)}, למיצוי מלא של ניכוי 11%, זיכוי 5.5% וחיסכון ביטוח לאומי (§345), ולקרן השתלמות עד תקרת הפקדה מוטבת 9(16א)/(16ב) (20,566 ₪).`,
     });
   }
 
@@ -3592,15 +3788,15 @@ function runOptimizer() {
       law: `סעיף 9א (טופס 161ד): שריון פעימות ${s161Year} עד 2028`,
       leanProof: 'IlPension.Form161dSchedule.futureTrancheFrom2026Exact',
       title: chosenAlloc === 'pension'
-        ? `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להגדלת הקצבה`
-        : `סמן בסעיף 5 בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להיוון חד-פעמי פטור`,
+        ? `סמן בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להגדלת הקצבה`
+        : `סמן בטופס 161ד שריון של ${fmt(futureTrancheTotal)} להיוון חד-פעמי פטור`,
       impactNis: futureTrancheTotal * postTax,
       monthlyBoost: chosenAlloc === 'pension' ? (futureMonthlyBoost * postTax) : 0,
       severity: 'medium',
       detail: `אחוז הפטור עולה ל-67% ב-2028. שריון נכון בטופס 161ד חוסך כ-${fmt(futureTrancheTotal * postTax)} במס ללא צורך בהגשה מחדש.`,
       who: 'פקיד שומה (אזור אישי רשות המסים gov.il)',
-      form: 'טופס 161ד (סעיף 5: בקשה להגדלת פטור עתידית)',
-      letter: `הנחיה למילוי טופס 161ד (סעיף 5):\\nיש לסמן כי תוספות הפטור העתידיות (פעימות 2027 ו-2028 בסך ${fmt(futureTrancheSingle)} לאדם) ייועדו לטובת ${chosenAlloc === 'pension' ? 'הגדלת שיעור הפטור על הקצבה החודשית המזכה' : 'היוון קצבה פטור ממס'}.`,
+      form: 'טופס 161ד (בקשה להגדלת פטור עתידית)',
+      letter: `הנחיה למילוי טופס 161ד:\\nיש לסמן כי תוספות הפטור העתידיות (פעימות 2027 ו-2028 בסך ${fmt(futureTrancheSingle)} לאדם) ייועדו לטובת ${chosenAlloc === 'pension' ? 'הגדלת שיעור הפטור על הקצבה החודשית המזכה' : 'היוון קצבה פטור ממס'}.`,
     });
   }
 
@@ -4031,7 +4227,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     "name": "מהו מתווה העלאת הפטור בסעיף 9א עד 2028?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בסעיף 5 של טופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור.",
+                        "text": "שיעור הפטור על הקצבה המזכה עולה מ-57% ב-2025 ל-57.5% ב-2026, 62.5% ב-2027 ו-67% ב-2028. בטופס 161ד ניתן לשריין את הפעימות העתידיות לקצבה חודשית או להיוון פטור.",
                     },
                 },
             ],
@@ -4042,6 +4238,7 @@ document.addEventListener('DOMContentLoaded', () => {
     body = body.replace("@@VIRALITY_TOP@@", "")
     body = body.replace("@@VIRALITY_MID@@", render_virality_bar(include_panel=not slim))
     body = body.replace("@@EMBED_SNIPPET@@", escape(embed_snippet()))
+    body = body.replace("@@ASSET@@", asset_prefix)
     script = script.replace("@@ASSET@@", asset_prefix)
     script = script.replace("@@PARAMS_2026_JSON@@", json.dumps(TAX_PARAMS_HISTORY["years"]["2026"], ensure_ascii=False))
     script = script.replace("@@MARGINAL_MATRIX_JSON@@", json.dumps(MARGINAL_TAX_MATRIX_2026, ensure_ascii=False))
@@ -4096,14 +4293,32 @@ def build_findings() -> str:
   {''.join(rows)}
 </div>
 """
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
-            {"@type": "ListItem", "position": 2, "name": "הוכחות Lean 4", "item": f"{BASE_URL}/findings.html"},
-        ],
-    }
+    findings_faq = [
+        (
+            "מהם המשפטים המאומתים ב-Lean 4 שמוצגים בעמוד זה?",
+            f"בעמוד מוצגים {len(THEOREMS)} משפטים פורמליים שנבדקו בקרנל של Lean 4 באמצעות lake build ללא ספריות חיצוניות, ומאמתים תכונות מתמטיות של חוקי הפנסיה ומיסוי הפרישה בישראל.",
+        ),
+        (
+            "באילו תחומים עוסקות ההוכחות הפורמליות?",
+            "ההוכחות מכסות את חוקי הביטוח הפנסיוני, טופס 161ד (קיבוע זכויות), תיקון 190, סדר משיכת נכסים, הפקדות סוף שנה ומיסוי בעלי שליטה בישראל.",
+        ),
+        (
+            "למה משמש אימות בקרנל של Lean 4 בפרויקט פנסיה פתוחה?",
+            "הקרנל של Lean 4 בודק באופן מכני שהטענות המתמטיות והחוקיות במודל מתקיימות בכל הקלטים הרלוונטיים, ולא רק על דוגמאות בדיקה בודדות.",
+        ),
+    ]
+    body += build_faq_section(findings_faq)
+    ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "פנסיה פתוחה", "item": f"{BASE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": "הוכחות Lean 4", "item": f"{BASE_URL}/findings.html"},
+            ],
+        },
+        build_faq_ld(findings_faq),
+    ]
     return layout(
         "הוכחות Lean 4",
         "findings",
@@ -4113,6 +4328,347 @@ def build_findings() -> str:
         canonical_path="findings.html",
         json_ld=ld,
     )
+
+
+ATZMAI_SLUG = "mahshevon-atzmaim-sof-shana.html"
+ATZMAI_URL = f"{BASE_URL}/{ATZMAI_SLUG}"
+ATZMAI_DISCLAIMER = (
+    "המחשבון הוא כלי קוד פתוח וחינמי לחישוב ולמידע בלבד, והוא אינו תחליף לייעוץ פנסיוני או מיסויי אישי. "
+    "התוצאה היא אומדן לפי הנתונים שהזנת והנחות המודל. לפני הפקדה פנה/י לרואה החשבון או ליועץ המס שלך. "
+    "כל החישוב מתבצע בדפדפן שלך, ושום נתון אינו נשלח או נשמר."
+)
+ATZMAI_WA_BODY = (
+    "עצמאים, נשארו כמה ימים לסגור את 2026: אפשר לקבל הטבת מס על הפקדה לפנסיה (עד 16.5% מההכנסה) ולקרן השתלמות. "
+    "בדקתי כמה חסר לי עם מחשבון חינמי, קוד פתוח, בלי פרטים מזהים וכל החישוב בדפדפן:"
+)
+ATZMAI_X_BODY = (
+    "עצמאים: לפני סוף השנה אפשר לתפוס הטבת מס על הפקדה לפנסיה (עד 16.5%) ולקרן השתלמות. "
+    "מחשבון חינמי, קוד פתוח, 100% בדפדפן, בלי פרטים מזהים."
+)
+ATZMAI_BOOKLET = (
+    "https://www.gov.il/BlobFolder/generalpage/income-tax-monthly-deductions-booklet/he/"
+    "generalInformation_income-tax-monthly-deductions-booklet_monthly-deductions-booklet-2026.pdf"
+)
+ATZMAI_FAQ = [
+    (
+        "כמה אפשר להפקיד לפנסיה כעצמאי ב-2026 ולקבל הטבת מס?",
+        "עד 16.5% מההכנסה המזכה, עד תקרת הכנסה של 232,800 ₪ (נגזר מ-9,700 ₪ לחודש, אינו מספר שנתי רשמי): "
+        "5.5% מקבלים עליהן זיכוי מס של 35%, ו-11% מוכרות כניכוי לפי המס השולי שלך. "
+        "המחשבון מחשב את הסכום לפי הרווח שהזנת, ומציג כמה חסר לך עד היעד.",
+    ),
+    (
+        "כמה מפקידים לקרן השתלמות לעצמאים, ומה ההבדל בין 4.5% ל-20,566 ₪?",
+        "4.5% מההכנסה החייבת (עד הכנסה של 293,397 ₪) מוכרים כהוצאה ומקטינים את המס. "
+        "תקרת ההפקדה המוטבת (סעיף 9(16א)/(16ב)) היא 20,566 ₪ בשנה. "
+        "זו אינה ניכוי: היא תקרה להפקדה מוטבת, ולכן אינה מקטינה את המס כמו ההוצאה המוכרת.",
+    ),
+    (
+        "מה ההבדל בין זיכוי לניכוי, ולמה צריך להזין מס שולי?",
+        "זיכוי מס מקטין את המס שלך ישירות (35% מההפקדה המזכה). ניכוי מקטין את ההכנסה החייבת, "
+        "ולכן שווי החיסכון תלוי במדרגת המס השולית שלך. תוכל לקרוא אותה מדוח המס של שנה קודמת "
+        "או לשאול את רואה החשבון, ואפשר לנסות כמה ערכים כדי לראות איך התוצאה משתנה.",
+    ),
+    (
+        "עד מתי צריך להפקיד כדי שההטבה תיחשב ל-2026?",
+        "בדרך כלל ההפקדה צריכה להיקלט בקרן עד סוף השנה. העברה שנקלטת בינואר נרשמת בדרך כלל לשנה הבאה. "
+        "ודאו מול הקופה מתי הכסף צריך להגיע, ולא להשאיר את זה ליום האחרון.",
+    ),
+    (
+        "האם המחשבון שומר או שולח את הנתונים שלי?",
+        "לא. החישוב רץ בדפדפן שלך בלבד. אין שרת אחורי, אין שמירה ואין שליחה, "
+        "והנתונים שהזנת לא נכנסים לכתובת העמוד או לטקסט השיתוף. קוד האתר פתוח, והנוסחאות מאומתות ב-Lean 4.",
+    ),
+    (
+        "מה קורה אם הרווח שלי גבוה מהתקרות?",
+        "מעל 232,800 ₪ (נגזר) הטבת הפנסיה לא גדלה, ומעל 293,397 ₪ גם ההוצאה המוכרת בקרן ההשתלמות לא גדלה. "
+        "המחשבון יציג שהגעת לתקרה, כדי שלא תפקיד סכום שלא נותן הטבה נוספת.",
+    ),
+    (
+        "למי המחשבון לא מתאים?",
+        "הוא מתאים לעצמאי שהכנסתו היא מעסק או ממשלח יד בלבד. אם יש לך גם משכורת כשכיר, "
+        "בעל שליטה בחברה או הכנסות אחרות, השתמש באופטימייזר המלא או בדף בעל שליטה, ובכל מקרה התייעץ עם רואה החשבון שלך.",
+    ),
+]
+
+
+def atzmai_share_url(source: str) -> str:
+    return f"{ATZMAI_URL}?utm_source={source}&utm_medium=share"
+
+
+def build_atzmai_calc() -> str:
+    logic_path = Path(__file__).resolve().parent / "atzmai_year_end_calc.js"
+    logic = logic_path.read_text(encoding="utf-8")
+    forbidden = ("fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage", "document.cookie")
+    for token in forbidden:
+        if token in logic:
+            raise SystemExit(f"atzmai calc script contains {token}")
+    wa_href = _share_href("whatsapp", atzmai_share_url("whatsapp"), ATZMAI_WA_BODY)
+    x_href = _share_href("x", atzmai_share_url("x"), ATZMAI_X_BODY)
+    tg_href = _share_href("telegram", atzmai_share_url("telegram"), ATZMAI_WA_BODY)
+    snippet = embed_snippet(
+        page_url=f"{ATZMAI_URL}?embed=1",
+        title="פנסיה פתוחה — מחשבון הפקדה לעצמאים סוף שנה 2026",
+        backlink=f"{ATZMAI_URL}?utm_source=embed&utm_medium=referral",
+        credit="מחשבון קוד פתוח וחינמי לחישוב ולמידע בלבד, אינו תחליף לייעוץ פנסיוני או מיסויי אישי",
+        height="900",
+    )
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{escape(q)}</h3><p class="muted" style="margin:0">{escape(a)}</p></div>'
+        for q, a in ATZMAI_FAQ
+    )
+    links = [
+        ("atzmai-sof-shana-2026.html", "המדריך המלא להפקדת סוף שנה לעצמאים"),
+        ("optimize.html", "יש לך גם משכורת? השתמש באופטימייזר המלא"),
+        ("baal-shlita.html", "מנהל חברה בע״מ? דיבידנד מול פנסיה לבעל שליטה"),
+        ("tikun-190.html", "הפקדה עצמאית לקופת גמל וקצבה מוכרת עם 0% מס: תיקון 190"),
+        ("161d.html", "לפני שמושכים פיצויים: מלכודת 1.35× בטופס 161ד"),
+        ("prisa-pitzuim.html", "קיבלת פיצויים או מענק? כך בודקים פריסת מס"),
+        ("mislaka.html", "בדוק מה כבר חסכת: פענוח קובץ המסלקה בדפדפן"),
+        ("keren-hishtalmut-prisha.html", "מה קורה עם קרן ההשתלמות בפרישה"),
+        ("gemel-lehashkaa-2026.html", "עוד מסלול חיסכון: קופת גמל להשקעה"),
+    ]
+    links_html = "".join(f'<a href="{href}">{escape(label)}</a>' for href, label in links)
+    disclaimer = escape(ATZMAI_DISCLAIMER)
+    body = """
+<article class="atzmai-calc">
+  <h1>כמה מס תחזיר לך הפקדה לפני סוף השנה? מחשבון לעצמאים: פנסיה וקרן השתלמות</h1>
+  <div class="atzmai-disclaimer"><p><strong>@@DISCLAIMER@@</strong></p></div>
+  <p>עצמאי יכול ליהנות מהטבת מס על הפקדה לפנסיה של עד 16.5% מההכנסה (עד הכנסה של 232,800 ₪, נגזר מ-9,700 ₪ לחודש) ועל הפקדה לקרן השתלמות של 4.5% מההכנסה (עד הכנסה של 293,397 ₪). בדרך כלל ההפקדה צריכה להיקלט עד סוף השנה (ודאו מול הקופה מתי הכסף צריך להגיע). המחשבון מראה כמה להפקיד וכמה מס מוערך חוזר.</p>
+  <p class="small">תקרת הכנסה מזכה לפנסיה: 232,800 ₪ לשנה (נגזר מ-9,700 ₪ לחודש, אינו מספר שנתי רשמי). תקרת הכנסה קובעת בקרן השתלמות: 293,397 ₪ (אומת). תקרת הפקדה מוטבת (סעיף 9(16א)/(16ב)): 20,566 ₪ לשנה, ואינה ניכוי.</p>
+
+  <div id="atzmai-year-ended" hidden>
+    <div class="atzmai-banner">
+      <p>פרמטרי 2027 טרם אומתו ב-Lean. המחשבון יתעדכן.</p>
+      <p><a href="atzmai-sof-shana-2026.html">המדריך המלא להפקדת סוף שנה לעצמאים</a></p>
+      <p><a href="optimize.html">יש לך גם משכורת? השתמש באופטימייזר המלא</a></p>
+    </div>
+  </div>
+
+  <div id="atzmai-live">
+    <section class="surface" style="margin-bottom:16px">
+      <div class="atzmai-fields">
+        <label class="field" for="atzmai-profit">רווח שנתי חייב משוער ל-2026 (₪)
+          <input id="atzmai-profit" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-profit">
+          <span id="err-profit" class="atzmai-error" role="alert"></span>
+        </label>
+        <label class="field" for="atzmai-rate">שיעור מס שולי (%)
+          <input id="atzmai-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="err-rate">
+          <span id="err-rate" class="atzmai-error" role="alert"></span>
+        </label>
+        <div class="atzmai-chips" role="group" aria-label="מדרגות מס להכנסה מיגיעה אישית, הערכה בלבד">
+          <button type="button" class="btn secondary" data-rate="10">10%: עד 84,120 ₪</button>
+          <button type="button" class="btn secondary" data-rate="14">14%: 84,121 עד 120,720 ₪</button>
+          <button type="button" class="btn secondary" data-rate="20">20%: 120,721 עד 228,000 ₪</button>
+          <button type="button" class="btn secondary" data-rate="31">31%: 228,001 עד 301,200 ₪</button>
+          <button type="button" class="btn secondary" data-rate="35">35%: 301,201 עד 560,280 ₪</button>
+          <button type="button" class="btn secondary" data-rate="47">47%: מעל 560,280 ₪</button>
+        </div>
+        <p class="small">הצ'יפ הוא הערכה לפי מדרגות מס על הכנסה מיגיעה אישית לשנת 2026. המס השולי תלוי בהכנסה החייבת אחרי ניכויים וזיכויים, ואפשר לערוך את הערך. מעל 721,560 ₪ חל גם מס יסף של 3%. חיבור 47% ו-3% הוא חישוב שלנו, לא שורה בלוח. <a href="@@BOOKLET@@" target="_blank" rel="noopener">איך מוצאים את המס השולי שלי?</a></p>
+        <label class="field" for="atzmai-dep-pension">כבר הפקדתי השנה לפנסיה (₪)
+          <input id="atzmai-dep-pension" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-dep-pension">
+          <span class="small">אפשר להשאיר ריק (יחושב כ-0). משפיע רק על הפער, לא על הטבת המס.</span>
+          <span id="err-dep-pension" class="atzmai-error" role="alert"></span>
+        </label>
+        <label class="field" for="atzmai-dep-hish">כבר הפקדתי השנה לקרן השתלמות (₪)
+          <input id="atzmai-dep-hish" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="err-dep-hish">
+          <span class="small">אפשר להשאיר ריק (יחושב כ-0).</span>
+          <span id="err-dep-hish" class="atzmai-error" role="alert"></span>
+        </label>
+        <label class="atzmai-check" for="atzmai-self-only">
+          <input id="atzmai-self-only" type="checkbox">
+          <span>ההכנסה שלי היא מעסק או ממשלח יד בלבד (בלי משכורת כשכיר)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="surface" id="atzmai-countdown" style="margin-bottom:16px">
+      <p id="atzmai-days" style="font-weight:700;margin-bottom:6px"></p>
+      <p class="small" style="margin:0">בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע. התאריך 31.12.2026 בספירה הוא סוף שנת המס, לא מועד קליטה מאומת בקופה.</p>
+    </section>
+
+    <div id="atzmai-output" hidden>
+      <div id="atzmai-self-banner" class="atzmai-banner">
+        <p>המחשבון מותאם לעצמאי בלבד.</p>
+        <p><a href="optimize.html">יש לך גם משכורת? השתמש באופטימייזר המלא</a></p>
+        <p><a href="baal-shlita.html">מנהל חברה בע״מ? דיבידנד מול פנסיה לבעל שליטה</a></p>
+      </div>
+      <p id="atzmai-pension-cap" class="atzmai-banner" hidden>הגעת לתקרת הפנסיה, הטבה נוספת לא נוצרת</p>
+      <p id="atzmai-hish-cap" class="atzmai-banner" hidden>הגעת לתקרת ההוצאה המוכרת בהשתלמות</p>
+      <section class="surface" style="margin-bottom:16px">
+        <p id="atzmai-share-line" style="font-weight:700"></p>
+        <p class="small" style="margin-bottom:4px">הטבת מס מוערכת (עד)</p>
+        <p class="atzmai-big" id="out-total"></p>
+        <p class="small" style="margin-bottom:4px">פער כולל להפקדה</p>
+        <p class="atzmai-stat-value" id="out-gap-total"></p>
+        <p id="atzmai-rate-used" class="small"></p>
+      </section>
+      <div class="atzmai-cards">
+        <section class="surface">
+          <h2>פנסיה</h2>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">יעד הפקדה שנתי (16.5% מההכנסה המזכה)</div><p class="atzmai-stat-value" id="out-pension-target"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">זיכוי 35% על ה-5.5% (בסיס ההפקדה)</div><p class="atzmai-stat-value" id="out-credit-base"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">ניכוי על ה-11% (בסיס ההפקדה)</div><p class="atzmai-stat-value" id="out-deduct-base"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">הטבת מס מוערכת (עד)</div><p class="atzmai-stat-value" id="out-pension-save"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">כמה חסר להפקיד</div><p class="atzmai-stat-value" id="out-gap-pension"></p></div>
+        </section>
+        <section class="surface">
+          <h2>קרן השתלמות</h2>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">הפקדה מוכרת כהוצאה (4.5% עד תקרת ההכנסה)</div><p class="atzmai-stat-value" id="out-hish-deduct"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">הטבת מס מוערכת (עד)</div><p class="atzmai-stat-value" id="out-hish-save"></p></div>
+          <div class="atzmai-stat"><div class="atzmai-stat-label">כמה חסר להפקיד</div><p class="atzmai-stat-value" id="out-gap-hish"></p></div>
+          <p class="small" style="margin:0">תקרת ההפקדה המוטבת (סעיף 9(16א)/(16ב)) היא 20,566 ₪ בשנה.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="atzmai-share" style="margin-top:16px">
+      <label class="atzmai-check" for="atzmai-include-result">
+        <input id="atzmai-include-result" type="checkbox" disabled>
+        <span>כלול את התוצאה שלי בטקסט (וואטסאפ, טלגרם והעתקה). השיתוף ל-X נשאר בלי התוצאה.</span>
+      </label>
+      <div class="share-actions" style="margin-top:10px">
+        <a id="share-whatsapp" class="btn share-wa" href="@@WA@@" target="_blank" rel="noopener">שתף בוואטסאפ</a>
+        <a id="share-x" class="btn secondary" href="@@X@@" target="_blank" rel="noopener">שתף ב-X</a>
+        <a id="share-telegram" class="btn secondary" href="@@TG@@" target="_blank" rel="noopener">שתף בטלגרם</a>
+        <button type="button" id="share-copy" class="btn secondary">העתק טקסט</button>
+        <button type="button" id="share-native" class="btn secondary" hidden>שיתוף</button>
+        <button type="button" id="share-accountant" class="btn secondary" disabled>העתק הודעה לרואה החשבון</button>
+      </div>
+      <div class="atzmai-embed-wrap" style="margin-top:10px">
+        <button type="button" class="btn secondary embed-cta" data-embed-open aria-expanded="false">הטמע את המחשבון</button>
+        <div class="embed-panel" data-embed-panel hidden>
+          <p class="small" style="margin-top:0">הדביקו את הקוד באתר או בבלוג. ההטמעה חינמית, בלי הרשמה ובלי איסוף פרטים. הכלי הוא קוד פתוח לחישוב ולמידע בלבד ואינו ייעוץ פנסיוני או מיסויי אישי.</p>
+          <pre class="letter-box embed-code" data-embed-code dir="ltr">@@EMBED@@</pre>
+          <button type="button" class="btn secondary sm" data-embed-copy>העתקת קוד ההטמעה</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top:28px">
+    <h2>איך חישבנו</h2>
+    <ul>
+      <li>מס שולי אחד קבוע לכל ההפקדה. ההפקדה עשויה להוריד מדרגה, ואז האומדן גבוה במעט.</li>
+      <li>ההטבה מחושבת על ההפקדה המלאה עד היעד. הטבה חלקית למי שכבר הפקיד אינה מחושבת כאן, והשדות "כבר הפקדתי" משפיעים רק על הפער.</li>
+      <li>אין חישוב השפעה על ביטוח לאומי או על דמי ביטוח בריאות.</li>
+      <li>הזיכוי והניכוי מוגבלים בפועל בגובה המס שאתה חייב. המחשבון מציג "עד" ו"הטבת מס מוערכת".</li>
+      <li>עיגול חצי-מעלה לשקל שלם לכל כרטיס בנפרד. הסכום המוצג הוא סכום שני הכרטיסים אחרי העיגול.</li>
+      <li>232,800 ₪ נגזר מ-9,700 ₪ לחודש ואינו מספר שנתי רשמי בלוח העזר. 293,397 ₪ ו-20,566 ₪ (הפקדה מוטבת, סעיף 9(16א)/(16ב), לא ניכוי) אומתו מול לוח העזר לשנת 2026.</li>
+      <li>השיעורים 16.5%, 5.5%, 11%, 35% ו-4.5% תואמים את OwnerOpt.lean ומקורות משניים. הם אינם מופיעים בלוח העזר.</li>
+      <li>בתקרת 232,800 ₪ (נגזר): 5.5% הם 12,804 ₪, 11% הם 25,608 ₪, ו-16.5% הם 38,412 ₪. אלה חישובים על הקבועים, לא שורות נפרדות בלוח.</li>
+      <li>הטבת הפנסיה תואמת את OwnerOpt.selfEmployedOptimalTaxSave: חישוב בשלמים, בלי נקודה צפה בנוסחת הליבה.</li>
+      <li>בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע. 31.12.2026 בספירה לאחור הוא סוף שנת המס, לא מועד קליטה מאומת.</li>
+    </ul>
+    <p class="small"><a href="@@BOOKLET@@" target="_blank" rel="noopener">לוח העזר לחישוב מס הכנסה ממשכורת ושכר עבודה, ינואר 2026 ואילך</a></p>
+  </section>
+
+  <section class="surface" style="margin-top:28px">
+    <h2>שאלות נפוצות</h2>
+    <div class="divider-list">@@FAQ@@</div>
+  </section>
+
+  <section style="margin-top:28px">
+    <h2>מדריכים קשורים</h2>
+    <div class="atzmai-links">@@LINKS@@</div>
+  </section>
+
+  <div class="atzmai-disclaimer" style="margin-top:28px"><p><strong>@@DISCLAIMER@@</strong></p></div>
+</article>
+"""
+    body = body.replace("@@DISCLAIMER@@", disclaimer)
+    body = body.replace("@@BOOKLET@@", escape(ATZMAI_BOOKLET, quote=True))
+    body = body.replace("@@WA@@", escape(wa_href, quote=True))
+    body = body.replace("@@X@@", escape(x_href, quote=True))
+    body = body.replace("@@TG@@", escape(tg_href, quote=True))
+    body = body.replace("@@EMBED@@", escape(snippet))
+    body = body.replace("@@FAQ@@", faq_html)
+    body = body.replace("@@LINKS@@", links_html)
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "FAQPage",
+                "inLanguage": "he",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in ATZMAI_FAQ
+                ],
+            },
+            {
+                "@type": "WebApplication",
+                "name": "מחשבון הפקדה לעצמאים – סוף שנה 2026",
+                "url": ATZMAI_URL,
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Any (browser)",
+                "inLanguage": "he",
+                "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"},
+            },
+        ],
+    }
+    extra_head = (
+        "<script>(function(){try{var q=new URLSearchParams(location.search);"
+        "if(q.get('embed')==='1')document.documentElement.classList.add('atzmai-embed');"
+        "}catch(e){}})();</script>\n"
+    )
+    return layout(
+        "מחשבון הפקדה לעצמאים",
+        "atzmai",
+        body,
+        "<script>\n" + logic + "\n</script>\n",
+        seo_title="מחשבון הפקדה לעצמאים 2026: כמה להפקיד לפני סוף השנה וכמה מס חוזר",
+        description="מחשבון חינמי לעצמאים: כמה להפקיד לפנסיה ולקרן השתלמות לפני סוף השנה, כמה מס חוזר וכמה חסר לך. הכל בדפדפן, בלי פרטים מזהים.",
+        canonical_path=ATZMAI_SLUG,
+        json_ld=ld,
+        og_image=f"{BASE_URL}/assets/blog-self-employed-year-end-deposit-2026.png",
+        extra_head=extra_head,
+        include_share=True,
+    )
+
+
+def inject_atzmai_guide_link() -> None:
+    path = DOCS / "atzmai-sof-shana-2026.html"
+    html = path.read_text(encoding="utf-8")
+    if 'href="mahshevon-atzmaim-sof-shana.html">מחשבון הפקדה לעצמאים לפני סוף השנה' in html:
+        return
+    old = (
+        '    <div style="margin-top:20px">\n'
+        '      <a class="btn btn-emerald" href="optimize.html">חשב הטבת מס לעצמאי באופטימייזר</a>\n'
+        "    </div>"
+    )
+    new = (
+        '    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px">\n'
+        '      <a class="btn btn-emerald" href="optimize.html">חשב הטבת מס לעצמאי באופטימייזר</a>\n'
+        '      <a class="btn" href="mahshevon-atzmaim-sof-shana.html">מחשבון הפקדה לעצמאים לפני סוף השנה</a>\n'
+        "    </div>"
+    )
+    if html.count(old) != 1:
+        raise SystemExit("could not post-process the self-employed guide CTA; calculator link left out")
+    path.write_text(html.replace(old, new, 1), encoding="utf-8")
+
+
+def inject_atzmai_llms() -> None:
+    line = (
+        f"- [מחשבון הפקדה לעצמאים – סוף שנה 2026]({ATZMAI_URL}): "
+        "מחשבון בדפדפן להפקדת סוף שנה לעצמאי. פנסיה עד 16.5% מההכנסה, "
+        "תקרת הכנסה 232,800 ₪ (נגזר מ-9,700 ₪ לחודש, אינו מספר שנתי רשמי). "
+        "קרן השתלמות: 4.5% הוצאה מוכרת עד תקרת הכנסה קובעת 293,397 ₪. "
+        "תקרת הפקדה מוטבת (סעיף 9(16א)/(16ב)): 20,566 ₪ לשנה, ואינה ניכוי. "
+        "בדרך כלל עד סוף השנה, ודאו מול הקופה. כלי חינמי לחישוב ולמידע בלבד, אינו ייעוץ אישי.\n"
+    )
+    anchor = f"{BASE_URL}/optimize.html)\n"
+    for name in ("llms.txt", "llms-full.txt"):
+        path = DOCS / name
+        text = path.read_text(encoding="utf-8")
+        if ATZMAI_SLUG in text:
+            continue
+        if anchor not in text:
+            raise SystemExit(f"llms anchor missing in {name}")
+        path.write_text(text.replace(anchor, anchor + line, 1), encoding="utf-8")
 
 
 def main() -> None:
@@ -4127,6 +4683,7 @@ def main() -> None:
     posts = seo_pages.load_posts(ROOT / "content" / "posts")
     (DOCS / "index.html").write_text(build_index(posts), encoding="utf-8")
     (DOCS / "optimize.html").write_text(build_optimize(), encoding="utf-8")
+    (DOCS / ATZMAI_SLUG).write_text(build_atzmai_calc(), encoding="utf-8")
     (DOCS / "embed.html").write_text(build_optimize(embed=True), encoding="utf-8")
     (DOCS / "404.html").write_text(build_optimize(embed=True, not_found=True), encoding="utf-8")
     share_dir = DOCS / "r"
@@ -4144,6 +4701,7 @@ def main() -> None:
         (DOCS / page["slug"]).write_text(
             seo_pages.build_landing_page(page, layout, BASE_URL), encoding="utf-8"
         )
+    inject_atzmai_guide_link()
 
     # Build Blog Hub & Individual Illustrated Articles
     blog_dir = DOCS / "blog"
@@ -4163,6 +4721,7 @@ def main() -> None:
     llms_short, llms_full = seo_pages.build_llms_txt(posts, BASE_URL)
     (DOCS / "llms.txt").write_text(llms_short, encoding="utf-8")
     (DOCS / "llms-full.txt").write_text(llms_full, encoding="utf-8")
+    inject_atzmai_llms()
 
     # Welcome both search engines and AI search crawlers (ChatGPT, Perplexity, Claude, Google AI)
     (DOCS / "robots.txt").write_text(
@@ -4179,6 +4738,7 @@ def main() -> None:
     pages = [
         ("", "1.0", "daily"),
         ("optimize.html", "1.0", "daily"),
+        ("mahshevon-atzmaim-sof-shana.html", "0.9", "daily"),
         ("blog.html", "0.9", "daily"),
         ("rules.html", "0.8", "monthly"),
         ("laws.html", "0.8", "monthly"),
