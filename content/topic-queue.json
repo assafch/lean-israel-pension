@@ -1,5 +1,29 @@
 [
   {
+    "slug": "self-employed-hishtalmut-mutvet-20566-year-end",
+    "title": "קרן השתלמות לעצמאי לפני סוף השנה: הפקדה מוטבת לפי סעיף 9(16א)/(16ב) עד 20,566 ₪, ו-4.5% מוכר עד תקרת הכנסה של 293,397 ₪ (17(5א)) — בדרך כלל עד סוף השנה, ודאו מול הקופה",
+    "keyword": "הפקדה מוטבת קרן השתלמות עצמאי 9(16א) 20,566",
+    "relatedPage": "atzmai-sof-shana-2026.html",
+    "leanTheorem": "IlPension.OwnerOpt.selfEmployedTaxBenefitPositive",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A calm navy stone study alcove with a single emerald block being gently placed into a fitted teal niche, warm late-December afternoon light through a tall window, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "self-employed-47a-pension-deduction-year-end",
+    "title": "ניכוי 47(א) לעצמאים: 11% ניכוי ועוד 5.5% בזיכוי של 35% (יחד 16.5%) עד 232,800 ₪ — סכום שנגזר מ-9,700 ₪ לחודש לפי 47(א) (2 × 9,700 × 12) ואינו מספר שנתי רשמי — בדרך כלל עד סוף השנה, ודאו מול הקופה",
+    "keyword": "ניכוי 47(א) עצמאים הפקדה לפנסיה סוף שנה",
+    "relatedPage": "mahshevon-atzmaim-sof-shana.html",
+    "leanTheorem": "IlPension.OwnerOpt.selfEmployedTaxBenefitPositive",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two identical teal stone pillars side by side on a wide navy plinth, supporting a long horizontal emerald lintel, soft morning light, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
+    "slug": "reg-38a-small-inactive-funds-2026",
+    "title": "קופות קטנות (תקנה 38א): משיכה ב-0% מס בלי טופס 161ד כשהצבירה הכוללת עד 108,000 ₪ בגיל 60+ או כשקופה לא פעילה עד 8,000 ₪ — מה בודקים לפני סוף השנה, ודאו מול הקופה",
+    "keyword": "קופות קטנות תקנה 38א משיכה 0% מס 108,000 8,000",
+    "relatedPage": "kupot-ktanot-38a.html",
+    "leanTheorem": "IlPension.EdgeReleases.reg34Saves35PctPenalty",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A row of small navy stone vaults, one tiny vault door swung open with soft emerald light inside, a calm brass key resting on the plinth, gentle morning light, architectural symmetry, generous negative space. Zero text, zero numbers."
+  },
+  {
     "slug": "form-161g-retzef-kitzba-withdrawal-trap",
     "title": "טופס 161ג וחזרה מרצף קצבה: לפני שמושכים פיצויים — למה כל 1 ₪ פטור שורף 1.35 ₪ מסל הפטור בפרישה (976,005 ₪)",
     "keyword": "טופס 161ג חזרה מרצף קצבה",
@@ -142,14 +166,6 @@
     "relatedPage": "161d.html",
     "leanTheorem": "IlPension.Form161dSchedule.futureTrancheFrom2026Exact",
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four ascending marble steps culminating in a bright emerald terrace. Zero text, zero numbers."
-  },
-  {
-    "slug": "reg-38a-small-inactive-funds-2026",
-    "title": "קופות קטנות ורדומות (תקנה 38א): מתי אפשר למשוך עד 8,000 ₪ או 108,000 ₪ ב-0% מס",
-    "keyword": "משיכת קופת גמל קטנה תקנה 38א 2026",
-    "relatedPage": "kupot-ktanot-38a.html",
-    "leanTheorem": "IlPension.EdgeReleases.reg34Saves35PctPenalty",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Small geometric vaults opening simultaneously with a bright emerald key. Zero text, zero numbers."
   },
   {
     "slug": "old-pension-fund-35-years-70-cap",
