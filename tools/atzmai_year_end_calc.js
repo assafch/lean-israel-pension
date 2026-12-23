@@ -149,6 +149,16 @@ function accountantMessage(result) {
     + " ₪) כך שיקלטו בקרנות בזמן לשנת 2026 (בדרך כלל עד סוף השנה; אשמח שתאשר מול הקופה). האומדן בוצע במחשבון קוד פתוח, ואשמח לאישור שלך.";
 }
 
+function summaryShareText(result) {
+  return "סיכום מחשבון הפקדה לעצמאים (סוף שנת המס 2026):\n"
+    + "הטבת מס מוערכת (עד): " + shekel(result.totalSave) + " ₪\n"
+    + "פער כולל להפקדה: " + shekel(result.gapPension + result.gapHish) + " ₪ "
+    + "(פנסיה: " + shekel(result.gapPension) + " ₪, קרן השתלמות: " + shekel(result.gapHish) + " ₪)\n"
+    + "סוף שנת המס מתקרב — ודאו מועד הפקדה מול הקופה.\n"
+    + "אומדן לחישוב ולמידע בלבד, אינו ייעוץ אישי.\n"
+    + shareUrl("copy_summary");
+}
+
 function bootAtzmaiPage() {
   var live = document.getElementById("atzmai-live");
   var ended = document.getElementById("atzmai-year-ended");
@@ -223,6 +233,9 @@ function bootAtzmaiPage() {
     if (includeEl) includeEl.disabled = !current;
     var accountant = document.getElementById("share-accountant");
     if (accountant) accountant.disabled = !current;
+    var summaryBtn = document.getElementById("share-copy-summary");
+    if (summaryBtn) summaryBtn.disabled = !current;
+    if (!current) setText("share-copy-summary-status", "");
   }
 
   function render(result) {
@@ -309,6 +322,17 @@ function bootAtzmaiPage() {
       });
       return;
     }
+    var summaryBtn = el.closest("#share-copy-summary");
+    if (summaryBtn) {
+      if (!current) return;
+      var summaryText = summaryShareText(current);
+      copyText(summaryText).then(function () {
+        setText("share-copy-summary-status", "הסיכום הועתק!");
+      }).catch(function () {
+        setText("share-copy-summary-status", "לא הצלחנו להעתיק אוטומטית. העתיקו ידנית: " + summaryText);
+      });
+      return;
+    }
     var nativeBtn = el.closest("#share-native");
     if (nativeBtn && navigator.share) {
       var include = !!(includeEl && includeEl.checked && current);
@@ -330,6 +354,7 @@ if (typeof module !== "undefined" && module.exports) {
     shareMessage: shareMessage,
     shareHref: shareHref,
     accountantMessage: accountantMessage,
+    summaryShareText: summaryShareText,
     formatRateTenth: formatRateTenth,
     shekel: shekel,
     DISCLAIMER: DISCLAIMER,

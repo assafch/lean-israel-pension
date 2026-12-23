@@ -2196,6 +2196,27 @@ def build_index(posts: list[dict]) -> str:
   {''.join(featured_cards)}
 </section>
 
+<section id="home-core-links" aria-labelledby="home-core-links-title" style="margin-bottom:44px">
+  <h2 id="home-core-links-title" style="margin-bottom:6px">מחשבונים ומדריכים מרכזיים</h2>
+  <p class="muted" style="margin:0 0 14px">קישורים ישירים למחשבונים ולמדריכים המרכזיים באתר.</p>
+  <h3 style="margin:0 0 10px;font-size:1.05rem">מחשבונים</h3>
+  <div class="grid" style="margin-bottom:18px">
+    <a class="surface" href="optimize.html" style="padding:14px 16px;text-decoration:none;font-weight:700">אופטימייזר פרישה: 14 מנופי חיסכון במס</a>
+    <a class="surface" href="mahshevon-atzmaim-sof-shana.html" style="padding:14px 16px;text-decoration:none;font-weight:700">מחשבון הפקדה לעצמאים לפני סוף השנה</a>
+    <a class="surface" href="161d.html" style="padding:14px 16px;text-decoration:none;font-weight:700">טופס 161ד: מלכודת ה-1.35×</a>
+    <a class="surface" href="mislaka.html" style="padding:14px 16px;text-decoration:none;font-weight:700">פענוח קובץ המסלקה הפנסיונית</a>
+  </div>
+  <h3 style="margin:0 0 10px;font-size:1.05rem">מדריכים</h3>
+  <div class="grid">
+    <a class="surface" href="atzmai-sof-shana-2026.html" style="padding:14px 16px;text-decoration:none;font-weight:700">הפקדת סוף שנה לעצמאים 2026</a>
+    <a class="surface" href="dmei-nihul-pensia.html" style="padding:14px 16px;text-decoration:none;font-weight:700">דמי ניהול בקרן פנסיה</a>
+    <a class="surface" href="kitzba-mezaka-mukeret.html" style="padding:14px 16px;text-decoration:none;font-weight:700">קצבה מזכה מול קצבה מוכרת</a>
+    <a class="surface" href="keren-hishtalmut-prisha.html" style="padding:14px 16px;text-decoration:none;font-weight:700">קרן השתלמות בפרישה</a>
+    <a class="surface" href="kibua-zchuyot.html" style="padding:14px 16px;text-decoration:none;font-weight:700">קיבוע זכויות (טופס 161ד)</a>
+    <a class="surface" href="tikun-190.html" style="padding:14px 16px;text-decoration:none;font-weight:700">תיקון 190: קצבה מוכרת ומשיכה הונית</a>
+  </div>
+</section>
+
 <section class="split-3" style="margin-bottom:44px">
   <div>
     <h2 data-he="בלי פרטים מזהים" data-en="No personal details">בלי פרטים מזהים</h2>
@@ -2691,8 +2712,9 @@ def build_optimize(*, embed: bool = False, channel: str | None = None, not_found
 
 <section class="surface self-employed-card" id="self-employed-year-end" style="margin-bottom:28px">
   <h2>עצמאי</h2>
-  <p>הפקדת סוף שנה לפנסיה (עד 16.5%) ולקרן השתלמות: כמה להפקיד, כמה הטבת מס מוערכת, וכמה עוד חסר. בדרך כלל עד סוף השנה, ודאו מול הקופה.</p>
-  <p><a class="btn btn-emerald" href="@@ASSET@@mahshevon-atzmaim-sof-shana.html">מחשבון הפקדה לעצמאים לפני סוף השנה</a></p>
+  <p>הפקדת סוף שנה לפנסיה (עד 16.5%) ולקרן השתלמות: כמה להפקיד, כמה הטבת מס מוערכת, וכמה עוד חסר.</p>
+  <p><strong>סוף שנת המס מתקרב — ודאו מועד הפקדה מול הקופה.</strong></p>
+  <p><a class="btn btn-emerald" href="@@ASSET@@mahshevon-atzmaim-sof-shana.html">בדקו עכשיו כמה להפקיד: מחשבון הפקדה לעצמאים</a></p>
 </section>
 
 <section class="kpi-strip" id="opt-kpis"></section>
@@ -4515,6 +4537,11 @@ def build_atzmai_calc() -> str:
         <p class="small" style="margin-bottom:4px">פער כולל להפקדה</p>
         <p class="atzmai-stat-value" id="out-gap-total"></p>
         <p id="atzmai-rate-used" class="small"></p>
+        <div class="atzmai-summary-cta" style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+          <button type="button" id="share-copy-summary" class="btn btn-emerald" disabled style="max-width:100%;white-space:normal">העתק סיכום תוצאה לשיתוף</button>
+          <span id="share-copy-summary-status" class="small" role="status" aria-live="polite"></span>
+        </div>
+        <p class="atzmai-banner" id="atzmai-year-end-reminder" style="margin:14px 0 0"><strong>סוף שנת המס מתקרב — ודאו מועד הפקדה מול הקופה.</strong></p>
       </section>
       <div class="atzmai-cards">
         <section class="surface">
