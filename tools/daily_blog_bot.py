@@ -82,8 +82,13 @@ def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
     prompt = f"""
 כתוב מאמר SEO/GEO חד, מסקרן ובעל CTR גבוה בעברית (כאב + מספר מדויק + סקרנות, בלי שקרים, בלי מילות באזז של AI וללא קווים מפרידים ארוכים) על הנושא:
 נושא בסיס: {topic['title']}
-מילת מפתח יעד: {topic['keyword']}
-משפט Lean 4 רלוונטי: {topic['leanTheorem']}
+
+כללי ניסוח מחייבים:
+- כתוב עברית טבעית ומלאה. אל תדביק מילות מפתח גולמיות או רשימות מילים בלי פסיקים לתוך משפטים.
+- לעולם אל תכתוב מזהים של Lean (מחרוזות שמתחילות ב-IlPension.) בשום שדה.
+- כתוב מספרים עם פסיקים לאלפים וסימן ₪ (למשל 38,412 ₪).
+- אל תציג 31.12, 28.12 או "עד סוף דצמבר" כדדליין עובדתי; כתוב "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע".
+- תקרת 9,430 ₪ לחודש לפי 9א(א) נקראת "קצבה מזכה", לא "קצבה מוכרת".
 
 השתמש אך ורק בנתונים המאומתים הבאים (אל תמציא מספרים):
 {VERIFIED_2026_FACTS}
@@ -151,24 +156,90 @@ def generate_nano_banana_image(topic: dict, api_key: str, out_path: Path) -> boo
 
 
 def build_fallback_article(topic: dict) -> dict:
+    """Deterministic Hebrew fallback built only from the topic title (no raw keyword, no Lean id)."""
+    title = topic["title"].strip()
+    timing = "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע"
     return {
-        "description": f"מדריך מעשי עם תרשים זרימה ומחשבון חי: {topic['title']} ({topic['keyword']}).",
-        "tldr": f"מדריך פרקטי המבוסס על החקיקה הפנסיונית בישראל לשנת 2026 ועל ההוכחה הפורמלית {topic['leanTheorem']}. בדוק את המספרים שלך בחינם באופטימייזר המקומי.",
+        "description": f"{title[:150]}",
+        "tldr": (
+            f"{title}. המדריך מסביר את הכללים ואת המספרים המאומתים לשנת 2026, "
+            f"ומציע צעדים לבדיקה לפני שמחליטים. לגבי מועד ההפקדה: {timing}."
+        ),
         "flowchart": [
-            {"step": "שלב 1", "title": "איסוף נתונים", "detail": "אסוף טופס 161, דוח שנתי או קובץ ZIP מהמסלקה הפנסיונית."},
-            {"step": "שלב 2", "title": "בדיקה באופטימייזר", "detail": "הזן את הנתונים (100% מקומית בדפדפן) וראה את ההפרש בנטו."},
-            {"step": "שלב 3", "title": "הכנת הטופס", "detail": "העתק את נוסח הפניה המוכן והטופס הרלוונטי (161ד / 116ג / פניה לקופה)."},
-            {"step": "שלב 4", "title": "הגשה ומעקב", "detail": "הגש באזור האישי ברשות המסים (gov.il) או לקרן הפנסיה ושמור את האישור."},
+            {"step": "שלב 1", "title": "איסוף הנתונים", "detail": "אוספים את הדוחות השנתיים של הקופות או את קובץ המסלקה הפנסיונית, ובודקים את הסכומים שנצברו ושהופקדו."},
+            {"step": "שלב 2", "title": "בדיקה במחשבון", "detail": "מזינים את הנתונים במחשבון באתר. החישוב רץ בדפדפן, בלי הרשמה ובלי שליחת פרטים מזהים."},
+            {"step": "שלב 3", "title": "בדיקה מול הקופה", "detail": f"מוודאים מול הקופה את הנתונים ואת המועד. {timing}."},
+            {"step": "שלב 4", "title": "החלטה ותיעוד", "detail": "מקבלים החלטה אחרי בדיקה מול יועץ פנסיוני מורשה או רואה חשבון, ושומרים את האישורים."},
         ],
         "sections": [
-            {"heading": "עיקרי הכלל לפי חוקי הפנסיה ב-2026", "body": f"נושא זה ({topic['title']}) מאומת מתמטית במודל הקוד הפתוח שלנו ({topic['leanTheorem']}). שילוב נכון של תקרות המס והטפסים המתאימים יכול לחסוך עשרות אלפי שקלים בנטו."},
-            {"heading": "איך ליישם בפועל בלי טעויות", "body": "פתח את האופטימייזר החינמי באתר, בדוק את השפעת המהלך על הקצבה החודשית והמס החד-פעמי, והשתמש בנוסח הפניה המוכן לשליחה למעסיק, לקרן הפנסיה או לפקיד השומה."},
+            {"heading": "על מה המדריך", "body": f"{title}. המספרים במדריך מבוססים על הנתונים המאומתים לשנת 2026 שמופיעים באתר."},
+            {"heading": "מה בודקים בפועל", "body": "בודקים את הנתונים האישיים מול הדוחות של הקופה, משווים אותם לכללים ולתקרות של 2026, ובודקים את התוצאה במחשבון באתר לפני שמקבלים החלטה."},
+            {"heading": "מועד ופעולה", "body": f"אם מדובר בהפקדה לשנת המס הנוכחית: {timing}, ומבקשים אישור הפקדה."},
         ],
         "faq": [
-            {"q": f"האם החישוב עבור {topic['keyword']} חינמי וללא פרטים מזהים?", "a": "כן. הכלי הוא קוד פתוח וחינמי לחלוטין ורץ 100% על המחשב שלך בדפדפן."},
-            {"q": "היכן ניתן לראות את ההוכחה המתמטית לכלל?", "a": f"הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 תחת {topic['leanTheorem']}."},
+            {"q": "האם החישוב באתר חינמי וללא פרטים מזהים?", "a": "כן. פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, והחישוב רץ בדפדפן בלי הרשמה."},
+            {"q": "עד מתי צריך לפעול?", "a": f"אין תאריך אחד שהוא דדליין רשמי לכל הקופות. {timing}."},
         ],
     }
+
+
+# Strings that must never appear in rendered post text.
+BOILERPLATE_MARKERS = (
+    "מדריך פרקטי המבוסס על החקיקה הפנסיונית",
+    "מדריך מעשי עם תרשים זרימה ומחשבון חי",
+    "מאומת מתמטית במודל הקוד הפתוח שלנו",
+    "הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 תחת",
+    "מילת מפתח",
+)
+
+
+def _rendered_strings(post: dict) -> list[tuple[str, str]]:
+    """All text fields that end up in HTML/llms output. leanTheorem is metadata and excluded."""
+    out: list[tuple[str, str]] = []
+    for key in ("title", "description", "imageAlt", "tldr"):
+        if isinstance(post.get(key), str):
+            out.append((key, post[key]))
+    for i, st in enumerate(post.get("flowchart") or []):
+        for k in ("step", "title", "detail"):
+            if isinstance(st, dict) and isinstance(st.get(k), str):
+                out.append((f"flowchart[{i}].{k}", st[k]))
+    for i, sec in enumerate(post.get("sections") or []):
+        for k in ("heading", "body"):
+            if isinstance(sec, dict) and isinstance(sec.get(k), str):
+                out.append((f"sections[{i}].{k}", sec[k]))
+    for i, f in enumerate(post.get("faq") or []):
+        for k in ("q", "a"):
+            if isinstance(f, dict) and isinstance(f.get(k), str):
+                out.append((f"faq[{i}].{k}", f[k]))
+    for i, l in enumerate(post.get("internalLinks") or []):
+        if isinstance(l, dict) and isinstance(l.get("text"), str):
+            out.append((f"internalLinks[{i}].text", l["text"]))
+    cta = post.get("cta")
+    if isinstance(cta, dict) and isinstance(cta.get("text"), str):
+        out.append(("cta.text", cta["text"]))
+    return out
+
+
+def validate_post(post: dict, topic: dict) -> list[str]:
+    """Return a list of problems; empty list means the post is safe to publish."""
+    problems: list[str] = []
+    for key in ("title", "description", "tldr"):
+        if not isinstance(post.get(key), str) or not post.get(key, "").strip():
+            problems.append(f"missing or empty field: {key}")
+    for key in ("sections", "faq", "flowchart"):
+        if not isinstance(post.get(key), list) or not post.get(key):
+            problems.append(f"missing or empty list: {key}")
+    keyword = (topic.get("keyword") or "").strip()
+    theorem = (topic.get("leanTheorem") or "").strip()
+    for where, text in _rendered_strings(post):
+        if "IlPension." in text or (theorem and theorem in text):
+            problems.append(f"{where}: raw Lean identifier")
+        if keyword and keyword in text:
+            problems.append(f"{where}: raw keyword string pasted verbatim")
+        for marker in BOILERPLATE_MARKERS:
+            if marker in text:
+                problems.append(f"{where}: template boilerplate ({marker})")
+    return problems
 
 
 def notify_telegram(article: dict, article_url: str) -> None:
@@ -185,10 +256,42 @@ def notify_telegram(article: dict, article_url: str) -> None:
         print(f"[warn] Telegram post failed: {e}", file=sys.stderr)
 
 
+def self_test() -> int:
+    """Offline check of fallback + gate for every unpublished queued topic. Writes nothing."""
+    queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+    done = existing_slugs()
+    failures = 0
+    for topic in queue:
+        if topic["slug"] in done:
+            continue
+        fb = build_fallback_article(topic)
+        post = {"title": topic["title"], "imageAlt": f"איור למדריך: {topic['title']}", **fb}
+        probs = validate_post(post, topic)
+        bad = dict(post)
+        bad["tldr"] = post["tldr"] + f" {topic.get('keyword', '')} {topic.get('leanTheorem', '')}"
+        bad_probs = validate_post(bad, topic)
+        status = "ok" if not probs and bad_probs else "FAIL"
+        if status == "FAIL":
+            failures += 1
+        print(f"[{status}] {topic['slug']}: fallback problems={probs or 'none'}; injected-bad rejected={bool(bad_probs)} ({len(bad_probs)} issues)")
+    # Old fallback boilerplate must be rejected.
+    t0 = next(t for t in queue if t["slug"] not in done)
+    legacy = {"title": t0["title"], "description": "x", "tldr": f"מדריך פרקטי המבוסס על החקיקה הפנסיונית בישראל לשנת 2026 ועל ההוכחה הפורמלית {t0['leanTheorem']}.", "sections": [{"heading": "a", "body": "b"}], "faq": [{"q": "a", "a": "b"}], "flowchart": [{"step": "1", "title": "a", "detail": "b"}]}
+    legacy_probs = validate_post(legacy, t0)
+    print(f"[{'ok' if legacy_probs else 'FAIL'}] legacy boilerplate sample rejected={bool(legacy_probs)}: {legacy_probs}")
+    if not legacy_probs:
+        failures += 1
+    return 1 if failures else 0
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Print next queued topic without writing files.")
+    parser.add_argument("--self-test", action="store_true", help="Offline: build fallback articles for queued topics, run the validation gate, and check that bad samples are rejected. Writes nothing.")
     args = parser.parse_args()
+
+    if args.self_test:
+        sys.exit(self_test())
 
     topic = pick_next_topic()
     if not topic:
@@ -203,7 +306,15 @@ def main() -> None:
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     gen = generate_article_with_gemini(topic, api_key) if api_key else None
-    body = gen or build_fallback_article(topic)
+    body = None
+    if gen and isinstance(gen, dict):
+        gen_problems = validate_post({**gen, "title": gen.get("title") or topic["title"]}, topic)
+        if gen_problems:
+            print("[warn] Gemini article rejected by validation gate: " + "; ".join(gen_problems), file=sys.stderr)
+        else:
+            body = gen
+    if body is None:
+        body = build_fallback_article(topic)
 
     img_rel = "assets/blog-161d.jpg"
     if api_key:
@@ -225,6 +336,13 @@ def main() -> None:
         "sections": body["sections"],
         "faq": body["faq"],
     }
+
+    problems = validate_post(post_data, topic)
+    if problems:
+        print("[error] Refusing to publish: post failed the validation gate:", file=sys.stderr)
+        for pr in problems:
+            print(f"  - {pr}", file=sys.stderr)
+        sys.exit(1)
 
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
     post_file = POSTS_DIR / f"{today}-{slug}.json"
