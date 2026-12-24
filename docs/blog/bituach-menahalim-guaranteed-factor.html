@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים | פנסיה פתוחה">
   <meta name="twitter:description" content="מדריך מעשי עם תרשים זרימה ומחשבון חי: ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים (מקדם מובטח ביטוח מנהלים האם לנייד).">
   <meta name="twitter:image" content="https://assafch.github.io/lean-israel-pension/assets/blog-bituach-menahalim-guaranteed-factor.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים","description":"מדריך מעשי עם תרשים זרימה ומחשבון חי: ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים (מקדם מובטח ביטוח מנהלים האם לנייד).","datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://assafch.github.io/lean-israel-pension/assets/blog-bituach-menahalim-guaranteed-factor.png","inLanguage":"he","author":{"@type":"Organization","name":"פנסיה פתוחה (Open Pension IL)"},"publisher":{"@type":"Organization","name":"פנסיה פתוחה"},"mainEntityOfPage":"https://assafch.github.io/lean-israel-pension/blog/bituach-menahalim-guaranteed-factor.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם החישוב עבור מקדם מובטח ביטוח מנהלים האם לנייד חינמי וללא פרטים מזהים?","acceptedAnswer":{"@type":"Answer","text":"כן. הכלי הוא קוד פתוח וחינמי לחלוטין ורץ 100% על המחשב שלך בדפדפן."}},{"@type":"Question","name":"היכן ניתן לראות את ההוכחה המתמטית לכלל?","acceptedAnswer":{"@type":"Answer","text":"הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 תחת IlPension.EdgeReleases.lowerFactorGivesHigherPension."}}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים","description":"מדריך מעשי עם תרשים זרימה ומחשבון חי: ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים (מקדם מובטח ביטוח מנהלים האם לנייד).","datePublished":"2026-12-17","dateModified":"2026-12-17","image":"https://assafch.github.io/lean-israel-pension/assets/blog-bituach-menahalim-guaranteed-factor.png","inLanguage":"he","author":{"@type":"Organization","name":"פנסיה פתוחה (Open Pension IL)"},"publisher":{"@type":"Organization","name":"פנסיה פתוחה"},"mainEntityOfPage":"https://assafch.github.io/lean-israel-pension/blog/bituach-menahalim-guaranteed-factor.html"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם החישוב עבור מקדם מובטח ביטוח מנהלים האם לנייד חינמי וללא פרטים מזהים?","acceptedAnswer":{"@type":"Answer","text":"כן. הכלי הוא קוד פתוח וחינמי לחלוטין ורץ 100% על המחשב שלך בדפדפן."}},{"@type":"Question","name":"היכן ניתן לראות את ההוכחה המתמטית לכלל?","acceptedAnswer":{"@type":"Answer","text":"הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 באתר."}}]}]</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -61,7 +61,7 @@
 
 <section class="tldr-box">
   <h2 style="margin-bottom:8px">שורה תחתונה (נתוני 2026 מאומתים)</h2>
-  <p style="margin:0">מדריך פרקטי המבוסס על החקיקה הפנסיונית בישראל לשנת 2026 ועל ההוכחה הפורמלית IlPension.EdgeReleases.lowerFactorGivesHigherPension. בדוק את המספרים שלך בחינם באופטימייזר המקומי.</p>
+  <p style="margin:0">מדריך פרקטי המבוסס על החקיקה הפנסיונית בישראל לשנת 2026 ועל הוכחה פורמלית במשפט Lean 4 באתר. בדוק את המספרים שלך בחינם באופטימייזר המקומי.</p>
 </section>
 
 <h2 style="margin-top:28px">תרשים זרימה ליישום בפועל</h2>
@@ -95,11 +95,11 @@
   <a class="btn" href="../optimize.html">בדוק את המספרים שלך באופטימייזר החינמי</a>
 </div>
 
-<section style="margin-top:24px"><h2>עיקרי הכלל לפי חוקי הפנסיה ב-2026</h2><p>נושא זה (ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים) מאומת מתמטית במודל הקוד הפתוח שלנו (IlPension.EdgeReleases.lowerFactorGivesHigherPension). שילוב נכון של תקרות המס והטפסים המתאימים יכול לחסוך עשרות אלפי שקלים בנטו.</p></section><section style="margin-top:24px"><h2>איך ליישם בפועל בלי טעויות</h2><p>פתח את האופטימייזר החינמי באתר, בדוק את השפעת המהלך על הקצבה החודשית והמס החד-פעמי, והשתמש בנוסח הפניה המוכן לשליחה למעסיק, לקרן הפנסיה או לפקיד השומה.</p></section>
+<section style="margin-top:24px"><h2>עיקרי הכלל לפי חוקי הפנסיה ב-2026</h2><p>נושא זה (ביטוח מנהלים לפני 2013: מתי המקדם המובטח שווה יותר מדמי הניהול הגבוהים) מאומת מתמטית במודל הקוד הפתוח שלנו (הוכח במשפט Lean 4 באתר). שילוב נכון של תקרות המס והטפסים המתאימים יכול לחסוך עשרות אלפי שקלים בנטו.</p></section><section style="margin-top:24px"><h2>איך ליישם בפועל בלי טעויות</h2><p>פתח את האופטימייזר החינמי באתר, בדוק את השפעת המהלך על הקצבה החודשית והמס החד-פעמי, והשתמש בנוסח הפניה המוכן לשליחה למעסיק, לקרן הפנסיה או לפקיד השומה.</p></section>
 
 <section class="surface" style="margin-top:28px">
   <h2>שאלות נפוצות</h2>
-  <div class="divider-list"><div><h3>האם החישוב עבור מקדם מובטח ביטוח מנהלים האם לנייד חינמי וללא פרטים מזהים?</h3><p class="muted" style="margin:0">כן. הכלי הוא קוד פתוח וחינמי לחלוטין ורץ 100% על המחשב שלך בדפדפן.</p></div><div><h3>היכן ניתן לראות את ההוכחה המתמטית לכלל?</h3><p class="muted" style="margin:0">הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 תחת IlPension.EdgeReleases.lowerFactorGivesHigherPension.</p></div></div>
+  <div class="divider-list"><div><h3>האם החישוב עבור מקדם מובטח ביטוח מנהלים האם לנייד חינמי וללא פרטים מזהים?</h3><p class="muted" style="margin:0">כן. הכלי הוא קוד פתוח וחינמי לחלוטין ורץ 100% על המחשב שלך בדפדפן.</p></div><div><h3>היכן ניתן לראות את ההוכחה המתמטית לכלל?</h3><p class="muted" style="margin:0">הנוסחה וההוכחה זמינות בקוד פתוח בעמוד הוכחות Lean 4 באתר.</p></div></div>
   <p class="small" style="margin-top:14px"><a href="../findings.html">בדיקת הנוסחה לפי סעיפי החוק ←</a></p>
 </section>
 

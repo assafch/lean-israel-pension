@@ -18,6 +18,7 @@ import argparse
 import base64
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -220,6 +221,18 @@ def _rendered_strings(post: dict) -> list[tuple[str, str]]:
     return out
 
 
+def keyword_is_raw(keyword: str) -> bool:
+    """A keyword counts as raw when it has 4+ digit numbers without thousands commas
+    (e.g. 38412, 5306) or is a long unpunctuated word list (6+ tokens, no punctuation).
+    Natural short phrases such as "הודעה על תשלומים פטורים" are allowed in text."""
+    k = keyword.strip()
+    if re.search(r"(?<![\d,])\d{4,}(?![\d,])", k):
+        return True
+    if len(k.split()) >= 6 and not re.search(r"[,.:;?!–—]", k):
+        return True
+    return False
+
+
 def validate_post(post: dict, topic: dict) -> list[str]:
     """Return a list of problems; empty list means the post is safe to publish."""
     problems: list[str] = []
@@ -234,7 +247,7 @@ def validate_post(post: dict, topic: dict) -> list[str]:
     for where, text in _rendered_strings(post):
         if "IlPension." in text or (theorem and theorem in text):
             problems.append(f"{where}: raw Lean identifier")
-        if keyword and keyword in text:
+        if keyword and keyword in text and keyword_is_raw(keyword):
             problems.append(f"{where}: raw keyword string pasted verbatim")
         for marker in BOILERPLATE_MARKERS:
             if marker in text:
