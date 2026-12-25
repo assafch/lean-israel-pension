@@ -6,6 +6,13 @@
   <description>מאמרים יומיים מאומתים ב-Lean 4 על טופס 161ד, תיקון 190, פריסת פיצויים, מסלקה פנסיונית ומקלטי מס בישראל.</description>
   <language>he</language>
   <item>
+    <title>ממשקי הפנסיה נדחים ל-2028: איך תבדקו את כל התיק ב-14 ₪ היום</title>
+    <link>https://assafch.github.io/lean-israel-pension/blog/pension-api-delayed-2028-mislaka-zip-check.html</link>
+    <guid>https://assafch.github.io/lean-israel-pension/blog/pension-api-delayed-2028-mislaka-zip-check.html</guid>
+    <pubDate>2026-12-25</pubDate>
+    <description>ממשקי ה-API בפנסיה נדחו לשנת 2028, אך אתם לא חייבים להמתין. גלו איך להוריד את קובץ המסלקה בכ-14 ₪ ולרכז את כל הנתונים שלכם מיד.</description>
+  </item>
+  <item>
     <title>תיקון 190 מול קופת גמל להשקעה ב-2026: קצבה מזערית 5,306 ₪, רובד נעול 38,412 ₪ ותקרה 81,711 ₪</title>
     <link>https://assafch.github.io/lean-israel-pension/blog/tikun-190-vs-gemel-lehashkaa-year-end-2026.html</link>
     <guid>https://assafch.github.io/lean-israel-pension/blog/tikun-190-vs-gemel-lehashkaa-year-end-2026.html</guid>
