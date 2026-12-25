@@ -226,7 +226,11 @@ def keyword_is_raw(keyword: str) -> bool:
     (e.g. 38412, 5306) or is a long unpunctuated word list (6+ tokens, no punctuation).
     Natural short phrases such as "הודעה על תשלומים פטורים" are allowed in text."""
     k = keyword.strip()
-    if re.search(r"(?<![\d,])\d{4,}(?![\d,])", k):
+    # 4-digit years (1990-2099) are natural in Hebrew text and do not make a keyword raw.
+    for m in re.finditer(r"(?<![\d,])\d{4,}(?![\d,])", k):
+        n = m.group(0)
+        if len(n) == 4 and 1990 <= int(n) <= 2099:
+            continue
         return True
     if len(k.split()) >= 6 and not re.search(r"[,.:;?!–—]", k):
         return True
@@ -247,7 +251,8 @@ def validate_post(post: dict, topic: dict) -> list[str]:
     for where, text in _rendered_strings(post):
         if "IlPension." in text or (theorem and theorem in text):
             problems.append(f"{where}: raw Lean identifier")
-        if keyword and keyword in text and keyword_is_raw(keyword):
+        # Never reject text just because the topic's own title wording appears in it.
+        if keyword and keyword in text and keyword_is_raw(keyword) and keyword not in (topic.get("title") or ""):
             problems.append(f"{where}: raw keyword string pasted verbatim")
         for marker in BOILERPLATE_MARKERS:
             if marker in text:
@@ -294,6 +299,30 @@ def self_test() -> int:
     print(f"[{'ok' if legacy_probs else 'FAIL'}] legacy boilerplate sample rejected={bool(legacy_probs)}: {legacy_probs}")
     if not legacy_probs:
         failures += 1
+    regressions = [
+        ("tikun-190 raw keyword rejected",
+         {"keyword": "תיקון 190 מול קופת גמל להשקעה 2026 רובד נעול 38412 קצבה מזערית 5306", "title": "תיקון 190 מול קופת גמל להשקעה", "leanTheorem": ""},
+         "בשנת 2026, תיקון 190 מול קופת גמל להשקעה 2026 רובד נעול 38412 קצבה מזערית 5306 מעורר שאלה.", True),
+        ("natural short keyword with year allowed",
+         {"keyword": "דחיית ממשקי API פנסיה 2028", "title": "ממשקי ה-API בפנסיה", "leanTheorem": ""},
+         "לפי דיווחים, דחיית ממשקי API פנסיה 2028 נבחנת כעת.", False),
+        ("long unpunctuated keyword list still rejected",
+         {"keyword": "ממשקי API פנסיה 2028 המסלקה הפנסיונית בדיקת תיק פנסיוני", "title": "ממשקי ה-API בפנסיה", "leanTheorem": ""},
+         "בדיקה: ממשקי API פנסיה 2028 המסלקה הפנסיונית בדיקת תיק פנסיוני.", True),
+        ("keyword that is part of the topic title allowed",
+         {"keyword": "קופות קטנות 108000 תקנה 38א", "title": "קופות קטנות 108000 תקנה 38א: מדריך", "leanTheorem": ""},
+         "קופות קטנות 108000 תקנה 38א: מדריך", False),
+        ("raw Lean id still rejected",
+         {"keyword": "", "title": "x", "leanTheorem": "IlPension.A.b"},
+         "לפי IlPension.A.b", True),
+    ]
+    for name, topic_r, text, expect_reject in regressions:
+        sample = {"title": "כותרת", "description": "תיאור", "tldr": text, "sections": [{"heading": "a", "body": "b"}], "faq": [{"q": "a", "a": "b"}], "flowchart": [{"step": "1", "title": "a", "detail": "b"}]}
+        rejected = bool(validate_post(sample, topic_r))
+        ok = rejected == expect_reject
+        failures += 0 if ok else 1
+        print(f"[{'ok' if ok else 'FAIL'}] regression: {name}: rejected={rejected}")
+    # Every unpublished topic: fallback must pass even if its title were reused verbatim everywhere.
     return 1 if failures else 0
 
 
