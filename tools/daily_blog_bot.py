@@ -22,6 +22,7 @@ import re
 import os
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -90,6 +91,7 @@ def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
 - כתוב מספרים עם פסיקים לאלפים וסימן ₪ (למשל 38,412 ₪).
 - אל תציג 31.12, 28.12 או "עד סוף דצמבר" כדדליין עובדתי; כתוב "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע".
 - תקרת 9,430 ₪ לחודש לפי 9א(א) נקראת "קצבה מזכה", לא "קצבה מוכרת".
+- כתוב עברית בלבד: בלי אותיות ערביות, רוסיות או משפות אחרות, ובלי מילים שמערבבות אותיות עבריות ולטיניות (למשל לא "הדeadline"). מילים לועזיות כמו API, ZIP או Lean 4 כותבים כמילים נפרדות.
 
 השתמש אך ורק בנתונים המאומתים הבאים (אל תמציא מספרים):
 {VERIFIED_2026_FACTS}
@@ -237,6 +239,32 @@ def keyword_is_raw(keyword: str) -> bool:
     return False
 
 
+_ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
+
+
+def foreign_script_problems(text: str) -> list[str]:
+    """Detect Arabic/Cyrillic/other non-Hebrew non-Latin letters and tokens mixing Hebrew and Latin letters."""
+    found: list[str] = []
+    for ch in text:
+        cp = ord(ch)
+        if any(a <= cp <= b for a, b in _ARABIC_RANGES):
+            found.append("Arabic character")
+            break
+    if re.search(r"[\u0400-\u04FF]", text):
+        found.append("Cyrillic character")
+    for ch in text:
+        if ch.isalpha() and not ("\u0590" <= ch <= "\u05FF") and "LATIN" not in unicodedata.name(ch, ""):
+            cp = ord(ch)
+            if not any(a <= cp <= b for a, b in _ARABIC_RANGES) and not (0x0400 <= cp <= 0x04FF):
+                found.append(f"foreign letter U+{cp:04X}")
+                break
+    for tok in re.findall(r"[A-Za-z\u0590-\u05FF]+", text):
+        if re.search(r"[A-Za-z]", tok) and re.search(r"[\u0590-\u05FF]", tok):
+            found.append(f"mixed Hebrew-Latin token ({tok})")
+            break
+    return found
+
+
 def validate_post(post: dict, topic: dict) -> list[str]:
     """Return a list of problems; empty list means the post is safe to publish."""
     problems: list[str] = []
@@ -257,6 +285,8 @@ def validate_post(post: dict, topic: dict) -> list[str]:
         for marker in BOILERPLATE_MARKERS:
             if marker in text:
                 problems.append(f"{where}: template boilerplate ({marker})")
+        for fp in foreign_script_problems(text):
+            problems.append(f"{where}: {fp}")
     return problems
 
 
@@ -315,6 +345,24 @@ def self_test() -> int:
         ("raw Lean id still rejected",
          {"keyword": "", "title": "x", "leanTheorem": "IlPension.A.b"},
          "לפי IlPension.A.b", True),
+        ("Arabic inside Hebrew word rejected",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "היתרות המעודכنات בתיק", True),
+        ("Arabic phrase rejected",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "קופה לא פעילה, بغض النظر عن הגיל", True),
+        ("Russian word rejected",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "פנו לשירות Клиент של החברה", True),
+        ("mixed Hebrew-Latin token rejected",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "רגע לפני הדeadline", True),
+        ("Ethiopic letter inside Hebrew word rejected",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "במתכונתה המቅלה", True),
+        ("separate API, ZIP, Lean 4 words allowed",
+         {"keyword": "", "title": "x", "leanTheorem": ""},
+         "ממשקי ה-API וקובץ ה-ZIP של המסלקה, לפי משפט Lean 4 באתר.", False),
     ]
     for name, topic_r, text, expect_reject in regressions:
         sample = {"title": "כותרת", "description": "תיאור", "tldr": text, "sections": [{"heading": "a", "body": "b"}], "faq": [{"q": "a", "a": "b"}], "flowchart": [{"step": "1", "title": "a", "detail": "b"}]}

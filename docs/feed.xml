@@ -6,18 +6,18 @@
   <description>מאמרים יומיים מאומתים ב-Lean 4 על טופס 161ד, תיקון 190, פריסת פיצויים, מסלקה פנסיונית ומקלטי מס בישראל.</description>
   <language>he</language>
   <item>
-    <title>משכו עד 108,000 ₪ בלי טופס 161ד: מה לבדוק בקופה לפני סוף השנה</title>
+    <title>קופות קטנות (תקנה 38א): משיכה ב-0% מס בלי טופס 161ד עד 108,000 ₪ או 8,000 ₪</title>
     <link>https://assafch.github.io/lean-israel-pension/blog/reg-38a-small-inactive-funds-2026.html</link>
     <guid>https://assafch.github.io/lean-israel-pension/blog/reg-38a-small-inactive-funds-2026.html</guid>
     <pubDate>2026-12-25</pubDate>
-    <description>גיליתם קופה קטנה ושכוחה? תקנה 38א מאפשרת משיכה ב-0% מס עד 108,000 ₪ בגיל 60 ומעלה או עד 8,000 ₪ לקופה לא פעילה. ודאו זאת מול הקופה.</description>
+    <description>תקנה 38א מאפשרת משיכה ב-0% מס בלי טופס 161ד כשהצבירה הכוללת עד 108,000 ₪ בגיל 60 ומעלה, או בקופה לא פעילה עם יתרה עד 8,000 ₪. מה בודקים מול הקופה.</description>
   </item>
   <item>
-    <title>ממשקי הפנסיה נדחים ל-2028: איך תבדקו את כל התיק ב-14 ₪ היום</title>
+    <title>ממשקי ה-API בפנסיה נדחים ל-2028 לפי טיוטה: איך בודקים את התיק כבר היום בקובץ המסלקה (כ-14 ₪)</title>
     <link>https://assafch.github.io/lean-israel-pension/blog/pension-api-delayed-2028-mislaka-zip-check.html</link>
     <guid>https://assafch.github.io/lean-israel-pension/blog/pension-api-delayed-2028-mislaka-zip-check.html</guid>
     <pubDate>2026-12-25</pubDate>
-    <description>ממשקי ה-API בפנסיה נדחו לשנת 2028, אך אתם לא חייבים להמתין. גלו איך להוריד את קובץ המסלקה בכ-14 ₪ ולרכז את כל הנתונים שלכם מיד.</description>
+    <description>לפי דיווחים על טיוטת חוזר של רשות שוק ההון, המעבר לממשקי API בפנסיה נדחה לינואר 2028. עד אז אפשר להזמין את קובץ המסלקה הפנסיונית ב-swiftness.co.il בכ-14 ₪ ולפענח אותו בדפדפן.</description>
   </item>
   <item>
     <title>תיקון 190 מול קופת גמל להשקעה ב-2026: קצבה מזערית 5,306 ₪, רובד נעול 38,412 ₪ ותקרה 81,711 ₪</title>
