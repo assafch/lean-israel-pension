@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import base64
 import datetime as dt
+import difflib
 import json
 import re
 import os
@@ -162,26 +163,28 @@ def build_fallback_article(topic: dict) -> dict:
     """Deterministic Hebrew fallback built only from the topic title (no raw keyword, no Lean id)."""
     title = topic["title"].strip()
     timing = "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע"
+    deposit_topic = topic_is_about_deposits(topic)
     return {
         "description": f"{title[:150]}",
         "tldr": (
-            f"{title}. המדריך מסביר את הכללים ואת המספרים המאומתים לשנת 2026, "
-            f"ומציע צעדים לבדיקה לפני שמחליטים. לגבי מועד ההפקדה: {timing}."
+            "המדריך מסביר את הכללים ואת המספרים המאומתים לשנת 2026, "
+            "ומציע צעדים לבדיקה לפני שמחליטים."
+            + (f" לגבי מועד ההפקדה: {timing}." if deposit_topic else "")
         ),
         "flowchart": [
             {"step": "שלב 1", "title": "איסוף הנתונים", "detail": "אוספים את הדוחות השנתיים של הקופות או את קובץ המסלקה הפנסיונית, ובודקים את הסכומים שנצברו ושהופקדו."},
             {"step": "שלב 2", "title": "בדיקה במחשבון", "detail": "מזינים את הנתונים במחשבון באתר. החישוב רץ בדפדפן, בלי הרשמה ובלי שליחת פרטים מזהים."},
-            {"step": "שלב 3", "title": "בדיקה מול הקופה", "detail": f"מוודאים מול הקופה את הנתונים ואת המועד. {timing}."},
+            {"step": "שלב 3", "title": "בדיקה מול הקופה", "detail": "מוודאים מול הקופה את הנתונים ואת המועדים הרלוונטיים." + (f" {timing}." if deposit_topic else "")},
             {"step": "שלב 4", "title": "החלטה ותיעוד", "detail": "מקבלים החלטה אחרי בדיקה מול יועץ פנסיוני מורשה או רואה חשבון, ושומרים את האישורים."},
         ],
         "sections": [
-            {"heading": "על מה המדריך", "body": f"{title}. המספרים במדריך מבוססים על הנתונים המאומתים לשנת 2026 שמופיעים באתר."},
+            {"heading": "על מה המדריך", "body": "המדריך מרכז את הכללים ואת המספרים המאומתים לשנת 2026 בנושא, ומה כדאי לבדוק לפני שמקבלים החלטה."},
             {"heading": "מה בודקים בפועל", "body": "בודקים את הנתונים האישיים מול הדוחות של הקופה, משווים אותם לכללים ולתקרות של 2026, ובודקים את התוצאה במחשבון באתר לפני שמקבלים החלטה."},
-            {"heading": "מועד ופעולה", "body": f"אם מדובר בהפקדה לשנת המס הנוכחית: {timing}, ומבקשים אישור הפקדה."},
+            {"heading": "מועד ופעולה", "body": (f"אם מדובר בהפקדה לשנת המס הנוכחית: {timing}, ומבקשים אישור הפקדה." if deposit_topic else "בודקים מול הקופה ופקיד השומה את המועדים הרלוונטיים לנושא, ושומרים את האישורים.")},
         ],
         "faq": [
             {"q": "האם החישוב באתר חינמי וללא פרטים מזהים?", "a": "כן. פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, והחישוב רץ בדפדפן בלי הרשמה."},
-            {"q": "עד מתי צריך לפעול?", "a": f"אין תאריך אחד שהוא דדליין רשמי לכל הקופות. {timing}."},
+            {"q": "עד מתי צריך לפעול?", "a": (f"אין תאריך אחד שהוא דדליין רשמי לכל הקופות. {timing}." if deposit_topic else "המועדים תלויים בנושא ובקופה. ודאו מול הקופה ופקיד השומה.")},
         ],
     }
 
@@ -265,6 +268,49 @@ def foreign_script_problems(text: str) -> list[str]:
     return found
 
 
+DEPOSIT_TOPIC_MARKERS = ("הפקד", "סוף שנה", "סוף השנה", "קרן השתלמות", "מוטבת")
+DEPOSIT_DEADLINE_MARKERS = ("מועד ההפקדה", "מתי הכסף צריך להגיע", "מועד הגעת הכספים")
+
+
+def topic_is_about_deposits(topic: dict) -> bool:
+    text = f"{topic.get('title', '')} {topic.get('keyword', '')} {topic.get('slug', '')}"
+    return any(m in text for m in DEPOSIT_TOPIC_MARKERS)
+
+
+def _normalize_text(text: str) -> str:
+    text = re.sub(r"[^\w\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def title_repetition_problems(post: dict) -> list[str]:
+    """Reject posts whose title (or near-verbatim title) is repeated as body text."""
+    title = post.get("title") if isinstance(post.get("title"), str) else ""
+    nt = _normalize_text(title)
+    if len(nt) < 20:
+        return []
+    problems: list[str] = []
+    fields: list[tuple[str, str]] = []
+    if isinstance(post.get("tldr"), str):
+        fields.append(("tldr", post["tldr"]))
+    for i, sec in enumerate(post.get("sections") or []):
+        if isinstance(sec, dict) and isinstance(sec.get("body"), str):
+            fields.append((f"sections[{i}].body", sec["body"]))
+    for i, f in enumerate(post.get("faq") or []):
+        if isinstance(f, dict) and isinstance(f.get("a"), str):
+            fields.append((f"faq[{i}].a", f["a"]))
+    for where, text in fields:
+        n = _normalize_text(text)
+        if nt in n:
+            problems.append(f"{where}: title repeated verbatim")
+            continue
+        # Body mostly the title: compare against the whole field and against its sentences.
+        candidates = [n] + [_normalize_text(x) for x in re.split(r"[.!?]\s+", text)]
+        best = max((difflib.SequenceMatcher(None, nt, c).ratio() for c in candidates if c), default=0.0)
+        if best >= 0.85:
+            problems.append(f"{where}: text mostly repeats the title (similarity {best:.2f})")
+    return problems
+
+
 def validate_post(post: dict, topic: dict) -> list[str]:
     """Return a list of problems; empty list means the post is safe to publish."""
     problems: list[str] = []
@@ -287,6 +333,12 @@ def validate_post(post: dict, topic: dict) -> list[str]:
                 problems.append(f"{where}: template boilerplate ({marker})")
         for fp in foreign_script_problems(text):
             problems.append(f"{where}: {fp}")
+        if not topic_is_about_deposits(topic) and where != "title":
+            for dm in DEPOSIT_DEADLINE_MARKERS:
+                if dm in text:
+                    problems.append(f"{where}: deposit-deadline sentence in a topic that is not about deposits")
+                    break
+    problems.extend(title_repetition_problems(post))
     return problems
 
 
@@ -341,7 +393,7 @@ def self_test() -> int:
          "בדיקה: ממשקי API פנסיה 2028 המסלקה הפנסיונית בדיקת תיק פנסיוני.", True),
         ("keyword that is part of the topic title allowed",
          {"keyword": "קופות קטנות 108000 תקנה 38א", "title": "קופות קטנות 108000 תקנה 38א: מדריך", "leanTheorem": ""},
-         "קופות קטנות 108000 תקנה 38א: מדריך", False),
+         "בודקים אם קופות קטנות 108000 תקנה 38א חלות על החשבון, לפי היתרה והגיל.", False),
         ("raw Lean id still rejected",
          {"keyword": "", "title": "x", "leanTheorem": "IlPension.A.b"},
          "לפי IlPension.A.b", True),
@@ -360,12 +412,18 @@ def self_test() -> int:
         ("Ethiopic letter inside Hebrew word rejected",
          {"keyword": "", "title": "x", "leanTheorem": ""},
          "במתכונתה המቅלה", True),
+        ("broken 7c3f214 fallback post rejected (title repeated + deposit sentence)",
+         {"keyword": "תיאום מס לגמלאים 2027 טופס 161ד קיבוע זכויות קצבה מזכה", "title": "תיאום מס לגמלאים 2027 וטופס 161ד: למה קודם משריינים את קפיצת הפטור ל-62.5% (1,060,875 ₪) ורק אחר כך מגישים תיאום מס", "leanTheorem": ""},
+         "תיאום מס לגמלאים 2027 וטופס 161ד: למה קודם משריינים את קפיצת הפטור ל-62.5% (1,060,875 ₪) ורק אחר כך מגישים תיאום מס. המדריך מסביר את הכללים ואת המספרים המאומתים לשנת 2026, ומציע צעדים לבדיקה לפני שמחליטים. לגבי מועד ההפקדה: בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע.", True),
+        ("near-verbatim title in a section rejected",
+         {"keyword": "", "title": "תיאום מס לגמלאים 2027 וטופס 161ד: למה קודם משריינים את קפיצת הפטור", "leanTheorem": ""},
+         "תיאום מס לגמלאים 2027 וטופס 161ד, למה קודם משריינים את קפיצת הפטור.", True),
         ("separate API, ZIP, Lean 4 words allowed",
          {"keyword": "", "title": "x", "leanTheorem": ""},
          "ממשקי ה-API וקובץ ה-ZIP של המסלקה, לפי משפט Lean 4 באתר.", False),
     ]
     for name, topic_r, text, expect_reject in regressions:
-        sample = {"title": "כותרת", "description": "תיאור", "tldr": text, "sections": [{"heading": "a", "body": "b"}], "faq": [{"q": "a", "a": "b"}], "flowchart": [{"step": "1", "title": "a", "detail": "b"}]}
+        sample = {"title": topic_r.get("title") or "כותרת", "description": "תיאור", "tldr": text, "sections": [{"heading": "a", "body": "b"}], "faq": [{"q": "a", "a": "b"}], "flowchart": [{"step": "1", "title": "a", "detail": "b"}]}
         rejected = bool(validate_post(sample, topic_r))
         ok = rejected == expect_reject
         failures += 0 if ok else 1
