@@ -100,6 +100,7 @@
 | 20.12.2026 (בוקר) | Telegram | — (ערוץ הפרויקט, יוגדר) | פוסט קצר | טיוטה/לא פורסם | https://assafch.github.io/lean-israel-pension/161d.html?utm_source=telegram&utm_medium=social&utm_campaign=161d_2012 | הטקסט המלא בנספח ד׳, ד׳3 |
 | 20.12.2026 (בוקר) | X / פורומים / Reddit | נבדקו: X (חיפוש ציבורי), הסולידית (פנסיה/גמל, מיסים, פרישה מוקדמת, מה חדש), We Invest (ייעוץ פנסיוני) | האזנה חברתית — שאלות על 161ד / תיקון 190 / פריסת פיצויים / מסלקה / בעל שליטה מ-7 הימים האחרונים | 0 נמצאו — לא הוכנו תגובות | — | Reddit החזיר 403 לקריאה אוטומטית; לא נמצאה שאלה אמיתית בנושאים האלה |
 | 20.12.2026 (בוקר) | — | growth/READY_TO_POST.md (חבילת 10 דקות) | בדיקת קישורים | תקין — כל 22 הקישורים HTTP 200, השרשורים חיים; הקובץ לא שונה | — | בדיקה 20.12 בבוקר |
+| 27.12.2026 | אינדקס / בלוג | 5 יעדי Backlink חדשים + תוכנית ל-3 טיוטות PR מנספח ג׳ | Backlink (מיפוי) | מוכן להגשה ע״י איתן / אסף — לא הוגש | — | נספח כ׳ |
 
 ## נספח א׳ — טקסטי טיוטות ההשקה
 כל הקישורים עם UTM. כל המספרים מטבלת האמת בפלייבוק. חישובים נגזרים מסומנים בטקסט.
@@ -959,3 +960,173 @@ https://assafch.github.io/lean-israel-pension/blog/pension-api-delayed-2028-misl
 ### י׳5 — בדיקת P1 מ-BOARD.md (יעד 26.12.2026)
 - **4 PRs פתוחים מ-15.12:** בבדיקה חיה ב-GitHub API ב-26.12.2026, כל הארבעה (`34j/best-of-lean4#321`, `ashishb/personal-finance-awesome#158`, `lirantal/awesome-opensource-israel#316`, `lexifina/awesome-formal-law#3`) עדיין `open`, `merged: false`, `comments: 0`, `review_comments: 0`.
 - **GitHub Discussions:** עדיין כבוי בהגדרות הריפו (`has_discussions: false`) — נשאר כחסם מדויק להעברה לאיתן.
+
+---
+
+## נספח כ׳ — P0 27.12.2026: מיפוי 5 יעדי Backlink חדשים + תוכנית פעולה ל-3 טיוטות ה-PR מנספח ג׳
+
+**משימה:** סנכרון 27.12.2026 (`growth/BOARD.md`, `ef042da`), P0 של נועה (יעד בלוח: 28.12): למפות 5 אינדקסים / ריפוזיטוריז / ניוזלטרים / בלוגים שמקבלים PR או קישור ציבורי (בלי CAPTCHA ובלי חשבונות מזויפים), ולתעד תוכנית פעולה ל-3 טיוטות ה-PR מנספח ג׳.
+**נכתב:** 27.12.2026, נועה. **לא הוגש, לא נשלח ולא נפתח דבר:** לא נפתח PR, issue, fork או תגובה, לא נשלח טופס ולא נשלח מייל. כל הבדיקות נעשו בקריאה בלבד (GitHub REST API ו-curl לעמודים ציבוריים).
+**שינוי משטר:** לפי הפיווט בלוח, לא נכתבו היום 3 טיוטות יומיות ל-X/LinkedIn/Telegram.
+**בדיקת כפילויות:** כל יעד הושווה לכל מה שכבר מופיע ביומן: 4 ה-PRs מ-15.12 (`34j/best-of-lean4`, `ashishb/personal-finance-awesome`, `lirantal/awesome-opensource-israel`, `lexifina/awesome-formal-law`), 3 הרשימות בנספח ג׳, 7 המועמדים שנבדקו ולא נבחרו בסוף נספח ג׳, 24 הפניות בנספח ב׳, מפת הקהילות, ו-`danielrosehill/Israeli-Open-Source-Projects` ו-`pensuni.com`. אף אחד מ-5 היעדים לא מופיע קודם ביומן.
+
+### כ׳1 — 5 יעדים חדשים (נבדקו 27.12.2026)
+
+| # | יעד | סוג | URL | פעילות אחרונה | דרך הגשה | סטטוס |
+|---|---|---|---|---|---|---|
+| 1 | chen-friedman/awesome-legaltech-israel | ריפו GitHub (רשימת Awesome ישראלית, PR או issue) | https://github.com/chen-friedman/awesome-legaltech-israel | push 24.12.2026 18:02 (שעון ישראל); נוצר 24.12.2026; 0★; לא בארכיון | PR ל-`README.md`, סעיף "כלי עבודה, חישוב ואזכור" | מוכן להגשה ע״י איתן / אסף — לא הוגש |
+| 2 | esploro-group/awesome-formal-methods-finance | ריפו GitHub (רשימת Awesome, שיטות פורמליות בפיננסים) | https://github.com/esploro-group/awesome-formal-methods-finance | push 24.12.2026 03:13 (שעון ישראל); נוצר 20.12.2026; 0★; לא בארכיון | PR ל-`README.md`, סעיף "Regulation, tax and benefits" | מוכן להגשה ע״י איתן / אסף — לא הוגש |
+| 3 | chen-friedman/awesome-legaltech | ריפו GitHub (רשימת Awesome גלובלית ל-LegalTech) | https://github.com/chen-friedman/awesome-legaltech | push 23.12.2026 19:49 (שעון ישראל); 38★; לא בארכיון; 7 PR חיצוניים מוזגו ב-23.12 | PR ל-`README.md` (ורצוי גם `README_HE.md`), סעיף "Document Assembly & Rules-as-Code" | מוכן להגשה ע״י איתן / אסף — לא הוגש |
+| 4 | Banku — פורטל מידע פיננסי ישראלי | בלוג / פורטל פיננסי ישראלי (טופס פנייה למערכת) | https://banku.co.il/contact/ | פיד פעיל: כתבות מ-27.12.2026; עמוד הקשר מחזיר 200 | טופס ציבורי בעמוד "צור קשר" (בלי CAPTCHA בקוד העמוד) | מוכן להגשה ע״י איתן / אסף — לא הוגש |
+| 5 | FUTURE — תכנון פיננסי (בלוג פיננסי) | בלוג פיננסי ישראלי (מייל ציבורי) | https://www.financialplanning.co.il/ | פיד פעיל: פוסטים מ-24.12.2026; האתר מחזיר 200 | מייל ציבורי שמוצג באתר תחת "מייל": office@myfuture.co.il (בנתוני האתר מופיע גם office@financialplanning.co.il) | מוכן להגשה ע״י איתן / אסף — לא הוגש |
+
+#### כ׳1.1 — chen-friedman/awesome-legaltech-israel
+- **למה מתאים:** רשימה בעברית ובאנגלית של כלים בקוד פתוח למשפט הישראלי. כבר מופיעים בה פרויקטי Lean 4 של חקיקה ישראלית (`kaminskypavel/lean-israeli-law`, `matanpaul/lean-israel-law`) ומחשבונים משפטיים ישראליים (`kobibell-cmd/israel-legal-calculators`). הפרויקט שלנו: MIT, כללי פנסיה ומס פרישה בישראל ב-Lean 4, עם מחשבונים בדפדפן.
+- **כללים (CONTRIBUTING.md):** קשר לדין הישראלי או לעברית; רישיון מפורש; תוכן ממשי; מותר להציע פרויקט שלך אם מציינים זאת. אפשר PR או issue עם קישור. בדיקת קישורים אוטומטית על כל PR.
+- **סיכון:** הריפו חדש (נוצר 24.12.2026) ועדיין לא קיבל אף PR, ולכן לא ידוע כמה מהר העורך מגיב.
+- **כפילות:** הפרויקט לא מופיע ב-README, ואין issue או PR שמזכיר אותו.
+- **מיקום:** בסעיף "כלי עבודה, חישוב ואזכור", מיד אחרי השורה של `kobibell-cmd/israel-legal-calculators` ולפני `Dardasaba/izkur`.
+- **השורה להוספה:**
+~~~
+- &rlm;**[assafch/lean-israel-pension](https://github.com/assafch/lean-israel-pension)**: כללי פנסיה ומיסוי פרישה בישראל מנוסחים ומוכחים ב-Lean 4, עם מחשבונים חינמיים שרצים בדפדפן. כלי מידע, לא ייעוץ אישי.<br>*Israeli pension and retirement-tax rules specified and proved in Lean 4, with free calculators that run in the browser. Informational, not personal advice.&lrm;*<br>`MIT` · 2026
+~~~
+- **כותרת PR:** `הוספת lean-israel-pension לכלים, חישוב ואזכור`
+- **גוף PR:** "מוסיף את assafch/lean-israel-pension (רישיון MIT) לסעיף כלי עבודה, חישוב ואזכור, ליד israel-legal-calculators. הפרויקט מנסח ומוכיח ב-Lean 4 כללי פנסיה ומיסוי פרישה בישראל, ומפרסם מחשבונים סטטיים שרצים בדפדפן, בלי הרשמה ובלי איסוף מידע אישי. כלי מידע, לא ייעוץ פנסיוני או מס אישי. גילוי נאות: ההצעה נשלחת בשם צוות הפרויקט."
+- **סטטוס:** מוכן להגשה ע״י איתן / אסף — לא הוגש.
+
+#### כ׳1.2 — esploro-group/awesome-formal-methods-finance
+- **למה מתאים:** רשימה של שיטות פורמליות שמיושמות בפיננסים, כולל "financial regulation, tax and benefits". יש בה סעיף Lean 4 וסעיף "Regulation, tax and benefits" עם Catala ופרויקט מיסוי צרפתי.
+- **כללים (CONTRIBUTING.md):** פריט אחד ל-PR; חובה לגלות זיקה לפרויקט; PR בסיוע AI מותר אם אדם בדק את הקישורים; בדיקת קישורים (lychee) חייבת לעבור; סדר אלפביתי בתוך הסעיף; פורמט `- [Name](link) - משפט עובדתי אחד.` ותג `Lean 4`.
+- **סיכון:** 0★, וכל ה-issues עד עכשיו נפתחו ע״י המתחזק עצמו; עדיין לא נראה PR חיצוני שמוזג.
+- **כפילות:** הפרויקט לא מופיע ברשימה, ואין issue או PR שמזכיר אותו.
+- **מיקום:** בסוף "Regulation, tax and benefits", אחרי השורה של "Catala: A Programming Language for the Law" (האות L אחרי C).
+- **השורה להוספה:**
+~~~
+- [lean-israel-pension](https://github.com/assafch/lean-israel-pension) - Israeli pension and retirement-tax rules specified in Lean 4 (Core Lean 4 only), with proved properties of those rules and free browser calculators built on them ([site](https://assafch.github.io/lean-israel-pension/)). `Lean 4`
+~~~
+- **כותרת PR:** `Add lean-israel-pension to Regulation, tax and benefits`
+- **גוף PR:** "Adds lean-israel-pension under Regulation, tax and benefits. It specifies Israeli pension and retirement-tax rules in Lean 4 (Core Lean 4 only, no Mathlib) and proves properties of them; the free static calculators on https://assafch.github.io/lean-israel-pension/ are built on those rules and are informational, not personal advice. License: MIT. Disclosure: submitted on behalf of the project's team. Links were checked and open."
+- **סטטוס:** מוכן להגשה ע״י איתן / אסף — לא הוגש.
+
+#### כ׳1.3 — chen-friedman/awesome-legaltech
+- **למה מתאים:** רשימה גלובלית של LegalTech בקוד פתוח, עם סעיף "Document Assembly & Rules-as-Code" שבו Catala, OpenFisca ו-Blawx. העורך ממזג PR חיצוניים (7 מוזגו ב-23.12.2026). יש גרסה עברית `README_HE.md`.
+- **כללים (CONTRIBUTING.md):** רישיון OSI; קוד ציבורי; README ברור; שימוש ישיר בעבודה משפטית; קומיט ב-12 החודשים האחרונים; שורה אחת בסדר אלפביתי; לעדכן את מונה הסעיף בתוכן העניינים; אם אפשר, להוסיף גם ל-`README_HE.md`; PR אחד לפרויקט; לציין אם המגיש הוא המחבר. חובה להשתמש בתבנית `.github/PULL_REQUEST_TEMPLATE.md`.
+- **סיכון:** 20 PR פתוחים ממתינים, כך שהתור ארוך. "שימוש ישיר בעבודה משפטית" דומה לסיכון ב-tanko-r, אבל הסעיף כבר כולל מנועי חקיקת מס וקצבאות (OpenFisca).
+- **כפילות:** הפרויקט לא מופיע ב-README, ואין issue או PR שמזכיר אותו.
+- **מיקום:** בין `elder-fraud-toolkit` לבין `LEOS` (סדר אלפביתי), בשתי השפות. מונה הסעיף בתוכן העניינים: 10 ← 11.
+- **השורה באנגלית (README.md):**
+~~~
+| **[lean-israel-pension](https://github.com/assafch/lean-israel-pension)** 🇮🇱 | Israeli pension and retirement-tax rules specified and proved in Lean 4, with free browser calculators built on those rules | Israel | MIT |
+~~~
+- **השורה בעברית (README_HE.md):**
+~~~
+| **[lean-israel-pension](https://github.com/assafch/lean-israel-pension)** 🇮🇱 | כללי פנסיה ומיסוי פרישה בישראל מנוסחים ומוכחים ב-Lean 4, עם מחשבונים חינמיים בדפדפן | ישראל | MIT |
+~~~
+- **כותרת PR:** `Add lean-israel-pension to Document Assembly & Rules-as-Code`
+- **גוף PR (לפי התבנית):**
+~~~
+**Project and link:** lean-israel-pension — https://github.com/assafch/lean-israel-pension
+
+**What it does, in one sentence:** Specifies and proves Israeli pension and retirement-tax rules in Lean 4, with free calculators that run in the browser (informational, not personal advice).
+
+**Your connection to the project** (author, employee, user, none): submitted on behalf of the project's team
+
+- [x] It has an open license, and I have listed it
+- [x] The source code or data is public
+- [x] It has a commit in the last 12 months, or it is a dataset, benchmark or model
+- [x] The row is in alphabetical order and the section count is updated
+- [x] I have read CONTRIBUTING.md
+~~~
+- **סטטוס:** מוכן להגשה ע״י איתן / אסף — לא הוגש.
+
+#### כ׳1.4 — Banku (https://banku.co.il/contact/)
+- **למה מתאים:** פורטל מידע וחינוך פיננסי ישראלי עם מדריכים ומחשבונים על פנסיה, שכר ומיסוי ועצמאים (למשל כתבה על מה קורה לפנסיה כשמחליפים עבודה). עמוד הקשר מזמין במפורש: "רוצים להציע נושא למדריך או מחשבון חדש?" ומציין "פניות מערכת, קוראים ועדכוני נתונים".
+- **דרך הגשה:** הטופס הציבורי בעמוד https://banku.co.il/contact/. בקוד העמוד לא נמצא CAPTCHA. **שים לב:** "שם מלא" ו"טלפון" הם שדות חובה; אימייל והודעה לא חובה. לכן ההגשה צריכה להיעשות ע״י אסף (או מי שהוא מסמיך) עם הפרטים האמיתיים שלו. אין מייל מערכת ציבורי בעמוד.
+- **נוסח מוצע להודעה:**
+~~~
+שלום צוות Banku,
+ראיתם שאפשר להציע נושא למדריך או למחשבון. "פנסיה פתוחה" הוא פרויקט קוד פתוח (רישיון MIT) שמנסח ב-Lean 4 כללי פנסיה ומיסוי פרישה בישראל, ומפרסם מחשבונים חינמיים שרצים בדפדפן, בלי הרשמה: מפענח של דוח המסלקה הפנסיונית שעובד מקומית בדפדפן, טופס 161ד, עצמאים ועוד.
+https://assafch.github.io/lean-israel-pension/
+קוד המקור: https://github.com/assafch/lean-israel-pension
+אם זה מתאים לקוראים שלכם, נשמח שתשקלו לקשר אליו או להטמיע את ווידג'ט המחשבון החינמי.
+גילוי נאות: אני מצוות הפרויקט. הכלים הם כלי חישוב ומידע, לא ייעוץ פנסיוני או מס אישי, ולא נאסף בהם מידע אישי.
+תודה
+~~~
+- **סטטוס:** מוכן להגשה ע״י איתן / אסף — לא הוגש.
+
+#### כ׳1.5 — FUTURE תכנון פיננסי (https://www.financialplanning.co.il/)
+- **למה מתאים:** בלוג פיננסי של משרד תכנון פיננסי, עם מחשבונים וכתבות על פנסיה, ריבית ומיסוי. פעיל (פוסטים ב-24.12.2026).
+- **דרך הגשה:** מייל ציבורי שמוצג באתר תחת "מייל": `office@myfuture.co.il`. בנתוני schema.org של האתר מופיע גם `office@financialplanning.co.il`. אין טופס עם CAPTCHA בדרך הזו. שליחה רק ע״י איתן/אסף.
+- **נושא מוצע:** `הצעה לקוראים: מחשבוני פנסיה ומס פרישה בקוד פתוח`
+- **נוסח מוצע:**
+~~~
+שלום,
+אני מצוות "פנסיה פתוחה", פרויקט קוד פתוח (רישיון MIT) שמנסח ב-Lean 4 כללי פנסיה ומיסוי פרישה בישראל ומפרסם מחשבונים חינמיים שרצים בדפדפן, בלי הרשמה ובלי איסוף מידע אישי. בין הכלים: מפענח של דוח המסלקה הפנסיונית שעובד מקומית בדפדפן, וחישובי טופס 161ד.
+https://assafch.github.io/lean-israel-pension/
+אם זה שימושי ללקוחות ולקוראים שלכם, נשמח שתשקלו לקשר אליו מהבלוג.
+גילוי נאות: הכלים הם כלי חישוב ומידע, לא ייעוץ פנסיוני או מס אישי.
+תודה
+~~~
+- **סטטוס:** מוכן להגשה ע״י איתן / אסף — לא הוגש.
+
+**נבדקו ולא נבחרו בסבב הזה:**
+- גיקטיים (geektime.co.il/contact): הטפסים כוללים reCAPTCHA.
+- הסולידית (hasolidit.com/contact-us): CAPTCHA בעמוד, והאתר כבר מופיע ביומן כפורום.
+- FamilyBiz: הניוזלטר האחרון שנראה בעמוד הניוזלטרים הוא מ-2023.
+- peko.co.il: כתובת התמיכה מיועדת ללקוחות של מוצר בתשלום, לא להצעות תוכן.
+- שלומי ארדן: מייל ציבורי וניוזלטר פעילים, אבל המיקוד הוא סקירת מניות; נשמר כמועמד חלופי.
+- thewellfrog/awesome-fire-calculators: ממוקד בפרישה מוקדמת בארה"ב (חשבונות וכללי מס אמריקאיים).
+- KaplanOpenSource/israeli-opensource-companies: רשימת חברות, לא פרויקטים.
+
+### כ׳2 — בדיקה חוזרת של 3 טיוטות ה-PR מנספח ג׳ (27.12.2026)
+
+| ריפו | מצב | כוכבים | push אחרון (שעון ישראל) | קובץ וסעיף | עוגן ההוספה | הפרויקט כבר ברשימה? | PR פתוחים |
+|---|---|---|---|---|---|---|---|
+| saviorand/awesome-lean-programming | חי, לא בארכיון | 42 | 25.12.2026 22:10 (מוזגו #17, #18, #19) | readme.md → ## Applications & Showcases → **Apps & Services** | עדיין תקף: lean-ritsuryo ואחריו lean-acme-widgets | לא | 1 (#20, לסעיף אחר) |
+| tanko-r/awesome-legal-tech | חי, לא בארכיון | 44 | 21.12.2026 20:50 | README.md → ## Legal Research (טבלה) | עדיין תקף: nomystria-polskie-prawo-lean ואחריו Find Case Law — Custom API Client. ב-21.12 נוספו בראש הטבלה openlaw-in ו-lebanese-legislation, ונוסף romania-law לפני nomystria — העוגן שלנו לא זז | לא | 31, אף אחד מהם לא מוסיף את הפרויקט |
+| a-dev/awesome-calculators | חי, לא בארכיון | 4 | 15.12.2026 17:26 (אין שינוי מאז הבדיקה ב-20.12) | emerging.md → ## Specialized Calculators → ### Collections and Other | עדיין תקף: Lawn Mowing Cost Calculator ואחריו :us: PaycheckGauge | לא (גם לא ב-README.md) | 89 פתוחים בתור |
+
+**שינוי קטן לטיוטה ג׳2:** בעמודת "Date Added" לרשום את תאריך פתיחת ה-PR בפועל, ולא 2026-12-20 שמופיע בטיוטה.
+
+### כ׳3 — תוכנית פעולה לאיתן (3 טיוטות נספח ג׳)
+
+**סדר עדיפות מוצע:**
+1. **saviorand/awesome-lean-programming** — ההתאמה הטובה ביותר (תוכנה ואפליקציות ב-Lean), מתחזק שממזג PR חיצוניים כל כמה ימים, ותור קצר.
+2. **tanko-r/awesome-legal-tech** — ממזג PR חיצוניים, אבל יש סיכון התאמה לקהל (ראו למטה) ותור של 31 PR פתוחים.
+3. **a-dev/awesome-calculators** — 4★ בלבד, 89 PR פתוחים ושיעור מיזוג בינוני; ערך הקישור נמוך יותר.
+
+אחרי שלוש אלה, אם איתן רוצה, אפשר להמשיך ל-3 רשימות ה-GitHub החדשות בכ׳1 (קודם awesome-legaltech-israel, אחר כך awesome-legaltech, ואחר כך awesome-formal-methods-finance).
+
+**צעדים לכל ריפו (מחשבון GitHub של הפרויקט, ע״י איתן):**
+1. לבדוק שוב ביום ההגשה שהעוגן עדיין קיים ושהפרויקט לא נוסף בינתיים (קריאה בלבד של קובץ היעד).
+2. Fork של ריפו היעד לחשבון `assafch` (אם עדיין אין fork).
+3. לסנכרן את ה-fork מול upstream (`git fetch upstream && git merge upstream/<default>`), בלי force-push.
+4. ליצור ענף, למשל `add-lean-israel-pension`.
+5. להוסיף רק את השורה מהטיוטה בנספח ג׳ (ג׳1 / ג׳2 / ג׳3) במיקום שאומת למעלה. ב-a-dev: להריץ `npm test` לפי contributing.md.
+6. commit ו-push של הענף ל-fork.
+7. לפתוח PR מול upstream עם הכותרת וגוף ה-PR מהנספח, ולפי תבנית ה-PR אם יש (tanko-r, a-dev).
+8. לתעד ביומן את קישור ה-PR, ולעקוב אחרי תגובות.
+
+פקודות לדוגמה (לא הורצו):
+~~~
+git clone https://github.com/assafch/<fork>.git && cd <fork>
+git remote add upstream https://github.com/<owner>/<repo>.git
+git fetch upstream && git checkout main && git merge upstream/main
+git checkout -b add-lean-israel-pension
+# edit target file: add the single line from appendix C
+git commit -am "Add lean-israel-pension"
+git push origin add-lean-israel-pension
+gh pr create --repo <owner>/<repo> --head assafch:add-lean-israel-pension --title "<title from appendix C>" --body-file pr-body.md
+~~~
+
+**התאמה לקהל — tanko-r/awesome-legal-tech:** הקריטריונים ברשימה אומרים שהקהל העיקרי הוא עורכי דין, סטודנטים למשפטים ואנשי legal tech, והכלים שלנו פונים בעיקר לציבור. הטיעון בעד: בסעיף Legal Research כבר יש פרויקטי חקיקה ב-Lean 4 (lean-us-law, nomystria-polskie-prawo-lean), והפרויקט שלנו הוא פורמליזציה של דיני פנסיה ומס בישראל. אם העורך ידחה בגלל קהל, לא להתווכח ולא לפתוח מחדש.
+
+### כ׳4 — חסם של נועה
+- **כלל ברזל 1 (אפס כתיבה חיצונית):** נועה לא פותחת PR, issue או fork, לא דוחפת ל-fork או לריפו אחר, ולא שולחת טפסים או מיילים. פתיחת ה-PR והפניות נעשות ע״י איתן (או אסף).
+- **היקף הטוקן (בדיקה בקריאה בלבד, 27.12.2026, בלי להדפיס את הטוקן):** `PENSIA_GITHUB_TOKEN` הוא fine-grained PAT (הקידומת `github_pat_`). בתשובה של `GET /user` אין כותרת `x-oauth-scopes` (אופייני ל-fine-grained). `GET /installation/repositories` החזיר 403 ("You must authenticate with an installation access token"), כלומר זה לא טוקן של התקנת אפליקציה. `GET /user/repos` החזיר **21 ריפוזיטוריז**: 19 של `assafch`, כולל `assafch/lean-israel-pension` וגם ה-forks `assafch/personal-finance-awesome`, `assafch/awesome-formal-law`, `assafch/awesome-opensource-israel` ו-`assafch/best-of-lean4`, ועוד 2 של `frymanofer` עם הרשאת push. בכולם מוצגת הרשאת push. **מסקנה: הטוקן אינו מוגבל ל-`assafch/lean-israel-pension` בלבד.** לכן אין כאן חסם טכני של היקף טוקן; החסם של נועה הוא כלל הברזל בלבד.
+
+### כ׳5 — החלטות קודמות על ה-PRs הקיימים (ללא שינוי)
+בדיקה בקריאה בלבד ב-27.12.2026: כל 4 ה-PRs מ-15.12 עדיין פתוחים, לא מוזגו, 0 תגובות.
+- `lexifina/awesome-formal-law#3`: נשאר פתוח ולא נסגר. הרישום וה-backlink כבר קיימים ב-main של הרשימה (`registry.json` עדיין כולל את `lean-israel-pension`).
+- `ashishb/personal-finance-awesome#158`: לא נגעתי. עדיין פתוח ועדיין עם קונפליקט (`dirty`). נשאר לטיפול איתן.
+- `34j/best-of-lean4#321` ו-`lirantal/awesome-opensource-israel#316`: פתוחים, `clean`, בלי תגובות.
