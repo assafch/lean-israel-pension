@@ -129,7 +129,10 @@ const visible = (bodyMatch ? bodyMatch[0] : html)
 const allowed = new Set([
   232800, 293397, 20566, 9700, 12804, 25608, 38412,
   84120, 84121, 120720, 120721, 228000, 228001, 301200, 301201, 560280, 721560,
-  2026, 2027
+  2026, 2027,
+  // 2026 vs 2027 comparison table copied verbatim from Ori's verified Lean 4 table (7425f68)
+  2028, 976005, 1060875, 1137258, 1952010, 2274516, 9430, 5422, 5893, 6318,
+  81711, 163422, 5306
 ]);
 const found = visible.match(/\d{1,3}(?:,\d{3})+|\d{4,}/g) || [];
 found.forEach(function (raw) {

@@ -2304,8 +2304,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "index",
         body,
         hero_script,
-        seo_title="הטעות של 100,000 ₪ לפני פרישה | מחשבון 161ד, תיקון 190 ומסלקה (חינם) | פנסיה פתוחה",
-        description="בדוק ב-45 שניות (בחינם וללא פרטים מזהים) כמה מס מיותר אתה עומד לשלם בפרישה: טופס 161ד ומלכודת 1.35×, תיקון 190, פריסת פיצויים ופענוח מסלקה מקומי.",
+        seo_title="מחשבון פנסיה חינמי 2026: 161ד, מסלקה ועצמאים | פנסיה פתוחה",
+        description="כלי קוד פתוח חינמי (0 ₪, ללא הרשמה): חישוב טופס 161ד וקיבוע זכויות, מפענח מסלקה פנסיונית בדפדפן, תיקון 190 ומחשבון הפקדה לעצמאים לשנת 2026–2027.",
         canonical_path="",
         json_ld=ld,
     )
@@ -2631,6 +2631,37 @@ document.addEventListener('DOMContentLoaded', () => {
         canonical_path="rules.html",
         json_ld=ld,
     )
+
+
+# 2026 vs 2027 comparison table copied verbatim from Ori's render_geo_year_table (tools/seo_pages.py, 7425f68).
+YEAR_COMPARE_OPTIMIZE_HTML = """
+<section class="surface" style="margin-top:28px" id="compare-2026-2027">
+  <h2>2026 מול 2027 — מה משתנה במספרי Lean 4 המאומתים</h2>
+  <p class="muted" style="margin-top:0">הטבלה מרכזת את מספרי סעיף 9א וטופס 161ד לפי שנה.</p>
+  <div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch">
+    <table style="width:100%;table-layout:fixed">
+      <thead><tr><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">נתון</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">2026</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">2027</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">מ-2028</th></tr></thead>
+      <tbody><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">שיעור הפטור על הקצבה המזכה (§9א)</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">57.5%</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">62.5%</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">67.0%</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">סל הפטור המלא, ליחיד</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">976,005 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,060,875 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,137,258 ₪</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">סל הפטור המלא, לזוג נשוי</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,952,010 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">—</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">2,274,516 ₪</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">פטור חודשי מקסימלי מקצבה מזכה של 9,430 ₪</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-5,422 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-5,893 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-6,318 ₪</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">תקרות סטטוטוריות מאומתות לשנת 2026 ב-Lean 4: קופת גמל להשקעה 81,711 ₪ לאדם (163,422 ₪ לזוג), תקרת הפקדה מוטבת לקרן השתלמות לפי סעיף 9(16א)/(16ב) 20,566 ₪, רובד נעול בתיקון 190 38,412 ₪, וקצבה מזערית 5,306 ₪. עדכונים לשנת 2027 בתקרות האלה נבדקים רק לאחר פרסום רשמי של רשות המסים.</p>
+  <p class="small">פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, למידע בלבד, ואינו ייעוץ פנסיוני או מס אישי.</p>
+</section>
+"""
+YEAR_COMPARE_ATZMAI_HTML = """
+<section class="surface" style="margin-top:28px" id="compare-2026-2027">
+  <h2>2026 מול 2027 — מה משתנה במספרי Lean 4 המאומתים</h2>
+  <p class="muted" style="margin-top:0">לעצמאים: הטבלה מרכזת את התקרות המאומתות של 2026 ואת שינוי הפטור על הקצבה ב-2027.</p>
+  <div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch">
+    <table style="width:100%;table-layout:fixed">
+      <thead><tr><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">נתון</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">2026</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">2027</th><th style="padding:8px 6px;font-size:0.86rem;white-space:normal">מ-2028</th></tr></thead>
+      <tbody><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">שיעור הפטור על הקצבה המזכה (§9א)</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">57.5%</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">62.5%</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">67.0%</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">סל הפטור המלא, ליחיד</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">976,005 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,060,875 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,137,258 ₪</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">סל הפטור המלא, לזוג נשוי</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">1,952,010 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">—</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">2,274,516 ₪</td></tr><tr><th scope="row" style="padding:8px 6px;font-size:0.86rem;white-space:normal">פטור חודשי מקסימלי מקצבה מזכה של 9,430 ₪</th><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-5,422 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-5,893 ₪</td><td style="padding:8px 6px;font-size:0.86rem;white-space:normal">כ-6,318 ₪</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">תקרות סטטוטוריות מאומתות לשנת 2026 ב-Lean 4: קופת גמל להשקעה 81,711 ₪ לאדם (163,422 ₪ לזוג), תקרת הפקדה מוטבת לקרן השתלמות לפי סעיף 9(16א)/(16ב) 20,566 ₪, רובד נעול בתיקון 190 38,412 ₪, וקצבה מזערית 5,306 ₪. עדכונים לשנת 2027 בתקרות האלה נבדקים רק לאחר פרסום רשמי של רשות המסים.</p>
+  <p class="small">פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, למידע בלבד, ואינו ייעוץ פנסיוני או מס אישי.</p>
+</section>
+"""
 
 
 def build_optimize(*, embed: bool = False, channel: str | None = None, not_found: bool = False) -> str:
@@ -4276,6 +4307,8 @@ document.addEventListener('DOMContentLoaded', () => {
     body = body.replace("@@EMBED_SNIPPET@@", escape(embed_snippet()))
     body = body.replace("@@ASSET@@", asset_prefix)
     script = script.replace("@@ASSET@@", asset_prefix)
+    if not (embed or not_found or channel):
+        body = body + "\n" + YEAR_COMPARE_OPTIMIZE_HTML + "\n"
     script = script.replace("@@PARAMS_2026_JSON@@", json.dumps(TAX_PARAMS_HISTORY["years"]["2026"], ensure_ascii=False))
     script = script.replace("@@MARGINAL_MATRIX_JSON@@", json.dumps(MARGINAL_TAX_MATRIX_2026, ensure_ascii=False))
     robots = "noindex, follow" if (slim or channel) else "index, follow"
@@ -4603,6 +4636,8 @@ def build_atzmai_calc() -> str:
     <p class="small"><a href="@@BOOKLET@@" target="_blank" rel="noopener">לוח העזר לחישוב מס הכנסה ממשכורת ושכר עבודה, ינואר 2026 ואילך</a></p>
   </section>
 
+@@YEAR_COMPARE@@
+
   <section class="surface" style="margin-top:28px">
     <h2>שאלות נפוצות</h2>
     <div class="divider-list">@@FAQ@@</div>
@@ -4622,6 +4657,7 @@ def build_atzmai_calc() -> str:
     body = body.replace("@@X@@", escape(x_href, quote=True))
     body = body.replace("@@TG@@", escape(tg_href, quote=True))
     body = body.replace("@@EMBED@@", escape(snippet))
+    body = body.replace("@@YEAR_COMPARE@@", YEAR_COMPARE_ATZMAI_HTML)
     body = body.replace("@@FAQ@@", faq_html)
     body = body.replace("@@LINKS@@", links_html)
     ld = {
