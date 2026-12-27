@@ -816,6 +816,45 @@ def render_cluster_links(current_slug: str, prefix: str = "") -> str:
     """
 
 
+GEO_YEAR_TABLE_PAGES = {
+    "161d.html": "הטבלה מרכזת את מספרי סעיף 9א וטופס 161ד לפי שנה.",
+    "mislaka.html": "בקובץ המסלקה רואים את הקופות והצבירות. הטבלה מרכזת את מספרי המס המאומתים שמולם בודקים אותן.",
+    "atzmai-sof-shana-2026.html": "לעצמאים: הטבלה מרכזת את התקרות המאומתות של 2026 ואת שינוי הפטור על הקצבה ב-2027.",
+}
+
+
+def render_geo_year_table(slug: str) -> str:
+    """Scannable 2026 vs 2027 comparison of verified Lean 4 numbers, for GEO citations."""
+    if slug not in GEO_YEAR_TABLE_PAGES:
+        return ""
+    rows = [
+        ("שיעור הפטור על הקצבה המזכה (§9א)", "57.5%", "62.5%", "67.0%"),
+        ("סל הפטור המלא, ליחיד", "976,005 ₪", "1,060,875 ₪", "1,137,258 ₪"),
+        ("סל הפטור המלא, לזוג נשוי", "1,952,010 ₪", "—", "2,274,516 ₪"),
+        ("פטור חודשי מקסימלי מקצבה מזכה של 9,430 ₪", "כ-5,422 ₪", "כ-5,893 ₪", "כ-6,318 ₪"),
+    ]
+    cell = 'style="padding:8px 6px;font-size:0.86rem;white-space:normal"'
+    body_rows = "".join(
+        f"<tr><th scope=\"row\" {cell}>{html.escape(a)}</th><td {cell}>{html.escape(b)}</td>"
+        f"<td {cell}>{html.escape(c)}</td><td {cell}>{html.escape(d)}</td></tr>"
+        for a, b, c, d in rows
+    )
+    return f"""
+<section class="surface" style="margin-top:28px" id="compare-2026-2027">
+  <h2>2026 מול 2027 — מה משתנה במספרי Lean 4 המאומתים</h2>
+  <p class="muted" style="margin-top:0">{html.escape(GEO_YEAR_TABLE_PAGES[slug])}</p>
+  <div style="overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch">
+    <table style="width:100%;table-layout:fixed">
+      <thead><tr><th {cell}>נתון</th><th {cell}>2026</th><th {cell}>2027</th><th {cell}>מ-2028</th></tr></thead>
+      <tbody>{body_rows}</tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">תקרות סטטוטוריות מאומתות לשנת 2026 ב-Lean 4: קופת גמל להשקעה 81,711 ₪ לאדם (163,422 ₪ לזוג), תקרת הפקדה מוטבת לקרן השתלמות לפי סעיף 9(16א)/(16ב) 20,566 ₪, רובד נעול בתיקון 190 38,412 ₪, וקצבה מזערית 5,306 ₪. עדכונים לשנת 2027 בתקרות האלה נבדקים רק לאחר פרסום רשמי של רשות המסים.</p>
+  <p class="small">פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, למידע בלבד, ואינו ייעוץ פנסיוני או מס אישי.</p>
+</section>
+"""
+
+
 def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
     url = f"{base_url}/{page['slug']}"
     faq_html = "".join(
@@ -839,7 +878,7 @@ def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
 
 <h2>תרשים זרימה ליישום בפועל</h2>
 {render_flowchart_html(page['flowchart'])}
-{render_calc_links(page)}
+{render_geo_year_table(page['slug'])}{render_calc_links(page)}
 
 <section class="surface" style="margin-top:28px">
   <h2>שאלות נפוצות</h2>
