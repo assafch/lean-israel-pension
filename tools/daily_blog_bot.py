@@ -81,7 +81,42 @@ def http_json(url: str, payload: dict, headers: dict | None = None, timeout: int
         return json.loads(resp.read().decode("utf-8"))
 
 
-def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
+def related_page_context(topic: dict, limit: int = 3500) -> str:
+    """Visible text of the topic's related site page, used to ground conditions and wording."""
+    rel = (topic.get("relatedPage") or "").strip()
+    path = ROOT / "docs" / rel
+    if not rel or not path.is_file():
+        return ""
+    try:
+        import html as _html
+        raw = path.read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    raw = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S)
+    m = re.search(r"<main[^>]*>(.*?)</main>", raw, flags=re.S)
+    raw = m.group(1) if m else raw
+    cut = raw.find("מדריכים ומחשבונים נוספים באתר")
+    if cut > 0:
+        raw = raw[:cut]
+    text = _html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return ""
+    return (
+        f"\nתוכן העמוד הקשור באתר ({rel}), לשימוש כמקור לניסוח, לתנאים ולמספרים של הנושא:\n"
+        + text[:limit]
+        + "\n"
+    )
+
+
+def generate_article_with_gemini(topic: dict, api_key: str, retry_reasons: list[str] | None = None) -> dict | None:
+    retry_note = ""
+    if retry_reasons:
+        retry_note = (
+            "\nהניסיון הקודם נפסל בבדיקת האיכות מהסיבות הבאות:\n- "
+            + "\n- ".join(retry_reasons)
+            + "\nכתוב את המאמר מחדש ותקן את כל הבעיות האלה.\n"
+        )
     prompt = f"""
 כתוב מאמר SEO/GEO חד, מסקרן ובעל CTR גבוה בעברית (כאב + מספר מדויק + סקרנות, בלי שקרים, בלי מילות באזז של AI וללא קווים מפרידים ארוכים) על הנושא:
 נושא בסיס: {topic['title']}
@@ -90,12 +125,18 @@ def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
 - כתוב עברית טבעית ומלאה. אל תדביק מילות מפתח גולמיות או רשימות מילים בלי פסיקים לתוך משפטים.
 - לעולם אל תכתוב מזהים של Lean (מחרוזות שמתחילות ב-IlPension.) בשום שדה.
 - כתוב מספרים עם פסיקים לאלפים וסימן ₪ (למשל 38,412 ₪).
-- אל תציג 31.12, 28.12 או "עד סוף דצמבר" כדדליין עובדתי; כתוב "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע".
+- אל תציג 31.12, 28.12 או "עד סוף דצמבר" כדדליין עובדתי.
+- אל תכניס משפט על מועד הפקדה ("מתי הכסף צריך להגיע") אם הנושא אינו על הפקדות. אם הנושא על הפקדות, כתוב "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע".
+- אל תחזור על הכותרת כלשונה ב-TL;DR, בגוף הסעיפים או בתשובות ה-FAQ. כל סעיף צריך להסביר משהו חדש.
+- כשמספר תלוי בתנאי (למשל מצב משפחתי, גיל, סוג קופה), כתוב את התנאי במפורש ליד המספר.
+- אל תוסיף מספרים שאינם קשורים לנושא רק כי הם מופיעים ברשימת הנתונים.
+- כתוב מאמר מלא: 5 עד 6 סעיפים, תרשים של 4 שלבים ו-4 עד 5 שאלות נפוצות.
 - תקרת 9,430 ₪ לחודש לפי 9א(א) נקראת "קצבה מזכה", לא "קצבה מוכרת".
 - כתוב עברית בלבד: בלי אותיות ערביות, רוסיות או משפות אחרות, ובלי מילים שמערבבות אותיות עבריות ולטיניות (למשל לא "הדeadline"). מילים לועזיות כמו API, ZIP או Lean 4 כותבים כמילים נפרדות.
 
 השתמש אך ורק בנתונים המאומתים הבאים (אל תמציא מספרים):
 {VERIFIED_2026_FACTS}
+{related_page_context(topic)}
 
 החזר JSON תקין בלבד (ללא markdown fences) עם המפתחות הבאים:
 {{
@@ -118,7 +159,7 @@ def generate_article_with_gemini(topic: dict, api_key: str) -> dict | None:
     {{"q": "שאלה נפוצה 2", "a": "תשובה מדויקת"}}
   ]
 }}
-"""
+{retry_note}"""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     try:
         res = http_json(
@@ -159,7 +200,78 @@ def generate_nano_banana_image(topic: dict, api_key: str, out_path: Path) -> boo
     return False
 
 
+def _page_text(fragment: str) -> str:
+    import html as _html
+    return re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def related_page_parts(topic: dict) -> dict | None:
+    """Structured, already-published facts from the topic's related site page."""
+    rel = (topic.get("relatedPage") or "").strip()
+    path = ROOT / "docs" / rel
+    if not rel or not path.is_file():
+        return None
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except Exception:
+        return None
+    m = re.search(r'<section class="tldr-box">(.*?)</section>', raw, flags=re.S)
+    tldr = ""
+    if m:
+        pm = re.search(r"<p[^>]*>(.*?)</p>", m.group(1), flags=re.S)
+        tldr = _page_text(pm.group(1) if pm else m.group(1))
+    if not tldr:
+        dm = re.search(r'<meta name="description" content="([^"]*)"', raw)
+        if dm:
+            import html as _html
+            tldr = _html.unescape(dm.group(1)).strip()
+    steps = []
+    chunks = raw.split('<div class="flow-step">')[1:]
+    for block in chunks:
+        block = block.split('<div class="flow-step">')[0]
+        hm = re.search(r"<h3[^>]*>(.*?)</h3>", block, flags=re.S)
+        pm = re.search(r"<p[^>]*>(.*?)</p>", block, flags=re.S)
+        if hm and pm:
+            steps.append({"title": _page_text(hm.group(1)), "detail": _page_text(pm.group(1))})
+    faqs = []
+    for fm in re.finditer(r'<div class="faq-item">\s*<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', raw, flags=re.S):
+        faqs.append({"q": _page_text(fm.group(1)), "a": _page_text(fm.group(2))})
+    if not tldr and not faqs:
+        return None
+    return {"tldr": tldr, "steps": steps, "faq": faqs}
+
+
 def build_fallback_article(topic: dict) -> dict:
+    """Last-resort article. Uses the related page's published facts when available
+    (short and specific), otherwise the clean generic fallback."""
+    parts = related_page_parts(topic)
+    if parts and not parts["steps"] and len(parts["faq"]) >= 3:
+        parts["steps"] = [{"title": f["q"], "detail": f["a"]} for f in parts["faq"][:4]]
+    if parts and parts["tldr"] and len(parts["faq"]) >= 2 and len(parts["steps"]) >= 3:
+        title = topic["title"].strip()
+        tldr = parts["tldr"]
+        if difflib.SequenceMatcher(None, _normalize_text(title), _normalize_text(tldr)).ratio() >= 0.8:
+            tldr = "בקצרה: " + tldr
+        steps = parts["steps"][:4]
+        while len(steps) < 4:
+            steps.append({"title": "בדיקה במחשבון", "detail": "בודקים את הנתונים במחשבון באתר, שרץ בדפדפן בלי הרשמה."})
+        sections = [{"heading": st["title"], "body": st["detail"]} for st in parts["steps"][:4]]
+        for f in parts["faq"][:2]:
+            sections.append({"heading": f["q"], "body": f["a"]})
+        return {
+            "description": tldr[:155],
+            "tldr": tldr,
+            "flowchart": [
+                {"step": f"שלב {i + 1}", "title": st["title"], "detail": st["detail"]}
+                for i, st in enumerate(steps)
+            ],
+            "sections": sections,
+            "faq": parts["faq"][:5],
+        }
+    return build_generic_fallback_article(topic)
+
+
+def build_generic_fallback_article(topic: dict) -> dict:
     """Deterministic Hebrew fallback built only from the topic title (no raw keyword, no Lean id)."""
     title = topic["title"].strip()
     timing = "בדרך כלל עד סוף השנה, ודאו מול הקופה מתי הכסף צריך להגיע"
@@ -453,16 +565,34 @@ def main() -> None:
         return
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gen = generate_article_with_gemini(topic, api_key) if api_key else None
     body = None
-    if gen and isinstance(gen, dict):
-        gen_problems = validate_post({**gen, "title": gen.get("title") or topic["title"]}, topic)
-        if gen_problems:
-            print("[warn] Gemini article rejected by validation gate: " + "; ".join(gen_problems), file=sys.stderr)
-        else:
-            body = gen
+    if api_key:
+        reasons: list[str] | None = None
+        for attempt in (1, 2):
+            gen = generate_article_with_gemini(topic, api_key, retry_reasons=reasons)
+            if gen and isinstance(gen, dict):
+                gen_problems = validate_post({**gen, "title": gen.get("title") or topic["title"]}, topic)
+                if not gen_problems:
+                    body = gen
+                    break
+                reasons = gen_problems
+            else:
+                reasons = ["Gemini returned no valid JSON article"]
+            print(
+                f"[warn] Gemini attempt {attempt} rejected: " + "; ".join(reasons)
+                + (" — retrying once with the rejection reasons" if attempt == 1 else ""),
+                file=sys.stderr,
+            )
     if body is None:
         body = build_fallback_article(topic)
+        if "המדריך מסביר את הכללים" in body.get("tldr", ""):
+            print(
+                "[error] Gemini failed twice and the related page has no published facts to build a short, specific fallback. "
+                "Not publishing a generic template post.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        print("[warn] Using short fallback built from the related page's published facts (last resort).", file=sys.stderr)
 
     img_rel = "assets/blog-161d.jpg"
     if api_key:

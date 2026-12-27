@@ -192,6 +192,30 @@
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean geometric dial turning smoothly toward a taller emerald bar. Zero text, zero numbers."
   },
   {
+    "slug": "form-161d-january-2027-recalculation-existing-retirees",
+    "title": "כבר הגשתם טופס 161ד? מה בודקים בינואר 2027 כשהפטור עולה ל-62.5% וסל הפטור ל-1,060,875 ₪",
+    "keyword": "עדכון טופס 161ד בינואר 2027 לגמלאים שכבר הגישו",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.Form161dSchedule.scheduleMonotone2025to2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A calm desk with an open folder and a small calendar page turning to a new year, soft morning light. Zero text, zero numbers."
+  },
+  {
+    "slug": "retirees-tax-coordination-january-2027-checklist",
+    "title": "תיאום מס לגמלאים בינואר 2027: צ'קליסט למי שמקבל קצבה ומשכורת או שתי קצבאות, מול קצבה מזכה של 9,430 ₪",
+    "keyword": "צ'קליסט תיאום מס לגמלאים בינואר 2027",
+    "relatedPage": "ptor-kitzba-2027.html",
+    "leanTheorem": "IlPension.Form161dSchedule.futureTranchePositiveBefore2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two separate streams of light converging into one balanced scale on a quiet table. Zero text, zero numbers."
+  },
+  {
+    "slug": "tikun-190-vs-gemel-lehashkaa-start-of-2027-allocation",
+    "title": "תחילת 2027: תיקון 190 מול קופת גמל להשקעה, איך מתכננים חלוקה ונזילות בתחילת השנה",
+    "keyword": "תיקון 190 מול גמל להשקעה בתחילת 2027",
+    "relatedPage": "tikun-190.html",
+    "leanTheorem": "IlPension.RetirementOpt.amendment190BeatsRealTaxWhenLowInflation",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two glass vessels side by side, one sealed and one open, on a bright windowsill at the start of a year. Zero text, zero numbers."
+  },
+  {
     "slug": "form-161d-2026-to-2028-tranches",
     "title": "שריון פעימות 161ד (57.5% ל-67%): שריון הפעימות העתידיות שמוסיף 161,253 ₪ פטורים",
     "keyword": "שריון פעימות טופס 161ד 2026 2028",
