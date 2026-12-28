@@ -1130,3 +1130,17 @@ gh pr create --repo <owner>/<repo> --head assafch:add-lean-israel-pension --titl
 - `lexifina/awesome-formal-law#3`: נשאר פתוח ולא נסגר. הרישום וה-backlink כבר קיימים ב-main של הרשימה (`registry.json` עדיין כולל את `lean-israel-pension`).
 - `ashishb/personal-finance-awesome#158`: לא נגעתי. עדיין פתוח ועדיין עם קונפליקט (`dirty`). נשאר לטיפול איתן.
 - `34j/best-of-lean4#321` ו-`lirantal/awesome-opensource-israel#316`: פתוחים, `clean`, בלי תגובות.
+
+## 2026-12-28 — הפצת בוקר (10:15 שעון ישראל)
+
+- **מאמר חדש מהיום ב-docs/blog/:** אין עדיין מאמר מ-28.12.2026 (המאמרים האחרונים מ-27.12: `form-161d-january-2027-recalculation-existing-retirees.html` ו-`employee-pension-6-to-7-percent-january-2027.html`).
+- **יישום פיווט P0 (BOARD.md מ-27.12):** הופסק ייצור 3 טיוטות יומיות (X/LinkedIn/Telegram) שלא מתפרסמות.
+- **האזנה חברתית (21–28.12.2026):**
+  - X (חיפוש ציבורי) ו-Reddit (`r/israel`): 0 שאלות אמיתיות של גולשים בנושאי 161ד / תיקון 190 / פריסת פיצויים / מסלקה / בעל שליטה.
+  - פורום הסולידית (RSS פורום 34 — פנסיה, גמל וקרנות השתלמות): נמצאו **2 שאלות חיות מהשבוע האחרון** (23–25.12.2026) שעודכנו בסעיף 3 של `growth/READY_TO_POST.md` במקום השרשורים הישנים מתחילת דצמבר.
+
+| תאריך | ערוץ | קישור יעד / מקור | סוג | סטטוס |
+|---|---|---|---|---|
+| 28.12.2026 | הסולידית (סגור) | https://www.hasolidit.com/kehila/threads/%D7%93%D7%9E%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%91%D7%A4%D7%A0%D7%A1%D7%99%D7%94-%D7%94%D7%90%D7%9D-%D7%90%D7%A4%D7%A9%D7%A8-%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%93.37287/ | תגובה לשאלה חיה (mislaka.html) | מוכן להדבקה ב-READY_TO_POST.md — לא פורסם |
+| 28.12.2026 | הסולידית (סגור) | https://www.hasolidit.com/kehila/threads/%D7%94%D7%90%D7%9D-%D7%9B%D7%93%D7%90%D7%99-%D7%9C%D7%94%D7%A4%D7%A7%D7%99%D7%93-%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94-%D7%A2%D7%A6%D7%9E%D7%90%D7%99%D7%AA.37284/ | תגובה לשאלה חיה (optimize.html) | מוכן להדבקה ב-READY_TO_POST.md — לא פורסם |
+| 28.12.2026 | READY_TO_POST.md | `growth/READY_TO_POST.md` | רענון חבילת 10 דקות (28.12 + 2 שרשורים חיים חדשים) | מעודכן ומגובה ב-commit |
