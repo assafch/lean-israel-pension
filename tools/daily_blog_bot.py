@@ -130,6 +130,7 @@ def generate_article_with_gemini(topic: dict, api_key: str, retry_reasons: list[
 - אל תחזור על הכותרת כלשונה ב-TL;DR, בגוף הסעיפים או בתשובות ה-FAQ. כל סעיף צריך להסביר משהו חדש.
 - כשמספר תלוי בתנאי (למשל מצב משפחתי, גיל, סוג קופה), כתוב את התנאי במפורש ליד המספר.
 - אל תוסיף מספרים שאינם קשורים לנושא רק כי הם מופיעים ברשימת הנתונים.
+- אל תציג דוגמה מספרית כחיסכון כללי או מובטח. ציין לאיזו תקופה הדוגמה מתייחסת (למשל "בשנה הראשונה") ומול מה משווים.
 - כתוב מאמר מלא: 5 עד 6 סעיפים, תרשים של 4 שלבים ו-4 עד 5 שאלות נפוצות.
 - תקרת 9,430 ₪ לחודש לפי 9א(א) נקראת "קצבה מזכה", לא "קצבה מוכרת".
 - כתוב עברית בלבד: בלי אותיות ערביות, רוסיות או משפות אחרות, ובלי מילים שמערבבות אותיות עבריות ולטיניות (למשל לא "הדeadline"). מילים לועזיות כמו API, ZIP או Lean 4 כותבים כמילים נפרדות.
@@ -137,6 +138,7 @@ def generate_article_with_gemini(topic: dict, api_key: str, retry_reasons: list[
 השתמש אך ורק בנתונים המאומתים הבאים (אל תמציא מספרים):
 {VERIFIED_2026_FACTS}
 {related_page_context(topic)}
+{example_facts_context(topic)}
 
 החזר JSON תקין בלבד (ללא markdown fences) עם המפתחות הבאים:
 {{
@@ -242,6 +244,25 @@ def related_page_parts(topic: dict) -> dict | None:
 
 
 def build_fallback_article(topic: dict) -> dict:
+    article = _build_page_fallback_article(topic)
+    if "המדריך מסביר את הכללים" in article.get("tldr", ""):
+        return article
+    candidate = {"title": topic["title"], "imageAlt": f"איור למדריך: {topic['title']}", **article}
+    if example_facts_problems(candidate, topic):
+        tokens = set()
+        for _, text in _rendered_strings(candidate):
+            tokens.update(_numeric_tokens(text))
+        added = []
+        for f in topic_example_facts(topic) or []:
+            if isinstance(f, dict) and f.get("context"):
+                context = f["context"]
+                if _token_key(f.get("result", "")) in tokens and context not in added:
+                    article["sections"].append({"heading": "הדוגמה המספרית וההנחות שלה", "body": context})
+                    added.append(context)
+    return article
+
+
+def _build_page_fallback_article(topic: dict) -> dict:
     """Last-resort article. Uses the related page's published facts when available
     (short and specific), otherwise the clean generic fallback."""
     parts = related_page_parts(topic)
@@ -423,6 +444,188 @@ def title_repetition_problems(post: dict) -> list[str]:
     return problems
 
 
+# Known numeric examples. A topic's own exampleFacts take precedence; these defaults
+# also cover new topics that reuse the same Lean theorem.
+DEFAULT_EXAMPLE_FACTS = {'IlPension.AssetLocation.haSolidit300kExample': [{'result': '2,175',
+                                                   'required': ['150,000', '7%', '2%', '2,625', '450'],
+                                                   'context': 'לדוגמה, בשנה הראשונה: 150,000 ₪ במניות בתשואה '
+                                                              'של 7% ו-150,000 ₪ באגרות חוב שקליות לא צמודות '
+                                                              'בתשואה של 2%. מניות בתיק ממוסה במס של 25% '
+                                                              'ריאלי (סעיף 91) ואגרות חוב בקרן השתלמות: מס '
+                                                              'של 2,625 ₪. אגרות חוב בתיק ממוסה במס של 15% '
+                                                              'נומינלי (סעיף 125ג) ומניות בקרן השתלמות: מס '
+                                                              'של 450 ₪. ההפרש הוא 2,175 ₪ בשנה הראשונה.'}],
+ 'IlPension.FeeCompounding.maxVsDefaultExample': [{'result': '2,260',
+                                                   'required': ['200,000', '30,000', '3,300', '1,040'],
+                                                   'context': 'לדוגמה: צבירה של 200,000 ₪ והפקדה שנתית של '
+                                                              '30,000 ₪. בתקרה החוקית, 0.50% מהצבירה, 6.00% '
+                                                              'מההפקדה ו-0.25% הוצאות השקעה ישירות, העלות '
+                                                              'היא 3,300 ₪ בשנה. בקרן ברירת המחדל, 0.22% '
+                                                              'מהצבירה, 1.00% מההפקדה ו-0.15% הוצאות השקעה '
+                                                              'ישירות, העלות היא 1,040 ₪ בשנה. ההפרש הוא '
+                                                              '2,260 ₪ בשנה.'}]}
+
+
+def _normalize_number(n: str) -> str:
+    n = n.replace(",", "")
+    if "." in n:
+        n = n.rstrip("0").rstrip(".")
+    return n or "0"
+
+
+_NUMBER_RE = re.compile(
+    r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?!\d)"
+    r"(\s*%|\s*מיליון(?:\s*₪)?|\s*אחוז(?:ים)?)?"
+)
+
+
+def _numeric_tokens(text: str) -> set[str]:
+    """Normalized numeric tokens; percentages stay distinct from amounts."""
+    out: set[str] = set()
+    for m in _NUMBER_RE.finditer(text):
+        n = _normalize_number(m.group(1))
+        suffix = (m.group(2) or "").strip()
+        if suffix == "%" or suffix.startswith("אחוז"):
+            out.add(n + "%")
+        elif suffix.startswith("מיליון"):
+            from decimal import Decimal
+            out.add(_normalize_number(format(Decimal(n) * 1000000, "f")))
+        else:
+            out.add(n)
+    if re.search(r"(?<![\d\u0590-\u05FF.,])[ובהלמכש]?מיליון(?![\u0590-\u05FF])", text):
+        out.add("1000000")
+    return out
+
+
+def _token_key(token: str) -> str:
+    token = str(token).strip()
+    # A required item may be a short phrase such as "150,000 ₪"; use its first numeric token.
+    m = _NUMBER_RE.search(token)
+    if m:
+        keys = _numeric_tokens(m.group(0))
+        if keys:
+            return next(iter(keys))
+    return token
+
+
+def topic_example_facts(topic: dict) -> list[dict]:
+    if "exampleFacts" in topic and topic["exampleFacts"] is not None:
+        return topic["exampleFacts"]
+    theorem = (topic.get("leanTheorem") or "").strip()
+    if not theorem:
+        return []
+    if theorem in DEFAULT_EXAMPLE_FACTS:
+        return DEFAULT_EXAMPLE_FACTS[theorem]
+    try:
+        queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+        for item in queue:
+            if item.get("leanTheorem") == theorem and item.get("exampleFacts"):
+                return item["exampleFacts"]
+    except Exception:
+        pass
+    return []
+
+
+def lean_theorem_doc(topic: dict) -> str:
+    """The cited theorem's Lean documentation, without raw identifiers."""
+    theorem = (topic.get("leanTheorem") or "").strip()
+    if not theorem.startswith("IlPension."):
+        return ""
+    parts = theorem.split(".")
+    name = parts[-1]
+    preferred = ROOT / "IlPension" / (parts[1] + ".lean")
+    files = ([preferred] if preferred.is_file() else []) + [
+        p for p in sorted((ROOT / "IlPension").rglob("*.lean")) if p != preferred
+    ]
+    for path in files:
+        try:
+            src = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        m = re.search(
+            r"/--((?:(?!-/).)*?)-/\s*(?:theorem|lemma)\s+" + re.escape(name) + r"\b",
+            src, flags=re.S,
+        )
+        if m:
+            doc = re.sub(r"\s+", " ", m.group(1)).strip()
+            return re.sub(r"IlPension\.[\w.]+", "", doc)
+    return ""
+
+
+def example_facts_context(topic: dict) -> str:
+    facts = topic_example_facts(topic)
+    lines = []
+    doc = lean_theorem_doc(topic)
+    if doc:
+        lines.append("תיעוד המשפט ב-Lean 4 שעליו מבוסס הנושא (לשימוש כמקור; אין להעתיק מזהים):\n" + doc)
+    if isinstance(facts, list) and facts:
+        lines.append("נתוני הדוגמאות המחייבים: אם תוצאה כלשהי מופיעה במאמר, חובה לכתוב לפחות במקום אחד בגוף המאמר (TL;DR, סעיף או תשובה לשאלה) את התוצאה יחד עם כל ההנחות ובסיס ההשוואה. סמנו דוגמה במילים \"לדוגמה\", ואל תשנו את בסיס ההשוואה.")
+        for f in facts:
+            if isinstance(f, dict):
+                lines.append(
+                    f"- תוצאה: {f.get('result', '')}. מספרים שחובה לכלול: "
+                    + ", ".join(str(x) for x in f.get("required", []))
+                    + f". {f.get('context', '')}"
+                )
+    return ("\n" + "\n".join(lines) + "\n") if lines else ""
+
+
+def example_facts_problems(post: dict, topic: dict) -> list[str]:
+    facts = topic_example_facts(topic)
+    if not facts:
+        return []
+    if not isinstance(facts, list) or any(
+        not isinstance(f, dict) or not f.get("result") or not isinstance(f.get("required"), list)
+        for f in facts
+    ):
+        return ["exampleFacts: invalid structure in topic queue"]
+    tokens: set[str] = set()
+    for _, text in _rendered_strings(post):
+        tokens.update(_numeric_tokens(text))
+
+    # Logical units: a section, FAQ pair or flowchart step is read together.
+    units: list[str] = []
+    if isinstance(post.get("tldr"), str):
+        units.append(post["tldr"])
+    for key, members in (
+        ("sections", ("heading", "body")),
+        ("faq", ("q", "a")),
+        ("flowchart", ("title", "detail")),
+    ):
+        items = post.get(key)
+        if isinstance(items, list):
+            for item in items:
+                if isinstance(item, dict):
+                    units.append(" ".join(str(item.get(k, "")) for k in members))
+
+    problems = []
+    for f in facts:
+        result = str(f["result"])
+        rk = _token_key(result)
+        if rk not in tokens:
+            continue
+        required = [str(x) for x in f["required"]]
+        missing = [x for x in required if _token_key(x) not in tokens]
+        if missing:
+            problems.append(
+                f"example {result}: missing assumptions or comparison values ({', '.join(missing)}). "
+                f"Write the full example: {f.get('context', '')}"
+            )
+            continue
+        full = False
+        for u in units:
+            ut = _numeric_tokens(u)
+            if rk in ut and all(_token_key(x) in ut for x in required):
+                full = True
+                break
+        if not full:
+            problems.append(
+                f"example {result}: no single TL;DR, section or FAQ states the result together with all "
+                f"required values ({', '.join(required)}). Write the full example: {f.get('context', '')}"
+            )
+    return problems
+
+
 def validate_post(post: dict, topic: dict) -> list[str]:
     """Return a list of problems; empty list means the post is safe to publish."""
     problems: list[str] = []
@@ -451,6 +654,7 @@ def validate_post(post: dict, topic: dict) -> list[str]:
                     problems.append(f"{where}: deposit-deadline sentence in a topic that is not about deposits")
                     break
     problems.extend(title_repetition_problems(post))
+    problems.extend(example_facts_problems(post, topic))
     return problems
 
 
@@ -466,6 +670,76 @@ def notify_telegram(article: dict, article_url: str) -> None:
         print("[ok] Posted to Telegram.")
     except Exception as e:
         print(f"[warn] Telegram post failed: {e}", file=sys.stderr)
+
+
+def _self_test_example_retry(topic: dict, bad_text: str, good_text: str) -> int:
+    """Mock the generation flow; writes only to a temporary directory."""
+    import contextlib
+    import io
+    import tempfile
+
+    g = globals()
+    saved = {k: g[k] for k in ("pick_next_topic", "http_json", "generate_nano_banana_image", "notify_telegram", "POSTS_DIR")}
+    saved_run = subprocess.run
+    saved_argv = sys.argv
+    saved_key = os.environ.get("GEMINI_API_KEY")
+    failures = 0
+
+    def sample(text: str) -> dict:
+        return {"title": "מדריך לדוגמה", "description": "תיאור", "tldr": text,
+                "sections": [{"heading": "חישוב", "body": text}],
+                "faq": [{"q": "שאלה", "a": "תשובה"}],
+                "flowchart": [{"step": "שלב 1", "title": "בדיקה", "detail": "בודקים את הנתונים."}]}
+
+    try:
+        for second_succeeds in (True, False):
+            prompts: list[str] = []
+            test_topic = {**topic, "slug": "self-test-example", "relatedPage": "keren-hishtalmut-prisha.html",
+                          "title": "מיקום נכסים: 2,175 ₪ (לדוגמה)", "imagePrompt": ""}
+
+            def fake_http(url, payload, headers=None, timeout=60):
+                prompts.append(payload["contents"][0]["parts"][0]["text"])
+                data = sample(good_text if (second_succeeds and len(prompts) == 2) else bad_text)
+                return {"candidates": [{"content": {"parts": [{"text": json.dumps(data, ensure_ascii=False)}]}}]}
+
+            with tempfile.TemporaryDirectory() as tmp:
+                g["pick_next_topic"] = lambda: test_topic
+                g["http_json"] = fake_http
+                g["generate_nano_banana_image"] = lambda *a, **k: False
+                g["notify_telegram"] = lambda *a, **k: None
+                g["POSTS_DIR"] = Path(tmp)
+                subprocess.run = lambda *a, **k: None
+                sys.argv = ["daily_blog_bot.py"]
+                os.environ["GEMINI_API_KEY"] = "self-test"
+                code = 0
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                    try:
+                        main()
+                    except SystemExit as e:
+                        code = e.code or 0
+                files = list(Path(tmp).glob("*.json"))
+                written = json.loads(files[0].read_text(encoding="utf-8")) if files else None
+                ok = (
+                    code == 0 and len(prompts) == 2 and written is not None
+                    and "example 2,175" in prompts[1]
+                    and not example_facts_problems(written, test_topic)
+                    and ((written["tldr"] == good_text) if second_succeeds else written["tldr"] != bad_text)
+                )
+                failures += 0 if ok else 1
+                label = "retry succeeds" if second_succeeds else "second failure uses related-page fallback"
+                print(f"[{'ok' if ok else 'FAIL'}] regression: example gate flow, {label}")
+                if not ok:
+                    print(output.getvalue())
+    finally:
+        g.update(saved)
+        subprocess.run = saved_run
+        sys.argv = saved_argv
+        if saved_key is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = saved_key
+    return failures
 
 
 def self_test() -> int:
@@ -540,6 +814,53 @@ def self_test() -> int:
         ok = rejected == expect_reject
         failures += 0 if ok else 1
         print(f"[{'ok' if ok else 'FAIL'}] regression: {name}: rejected={rejected}")
+    # Numeric examples must carry their assumptions and comparison basis.
+    def _example_sample(text: str) -> dict:
+        return {"title": "מדריך לדוגמה", "description": "תיאור", "tldr": "הסבר כללי.",
+                "sections": [{"heading": "חישוב", "body": text}],
+                "faq": [{"q": "שאלה", "a": "תשובה"}],
+                "flowchart": [{"step": "שלב 1", "title": "בדיקה", "detail": "בודקים את הנתונים."}]}
+
+    asset_topic = {"keyword": "", "title": "מיקום נכסים", "leanTheorem": "IlPension.AssetLocation.haSolidit300kExample"}
+    fee_topic = {"keyword": "", "title": "ניוד פנסיה", "leanTheorem": "IlPension.FeeCompounding.maxVsDefaultExample"}
+    asset_fixed = DEFAULT_EXAMPLE_FACTS[asset_topic["leanTheorem"]][0]["context"]
+    fee_fixed = DEFAULT_EXAMPLE_FACTS[fee_topic["leanTheorem"]][0]["context"]
+    example_regressions = [
+        ("29.12 asset-location text without assumptions rejected", asset_topic,
+         "בינואר 2027, ניהול נכון של תיק השקעות בסך 300,000 ₪ בחלוקה של חמישים אחוז בקרן השתלמות הפטורה ממס וחמישים אחוז באג\"ח בתיק ממוסה לפי שיעור של חמישה עשר אחוז נומינלי, חוסך באופן מוכח 2,175 ₪ בשנה בהשוואה למודלים פחות יעילים.", True),
+        ("28.12 million-shekel misattribution rejected", fee_topic,
+         "בדיקה מדגמית של תיק פנסיוני בהיקף של מיליון ₪ שבה דמי הניהול עומדים על 0.5% במקום להתקרב לתקרת 0.22% בקרנות הנבחרות, חושפת פער של 2,260 ₪ בשנה.", True),
+        ("complete asset-location example allowed", asset_topic, asset_fixed, False),
+        ("complete fee example allowed", fee_topic, fee_fixed, False),
+        ("post without the example result allowed", asset_topic, "בודקים באיזה חשבון מוחזק כל נכס.", False),
+    ]
+    for name, topic_e, text, expect_reject in example_regressions:
+        probs = example_facts_problems(_example_sample(text), topic_e)
+        rejected = bool(probs) and bool(validate_post(_example_sample(text), topic_e))
+        ok = rejected == expect_reject
+        if not ok:
+            failures += 1
+        print(f"[{'ok' if ok else 'FAIL'}] regression: {name}: rejected={rejected}" + (f" {probs}" if not ok else ""))
+
+    # The actual 28.12 post placed 2,260 in the TL;DR and the million-shekel basis in another section.
+    split_fee = _example_sample("בדיקה מדגמית של תיק פנסיוני בהיקף של מיליון ₪ שבה דמי הניהול עומדים על 0.5% במקום להתקרב לתקרת 0.22% בקרנות הנבחרות, חושפת פער משמעותי של אלפי שקלים בשנה.")
+    split_fee["tldr"] = "ניתן לגלות חריגות בדמי הניהול או פערים בצבירה שיכולים להגיע ליותר מ-2,260 ₪ בשנה בתיקים גדולים."
+    split_rejected = bool(example_facts_problems(split_fee, fee_topic))
+    failures += 0 if split_rejected else 1
+    print(f"[{'ok' if split_rejected else 'FAIL'}] regression: original 28.12 TL;DR and section rejected={split_rejected}")
+
+    # Substring safety: 17% and 12% must not satisfy 7% and 2%.
+    similar = "חיסכון של 2,175 ₪ על 1,150,000 ₪ בתשואה של 17% או 12%, מס 12,625 ₪ או 1,450 ₪."
+    similar_rejected = bool(example_facts_problems(_example_sample(similar), asset_topic))
+    failures += 0 if similar_rejected else 1
+    print(f"[{'ok' if similar_rejected else 'FAIL'}] regression: similar but different numbers rejected={similar_rejected}")
+
+    prompt_ok = "150,000" in example_facts_context(asset_topic) and "2,625" in example_facts_context(asset_topic) and "IlPension." not in example_facts_context(asset_topic)
+    failures += 0 if prompt_ok else 1
+    print(f"[{'ok' if prompt_ok else 'FAIL'}] regression: example facts included in prompt={prompt_ok}")
+
+    failures += _self_test_example_retry(asset_topic, example_regressions[0][2], asset_fixed)
+
     # Every unpublished topic: fallback must pass even if its title were reused verbatim everywhere.
     return 1 if failures else 0
 
@@ -571,7 +892,11 @@ def main() -> None:
         for attempt in (1, 2):
             gen = generate_article_with_gemini(topic, api_key, retry_reasons=reasons)
             if gen and isinstance(gen, dict):
-                gen_problems = validate_post({**gen, "title": gen.get("title") or topic["title"]}, topic)
+                gen_problems = validate_post(
+                    {**gen, "title": gen.get("title") or topic["title"],
+                     "imageAlt": f"איור למדריך: {topic['title']}"},
+                    topic,
+                )
                 if not gen_problems:
                     body = gen
                     break

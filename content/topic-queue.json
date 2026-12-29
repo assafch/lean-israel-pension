@@ -5,7 +5,20 @@
     "keyword": "מיקום נכסים קרן השתלמות מניות מול תיק ממוסה אגח 2027 מס רווחי הון 25 אחוז",
     "relatedPage": "keren-hishtalmut-prisha.html",
     "leanTheorem": "IlPension.AssetLocation.haSolidit300kExample",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two parallel minimalist stone vaults under soft morning light: an emerald-trimmed glass greenhouse housing a tall geometric cedar tree representing long-term equity growth, beside a calm marine-navy limestone courtyard with a still reflecting pool representing steady bonds, linked by a clean alabaster pathway, crisp architectural geometry, generous negative space. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two parallel minimalist stone vaults under soft morning light: an emerald-trimmed glass greenhouse housing a tall geometric cedar tree representing long-term equity growth, beside a calm marine-navy limestone courtyard with a still reflecting pool representing steady bonds, linked by a clean alabaster pathway, crisp architectural geometry, generous negative space. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "2,175",
+        "required": [
+          "150,000",
+          "7%",
+          "2%",
+          "2,625",
+          "450"
+        ],
+        "context": "לדוגמה, בשנה הראשונה: 150,000 ₪ במניות בתשואה של 7% ו-150,000 ₪ באגרות חוב שקליות לא צמודות בתשואה של 2%. מניות בתיק ממוסה במס של 25% ריאלי (סעיף 91) ואגרות חוב בקרן השתלמות: מס של 2,625 ₪. אגרות חוב בתיק ממוסה במס של 15% נומינלי (סעיף 125ג) ומניות בקרן השתלמות: מס של 450 ₪. ההפרש הוא 2,175 ₪ בשנה הראשונה."
+      }
+    ]
   },
   {
     "slug": "pension-transfer-niyud-2027-mislaka-3-checks",
@@ -13,7 +26,19 @@
     "keyword": "ניוד קרן פנסיה 2027 בדיקה במסלקה הפנסיונית דמי ניהול 0.22 אחוז מול 0.50 אחוז",
     "relatedPage": "mislaka.html",
     "leanTheorem": "IlPension.FeeCompounding.maxVsDefaultExample",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two minimalist limestone bridges spanning a calm reflecting pool between a weathered dark navy pavilion and a bright emerald-accented modern civic hall, with a precision brass balance scale resting peacefully on a stone plinth in the foreground, soft morning architectural light, crisp geometry, generous negative space. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two minimalist limestone bridges spanning a calm reflecting pool between a weathered dark navy pavilion and a bright emerald-accented modern civic hall, with a precision brass balance scale resting peacefully on a stone plinth in the foreground, soft morning architectural light, crisp geometry, generous negative space. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "2,260",
+        "required": [
+          "200,000",
+          "30,000",
+          "3,300",
+          "1,040"
+        ],
+        "context": "לדוגמה: צבירה של 200,000 ₪ והפקדה שנתית של 30,000 ₪. בתקרה החוקית, 0.50% מהצבירה, 6.00% מההפקדה ו-0.25% הוצאות השקעה ישירות, העלות היא 3,300 ₪ בשנה. בקרן ברירת המחדל, 0.22% מהצבירה, 1.00% מההפקדה ו-0.15% הוצאות השקעה ישירות, העלות היא 1,040 ₪ בשנה. ההפרש הוא 2,260 ₪ בשנה."
+      }
+    ]
   },
   {
     "slug": "employee-pension-6-to-7-percent-january-2027",
@@ -245,7 +270,20 @@
     "keyword": "שריון פעימות טופס 161ד 2026 2028",
     "relatedPage": "161d.html",
     "leanTheorem": "IlPension.Form161dSchedule.futureTrancheFrom2026Exact",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four ascending marble steps culminating in a bright emerald terrace. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four ascending marble steps culminating in a bright emerald terrace. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "161,253",
+        "required": [
+          "9,430",
+          "57.5%",
+          "67%",
+          "976,005",
+          "1,137,258"
+        ],
+        "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור הוא 976,005 ₪ ב-2026 (57.5%) ו-1,137,258 ₪ מ-2028 (67%). ההפרש בין 2026 ל-2028 הוא 161,253 ₪."
+      }
+    ]
   },
   {
     "slug": "old-pension-fund-35-years-70-cap",
@@ -261,7 +299,16 @@
     "keyword": "קופת גמל להשקעה תקרה 2026 81711 זוג",
     "relatedPage": "gemel-lehashkaa-2026.html",
     "leanTheorem": "IlPension.CouplesOpt.coupleDoublesGmlCap",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Twin geometric glass reservoirs filling evenly into a single luminous emerald stream. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Twin geometric glass reservoirs filling evenly into a single luminous emerald stream. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "163,422",
+        "required": [
+          "81,711"
+        ],
+        "context": "תקרת ההפקדה ב-2026 לקופת גמל להשקעה היא 81,711 ₪ בשנה לכל אדם. לזוג נשוי ששני בני הזוג מפקידים, התקרה המשותפת היא 163,422 ₪ בשנה."
+      }
+    ]
   },
   {
     "slug": "section-3h3-imputed-income-high-earners",
@@ -309,7 +356,18 @@
     "keyword": "דמי ניהול קרן פנסיה 0.22 אחוז השוואה",
     "relatedPage": "dmei-nihul-pensia.html",
     "leanTheorem": "IlPension.Mislaka.sampleExcessFeeCheck",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean minimalist vessel losing drops through a tiny crack versus a sealed emerald vessel standing full. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A clean minimalist vessel losing drops through a tiny crack versus a sealed emerald vessel standing full. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "2,800",
+        "required": [
+          "1,000,000",
+          "0.50%",
+          "0.22%"
+        ],
+        "context": "לדוגמה: על צבירה של 1,000,000 ₪ בקרן פנסיה, דמי ניהול של 0.50% מהצבירה לעומת 0.22% בקרן ההשוואה יוצרים הפרש של 2,800 ₪ בשנה בדמי הניהול מהצבירה בלבד."
+      }
+    ]
   },
   {
     "slug": "reg-34-hardship-withdrawal-zero-penalty",
@@ -325,6 +383,27 @@
     "keyword": "בעל שליטה דיבידנד או פנסיה חישוב 2026",
     "relatedPage": "baal-shlita.html",
     "leanTheorem": "IlPension.OwnerOpt.ownerPensionVsDividendExample",
-    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two geometric towers side by side, the emerald tower noticeably taller against a crisp alabaster skyline. Zero text, zero numbers."
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two geometric towers side by side, the emerald tower noticeably taller against a crisp alabaster skyline. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "13,050",
+        "required": [
+          "50,000",
+          "20%",
+          "40,000",
+          "26,950"
+        ],
+        "context": "לדוגמה: מרווח של 50,000 ₪ לפני מס בחברה, בהנחת מס של 20% אחרי הפרישה, נשארים 40,000 ₪ נטו דרך הפנסיה לעומת 26,950 ₪ דרך דיבידנד. ההפרש הוא 13,050 ₪."
+      },
+      {
+        "result": "26,950",
+        "required": [
+          "50,000",
+          "20%",
+          "40,000"
+        ],
+        "context": "לדוגמה: מרווח של 50,000 ₪ לפני מס בחברה, בהנחת מס של 20% אחרי הפרישה, נשארים 40,000 ₪ נטו דרך הפנסיה לעומת 26,950 ₪ דרך דיבידנד. ההפרש הוא 13,050 ₪."
+      }
+    ]
   }
 ]
