@@ -11,6 +11,7 @@ from pathlib import Path
 SEO_LANDING_PAGES = [
     {
         "slug": "161d.html",
+        "dateModified": "2026-12-30",
         "h1": "אל תחתום על טופס 161 לפני שתראה את מלכודת ה-1.35×: כל שקל פיצויים פטורים שנמשך שורף 1.35 ₪",
         "seo_title": "טופס 161ד: משיכת פיצויים פטורים שורפת 1.35 ₪ לכל שקל",
         "description": "מחשבון טופס 161ד חינמי: סל הפטור ב-2026 הוא 976,005 ₪ (57.5%) ועולה ל-67% ב-2028. בדקו כמה כבר נשרף לכם לפני שאתם חותמים.",
@@ -29,6 +30,7 @@ SEO_LANDING_PAGES = [
             {"step": "שלב 4", "title": "שריון פעימות 2027 ו-2028", "detail": "משריינים אוטומטית +161,253 ₪ להגדלת הקצבה או להיוון פטור."},
         ],
         "faq": [
+            {"q": "מה משתנה בפטור לפי סעיף 9א בטופס 161ד ב-1.1.2027?", "a": "ב-1.1.2027 שיעור הפטור על הקצבה המזכה לפי סעיף 9א עולה מ-57.5% ל-62.5%. סל הפטור המלא ליחיד עולה מ-976,005 ₪ ב-2026 ל-1,060,875 ₪ ב-2027, לפי תקרת קצבה מזכה של 9,430 ₪ לחודש."},
             {"q": "מהו סל הפטור בטופס 161ד ב-2026?", "a": "976,005 ₪ לאדם (57.5% × 9,430 ₪ × 180), או 1,952,010 ₪ לזוג נשוי."},
             {"q": "למה משיכת פיצויים פטורים פוגעת בקצבה?", "a": "לפי נוסחת הקיזוז בסעיף 9א, כל 1 ₪ פיצויים פטור שנמשך מוריד 1.35 ₪ מסל הפטור על הקצבה."},
         ],
@@ -855,6 +857,23 @@ def render_geo_year_table(slug: str) -> str:
 """
 
 
+def render_jan_2027_change(page: dict) -> str:
+    """Concise announcement of the 1.1.2027 §9א change on the 161d page only."""
+    if page["slug"] != "161d.html":
+        return ""
+    return f"""<section class="surface" style="margin:28px 0" id="change-2027-01-01">
+  <h2>מה משתנה ב-1.1.2027</h2>
+  <p style="margin-top:0">ב-1.1.2027 עולה שיעור הפטור על הקצבה המזכה לפי סעיף 9א, ולכן גדל גם סל הפטור המלא בטופס 161ד.</p>
+  <ul>
+    <li><strong>2026:</strong> פטור של 57.5%, סל פטור מלא של 976,005 ₪ ליחיד.</li>
+    <li><strong>מ-1.1.2027:</strong> פטור של 62.5%, סל פטור מלא של 1,060,875 ₪ ליחיד.</li>
+  </ul>
+  <p>שני הסכומים מחושבים לפי תקרת קצבה מזכה של 9,430 ₪ לחודש (שיעור הפטור × 9,430 ₪ × 180), לפני קיזוז פיצויים פטורים שנמשכו. <a href="#compare-2026-2027">טבלת ההשוואה בין השנים</a> בהמשך העמוד מציגה גם את הנתונים מ-2028.</p>
+  <p class="small">עודכן לאחרונה: <time datetime="{html.escape(page['dateModified'])}">30.12.2026</time>. פנסיה פתוחה הוא כלי חישוב חינמי בקוד פתוח, למידע בלבד, ואינו ייעוץ פנסיוני או מס אישי.</p>
+</section>
+"""
+
+
 def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
     url = f"{base_url}/{page['slug']}"
     faq_html = "".join(
@@ -876,7 +895,7 @@ def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
   <p style="margin:0">{html.escape(page['tldr'])}</p>
 </section>
 
-<h2>תרשים זרימה ליישום בפועל</h2>
+{render_jan_2027_change(page)}<h2>תרשים זרימה ליישום בפועל</h2>
 {render_flowchart_html(page['flowchart'])}
 {render_geo_year_table(page['slug'])}{render_calc_links(page)}
 
@@ -911,6 +930,14 @@ def build_landing_page(page: dict, layout_fn, base_url: str) -> str:
             ],
         },
     ]
+    if page.get("dateModified"):
+        ld.append({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "url": url,
+            "name": page["h1"],
+            "dateModified": page["dateModified"],
+        })
     return layout_fn(
         page["h1"],
         "blog",
