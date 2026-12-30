@@ -1159,3 +1159,138 @@ gh pr create --repo <owner>/<repo> --head assafch:add-lean-israel-pension --titl
 |---|---|---|---|---|
 | 29.12.2026 | הסולידית (סגור) | https://www.hasolidit.com/kehila/threads/%D7%A2%D7%A6%D7%9E%D7%90%D7%99-%D7%91%D7%9E%D7%93%D7%A8%D7%92%D7%AA-%D7%9E%D7%A1-47-%D7%9E%D7%A1-%D7%99%D7%A1%D7%A3-%E2%80%94-%D7%9B%D7%9E%D7%94-%D7%9C%D7%94%D7%A4%D7%A7%D7%99%D7%93-%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94-%D7%9B%D7%93%D7%99-%D7%9C%D7%9E%D7%A6%D7%95%D7%AA-%D7%90%D7%AA-%D7%94%D7%98%D7%91%D7%AA-%D7%94%D7%9E%D7%A1.37305/ | תגובה לשאלה חיה מהיום (atzmai-sof-shana-2026.html) | מוכן להדבקה ב-READY_TO_POST.md — לא פורסם |
 | 29.12.2026 | READY_TO_POST.md | `growth/READY_TO_POST.md` | רענון חבילת 10 דקות (29.12 + שרשור עצמאים חי מהיום, דדליין P1 ינואר 2027) | מעודכן ומגובה ב-commit |
+
+---
+
+## נספח ל׳ — 30.12.2026: מצב 4 ה-PRs מ-15.12 וחבילת 3 טיוטות PR
+**נכתב:** 30.12.2026, נועה, לפי סנכרון 30.12 (`growth/BOARD.md`, `9fcb812`). כל הבדיקות נעשו בקריאה בלבד. כל הטקסטים כאן הם טיוטות; לא נפתח ולא נשלח דבר.
+
+### ל׳1 — מצב 4 ה-PRs מ-15.12.2026 (נבדק 30.12.2026)
+
+| PR | state | merged | mergeable_state | תגובות / תגובות קוד | עדכון אחרון (שעון ישראל) | הערה |
+|---|---|---|---|---|---|---|
+| [34j/best-of-lean4#321](https://github.com/34j/best-of-lean4/pull/321) | open | לא | `clean` | 0 / 0 | 15.12.2026 14:45 | אין סקירות; ממתין למתחזקים |
+| [ashishb/personal-finance-awesome#158](https://github.com/ashishb/personal-finance-awesome/pull/158) | open | לא | `dirty` | 0 / 0 | 15.12.2026 14:45 | קונפליקט; לא נגענו בו בהתאם להחלטה |
+| [lirantal/awesome-opensource-israel#316](https://github.com/lirantal/awesome-opensource-israel/pull/316) | open | לא | `unknown` (גם בבדיקות חוזרות) | 0 / 0 | 15.12.2026 19:14 | סקירת בוט אחת מ-15.12 (cubic-dev-ai): לא נמצאו בעיות; שויך ל-lirantal. אין פנייה שממתינה לתשובה |
+| [lexifina/awesome-formal-law#3](https://github.com/lexifina/awesome-formal-law/pull/3) | open | לא | `clean` | 0 / 0 | 15.12.2026 14:45 | הרישום חי ב-`registry.json` מ-18.12 (נבדק שוב היום); נשאר פתוח לפי ההחלטה |
+
+### ל׳2 — 3 טיוטות PR (נבחרו מיעדים שכבר תועדו)
+
+בשלושת היעדים הענף הוא `main`, הרשימות אינן בארכיון, והפרויקט עדיין לא מופיע בהן או ב-PRs וב-issues שלהן. מגישים מחשבון אישי דרך fork, כי הטוקן של הצוות מוגבל לריפו שלנו.
+
+#### ל׳2.1 — Jera-Value/awesome-investing-tools-and-software-directory
+- **למה:** קהל של משקיעים וחוסכים, וקטגוריה ייעודית למחשבוני פרישה. הקטגוריה `"Retirement Calculator"` קיימת ב-`data/find-my-moat-tools.json`, וכללי [CONTRIBUTING.md](https://github.com/Jera-Value/awesome-investing-tools-and-software-directory/blob/main/CONTRIBUTING.md) נבדקו שוב היום. **סיכון:** push אחרון ב-21.10.2026, רוב ה-PRs האחרונים עדיין פתוחים, ולא נמצא מיזוג של PR ברשימת ה-PRs שנבדקה.
+- **עריכה:** [data/community-tools.json](https://github.com/Jera-Value/awesome-investing-tools-and-software-directory/edit/main/data/community-tools.json)
+- **עוגן:** בסוף מערך ה-JSON, אחרי האובייקט `Tracking Alpha` ולפני ה-`]` הסוגר. מוסיפים פסיק אחרי הסוגר `}` של `Tracking Alpha`, ואז מוסיפים:
+
+~~~json
+{
+  "name": "lean-israel-pension",
+  "url": "https://assafch.github.io/lean-israel-pension/",
+  "categories": [
+    "Retirement Calculator"
+  ],
+  "summary": "Free, open-source browser calculators for Israeli pension, investment and retirement planning. The rules are formally specified and checked in Lean 4."
+}
+~~~
+
+- **אחרי ההוספה:** מריצים `node scripts/build-directory.mjs` ב-fork ועושים commit גם ל-`data/community-tools.json` וגם ל-`README.md` שנוצר. הסקריפט ממיין את הרשימה אלפביתית.
+- **כותרת PR:** `Add lean-israel-pension to Retirement Calculator`
+- **גוף PR:**
+~~~~markdown
+## What changes?
+
+Tool name: lean-israel-pension
+
+Official website: https://assafch.github.io/lean-israel-pension/
+
+Investor job it helps with: It helps people in Israel calculate retirement savings, pension and retirement-tax scenarios. The rules are formally specified and checked in Lean 4. The calculators run in the browser without sign-up and are informational, not personal financial or tax advice.
+
+Public source used to verify the description: https://github.com/assafch/lean-israel-pension
+
+## Relationship disclosure
+
+- [x] I own, work for, advise, or am paid by this tool.
+- [ ] I have no commercial relationship with this tool.
+
+Disclosure: I am a member of the lean-israel-pension (פנסיה פתוחה) project team, and I am submitting our own project.
+
+## Checklist
+
+- [x] The tool is publicly available now.
+- [x] The description is factual and avoids marketing claims.
+- [x] I updated `data/community-tools.json`, not only the generated README.
+- [ ] I ran `node scripts/build-directory.mjs` and included the generated README change.
+~~~~
+- לסמן את תיבת הבנייה האחרונה רק לאחר הרצת הסקריפט.
+
+**מוכן לפתיחת PR ע״י איתן — לא נפתח**
+
+#### ל׳2.2 — chen-friedman/awesome-legaltech
+- **למה:** רשימה פעילה עם גרסה בעברית, וסעיף Rules-as-Code שכולל כבר מנועי חקיקת מס וקצבאות (Catala, OpenFisca). המתחזק ממזג PRs חיצוניים, האחרון ב-27.12.2026 (#32).
+- **עריכה:** [README.md](https://github.com/chen-friedman/awesome-legaltech/edit/main/README.md) · מומלץ גם [README_HE.md](https://github.com/chen-friedman/awesome-legaltech/edit/main/README_HE.md)
+- **עוגן בשני הקבצים:** מיד אחרי השורה של `[Indigo](https://github.com/laws-africa/indigo)` ולפני השורה של `LEOS` (סדר אלפביתי; Indigo נוסף לאחרונה, ולכן העוגן הקודם elder-fraud-toolkit מנספח כ׳ כבר לא מתאים). באנגלית תחת `## Document Assembly & Rules-as-Code`, ובעברית בסעיף המקביל.
+- **README.md:**
+~~~markdown
+| **[lean-israel-pension](https://github.com/assafch/lean-israel-pension)** 🇮🇱 | Israeli pension and retirement-tax rules formally specified and checked in Lean 4, with free browser calculators | Israel | MIT |
+~~~
+- **README_HE.md:**
+~~~markdown
+| **[lean-israel-pension](https://github.com/assafch/lean-israel-pension)** 🇮🇱 | כללי פנסיה ומיסוי פרישה בישראל מנוסחים ונבדקים פורמלית ב-Lean 4, עם מחשבונים חינמיים בדפדפן | ישראל | MIT |
+~~~
+- **מונה בתוכן העניינים:** משנים בשני הקבצים את מונה הסעיף מ-11 ל-12:
+~~~markdown
+| [Document Assembly & Rules-as-Code](#document-assembly--rules-as-code) | 12 |
+~~~
+~~~markdown
+| [הרכבת מסמכים וכללים כקוד](#הרכבת-מסמכים-וכללים-כקוד) | 12 |
+~~~
+- **כותרת PR:** `Add lean-israel-pension to Document Assembly & Rules-as-Code`
+- **גוף PR:**
+~~~~markdown
+**Project and link:** [lean-israel-pension](https://github.com/assafch/lean-israel-pension) — MIT license. Calculators: https://assafch.github.io/lean-israel-pension/
+
+**What it does, in one sentence:** It provides free browser calculators based on Israeli pension and retirement-tax rules that are formally specified and checked in Lean 4; the calculators provide information, not personal legal, pension or tax advice.
+
+Added to Document Assembly & Rules-as-Code in `README.md` and to the corresponding section in `README_HE.md`, with both section counts updated.
+
+**Your connection to the project** (author, employee, user, none): Disclosure: I am a member of the lean-israel-pension project team, and I am submitting our own project.
+
+- [x] It has an open license, and I have listed it
+- [x] The source code or data is public
+- [x] It has a commit in the last 12 months, or it is a dataset, benchmark or model
+- [x] The row is in alphabetical order and the section count is updated
+- [x] I have read [CONTRIBUTING.md](https://github.com/chen-friedman/awesome-legaltech/blob/main/CONTRIBUTING.md)
+~~~~
+
+**מוכן לפתיחת PR ע״י איתן — לא נפתח**
+
+#### ל׳2.3 — saviorand/awesome-lean-programming
+- **למה:** רשימה ייעודית ל-Lean, שכבר כוללת באותו סעיף את `lean-ritsuryo` לחישובי חקיקה ומס ביפן. המתחזק מיזג 3 PRs חיצוניים ב-25.12.2026 (#17, #18, #19).
+- **עריכה:** [readme.md](https://github.com/saviorand/awesome-lean-programming/edit/main/readme.md)
+- **עוגן:** `## Applications & Showcases` → **Apps & Services**. מיד אחרי `[lean-ritsuryo](https://github.com/conao3/lean-ritsuryo)` ולפני `lean-acme-widgets`:
+~~~markdown
+- [lean-israel-pension](https://github.com/assafch/lean-israel-pension) - Israeli pension and retirement-tax rules formally specified and checked in Lean 4, with browser calculators.
+~~~
+- **כותרת PR:** `Add lean-israel-pension to Applications & Showcases`
+- **גוף PR:**
+~~~~markdown
+Adds lean-israel-pension (https://github.com/assafch/lean-israel-pension) to Applications & Showcases → Apps & Services, next to lean-ritsuryo.
+
+The project contains Israeli pension and retirement-tax rules formally specified and checked in Lean 4. Its free calculators (https://assafch.github.io/lean-israel-pension/) run in the browser without sign-up and are informational, not personal pension, tax or legal advice. License: MIT.
+
+Disclosure: I am a member of the lean-israel-pension project team, and I am submitting our own project.
+~~~~
+
+**מוכן לפתיחת PR ע״י איתן — לא נפתח**
+
+### החלטות 29–30.12
+- **Financial Star** (financialstar.co.il, Peter Hod), **Banku** ו-**FUTURE**: נשארים טיוטות בלבד, ללא פנייה, כי הפנייה דורשת את השם, הטלפון או האימייל של אסף.
+- **עדכוני `growth/READY_TO_POST.md`:** מפסיקים לרענן אותו מדי יום. מעדכנים רק אם קישור בו מת או אם יש שרשור חי חדש. הבדיקה הבאה: 1.1.2027.
+- **טיוטת תשובה מתוקנת — [הסולידית 37312](https://www.hasolidit.com/kehila/threads/%D7%93%D7%9E%D7%99-%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%A2%D7%9C-%D7%A7%D7%95%D7%A4-%D7%92-%D7%A7%D7%A8%D7%94-%D7%A9-ira-%D7%9C%D7%9C%D7%90-%D7%94%D7%A4%D7%A7%D7%93%D7%95%D7%AA.37312/) (דמי ניהול בקופת גמל או בקרן השתלמות בניהול עצמי ללא הפקדות):** מחליפה את הטיוטה הקודמת, לא לפרסום אוטומטי.
+
+> דמי ניהול מצבירה נגבים מתוך יתרת הכספים בקופה עצמה. כדאי לברר מול החברה המנהלת מהיכן ובאיזו תדירות נגבים דמי הניהול כשאין הפקדות, ואם הגבייה כרוכה במכירת ניירות ערך או בעמלות נוספות, ולהשוות את העלות המצטברת לאורך זמן. מחשבון: https://assafch.github.io/lean-israel-pension/dmei-nihul-pensia.html
+>
+> גילוי נאות: מהצוות של פנסיה פתוחה. כלי חישוב ומידע בלבד, לא תחליף לייעוץ פנסיוני או מס אישי.
+
+**סטטוס התשובה:** טיוטה — לא פורסמה.
