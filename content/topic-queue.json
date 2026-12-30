@@ -301,9 +301,61 @@
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two glass vessels side by side, one sealed and one open, on a bright windowsill at the start of a year. Zero text, zero numbers."
   },
   {
+    "slug": "first-form-161d-retiring-in-2027",
+    "title": "פורשים לראשונה ב-2027: איך מכינים את טופס 161ד הראשון עם סל פטור של 1,060,875 ₪",
+    "keyword": "הגשת טופס 161ד ראשון בפרישה ב-2027",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.Form161dSchedule.scheduleMonotone2025to2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. An open doorway leading into a bright garden, with a neatly arranged folder on a table beside the door. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "1,060,875",
+        "required": [
+          "62.5%",
+          "57.5%",
+          "976,005",
+          "9,430"
+        ],
+        "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור המלא לפי סעיף 9א הוא 57.5% × 9,430 ₪ × 180 = 976,005 ₪ ב-2026, ומ-1.1.2027 הוא 62.5% × 9,430 ₪ × 180 = 1,060,875 ₪."
+      }
+    ],
+    "internalLinks": [
+      {
+        "href": "161d.html",
+        "text": "מחשבון ומדריך טופס 161ד: הפטור על הקצבה מ-1.1.2027"
+      }
+    ]
+  },
+  {
+    "slug": "retiree-self-employed-tax-coordination-2027",
+    "title": "גמלאי שעובד גם כעצמאי ב-2027: מה לבדוק בין תיאום מס לטופס 161ד",
+    "keyword": "תיאום מס לגמלאי עצמאי 2027",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.Form161dSchedule.scheduleMonotone2025to2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A quiet workshop workbench beside a large window, with two notebooks resting side by side. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "1,060,875",
+        "required": [
+          "62.5%",
+          "57.5%",
+          "976,005",
+          "9,430"
+        ],
+        "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור המלא לפי סעיף 9א הוא 57.5% × 9,430 ₪ × 180 = 976,005 ₪ ב-2026, ומ-1.1.2027 הוא 62.5% × 9,430 ₪ × 180 = 1,060,875 ₪."
+      }
+    ],
+    "internalLinks": [
+      {
+        "href": "161d.html",
+        "text": "מחשבון ומדריך טופס 161ד: הפטור על הקצבה מ-1.1.2027"
+      }
+    ]
+  },
+  {
     "slug": "form-161d-2026-to-2028-tranches",
-    "title": "שריון פעימות 161ד (57.5% ל-67%): שריון הפעימות העתידיות שמוסיף 161,253 ₪ פטורים",
-    "keyword": "שריון פעימות טופס 161ד 2026 2028",
+    "title": "שריון פעימת 2028 בטופס 161ד: בינואר 2027 הפטור הוא 62.5%, ומ-2028 סל הפטור עולה ל-1,137,258 ₪",
+    "keyword": "שריון פעימת 2028 בטופס 161ד",
     "relatedPage": "161d.html",
     "leanTheorem": "IlPension.Form161dSchedule.futureTrancheFrom2026Exact",
     "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Four ascending marble steps culminating in a bright emerald terrace. Zero text, zero numbers.",
@@ -318,6 +370,48 @@
           "1,137,258"
         ],
         "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור הוא 976,005 ₪ ב-2026 (57.5%) ו-1,137,258 ₪ מ-2028 (67%). ההפרש בין 2026 ל-2028 הוא 161,253 ₪."
+      },
+      {
+        "result": "1,137,258",
+        "required": [
+          "67%",
+          "62.5%",
+          "1,060,875",
+          "9,430"
+        ],
+        "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור המלא לפי סעיף 9א הוא 1,060,875 ₪ ב-2027 (62.5%) ו-1,137,258 ₪ מ-2028 (67%)."
+      }
+    ],
+    "internalLinks": [
+      {
+        "href": "161d.html",
+        "text": "מחשבון ומדריך טופס 161ד: הפטור על הקצבה מ-1.1.2027"
+      }
+    ]
+  },
+  {
+    "slug": "recognized-annuity-retiree-tax-coordination-2027",
+    "title": "תיאום מס ב-2027 לגמלאי עם קצבה מוכרת וקצבה מזכה: מה נכנס לטופס 161ד",
+    "keyword": "תיאום מס 2027 לקצבה מוכרת וקצבה מזכה",
+    "relatedPage": "161d.html",
+    "leanTheorem": "IlPension.Form161dSchedule.scheduleMonotone2025to2028",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. Two parallel stone paths meeting at a small courtyard fountain in soft morning light. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "1,060,875",
+        "required": [
+          "62.5%",
+          "57.5%",
+          "976,005",
+          "9,430"
+        ],
+        "context": "ליחיד, בתקרת קצבה מזכה של 9,430 ₪ לחודש שאינה משתנה: סל הפטור המלא לפי סעיף 9א הוא 57.5% × 9,430 ₪ × 180 = 976,005 ₪ ב-2026, ומ-1.1.2027 הוא 62.5% × 9,430 ₪ × 180 = 1,060,875 ₪."
+      }
+    ],
+    "internalLinks": [
+      {
+        "href": "161d.html",
+        "text": "מחשבון ומדריך טופס 161ד: הפטור על הקצבה מ-1.1.2027"
       }
     ]
   },
