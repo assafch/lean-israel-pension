@@ -1,5 +1,41 @@
 [
   {
+    "slug": "switch-expensive-fund-2027-capital-gains-break-even",
+    "title": "מוכרים קרן נאמנות יקרה בתחילת 2027? מס של 15,000 ₪ היום מול חיסכון של 2,100 ₪ בשנה בדמי ניהול — באיזו שנה המעבר מחזיר את עצמו (לדוגמה, תיק של 300,000 ₪)",
+    "keyword": "מכירת קרן נאמנות יקרה מס רווחי הון 25 אחוז מול חיסכון בדמי ניהול",
+    "relatedPage": "dmei-nihul-pensia.html",
+    "leanTheorem": "IlPension.AdvancedTax.switchBreakEvenExample",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A minimalist limestone toll gate at the start of a long calm stone road that rises gently toward a bright emerald-accented civic plaza, a heavy dark navy pavilion left behind on one side, soft morning architectural light, crisp geometry, generous negative space. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "15,000",
+        "required": [
+          "300,000",
+          "60,000",
+          "25%"
+        ],
+        "context": "לדוגמה: תיק השקעות ממוסה של 300,000 ₪ בקרן יקרה, עם רווח ריאלי של 60,000 ₪. מכירה היום לצורך מעבר לקרן זולה יותר מחייבת מס רווחי הון של 25% על הרווח הריאלי, כלומר 15,000 ₪."
+      },
+      {
+        "result": "2,100",
+        "required": [
+          "300,000",
+          "0.70%"
+        ],
+        "context": "לדוגמה: מעבר של 300,000 ₪ לקרן שדמי הניהול בה נמוכים ב-0.70% בשנה חוסך 2,100 ₪ בשנה בדמי ניהול."
+      },
+      {
+        "result": "16,800",
+        "required": [
+          "2,100",
+          "8",
+          "15,000"
+        ],
+        "context": "לדוגמה: חיסכון של 2,100 ₪ בשנה מצטבר אחרי 8 שנים ל-16,800 ₪, יותר מ-15,000 ₪ מס רווחי הון ששולם במעבר, כך שבדוגמה זו המעבר מחזיר את עצמו בשנה השמינית."
+      }
+    ]
+  },
+  {
     "slug": "asset-location-2027-keren-hishtalmut-equities-vs-taxable-bonds",
     "title": "איזון תיק בינואר 2027: למה מניות בקרן השתלמות (0% מס) ואג\"ח בתיק ממוסה (15% נומינלי) חוסכים 2,175 ₪ בשנה (בדוגמת 300,000 ₪ 50/50)?",
     "keyword": "מיקום נכסים קרן השתלמות מניות מול תיק ממוסה אגח 2027 מס רווחי הון 25 אחוז",
