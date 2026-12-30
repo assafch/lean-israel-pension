@@ -940,6 +940,10 @@ def main() -> None:
         "faq": body["faq"],
     }
 
+    # A queue item may carry direct links for the published post.
+    if topic.get("internalLinks"):
+        post_data["internalLinks"] = [dict(link) for link in topic["internalLinks"]]
+
     problems = validate_post(post_data, topic)
     if problems:
         print("[error] Refusing to publish: post failed the validation gate:", file=sys.stderr)
