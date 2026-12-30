@@ -962,3 +962,13 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if (
+        os.environ.get("GITHUB_ACTIONS") == "true"
+        and "--dry-run" not in sys.argv[1:]
+        and "--self-test" not in sys.argv[1:]
+    ):
+        try:
+            from indexnow_ping import prepare_workflow_snapshot
+            prepare_workflow_snapshot()
+        except Exception as e:
+            print(f"WARNING: Could not prepare IndexNow snapshot: {e}")
