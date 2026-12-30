@@ -4841,7 +4841,7 @@ def main() -> None:
 
     # Search engine ownership & IndexNow verification files (Bing / ChatGPT / Yandex / GSC)
     (DOCS / "7f4c9a2e8b1d4e6fa03c5d7e9b2a1f48.txt").write_text(
-        "7f4c9a2e8b1d4e6fa03c5d7e9b2a1f48\n", encoding="utf-8"
+        "7f4c9a2e8b1d4e6fa03c5d7e9b2a1f48", encoding="utf-8"
     )
     (DOCS / "google4196d6296d8123fa.html").write_text(
         "google-site-verification: google4196d6296d8123fa.html\n", encoding="utf-8"

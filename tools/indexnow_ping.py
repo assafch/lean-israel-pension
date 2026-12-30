@@ -63,7 +63,8 @@ def ping_indexnow(urls: list[str]) -> bool:
 
 def main() -> None:
     urls = sys.argv[1:] if len(sys.argv) > 1 else load_sitemap_urls()
-    ping_indexnow(urls)
+    if not ping_indexnow(urls):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
