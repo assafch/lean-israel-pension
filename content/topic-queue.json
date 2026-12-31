@@ -353,6 +353,31 @@
     ]
   },
   {
+    "slug": "life-insurance-gap-pension-survivors-2700000",
+    "title": "ביטוח חיים פרטי מעל קרן הפנסיה: כיסוי השארים שווה לדוגמה 2,700,000 ₪ (בשכר מבוטח של 15,000 ₪) — כמה ריסק באמת חסר לכם?",
+    "keyword": "כמה ביטוח חיים צריך כשיש קרן פנסיה כיסוי שארים",
+    "relatedPage": "maslul-shairim-pensia.html",
+    "leanTheorem": "IlPension.FireBridge.fireAndInsurance2026Check",
+    "imagePrompt": "Clean architectural civic editorial illustration (16:9), cool alabaster background #f6f8fa, marine navy #0f1c2e, teal #0b4f6c, emerald #0d6e4f. A calm limestone family house sheltered under a wide teal stone canopy held by sturdy columns, with a single small emerald awning added only over the one uncovered corner of the courtyard, soft morning architectural light, crisp geometry, generous negative space. Zero text, zero numbers.",
+    "exampleFacts": [
+      {
+        "result": "2,700,000",
+        "required": [
+          "15,000",
+          "60%",
+          "300"
+        ],
+        "context": "לדוגמה: עמית בקרן פנסיה עם שכר מבוטח של 15,000 ₪ בחודש. קצבת שארים לבן או בת הזוג בשיעור 60% מהשכר המבוטח היא 9,000 ₪ בחודש. בהערכה פשוטה של 300 חודשי קצבה (25 שנה, בלי היוון), ההון המקביל הוא 15,000 × 60% × 300 = 2,700,000 ₪. את הסכום הזה מפחיתים מסכום הכיסוי הרצוי לפני שקונים ביטוח חיים פרטי, ורק הפער שנשאר הוא הכיסוי החסר."
+      }
+    ],
+    "internalLinks": [
+      {
+        "href": "maslul-shairim-pensia.html",
+        "text": "מסלול שארים בקרן הפנסיה: מה מכוסה ומתי כדאי לשנות"
+      }
+    ]
+  },
+  {
     "slug": "form-161d-2026-to-2028-tranches",
     "title": "שריון פעימת 2028 בטופס 161ד: בינואר 2027 הפטור הוא 62.5%, ומ-2028 סל הפטור עולה ל-1,137,258 ₪",
     "keyword": "שריון פעימת 2028 בטופס 161ד",
